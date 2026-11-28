@@ -14,7 +14,7 @@ export default Html.component({ name: "CenterCard", model: Schema.Struct({}), me
     Section(h.div, { surface: "muted", pad: "6" }).children(
       Center(h.div).children(
         Section(h.div, { surface: "card", pad: "4" }).children(
-          Text(h.span, { size: "sm" }).children("Always in the middle")
+          Text(h.span, { size: "2" }).children("Always in the middle")
         )
       )
     )

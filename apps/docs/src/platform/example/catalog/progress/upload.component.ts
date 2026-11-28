@@ -21,6 +21,6 @@ export default Html.component({
     VStack(h.div, { gap: "4" }).children(
       Progress(h, { key: "upload", label: "Uploading", value }),
       Progress(h, { key: "sync", label: "Syncing", value: null }),
-      Button(h, { element: h.button.on("click", Msg.Advanced()), size: "sm", children: "Advance" })
+      Button(h, { element: h.button.on("click", Msg.Advanced()), size: "1", children: "Advance" })
     )
 })

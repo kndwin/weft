@@ -11,7 +11,7 @@ export const InputStyle = Style.make(InputParts)({
       width: "100%",
       minWidth: 0,
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       color: Colors.fg,
       background: Colors.surface,
       borderWidth: Stroke.border,
@@ -37,8 +37,8 @@ export const InputStyle = Style.make(InputParts)({
   variants: {
     size: Variant.make(
       ControlSizeSchema,
-      { sm: { root: { height: Size.controlSm } }, md: { root: { height: Size.controlMd } } },
-      { default: "md" }
+      { 1: { root: { height: Size.control1 } }, 2: { root: { height: Size.control2 } } },
+      { default: "2" }
     )
   }
 })

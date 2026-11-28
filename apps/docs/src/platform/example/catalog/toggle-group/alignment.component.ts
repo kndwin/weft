@@ -17,7 +17,7 @@ export default Html.component({
   update: { Toggled: ($, { value }) => $.evolve({ value }) },
   view: (h, { value }) =>
     ToggleGroup(h, {
-      size: "sm",
+      size: "1",
       label: "Text alignment",
       items: [
         { value: "left", label: "Left" },

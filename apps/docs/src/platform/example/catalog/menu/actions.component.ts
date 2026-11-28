@@ -35,6 +35,6 @@ export default Html.component({
           { value: "delete", label: "Delete", danger: true }
         ]
       }),
-      Text(h.span, { size: "sm", tone: "muted" }).children(`Last picked: ${last}`)
+      Text(h.span, { size: "2", tone: "muted" }).children(`Last picked: ${last}`)
     )
 })

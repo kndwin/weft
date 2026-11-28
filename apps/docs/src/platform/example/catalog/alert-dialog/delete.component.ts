@@ -31,7 +31,7 @@ export default Html.component({
         confirm: "Delete",
         onConfirm: Msg.PressedDelete()
       }),
-      Text(h.span, { size: "sm", tone: "muted" }).children(
+      Text(h.span, { size: "2", tone: "muted" }).children(
         Match.value(deleted).pipe(
           Match.when(true, () => "Deleted."),
           Match.orElse(() => "Nothing deleted yet.")

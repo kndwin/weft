@@ -24,7 +24,7 @@ export const LayoutStyle = Style.make(LayoutParts)({
       background: Colors.surface,
       color: Colors.fg,
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       lineHeight: 1.6,
       media: {
         narrow: {

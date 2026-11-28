@@ -56,7 +56,7 @@ export const Dialog = <Msg>(
               Button(h, {
                 element: dialog.close(h.button.class(classes.close)),
                 tone: "ghost",
-                size: "sm",
+                size: "1",
                 label: "Close",
                 children: "✕"
               })

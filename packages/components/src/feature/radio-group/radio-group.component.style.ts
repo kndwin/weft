@@ -7,7 +7,7 @@ import { RadioGroupParts } from "./radio-group.parts.constant.ts"
 
 export const RadioGroupStyle = Style.make(RadioGroupParts)({
   base: {
-    root: { display: "flex", gap: Spacing[3], fontFamily: Font.body, fontSize: Text.sm, color: Colors.fg },
+    root: { display: "flex", gap: Spacing[3], fontFamily: Font.body, fontSize: Text[2], color: Colors.fg },
     item: { display: "inline-flex", alignItems: "center", gap: Spacing[2], cursor: "pointer" },
     radio: {
       display: "inline-grid",

@@ -74,11 +74,11 @@ export default Html.component({
       .children(
         HStack(h.div, { justify: "between", align: "center", gap: "3", wrap: true }).children(
           VStack(h.div, { gap: "1" }).children(
-            Text(h.h2, { size: "xl", weight: "semibold" }).children("Settings"),
-            Text(h.p, { size: "sm", tone: "muted" }).children("Manage your profile and how Weft talks to you.")
+            Text(h.h2, { size: "5", weight: "semibold" }).children("Settings"),
+            Text(h.p, { size: "2", tone: "muted" }).children("Manage your profile and how Weft talks to you.")
           ),
           HStack(h.div, { gap: "3", align: "center" }).children(
-            Text(h.span, { size: "sm", tone: "muted" }).children(
+            Text(h.span, { size: "2", tone: "muted" }).children(
               Match.value(model.saved).pipe(
                 Match.when(true, () => "All changes saved"),
                 Match.orElse(() => "Unsaved changes")
@@ -99,10 +99,10 @@ export default Html.component({
               content: [
                 VStack(h.div, { gap: "4" }).children(
                   HStack(h.div, { gap: "3", align: "center" }).children(
-                    Avatar(h, { name: model.name, size: "lg" }),
+                    Avatar(h, { name: model.name, size: "3" }),
                     VStack(h.div, { gap: "1" }).children(
                       Text(h.span, { weight: "medium" }).children(model.name),
-                      Text(h.span, { size: "sm", tone: "muted" }).children("ada@example.com")
+                      Text(h.span, { size: "2", tone: "muted" }).children("ada@example.com")
                     )
                   ),
                   Field(h, {
@@ -144,7 +144,7 @@ export default Html.component({
                         checked: model[key],
                         onToggle: ({ checked }) => Msg.Toggled({ key, checked })
                       }),
-                      Text(h.span, { size: "sm", tone: "muted" }).children(description)
+                      Text(h.span, { size: "2", tone: "muted" }).children(description)
                     )
                   )
                 )

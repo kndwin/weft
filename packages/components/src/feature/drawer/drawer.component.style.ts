@@ -51,13 +51,13 @@ export const DrawerStyle = Style.make(DrawerParts)({
       transitionDuration: Motion.fast,
       transitionTimingFunction: "ease-out"
     },
-    title: { margin: 0, fontSize: Text.lg, fontWeight: Weight.semibold },
-    description: { margin: 0, fontSize: Text.sm, color: Colors.fgMuted, lineHeight: 1.5 },
-    content: { flexGrow: 1, fontSize: Text.sm, lineHeight: 1.5 },
+    title: { margin: 0, fontSize: Text[4], fontWeight: Weight.semibold },
+    description: { margin: 0, fontSize: Text[2], color: Colors.fgMuted, lineHeight: 1.5 },
+    content: { flexGrow: 1, fontSize: Text[2], lineHeight: 1.5 },
     footer: { display: "flex", justifyContent: "flex-end", gap: Spacing[2] },
     handle: {
       alignSelf: "center",
-      width: Size.controlMd,
+      width: Size.control2,
       height: Spacing[1],
       background: Colors.border,
       borderRadius: Radius.full

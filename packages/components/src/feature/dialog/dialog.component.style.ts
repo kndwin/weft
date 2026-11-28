@@ -58,17 +58,17 @@ export const DialogStyle = Style.make(DialogParts)({
       }
     },
     header: { display: "flex", flexDirection: "column", gap: Spacing[2], paddingInlineEnd: Spacing[6] },
-    title: { margin: 0, fontSize: Text.lg, fontWeight: Weight.semibold, lineHeight: 1.3 },
-    description: { margin: 0, fontSize: Text.sm, color: Colors.fgMuted, lineHeight: 1.5 },
-    body: { fontSize: Text.sm, lineHeight: 1.5 },
+    title: { margin: 0, fontSize: Text[4], fontWeight: Weight.semibold, lineHeight: 1.3 },
+    description: { margin: 0, fontSize: Text[2], color: Colors.fgMuted, lineHeight: 1.5 },
+    body: { fontSize: Text[2], lineHeight: 1.5 },
     footer: { display: "flex", justifyContent: "flex-end", flexWrap: "wrap", gap: Spacing[2] },
     close: { position: "absolute", top: Spacing[3], right: Spacing[3] }
   },
   variants: {
     size: Variant.make(
       ControlSizeSchema,
-      { sm: { popup: { maxWidth: Size.field } }, md: { popup: { maxWidth: Size.dialog } } },
-      { default: "md" }
+      { 1: { popup: { maxWidth: Size.field } }, 2: { popup: { maxWidth: Size.dialog } } },
+      { default: "2" }
     ),
     wide: Variant.makeFlag({ popup: { maxWidth: Size.content } })
   }

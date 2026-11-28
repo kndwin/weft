@@ -87,10 +87,10 @@ export default Html.component({
       .children(
         HStack(h.div, { justify: "between", align: "center", gap: "3", wrap: true }).children(
           VStack(h.div, { gap: "1" }).children(
-            Text(h.h2, { size: "xl", weight: "semibold" }).children("Shop"),
-            Text(h.p, { size: "sm", tone: "muted" }).children(`${shown.length} of ${products.length} products`)
+            Text(h.h2, { size: "5", weight: "semibold" }).children("Shop"),
+            Text(h.p, { size: "2", tone: "muted" }).children(`${shown.length} of ${products.length} products`)
           ),
-          Text(h.span, { size: "sm", weight: "medium" })
+          Text(h.span, { size: "2", weight: "medium" })
             .attr("aria-live", "polite")
             .children(`Cart: ${model.cart.length} · $${total}`)
         ),
@@ -116,7 +116,7 @@ export default Html.component({
           ToggleGroup(h, {
             key: "category",
             label: "Category",
-            size: "sm",
+            size: "1",
             items: categories,
             value: [model.category],
             onToggle: ({ value }) => Msg.Filtered({ value })
@@ -126,7 +126,7 @@ export default Html.component({
           Match.when(0, () =>
             Section(h.div, { surface: "muted", pad: "6", gap: "3" }).children(
               Text(h.p, { weight: "medium" }).children("No products match."),
-              HStack(h.div).children(Button(h, { size: "sm", onPress: Msg.Cleared(), children: "Clear filters" }))
+              HStack(h.div).children(Button(h, { size: "1", onPress: Msg.Cleared(), children: "Clear filters" }))
             )
           ),
           Match.orElse(() =>
@@ -147,14 +147,14 @@ export default Html.component({
                         ),
                       VStack(h.div, { gap: "1" }).children(
                         Text(h.span, { weight: "medium" }).children(p.name),
-                        Text(h.span, { size: "xs", tone: "muted" }).children(
+                        Text(h.span, { size: "1", tone: "muted" }).children(
                           categories.find((c) => c.value === p.category)?.label ?? p.category
                         )
                       ),
                       HStack(h.div, { justify: "between", align: "center", gap: "2" }).children(
                         Text(h.span, { weight: "semibold" }).children(`$${p.price}`),
                         Button(h, {
-                          size: "sm",
+                          size: "1",
                           tone: Match.value(inCart > 0).pipe(
                             Match.when(true, () => "primary" as const),
                             Match.orElse(() => "neutral" as const)

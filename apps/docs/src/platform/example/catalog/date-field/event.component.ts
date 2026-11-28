@@ -25,7 +25,7 @@ export default Html.component({
         locale: "en-GB",
         onCommit: ({ date }) => Msg.Committed({ date })
       }),
-      Text(h.p, { size: "sm", tone: "muted" }).children(
+      Text(h.p, { size: "2", tone: "muted" }).children(
         Match.value(model.date).pipe(
           Match.when(null, () => "No date."),
           Match.orElse((date) => `Stored as ${DateTime.formatIsoDateUtc(date)}`)

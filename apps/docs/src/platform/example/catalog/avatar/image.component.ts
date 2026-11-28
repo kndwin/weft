@@ -17,8 +17,8 @@ export default Html.component({ name: "AvatarImage", model: Schema.Null, message
   update: ($) => $.model,
   view: (h) =>
     HStack(h.div, { gap: "3", wrap: true, justify: "center" }).children(
-      Avatar(h, { name: "Ada Lovelace", src: photo, size: "lg", key: "loaded" }),
+      Avatar(h, { name: "Ada Lovelace", src: photo, size: "3", key: "loaded" }),
 
-      Avatar(h, { name: "Grace Hopper", src: "/missing.png", size: "lg", key: "broken" })
+      Avatar(h, { name: "Grace Hopper", src: "/missing.png", size: "3", key: "broken" })
     )
 })

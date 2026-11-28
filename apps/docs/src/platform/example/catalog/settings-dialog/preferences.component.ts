@@ -88,7 +88,7 @@ export default Html.component({
     const toggle = (key: ToggleKey, label: string, description: string) =>
       VStack(h.div, { gap: "1" }).children(
         Switch(h, { label, checked: model[key], onToggle: ({ checked }) => Msg.Toggled({ key, checked }) }),
-        Text(h.span, { size: "xs", tone: "muted" }).children(description)
+        Text(h.span, { size: "1", tone: "muted" }).children(description)
       )
     const panel = Match.value(model.section).pipe(
       Match.when("general", () => [
@@ -127,13 +127,13 @@ export default Html.component({
       Match.orElse(() => [
         toggle("vim", "Vim keys", "Move through lists with j and k."),
         HStack(h.div, { justify: "between", gap: "2" }).children(
-          Text(h.span, { size: "sm", weight: "medium" }).children("Command palette"),
-          Text(h.kbd, { size: "sm", mono: true, tone: "muted" }).children("⌘ K")
+          Text(h.span, { size: "2", weight: "medium" }).children("Command palette"),
+          Text(h.kbd, { size: "2", mono: true, tone: "muted" }).children("⌘ K")
         )
       ])
     )
     return VStack(h.div, { gap: "3", align: "center" }).children(
-      Text(h.p, { size: "sm", tone: "muted" }).children(
+      Text(h.p, { size: "2", tone: "muted" }).children(
         Match.value(model.saved).pipe(
           Match.when(0, () => "Open the dialog to change your preferences."),
           Match.when(1, () => "Preferences saved once."),
@@ -162,12 +162,12 @@ export default Html.component({
                   onUpdate: ({ value }) => Msg.Searched({ value })
                 }),
                 ...Match.value(matches.length).pipe(
-                  Match.when(0, () => [Text(h.p, { size: "sm", tone: "muted" }).children("No settings match.")]),
+                  Match.when(0, () => [Text(h.p, { size: "2", tone: "muted" }).children("No settings match.")]),
                   Match.orElse(() =>
                     matches.map(([section, label]) =>
                       Button(h, {
                         tone: "ghost",
-                        size: "sm",
+                        size: "1",
                         fill: true,
                         pressed: model.section === section,
                         onPress: Msg.Picked({ section }),

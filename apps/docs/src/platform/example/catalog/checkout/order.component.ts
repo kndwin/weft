@@ -96,7 +96,7 @@ export default Html.component({
     const line = (label: string, amount: string, strong: boolean) =>
       HStack(h.div, { justify: "between", gap: "2" }).children(
         Text(h.span, {
-          size: "sm",
+          size: "2",
           tone: Match.value(strong).pipe(
             Match.when(true, () => "default" as const),
             Match.orElse(() => "muted" as const)
@@ -106,7 +106,7 @@ export default Html.component({
             Match.orElse(() => "regular" as const)
           )
         }).children(label),
-        Text(h.span, { size: "sm" }).children(amount)
+        Text(h.span, { size: "2" }).children(amount)
       )
     return HStack(h.div, { gap: "6", align: "start", wrap: true })
       .attr("style", "width:100%")

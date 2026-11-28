@@ -42,7 +42,7 @@ export default Html.component({
         onPick: ({ start, end }) => Msg.Picked({ start, end }),
         onMonthChange: ({ month }) => Msg.ChangedMonth({ month })
       }),
-      Text(h.p, { size: "sm", tone: "muted" }).children(
+      Text(h.p, { size: "2", tone: "muted" }).children(
         Match.value(model.stay).pipe(
           Match.when(null, () => "No stay picked."),
           Match.orElse(({ start, end }) => `${DateTime.formatIsoDateUtc(start)} → ${DateTime.formatIsoDateUtc(end)}`)

@@ -43,7 +43,7 @@ export const Toaster = <Msg>(
               Button(h, {
                 element: toastProvider.close({ element: h.button.class(classes.close), toast }),
                 tone: "ghost",
-                size: "sm",
+                size: "1",
                 label: "Dismiss",
                 children: "✕"
               })

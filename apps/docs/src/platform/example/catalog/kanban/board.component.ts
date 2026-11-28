@@ -97,13 +97,13 @@ export default Html.component({
         ...lanes.map(([lane, laneTitle]) =>
           Section(h.section, { surface: "muted", pad: "3", gap: "3" }).children(
             HStack(h.div, { justify: "between", align: "center", gap: "2" }).children(
-              Text(h.h3, { size: "sm", weight: "semibold" }).children(laneTitle),
-              Text(h.span, { size: "xs", tone: "muted" }).children(String(model[lane].length))
+              Text(h.h3, { size: "2", weight: "semibold" }).children(laneTitle),
+              Text(h.span, { size: "1", tone: "muted" }).children(String(model[lane].length))
             ),
             Match.value(model[lane].length).pipe(
               Match.when(0, () =>
                 VStack(h.div, { gap: "1" }).children(
-                  Text(h.p, { size: "sm", tone: "muted" }).children("Nothing here. Move a card in with its menu.")
+                  Text(h.p, { size: "2", tone: "muted" }).children("Nothing here. Move a card in with its menu.")
                 )
               ),
               Match.orElse(() =>
@@ -120,7 +120,7 @@ export default Html.component({
                       onOpenChange: ({ open }) => Msg.ChangedMenu({ id: card.id, open }),
                       onPick: ({ value }) => Msg.Moved({ id: card.id, to: value }),
                       trigger: "Move",
-                      size: "sm",
+                      size: "1",
                       items: lanes
                         .filter(([other]) => other !== lane)
                         .map(([other]) => ({ value: other, label: getLaneTitle(other) }))

@@ -23,7 +23,7 @@ export const ToggleStyle = Style.make(ToggleParts)({
       justifyContent: "center",
       gap: Spacing[2],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       fontWeight: Weight.medium,
       color: Colors.fgMuted,
       background: TokenColor.makeAlpha(Colors.surface, 0),
@@ -51,10 +51,10 @@ export const ToggleStyle = Style.make(ToggleParts)({
     size: Variant.make(
       ControlSizeSchema,
       {
-        sm: { root: { minWidth: Size.controlSm, height: Size.controlSm, paddingInline: Spacing[2] } },
-        md: { root: { minWidth: Size.controlMd, height: Size.controlMd, paddingInline: Spacing[3] } }
+        1: { root: { minWidth: Size.control1, height: Size.control1, paddingInline: Spacing[2] } },
+        2: { root: { minWidth: Size.control2, height: Size.control2, paddingInline: Spacing[3] } }
       },
-      { default: "md" }
+      { default: "2" }
     )
   }
 })

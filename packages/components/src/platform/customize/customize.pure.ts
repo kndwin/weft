@@ -121,11 +121,11 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
     {
       id: "sizing" as const,
       title: "Density",
-      options: Array.map(getByLength(themes, Size.controlMd), (source, index): ControlOption => ({
-        id: `sizing-${getLightVars(source)[getVarName(Size.controlMd)]}`,
+      options: Array.map(getByLength(themes, Size.control2), (source, index): ControlOption => ({
+        id: `sizing-${getLightVars(source)[getVarName(Size.control2)]}`,
         label: densityNames[index] ?? `Density ${index + 1}`,
         source: "Spacing + Size + Text",
-        sample: `${getLightVars(source)[getVarName(Size.controlMd)]} controls`,
+        sample: `${getLightVars(source)[getVarName(Size.control2)]} controls`,
         getVars: (mode) => {
           const vars = getThemeVars({ theme: source, mode })
           return { ...getGroupVars(vars, Spacing), ...getGroupVars(vars, Size), ...getGroupVars(vars, Text) }

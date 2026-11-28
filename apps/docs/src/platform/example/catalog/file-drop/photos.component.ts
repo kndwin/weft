@@ -31,7 +31,7 @@ export default Html.component({
         onPick: ({ files }) => Msg.Picked({ names: files.map((file) => file.name) }),
         onReject: ({ reason }) => Msg.Rejected({ reason })
       }),
-      Text(h.p, { size: "sm", tone: "muted" }).children(
+      Text(h.p, { size: "2", tone: "muted" }).children(
         Match.value(model.error).pipe(
           Match.when(null, () =>
             Match.value(Array.isReadonlyArrayNonEmpty(model.names)).pipe(

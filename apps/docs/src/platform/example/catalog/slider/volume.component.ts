@@ -15,7 +15,7 @@ export default Html.component({ name: "SliderVolume", model: Schema.Number, mess
   update: { Moved: (_, { value }) => value },
   view: (h, volume) =>
     VStack(h.div, { gap: "3" }).children(
-      Text(h.span, { size: "sm", tone: "muted" }).children(`Volume: ${volume}`),
+      Text(h.span, { size: "2", tone: "muted" }).children(`Volume: ${volume}`),
       Slider(h, { label: "Volume", value: volume, step: 5, onMove: ({ value }) => Msg.Moved({ value }) })
     )
 })

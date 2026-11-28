@@ -47,7 +47,7 @@ export const Toolbar = <Msg>(
               Button(h, {
                 element: toolbar.button({ element: h.button, value: item.value }),
                 tone: "ghost",
-                size: "sm",
+                size: "1",
                 pressed: item.pressed,
                 onPress: item.onPress,
                 label: Match.value(item.glyph).pipe(

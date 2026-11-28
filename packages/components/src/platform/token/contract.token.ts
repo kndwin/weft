@@ -34,11 +34,11 @@ export const Syntax = TokenColor.make("syntax", ["comment", "string", "keyword",
 export const Hues = TokenColor.make("hue", ["blue", "green", "amber", "rose", "onHue"])
 export const Spacing = TokenLength.make("spacing", [1, 2, 3, 4, 6, 8, 12])
 export const Size = TokenLength.make("size", [
-  "controlSm",
-  "controlMd",
-  "avatarSm",
-  "avatarMd",
-  "avatarLg",
+  "control1",
+  "control2",
+  "avatar1",
+  "avatar2",
+  "avatar3",
   "header",
   "sidebar",
   "panel",
@@ -58,7 +58,7 @@ export const Size = TokenLength.make("size", [
 ])
 export const Radius = TokenLength.make("radius", ["control", "check", "avatarSquare", "container", "full"])
 export const Stroke = TokenLength.make("stroke", ["border", "focus", "focusOffset"])
-export const Text = TokenLength.make("text", ["xs", "sm", "md", "lg", "xl", "2xl", "code"])
+export const Text = TokenLength.make("text", [1, 2, 3, 4, 5, 6, "code"])
 export const Font = TokenFont.make("font", ["body", "mono"])
 export const Weight = TokenWeight.make("weight", ["regular", "medium", "semibold"])
 export const Shadow = TokenShadow.make("shadow", ["control", "overlay"])

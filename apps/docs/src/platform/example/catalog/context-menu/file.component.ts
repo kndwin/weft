@@ -34,6 +34,6 @@ export default Html.component({
         ],
         children: "Right-click report.pdf"
       }),
-      Text(h.p, { size: "sm", tone: "muted" }).children(model.last)
+      Text(h.p, { size: "2", tone: "muted" }).children(model.last)
     )
 })

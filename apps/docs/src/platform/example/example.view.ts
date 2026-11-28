@@ -10,7 +10,7 @@ export const view = ExampleDef.view((h) => {
   const example = examples.find((e) => e.id === h.props.id)!
   return Section(h.section, { surface: "card" }).children(
     Section(h.div, { pad: "3", divided: true }).children(
-      Text(h.h3, { size: "sm", weight: "medium" }).children(example.title)
+      Text(h.h3, { size: "2", weight: "medium" }).children(example.title)
     ),
     Section(h.div, { surface: "base", pad: "6", gap: "4" })
       .attr("data-example-preview", "")

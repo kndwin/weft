@@ -17,7 +17,7 @@ export const TooltipStyle = Style.make(TooltipParts)({
       paddingBlock: Spacing[1],
       paddingInline: Spacing[2],
       fontFamily: Font.body,
-      fontSize: Text.xs,
+      fontSize: Text[1],
       lineHeight: 1.4,
       color: Colors.surface,
       background: Colors.fg,

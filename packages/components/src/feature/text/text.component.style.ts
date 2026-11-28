@@ -8,12 +8,12 @@ export const TextStyle = Style.make(TextParts)({
   base: { root: { margin: 0, minWidth: 0 } },
   variants: {
     size: Variant.make(TextSizeSchema, {
-      xs: { root: { fontSize: Text.xs, lineHeight: 1.5 } },
-      sm: { root: { fontSize: Text.sm, lineHeight: 1.55 } },
-      md: { root: { fontSize: Text.md, lineHeight: 1.6 } },
-      lg: { root: { fontSize: Text.lg, lineHeight: 1.55 } },
-      xl: { root: { fontSize: Text.xl, lineHeight: 1.35 } },
-      "2xl": { root: { fontSize: Text["2xl"], lineHeight: 1.2 } }
+      1: { root: { fontSize: Text[1], lineHeight: 1.5 } },
+      2: { root: { fontSize: Text[2], lineHeight: 1.55 } },
+      3: { root: { fontSize: Text[3], lineHeight: 1.6 } },
+      4: { root: { fontSize: Text[4], lineHeight: 1.55 } },
+      5: { root: { fontSize: Text[5], lineHeight: 1.35 } },
+      6: { root: { fontSize: Text[6], lineHeight: 1.2 } }
     }),
     tone: Variant.make(TextToneSchema, {
       default: { root: { color: Colors.fg } },

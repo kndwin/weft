@@ -46,7 +46,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
     }).children(Logo(h, 20), Text(h.span, { weight: "semibold", tone: "default" }).children("weft")),
     HStack(h.div, { gap: "2", wrap: true, justify: "end" }).children(
       Button(h, {
-        size: "sm",
+        size: "1",
         onPress: AppMessageSchema.PressedMode(),
         label: Match.value(model.route.search.mode).pipe(
           Match.when("light", () => "Dark mode"),
@@ -59,7 +59,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
       }),
       Popover(h, {
         key: "theme-panel",
-        size: "sm",
+        size: "1",
         wide: true,
         tone: Match.value(model.panel).pipe(
           Match.when(true, () => "primary" as const),
@@ -85,7 +85,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
           })
         ]
       }),
-      Text(h.a, { size: "sm", tone: "muted" })
+      Text(h.a, { size: "2", tone: "muted" })
         .attr("href", "https://github.com/kndwin/weft")
         .attr("target", "_blank")
         .children("GitHub")
@@ -102,14 +102,14 @@ const PageLink = (h: H, model: AppModel, page: Page, text: string, current: bool
         Match.orElse(() => undefined)
       )
     ),
-    { tone: "ghost", size: "sm", fill }
+    { tone: "ghost", size: "1", fill }
   ).children(text)
 
 const Sidebar = AppDef.fragment((h, model: AppModel, current: Page | undefined) =>
   VStack(h.div, { gap: "6" }).children(
     ...Array.dedupe(pages.map((page) => page.section)).map((section) =>
       VStack(h.div, { gap: "1" }).children(
-        Text(h.div, { size: "xs", weight: "semibold", tone: "muted", caps: true }).children(section),
+        Text(h.div, { size: "1", weight: "semibold", tone: "muted", caps: true }).children(section),
         ...pages
           .filter((page) => page.section === section)
           .map((page) => PageLink(h, model, page, page.title, page.id === current?.id, true))
@@ -173,8 +173,8 @@ const Content = AppDef.fragment((h, model: AppModel) =>
   Match.value(getPage({ route: model.route })).pipe(
     Match.when(undefined, () =>
       VStack(h.div, { gap: "4" }).children(
-        Text(h.h1, { size: "2xl", weight: "semibold" }).children("Not found"),
-        Text(h.p, { size: "lg", tone: "muted" }).children("There's no page at this address."),
+        Text(h.h1, { size: "6", weight: "semibold" }).children("Not found"),
+        Text(h.p, { size: "4", tone: "muted" }).children("There's no page at this address."),
         PageLink(h, model, pages[0]!, "Back to the introduction", false, false)
       )
     ),
@@ -182,10 +182,10 @@ const Content = AppDef.fragment((h, model: AppModel) =>
       VStack(h.div, { gap: "8" }).children(
         VStack(h.header, { gap: "2" }).children(
           HStack(h.div, { justify: "between", align: "center", gap: "2", wrap: true }).children(
-            Text(h.div, { size: "sm", tone: "muted", weight: "medium" }).children(page.section),
+            Text(h.div, { size: "2", tone: "muted", weight: "medium" }).children(page.section),
             HStack(h.div, { gap: "2", align: "center" }).children(
               Button(h, {
-                size: "sm",
+                size: "1",
                 onPress: AppMessageSchema.PressedCopyPage(),
                 label: "Copy this page as Markdown",
                 children: Match.value(model.copied).pipe(
@@ -195,12 +195,12 @@ const Content = AppDef.fragment((h, model: AppModel) =>
               }),
               ButtonLink(h.a.attr("href", getMarkdownPath({ page })).attr("target", "_top"), {
                 tone: "ghost",
-                size: "sm"
+                size: "1"
               }).children("Markdown")
             )
           ),
-          Text(h.h1, { size: "2xl", weight: "semibold" }).children(page.title),
-          Text(h.p, { size: "lg", tone: "muted" }).children(page.lead)
+          Text(h.h1, { size: "6", weight: "semibold" }).children(page.title),
+          Text(h.p, { size: "4", tone: "muted" }).children(page.lead)
         ),
         ...Body(h, model, page),
         Pager(h, model, page)

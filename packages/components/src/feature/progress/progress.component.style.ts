@@ -12,7 +12,7 @@ export const ProgressStyle = Style.make(ProgressParts)({
       maxWidth: "100%",
       fontFamily: Font.body
     },
-    header: { display: "flex", justifyContent: "space-between", gap: Spacing[2], fontSize: Text.sm },
+    header: { display: "flex", justifyContent: "space-between", gap: Spacing[2], fontSize: Text[2] },
     label: { fontWeight: Weight.medium, color: Colors.fg },
     value: { color: Colors.fgMuted, fontVariantNumeric: "tabular-nums" },
     track: {

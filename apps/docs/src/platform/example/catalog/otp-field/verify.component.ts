@@ -31,7 +31,7 @@ export default Html.component({
         onUpdate: ({ value }) => Msg.Updated({ value }),
         onComplete: () => Msg.Completed()
       }),
-      Text(h.p, { size: "sm", tone: "muted" }).children(
+      Text(h.p, { size: "2", tone: "muted" }).children(
         Match.value(complete).pipe(
           Match.when(true, () => "Code complete."),
           Match.orElse(() => "Enter the six digits we sent you.")

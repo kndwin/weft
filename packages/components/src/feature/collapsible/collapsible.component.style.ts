@@ -27,7 +27,7 @@ export const CollapsibleStyle = Style.make(CollapsibleParts)({
       paddingBlock: Spacing[2],
       paddingInline: 0,
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       fontWeight: Weight.medium,
       color: Colors.fg,
       background: TokenColor.makeAlpha(Colors.surface, 0),
@@ -48,7 +48,7 @@ export const CollapsibleStyle = Style.make(CollapsibleParts)({
     panel: {
       height: TokenLength.makeCalc`var(--collapsible-panel-height)`,
       overflow: "hidden",
-      fontSize: Text.sm,
+      fontSize: Text[2],
       lineHeight: 1.6,
       color: Colors.fgMuted,
       transitionProperty: "height",
