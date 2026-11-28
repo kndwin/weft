@@ -14,8 +14,6 @@ export default Html.component({ name: "ScrollAreaChangelog", model: Schema.Null,
   view: (h) =>
     ScrollArea(h, {
       label: "Releases",
-      children: releases.map((release) =>
-        Text(h.p, { size: "sm" }).children(`${release}: fixes and small improvements`)
-      )
+      children: releases.map((release) => Text(h.p, { size: "2" }).children(`${release}: fixes and small improvements`))
     })
 })

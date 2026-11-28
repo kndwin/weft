@@ -15,9 +15,9 @@ export default Html.component({ name: "LayoutShell", model: Schema.Struct({}), m
       .children(
         LayoutHeader(h.header).children(Text(h.span, { weight: "semibold" }).children("Header")),
         LayoutPanel(h.nav, { side: "start" }).children(
-          Text(h.span, { size: "sm", tone: "muted" }).children("Start panel")
+          Text(h.span, { size: "2", tone: "muted" }).children("Start panel")
         ),
-        LayoutContent(h.main).children(Text(h.span, { size: "sm" }).children("Content")),
-        LayoutFooter(h.footer).children(Text(h.span, { size: "xs", tone: "muted" }).children("Footer"))
+        LayoutContent(h.main).children(Text(h.span, { size: "2" }).children("Content")),
+        LayoutFooter(h.footer).children(Text(h.span, { size: "1", tone: "muted" }).children("Footer"))
       )
 })

@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest"
 import { AppRoute } from "./app.route.ts"
-import { getPage, getPageRoute } from "./app.pure.ts"
+import { getPage, getPageArea, getPageRoute } from "./app.pure.ts"
 
 const search = { theme: "astryx", mode: "dark" } as const
 
@@ -24,5 +24,32 @@ describe("app pages", () => {
     const href = AppRoute.print(getPageRoute({ id: "code-block", route }))
     // Assert
     assert.strictEqual(href, "/components/code-block?theme=astryx&mode=dark")
+  })
+
+  it("links to the system pages under /system", () => {
+    // Arrange
+    const route = AppRoute.Introduction({ search })
+    // Act
+    const hrefs = ["system", "system-engine", "system-nope"].map((id) => AppRoute.print(getPageRoute({ id, route })))
+    // Assert
+    assert.deepStrictEqual(hrefs, [
+      "/system?theme=astryx&mode=dark",
+      "/system/engine?theme=astryx&mode=dark",
+      "/?theme=astryx&mode=dark"
+    ])
+  })
+
+  it("puts the design system and engine pages in System, and the rest in Components", () => {
+    // Arrange
+    const routes = [
+      AppRoute.SystemPage({ params: { id: "runtime" }, search }),
+      AppRoute.System({ search }),
+      AppRoute.Component({ params: { id: "button" }, search }),
+      AppRoute.NotFound({ params: { "*": "x" }, search })
+    ]
+    // Act
+    const areas = routes.map((route) => getPageArea({ page: getPage({ route }) }))
+    // Assert
+    assert.deepStrictEqual(areas, ["System", "System", "Components", "Components"])
   })
 })

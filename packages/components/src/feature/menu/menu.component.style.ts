@@ -21,7 +21,7 @@ export const MenuStyle = Style.make(MenuParts, { extend: ["dangerItem"] })({
       minWidth: Size.column,
       padding: Spacing[1],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       color: Colors.fg,
       background: Colors.surface,
       borderWidth: Stroke.border,

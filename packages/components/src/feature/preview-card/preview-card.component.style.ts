@@ -35,7 +35,7 @@ export const PreviewCardStyle = Style.make(PreviewCardParts)({
       maxWidth: "100%",
       padding: Spacing[4],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       lineHeight: 1.5,
       color: Colors.fg,
       background: Colors.surface,

@@ -18,15 +18,17 @@ import { TemplatePage } from "../../feature/templates/templates.view.ts"
 import { ThemingPage } from "../../feature/theming/theming.view.ts"
 import { LlmsPage } from "../../feature/llms/llms.view.ts"
 import { TokensPage } from "../../feature/tokens/tokens.view.ts"
+import { SystemPage } from "../../feature/system/system.view.ts"
 import { getLlmsIndex, getMarkdownPath } from "../markdown/markdown.pure.ts"
 import { pages } from "../content/content.constant.ts"
 import type { Page } from "../content/content.schema.ts"
+import type { Area } from "../content/system.schema.ts"
 import { getTheme, getThemeVars } from "../theme/theme.pure.ts"
 import { Logo } from "../ui/ui.view.ts"
 import type { Look } from "../theme/theme.schema.ts"
 import { themes } from "../theme/themes.constant.ts"
 import { AppDef } from "./app.define.ts"
-import { getPage, getPageRoute } from "./app.pure.ts"
+import { getPage, getPageArea, getPageRoute } from "./app.pure.ts"
 import { AppRoute } from "./app.route.ts"
 import { type AppModel, AppMessageSchema } from "./app.schema.ts"
 
@@ -40,12 +42,15 @@ const getLook = (model: AppModel): Look => {
 
 const Header = AppDef.fragment((h, model: AppModel) =>
   LayoutHeader(h.header).children(
-    ButtonLink(h.a.attr("href", AppRoute.print(getPageRoute({ id: "introduction", route: model.route }))), {
-      tone: "ghost"
-    }).children(Logo(h, 20), Text(h.span, { weight: "semibold", tone: "default" }).children("weft")),
+    HStack(h.div, { gap: "2", align: "center" }).children(
+      ButtonLink(h.a.attr("href", AppRoute.print(getPageRoute({ id: "introduction", route: model.route }))), {
+        tone: "ghost"
+      }).children(Logo(h, 20), Text(h.span, { weight: "semibold", tone: "default" }).children("weft")),
+      AreaTabs(h, model)
+    ),
     HStack(h.div, { gap: "2", wrap: true, justify: "end" }).children(
       Button(h, {
-        size: "sm",
+        size: "1",
         onPress: AppMessageSchema.PressedMode(),
         label: Match.value(model.route.search.mode).pipe(
           Match.when("light", () => "Dark mode"),
@@ -58,7 +63,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
       }),
       Popover(h, {
         key: "theme-panel",
-        size: "sm",
+        size: "1",
         wide: true,
         tone: Match.value(model.panel).pipe(
           Match.when(true, () => "primary" as const),
@@ -84,7 +89,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
           })
         ]
       }),
-      Text(h.a, { size: "sm", tone: "muted" })
+      Text(h.a, { size: "2", tone: "muted" })
         .attr("href", "https://github.com/kndwin/weft")
         .attr("target", "_blank")
         .children("GitHub")
@@ -101,26 +106,41 @@ const PageLink = (h: H, model: AppModel, page: Page, text: string, current: bool
         Match.orElse(() => undefined)
       )
     ),
-    { tone: "ghost", size: "sm", fill }
+    { tone: "ghost", size: "1", fill }
   ).children(text)
 
-const Sidebar = AppDef.fragment((h, model: AppModel, current: Page | undefined) =>
-  VStack(h.div, { gap: "6" }).children(
-    ...Array.dedupe(pages.map((page) => page.section)).map((section) =>
+const getAreaPages = (area: Area) => pages.filter((page) => getPageArea({ page }) === area)
+
+const AreaTabs = AppDef.fragment((h, model: AppModel) => {
+  const current = getPageArea({ page: getPage({ route: model.route }) })
+  return HStack(h.nav, { gap: "1" })
+    .attr("aria-label", "Docs")
+    .children(
+      ...(["Components", "System"] as const).map((area) =>
+        PageLink(h, model, getAreaPages(area)[0]!, area, area === current, false)
+      )
+    )
+})
+
+const Sidebar = AppDef.fragment((h, model: AppModel, current: Page | undefined) => {
+  const areaPages = getAreaPages(getPageArea({ page: current }))
+  return VStack(h.div, { gap: "6" }).children(
+    ...Array.dedupe(areaPages.map((page) => page.section)).map((section) =>
       VStack(h.div, { gap: "1" }).children(
-        Text(h.div, { size: "xs", weight: "semibold", tone: "muted", caps: true }).children(section),
-        ...pages
+        Text(h.div, { size: "1", weight: "semibold", tone: "muted", caps: true }).children(section),
+        ...areaPages
           .filter((page) => page.section === section)
           .map((page) => PageLink(h, model, page, page.title, page.id === current?.id, true))
       )
     )
   )
-)
+})
 
 const Pager = AppDef.fragment((h, model: AppModel, page: Page) => {
-  const index = pages.indexOf(page)
+  const areaPages = getAreaPages(getPageArea({ page }))
+  const index = areaPages.indexOf(page)
   const link = (at: number, label: (p: Page) => string) =>
-    Match.value(Array.get(pages, at)).pipe(
+    Match.value(Array.get(areaPages, at)).pipe(
       Match.tag("None", () => h.span),
       Match.tag("Some", ({ value }) => PageLink(h, model, value, label(value), false, false)),
       Match.exhaustive
@@ -155,6 +175,8 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
     Component: () => ComponentDocsPage(h, page, getLook(model)),
     Template: () => TemplatePage(h, page, getLook(model)),
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),
+    System: () => SystemPage(h, "overview"),
+    SystemPage: ({ params }) => SystemPage(h, params.id),
     Tokens: () => {
       const { theme, mode } = model.route.search
       const base = getTheme({ name: theme })
@@ -171,8 +193,8 @@ const Content = AppDef.fragment((h, model: AppModel) =>
   Match.value(getPage({ route: model.route })).pipe(
     Match.when(undefined, () =>
       VStack(h.div, { gap: "4" }).children(
-        Text(h.h1, { size: "2xl", weight: "semibold" }).children("Not found"),
-        Text(h.p, { size: "lg", tone: "muted" }).children("There's no page at this address."),
+        Text(h.h1, { size: "6", weight: "semibold" }).children("Not found"),
+        Text(h.p, { size: "4", tone: "muted" }).children("There's no page at this address."),
         PageLink(h, model, pages[0]!, "Back to the introduction", false, false)
       )
     ),
@@ -180,10 +202,10 @@ const Content = AppDef.fragment((h, model: AppModel) =>
       VStack(h.div, { gap: "8" }).children(
         VStack(h.header, { gap: "2" }).children(
           HStack(h.div, { justify: "between", align: "center", gap: "2", wrap: true }).children(
-            Text(h.div, { size: "sm", tone: "muted", weight: "medium" }).children(page.section),
+            Text(h.div, { size: "2", tone: "muted", weight: "medium" }).children(page.section),
             HStack(h.div, { gap: "2", align: "center" }).children(
               Button(h, {
-                size: "sm",
+                size: "1",
                 onPress: AppMessageSchema.PressedCopyPage(),
                 label: "Copy this page as Markdown",
                 children: Match.value(model.copied).pipe(
@@ -193,12 +215,12 @@ const Content = AppDef.fragment((h, model: AppModel) =>
               }),
               ButtonLink(h.a.attr("href", getMarkdownPath({ page })).attr("target", "_top"), {
                 tone: "ghost",
-                size: "sm"
+                size: "1"
               }).children("Markdown")
             )
           ),
-          Text(h.h1, { size: "2xl", weight: "semibold" }).children(page.title),
-          Text(h.p, { size: "lg", tone: "muted" }).children(page.lead)
+          Text(h.h1, { size: "6", weight: "semibold" }).children(page.title),
+          Text(h.p, { size: "4", tone: "muted" }).children(page.lead)
         ),
         ...Body(h, model, page),
         Pager(h, model, page)

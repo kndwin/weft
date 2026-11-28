@@ -44,7 +44,7 @@ const isSelected = (model: AppModel, selected: Selected) =>
 
 const Entry = (h: H, model: AppModel, selected: Selected, text: string) =>
   Button(h, {
-    size: "sm",
+    size: "1",
     tone: when(
       isSelected(model, selected),
       () => "neutral" as const,
@@ -59,7 +59,7 @@ const LoomLinks = (h: H, model: AppModel, loom: LoomEntry) =>
   VStack(h.div, { gap: "1", align: "stretch" }).children(
     Text(h.div, { weight: "semibold" }).children(loom.title),
     Entry(h, model, { title: loom.title, scenario: "" }, "◇ Playground"),
-    Text(h.div, { size: "xs", tone: "muted", caps: true }).children("Scenarios"),
+    Text(h.div, { size: "1", tone: "muted", caps: true }).children("Scenarios"),
     ...loom.scenarios.map((scenario, index) =>
       Entry(h, model, { title: loom.title, scenario }, `${index + 1} · ${scenario}`)
     )
@@ -67,7 +67,7 @@ const LoomLinks = (h: H, model: AppModel, loom: LoomEntry) =>
 
 const Sidebar = AppDef.fragment((h, model: AppModel) =>
   VStack(h.nav, { gap: "6", align: "stretch" }).children(
-    Text(h.div, { size: "xs", tone: "muted", caps: true }).children("Components"),
+    Text(h.div, { size: "1", tone: "muted", caps: true }).children("Components"),
     ...h.props.looms.map((loom) => LoomLinks(h, model, loom))
   )
 )
@@ -83,10 +83,10 @@ const Header = AppDef.fragment((h, model: AppModel) =>
       Text(h.span, { tone: "muted" }).children("Loom")
     ),
     HStack(h.div, { gap: "2" }).children(
-      Text(h.span, { size: "sm", tone: "muted" }).children("Theme"),
+      Text(h.span, { size: "2", tone: "muted" }).children("Theme"),
       ...h.props.themes.map((theme) =>
         Button(h, {
-          size: "sm",
+          size: "1",
           tone: when(
             theme.name === model.theme,
             () => "neutral" as const,
@@ -100,7 +100,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
         hasDark(h.props.themes, model),
         () => [
           Button(h, {
-            size: "sm",
+            size: "1",
             onPress: AppMessageSchema.PressedMode(),
             children: when(
               model.mode === "light",
@@ -138,7 +138,7 @@ const Canvas = AppDef.fragment((h, model: AppModel) =>
       })
     )
     .children(
-      Text(h.div, { size: "xs", tone: "muted", mono: true })
+      Text(h.div, { size: "1", tone: "muted", mono: true })
         .attr("style", css({ position: "absolute", top: "12px", left: "16px" }))
         .children(title(model)),
       h.div
@@ -186,7 +186,7 @@ const Ruler = (h: H, clips: ReadonlyArray<Clip>) => {
             ...when(
               tick.major,
               () => [
-                Text(h.span, { size: "xs", tone: "muted", mono: true })
+                Text(h.span, { size: "1", tone: "muted", mono: true })
                   .attr("style", css({ position: "absolute", bottom: "12px", left: "-18px" }))
                   .children(mapTimeToLabel({ at: tick.at }))
               ],
@@ -279,7 +279,7 @@ const Track = AppDef.fragment((h, model: AppModel) => {
     h.div
       .attr("style", css({ position: "relative", height: "98px", "border-bottom": "1px solid var(--color-border)" }))
       .children(
-        Text(h.div, { size: "xs", tone: "muted", mono: true })
+        Text(h.div, { size: "1", tone: "muted", mono: true })
           .attr("style", css({ position: "absolute", left: `-${lane - 12}px`, top: "40px" }))
           .children(model.selected.title),
         ...clips.map((clip, index) => ClipBox(h, clips, clip, index, rows[index] ?? 0, playhead, current))
@@ -296,7 +296,7 @@ const Track = AppDef.fragment((h, model: AppModel) => {
         "pointer-events": "none"
       })
     ),
-    Text(h.div, { size: "xs", mono: true })
+    Text(h.div, { size: "1", mono: true })
       .attr(
         "style",
         css({
@@ -350,25 +350,25 @@ const Transport = AppDef.fragment((h, model: AppModel) =>
     ),
     HStack(h.div, { gap: "2" }).children(
       Button(h, {
-        size: "sm",
+        size: "1",
         label: "Start",
         onPress: AppMessageSchema.PressedStep({ direction: "start" }),
         children: "⏮"
       }),
       Button(h, {
-        size: "sm",
+        size: "1",
         label: "Previous message",
         onPress: AppMessageSchema.PressedStep({ direction: "back" }),
         children: "◀"
       }),
-      Button(h, { size: "sm", tone: "primary", onPress: AppMessageSchema.PressedRun(), children: "▶ Run" }),
+      Button(h, { size: "1", tone: "primary", onPress: AppMessageSchema.PressedRun(), children: "▶ Run" }),
       Button(h, {
-        size: "sm",
+        size: "1",
         label: "Next message",
         onPress: AppMessageSchema.PressedStep({ direction: "forward" }),
         children: "▶|"
       }),
-      Text(h.span, { size: "sm", tone: "muted", mono: true }).children(
+      Text(h.span, { size: "2", tone: "muted", mono: true }).children(
         `${mapTimeToLabel({ at: getPlayhead({ clips: model.clips, at: model.at }) })} / ${mapTimeToLabel({
           at: getPlayhead({ clips: model.clips, at: null })
         })}`
@@ -385,8 +385,8 @@ const Timeline = AppDef.fragment((h, model: AppModel) =>
 
 const Block = (h: H, heading: string, body: string) =>
   VStack(h.div, { gap: "1", align: "stretch" }).children(
-    Text(h.div, { size: "xs", tone: "muted", caps: true }).children(heading),
-    Text(h.pre, { size: "xs", mono: true })
+    Text(h.div, { size: "1", tone: "muted", caps: true }).children(heading),
+    Text(h.pre, { size: "1", mono: true })
       .attr(
         "style",
         css({
@@ -416,7 +416,7 @@ const ControlInput = (h: H, control: Control) =>
   Match.value(control.kind).pipe(
     Match.when("boolean", () =>
       Button(h, {
-        size: "sm",
+        size: "1",
         tone: when(
           control.value === "true",
           () => "primary" as const,
@@ -431,7 +431,7 @@ const ControlInput = (h: H, control: Control) =>
       })
     ),
     Match.when("json", () =>
-      Text(h.pre, { size: "xs", mono: true })
+      Text(h.pre, { size: "1", mono: true })
         .attr("style", css({ margin: 0, "white-space": "pre-wrap", opacity: 0.7 }))
         .children(control.value)
     ),
@@ -462,10 +462,10 @@ const ControlInput = (h: H, control: Control) =>
 
 const Controls = (h: H, model: AppModel) =>
   VStack(h.div, { gap: "3", align: "stretch" }).children(
-    Text(h.div, { size: "xs", tone: "muted", caps: true }).children("Controls"),
+    Text(h.div, { size: "1", tone: "muted", caps: true }).children("Controls"),
     ...getControls({ args: model.args }).map((control) =>
       VStack(h.label, { gap: "1", align: "stretch" }).children(
-        Text(h.span, { size: "xs", mono: true }).children(control.name),
+        Text(h.span, { size: "1", mono: true }).children(control.name),
         ControlInput(h, control)
       )
     )
@@ -482,7 +482,7 @@ const Inspector = AppDef.fragment((h, model: AppModel) =>
     ),
     Option.match(getCurrentClip({ clips: model.clips, at: model.at }), {
       onNone: () =>
-        Text(h.div, { tone: "muted", size: "sm" }).children(
+        Text(h.div, { tone: "muted", size: "2" }).children(
           "No messages yet. Interact with the component, or run a scenario."
         ),
       onSome: (clip) =>

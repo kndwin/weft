@@ -20,6 +20,6 @@ export const FieldsetStyle = Style.make(FieldsetParts)({
       borderRadius: Radius.container,
       states: { disabled: { opacity: 0.6 } }
     },
-    legend: { fontSize: Text.sm, fontWeight: Weight.semibold, color: Colors.fg }
+    legend: { fontSize: Text[2], fontWeight: Weight.semibold, color: Colors.fg }
   }
 })

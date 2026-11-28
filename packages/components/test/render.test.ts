@@ -13,8 +13,8 @@ const Demo = Html.component({ name: "Demo", model: Schema.Struct({}), message: M
   view: (h) =>
     h.div.children(
       Button(h, { tone: "primary", onPress: Msg.Pressed(), children: "Save" }),
-      Button(h, { tone: "danger", size: "sm", loading: true, children: "Deleting" }),
-      Avatar(h, { name: "Ada Lovelace", src: "/ada.png", size: "lg", shape: "square" }),
+      Button(h, { tone: "danger", size: "1", loading: true, children: "Deleting" }),
+      Avatar(h, { name: "Ada Lovelace", src: "/ada.png", size: "3", shape: "square" }),
       CodeBlock(h, {
         code: 'const a = "x" // hi\nconst b = 2',
         title: "a.ts",
@@ -34,9 +34,9 @@ describe("components", () => {
       const { html } = yield* HtmlServer.renderToHtml(demo, {})
       // Assert
       const buttons = [...html.matchAll(/<button[^>]*>/g)].map((m) => m[0])
-      for (const cls of [/Button_root__/, /Button_root_tone_primary__/, /Button_root_size_md__/])
+      for (const cls of [/Button_root__/, /Button_root_tone_primary__/, /Button_root_size_2__/])
         assert.match(buttons[0]!, cls)
-      for (const cls of [/Button_root_tone_danger__/, /Button_root_size_sm__/]) assert.match(buttons[1]!, cls)
+      for (const cls of [/Button_root_tone_danger__/, /Button_root_size_1__/]) assert.match(buttons[1]!, cls)
       assert.match(buttons[1]!, /aria-busy="true"/)
       assert.match(buttons[1]!, /aria-disabled="true"/)
       assert.match(buttons[1]!, /data-disabled/)
@@ -52,7 +52,7 @@ describe("components", () => {
       // Assert
       const root = html.match(/<span class="([^"]*Avatar_root__[^"]+)"[^>]*data-status="(\w+)"/)
       assert.isNotNull(root)
-      assert.match(root![1]!, /Avatar_root_size_lg__\w+ \S*Avatar_root_shape_square__\w+ \S*Avatar_root_hue_\w+__\w+/)
+      assert.match(root![1]!, /Avatar_root_size_3__\w+ \S*Avatar_root_shape_square__\w+ \S*Avatar_root_hue_\w+__\w+/)
       assert.strictEqual(root![2], "loading")
       assert.match(html, /aria-label="Ada Lovelace">AL<\/span>/)
       assert.notInclude(html, "<img")

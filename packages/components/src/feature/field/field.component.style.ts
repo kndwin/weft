@@ -13,8 +13,8 @@ export const FieldStyle = Style.make(FieldParts)({
       fontFamily: Font.body,
       states: { disabled: { opacity: 0.6 } }
     },
-    label: { fontSize: Text.sm, fontWeight: Weight.medium, color: Colors.fg },
-    description: { margin: 0, fontSize: Text.xs, color: Colors.fgMuted },
-    error: { fontSize: Text.xs, fontWeight: Weight.medium, color: Colors.danger }
+    label: { fontSize: Text[2], fontWeight: Weight.medium, color: Colors.fg },
+    description: { margin: 0, fontSize: Text[1], color: Colors.fgMuted },
+    error: { fontSize: Text[1], fontWeight: Weight.medium, color: Colors.danger }
   }
 })

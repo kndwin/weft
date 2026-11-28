@@ -20,7 +20,7 @@ export const SwitchStyle = Style.make(SwitchParts)({
       alignItems: "center",
       gap: Spacing[2],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       color: Colors.fg,
       cursor: "pointer"
     },

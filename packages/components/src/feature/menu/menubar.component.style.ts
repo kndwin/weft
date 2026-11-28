@@ -16,10 +16,10 @@ export const MenubarStyle = Style.make(MenubarParts)({
       borderRadius: Radius.control
     },
     trigger: {
-      height: Size.controlSm,
+      height: Size.control1,
       paddingInline: Spacing[3],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       fontWeight: Weight.medium,
       color: Colors.fg,
       background: TokenColor.makeAlpha(Colors.surface, 0),

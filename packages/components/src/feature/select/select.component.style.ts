@@ -29,7 +29,7 @@ export const SelectStyle = Style.make(SelectParts)({
       width: "100%",
       paddingInline: Spacing[3],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       color: Colors.fg,
       background: Colors.surface,
       borderWidth: Stroke.border,
@@ -53,7 +53,7 @@ export const SelectStyle = Style.make(SelectParts)({
       }
     },
     value: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
-    icon: { color: Colors.fgMuted, fontSize: Text.xs },
+    icon: { color: Colors.fgMuted, fontSize: Text[1] },
     positioner: {
       margin: 0,
       padding: 0,
@@ -68,7 +68,7 @@ export const SelectStyle = Style.make(SelectParts)({
       overflowY: "auto",
       padding: Spacing[1],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       color: Colors.fg,
       background: Colors.surface,
       borderWidth: Stroke.border,
@@ -99,8 +99,8 @@ export const SelectStyle = Style.make(SelectParts)({
   variants: {
     size: Variant.make(
       ControlSizeSchema,
-      { sm: { trigger: { height: Size.controlSm } }, md: { trigger: { height: Size.controlMd } } },
-      { default: "md" }
+      { 1: { trigger: { height: Size.control1 } }, 2: { trigger: { height: Size.control2 } } },
+      { default: "2" }
     )
   }
 })

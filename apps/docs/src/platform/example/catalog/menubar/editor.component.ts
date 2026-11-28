@@ -65,6 +65,6 @@ export default Html.component({
           }
         ]
       }),
-      Text(h.p, { size: "sm", tone: "muted" }).children(model.last)
+      Text(h.p, { size: "2", tone: "muted" }).children(model.last)
     )
 })

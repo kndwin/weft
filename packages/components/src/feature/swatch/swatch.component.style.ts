@@ -20,10 +20,10 @@ export const SwatchStyle = Style.make(SwatchParts)({
     size: Variant.make(
       ControlSizeSchema,
       {
-        sm: { root: { width: Spacing[3], height: Spacing[3] } },
-        md: { root: { width: Spacing[4], height: Spacing[4] } }
+        1: { root: { width: Spacing[3], height: Spacing[3] } },
+        2: { root: { width: Spacing[4], height: Spacing[4] } }
       },
-      { default: "md" }
+      { default: "2" }
     ),
     round: Variant.makeFlag({ root: { borderRadius: Radius.full } })
   }

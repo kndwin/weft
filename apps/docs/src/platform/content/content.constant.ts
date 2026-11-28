@@ -388,6 +388,76 @@ export const pages: ReadonlyArray<Page> = [
     section: "Foundations",
     title: "Tokens",
     lead: "Every token in the contract. Components only use the names; the theme you pick applies the values."
+  },
+  {
+    id: "system",
+    system: "overview",
+    section: "Design system",
+    title: "Overview",
+    lead: "How Weft works underneath: @weft/design-system, the typed interface components are written in, and @weft/css-engine, which compiles it to static CSS at build time."
+  },
+  {
+    id: "system-tokens",
+    system: "tokens",
+    section: "Design system",
+    title: "Tokens",
+    lead: "Token groups give design values typed names. Each kind decides which values a theme may give it, and each key is a reference to a CSS variable."
+  },
+  {
+    id: "system-parts",
+    system: "parts",
+    section: "Design system",
+    title: "Parts and states",
+    lead: "A kit descriptor names a ui-kit component's parts and the selectors for their states. Styles can only target what it declares."
+  },
+  {
+    id: "system-styles",
+    system: "styles",
+    section: "Design system",
+    title: "Styles",
+    lead: "Style.make writes declarations per part with tokens only, plus variants and compound rules. getStyleClasses and Element.make apply them."
+  },
+  {
+    id: "system-themes",
+    system: "themes",
+    section: "Design system",
+    title: "Themes",
+    lead: "Theme.make fills in every token with Effect layers, one Layer.succeed per group, with modes as layers on top. Bad values fail the build."
+  },
+  {
+    id: "system-reference",
+    system: "reference",
+    section: "Design system",
+    title: "Reference",
+    lead: "Every module of @weft/design-system, the manifest, and every error the design system and the engine can raise."
+  },
+  {
+    id: "system-engine",
+    system: "engine",
+    section: "CSS engine",
+    title: "How it compiles",
+    lead: "The Vite plugin evaluates each style and theme file at build time, hands every export to an adapter, writes static CSS and replaces the file with its class names."
+  },
+  {
+    id: "system-css",
+    system: "css",
+    section: "CSS engine",
+    title: "Styles to CSS",
+    lead: "One style, followed into the stylesheet the engine writes: a class per slot, variant value and compound rule, with states, breakpoints and short names in a build."
+  },
+  {
+    id: "system-runtime",
+    system: "runtime",
+    section: "CSS engine",
+    title: "At runtime",
+    lead: "What's left in the browser: a module of class names and a small function that picks them from props. No styles are computed or injected at runtime."
+  },
+  {
+    id: "system-adapters",
+    system: "adapters",
+    section: "CSS engine",
+    title: "Adapters",
+    lead: "The engine compiles whatever an adapter returns. The adapter contract, and a minimal adapter of your own."
   }
 ]
 

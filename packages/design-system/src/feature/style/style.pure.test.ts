@@ -6,12 +6,12 @@ describe("getStyleClasses", () => {
     // Arrange
     const style = {
       kit: "Card",
-      variants: { size: { values: ["sm", "lg"], default: "sm" } },
+      variants: { size: { values: ["1", "3"], default: "1" } },
       slots: { root: (props?: Readonly<Record<string, unknown>>) => `Card_root ${JSON.stringify(props)}` }
     }
     // Act
-    const classes = getStyleClasses({ style, props: { size: "lg", other: 1 } as { readonly size?: string } })
+    const classes = getStyleClasses({ style, props: { size: "3", other: 1 } as { readonly size?: string } })
     // Assert
-    assert.strictEqual(classes.root, 'Card_root {"size":"lg"}')
+    assert.strictEqual(classes.root, 'Card_root {"size":"3"}')
   })
 })

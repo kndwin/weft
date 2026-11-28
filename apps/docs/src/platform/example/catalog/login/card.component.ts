@@ -62,8 +62,8 @@ export default Html.component({
       .attr("style", "width:100%;max-width:20rem")
       .children(
         VStack(h.div, { gap: "1" }).children(
-          Text(h.h2, { size: "xl", weight: "semibold" }).children("Sign in to Weft"),
-          Text(h.p, { size: "sm", tone: "muted" }).children("Welcome back. Use your work email.")
+          Text(h.h2, { size: "5", weight: "semibold" }).children("Sign in to Weft"),
+          Text(h.p, { size: "2", tone: "muted" }).children("Welcome back. Use your work email.")
         ),
         Form(h, {
           label: "Sign in",
@@ -95,7 +95,7 @@ export default Html.component({
                 checked: model.remember,
                 onToggle: ({ checked }) => Msg.ToggledRemember({ checked })
               }),
-              Text(h.a, { size: "sm", tone: "accent" }).attr("href", "#forgot").children("Forgot password?")
+              Text(h.a, { size: "2", tone: "accent" }).attr("href", "#forgot").children("Forgot password?")
             ),
             Button(h, {
               type: "submit",
@@ -110,16 +110,16 @@ export default Html.component({
         }),
         HStack(h.div, { gap: "3", align: "center" }).children(
           StackItem(h.div, { grow: true }).children(Separator(h)),
-          Text(h.span, { size: "xs", tone: "muted" }).children("or"),
+          Text(h.span, { size: "1", tone: "muted" }).children("or"),
           StackItem(h.div, { grow: true }).children(Separator(h))
         ),
         VStack(h.div, { gap: "2" }).children(
           Button(h, { fill: true, children: "Continue with GitHub" }),
           Button(h, { fill: true, children: "Continue with Google" })
         ),
-        Text(h.p, { size: "sm", tone: "muted" }).children(
+        Text(h.p, { size: "2", tone: "muted" }).children(
           "No account yet? ",
-          Text(h.a, { size: "sm", tone: "accent" }).attr("href", "#sign-up").children("Create one")
+          Text(h.a, { size: "2", tone: "accent" }).attr("href", "#sign-up").children("Create one")
         )
       )
   }

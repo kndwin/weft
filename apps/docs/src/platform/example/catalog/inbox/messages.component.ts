@@ -118,8 +118,8 @@ export default Html.component({
           .attr("style", "flex-basis:16rem")
           .children(
             HStack(h.div, { justify: "between", align: "center", gap: "2" }).children(
-              Text(h.h2, { size: "lg", weight: "semibold" }).children("Inbox"),
-              Text(h.span, { size: "xs", tone: "muted" }).children(`${unreadCount} unread`)
+              Text(h.h2, { size: "4", weight: "semibold" }).children("Inbox"),
+              Text(h.span, { size: "1", tone: "muted" }).children(`${unreadCount} unread`)
             ),
             Field(h, {
               key: "search",
@@ -131,7 +131,7 @@ export default Html.component({
             ToggleGroup(h, {
               key: "filter",
               label: "Show",
-              size: "sm",
+              size: "1",
               items: [{ value: "unread", label: "Unread only" }],
               value: Match.value(model.unreadOnly).pipe(
                 Match.when(true, () => ["unread"]),
@@ -140,7 +140,7 @@ export default Html.component({
               onToggle: ({ value }) => Msg.Filtered({ value })
             }),
             Match.value(shown.length).pipe(
-              Match.when(0, () => Text(h.p, { size: "sm", tone: "muted" }).children("No messages match.")),
+              Match.when(0, () => Text(h.p, { size: "2", tone: "muted" }).children("No messages match.")),
               Match.orElse(() =>
                 VStack(h.div, { gap: "1" })
                   .attr("role", "list")
@@ -156,25 +156,25 @@ export default Html.component({
                           HStack(h.span, { gap: "3", align: "center" })
                             .attr("style", "width:100%;text-align:left")
                             .children(
-                              Avatar(h, { name: m.from, size: "sm" }),
+                              Avatar(h, { name: m.from, size: "1" }),
                               StackItem(VStack(h.span, { gap: "0" }), { grow: true })
                                 .attr("style", "min-width:0")
                                 .children(
                                   Text(h.span, {
-                                    size: "sm",
+                                    size: "2",
                                     weight: Match.value(m.unread).pipe(
                                       Match.when(true, () => "semibold" as const),
                                       Match.orElse(() => "regular" as const)
                                     ),
                                     truncate: true
                                   }).children(m.from),
-                                  Text(h.span, { size: "xs", tone: "muted", truncate: true }).children(m.subject)
+                                  Text(h.span, { size: "1", tone: "muted", truncate: true }).children(m.subject)
                                 ),
                               VStack(h.span, { gap: "1", align: "end" }).children(
-                                Text(h.span, { size: "xs", tone: "muted" }).children(m.time),
+                                Text(h.span, { size: "1", tone: "muted" }).children(m.time),
                                 Match.value(m.unread).pipe(
                                   Match.when(true, () =>
-                                    Text(h.span, { size: "xs", tone: "accent" })
+                                    Text(h.span, { size: "1", tone: "accent" })
                                       .attr("aria-label", "Unread")
                                       .children("●")
                                   ),
@@ -200,29 +200,29 @@ export default Html.component({
                     Avatar(h, { name: m.from }),
                     VStack(h.div, { gap: "0" }).children(
                       Text(h.span, { weight: "semibold" }).children(m.from),
-                      Text(h.span, { size: "xs", tone: "muted" }).children(m.time)
+                      Text(h.span, { size: "1", tone: "muted" }).children(m.time)
                     )
                   ),
                   HStack(h.div, { gap: "2" }).children(
                     Button(h, {
-                      size: "sm",
+                      size: "1",
                       onPress: Msg.ToggledRead(),
                       children: Match.value(m.unread).pipe(
                         Match.when(true, () => "Mark read"),
                         Match.orElse(() => "Mark unread")
                       )
                     }),
-                    Button(h, { size: "sm", tone: "danger", onPress: Msg.Archived(), children: "Archive" })
+                    Button(h, { size: "1", tone: "danger", onPress: Msg.Archived(), children: "Archive" })
                   )
                 ),
-                Text(h.h3, { size: "lg", weight: "semibold" }).children(m.subject),
-                Text(h.p, { size: "sm" }).children(m.body),
+                Text(h.h3, { size: "4", weight: "semibold" }).children(m.subject),
+                Text(h.p, { size: "2" }).children(m.body),
                 ...model.sent.map((text, index) =>
                   Section(h.div, { surface: "muted", pad: "3", gap: "1" })
                     .key(`sent-${index}`)
                     .children(
-                      Text(h.span, { size: "xs", tone: "muted" }).children("You replied"),
-                      Text(h.p, { size: "sm" }).children(text)
+                      Text(h.span, { size: "1", tone: "muted" }).children("You replied"),
+                      Text(h.p, { size: "2" }).children(text)
                     )
                 ),
                 Separator(h),

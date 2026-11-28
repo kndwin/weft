@@ -14,7 +14,7 @@ export const ContextMenuStyle = Style.make(ContextMenuParts)({
       minHeight: Size.header,
       padding: Spacing[6],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       color: Colors.fgMuted,
       borderWidth: Stroke.border,
       borderStyle: "dashed",

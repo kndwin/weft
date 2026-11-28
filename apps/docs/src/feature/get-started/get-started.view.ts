@@ -11,10 +11,10 @@ const Step = <Msg>(h: Html.H<Msg>, index: number, title: string, children: Reado
     Section(h.span, { surface: "muted", pad: "1" })
       .attr("aria-hidden", "true")
       .attr("style", "min-width:2rem;text-align:center;border-radius:9999px")
-      .children(Text(h.span, { size: "sm", weight: "semibold" }).children(String(index))),
+      .children(Text(h.span, { size: "2", weight: "semibold" }).children(String(index))),
     StackItem(VStack(h.div, { gap: "3" }), { grow: true })
       .attr("style", "min-width:0")
-      .children(Text(h.h2, { size: "lg", weight: "semibold" }).children(title), ...children)
+      .children(Text(h.h2, { size: "4", weight: "semibold" }).children(title), ...children)
   )
 
 export const GetStartedPage = <Msg>(h: Html.H<Msg>) => [

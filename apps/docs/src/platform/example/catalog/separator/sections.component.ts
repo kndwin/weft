@@ -13,14 +13,14 @@ export default Html.component({ name: "SeparatorSections", model: Schema.Null, m
   view: (h) =>
     VStack(h.div, { gap: "3" }).children(
       Text(h.strong, { weight: "semibold" }).children("weft"),
-      Text(h.span, { size: "sm", tone: "muted" }).children("Typed styles for @effect/ui-kit."),
+      Text(h.span, { size: "2", tone: "muted" }).children("Typed styles for @effect/ui-kit."),
       Separator(h),
       HStack(h.div, { gap: "3" }).children(
-        Text(h.span, { size: "sm" }).children("Docs"),
+        Text(h.span, { size: "2" }).children("Docs"),
         Separator(h, { orientation: "vertical" }),
-        Text(h.span, { size: "sm" }).children("Themes"),
+        Text(h.span, { size: "2" }).children("Themes"),
         Separator(h, { orientation: "vertical" }),
-        Text(h.span, { size: "sm" }).children("GitHub")
+        Text(h.span, { size: "2" }).children("GitHub")
       )
     )
 })

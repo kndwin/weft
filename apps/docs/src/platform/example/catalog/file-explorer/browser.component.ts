@@ -77,7 +77,7 @@ export default Html.component({
           ...getChildren(parent).map((id) =>
             Button(h, {
               tone: "ghost",
-              size: "sm",
+              size: "1",
               fill: true,
               pressed: path[depth + 1] === id || model.selected === id,
               onPress: Match.value(nodes[id].folder).pipe(
@@ -88,13 +88,13 @@ export default Html.component({
                 HStack(h.span, { justify: "between", gap: "2" })
                   .attr("style", "width:100%")
                   .children(
-                    Text(h.span, { size: "sm", truncate: true }).children(
+                    Text(h.span, { size: "2", truncate: true }).children(
                       Match.value(nodes[id].folder).pipe(
                         Match.when(true, () => `▸ ${nodes[id].name}`),
                         Match.orElse(() => nodes[id].name)
                       )
                     ),
-                    Text(h.span, { size: "xs", tone: "muted" }).children(nodes[id].size)
+                    Text(h.span, { size: "1", tone: "muted" }).children(nodes[id].size)
                   )
               ]
             })
@@ -109,13 +109,11 @@ export default Html.component({
             ...path.flatMap((id, depth) => [
               Match.value(depth).pipe(
                 Match.when(0, () => h.span),
-                Match.orElse(() =>
-                  Text(h.span, { size: "sm", tone: "muted" }).attr("aria-hidden", "true").children("/")
-                )
+                Match.orElse(() => Text(h.span, { size: "2", tone: "muted" }).attr("aria-hidden", "true").children("/"))
               ),
               Button(h, {
                 tone: "ghost",
-                size: "sm",
+                size: "1",
                 pressed: depth === path.length - 1,
                 onPress: Msg.Climbed({ depth }),
                 children: nodes[id].name
@@ -128,7 +126,7 @@ export default Html.component({
             .attr("style", "flex-basis:12rem")
             .children(
               ...Option.match(selected, {
-                onNone: () => [Text(h.p, { size: "sm", tone: "muted" }).children("Select a file to see its details.")],
+                onNone: () => [Text(h.p, { size: "2", tone: "muted" }).children("Select a file to see its details.")],
                 onSome: (file) => [
                   Text(h.h3, { weight: "semibold" }).children(file.name),
                   Separator(h),
@@ -139,13 +137,13 @@ export default Html.component({
                     ["Where", path.map((id) => nodes[id].name).join(" / ")]
                   ].map(([label, value]) =>
                     VStack(h.div, { gap: "0" }).children(
-                      Text(h.span, { size: "xs", tone: "muted" }).children(label ?? ""),
-                      Text(h.span, { size: "sm" }).children(value ?? "")
+                      Text(h.span, { size: "1", tone: "muted" }).children(label ?? ""),
+                      Text(h.span, { size: "2" }).children(value ?? "")
                     )
                   ),
                   HStack(h.div, { gap: "2" }).children(
-                    Button(h, { size: "sm", tone: "primary", children: "Open" }),
-                    Button(h, { size: "sm", children: "Download" })
+                    Button(h, { size: "1", tone: "primary", children: "Open" }),
+                    Button(h, { size: "1", children: "Download" })
                   )
                 ]
               })

@@ -24,7 +24,7 @@ export const ButtonStyle = Style.make(ButtonParts)({
       justifyContent: "center",
       gap: Spacing[2],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       fontWeight: Weight.medium,
       whiteSpace: "nowrap",
       borderRadius: Radius.control,
@@ -100,10 +100,10 @@ export const ButtonStyle = Style.make(ButtonParts)({
     size: Variant.make(
       ControlSizeSchema,
       {
-        sm: { root: { height: Sizes.controlSm, paddingInline: Spacing[3] } },
-        md: { root: { height: Sizes.controlMd, paddingInline: Spacing[4] } }
+        1: { root: { height: Sizes.control1, paddingInline: Spacing[3] } },
+        2: { root: { height: Sizes.control2, paddingInline: Spacing[4] } }
       },
-      { default: "md" }
+      { default: "2" }
     )
   }
 })

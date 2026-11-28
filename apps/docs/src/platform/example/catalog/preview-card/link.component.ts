@@ -17,7 +17,7 @@ export default Html.component({
   init: () => ({ open: false }),
   update: { ChangedOpen: ($, { open }) => $.evolve({ open }) },
   view: (h, { open }) =>
-    Text(h.p, { size: "sm" }).children(
+    Text(h.p, { size: "2" }).children(
       "Every color comes from the ",
       PreviewCard(h, {
         open,
@@ -26,7 +26,7 @@ export default Html.component({
         href: "#tokens",
         children: [
           Text(h.strong, {}).children("Token contract"),
-          Text(h.p, { size: "sm", tone: "muted" }).children(
+          Text(h.p, { size: "2", tone: "muted" }).children(
             "Typed CSS variables every theme fills in and every style reads."
           )
         ]

@@ -58,7 +58,9 @@ export const introductionSections: ReadonlyArray<ContentSection> = [
           }
         ]
       }),
-      TextBlockSchema.make({ text: "Ready to build? Get started walks through a first app." })
+      TextBlockSchema.make({
+        text: "Ready to build? Get started walks through a first app. To see how Weft works underneath, the System docs cover the design-system interface and how the CSS engine compiles it."
+      })
     ]
   }
 ]

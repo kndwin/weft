@@ -14,7 +14,7 @@ export const NavigationMenuStyle = Style.make(NavigationMenuParts)({
       alignItems: "center",
       paddingBlock: Spacing[2],
       paddingInline: Spacing[3],
-      fontSize: Text.sm,
+      fontSize: Text[2],
       fontWeight: Weight.medium,
       color: Colors.fgMuted,
       textDecoration: "none",

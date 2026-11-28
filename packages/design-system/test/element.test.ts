@@ -14,14 +14,14 @@ describe("make", () => {
     // Arrange
     const style = {
       kit: "Box" as const,
-      variants: { pad: { values: ["sm", "lg"], default: "sm" } },
-      slots: { root: (p?: Readonly<Record<string, unknown>>) => `Box_root Box_pad_${String(p?.["pad"] ?? "sm")}` }
+      variants: { pad: { values: ["1", "3"], default: "1" } },
+      slots: { root: (p?: Readonly<Record<string, unknown>>) => `Box_root Box_pad_${String(p?.["pad"] ?? "1")}` }
     }
-    const Box = make<"Box", { readonly pad?: "sm" | "lg" }>(style)
+    const Box = make<"Box", { readonly pad?: "1" | "3" }>(style)
     element.added.length = 0
     // Act
-    const out = Box(element, { pad: "lg", class: "extra" })
+    const out = Box(element, { pad: "3", class: "extra" })
     // Assert
-    assert.deepStrictEqual(out.added, ["Box_root Box_pad_lg", "extra"])
+    assert.deepStrictEqual(out.added, ["Box_root Box_pad_3", "extra"])
   })
 })

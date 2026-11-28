@@ -8,7 +8,7 @@ export const title = "Columns and spans"
 export const order = 1
 
 const cell = <Msg>(h: Html.H<Msg>, label: string) =>
-  Section(h.div, { surface: "muted", pad: "3" }).children(Text(h.span, { size: "sm" }).children(label))
+  Section(h.div, { surface: "muted", pad: "3" }).children(Text(h.span, { size: "2" }).children(label))
 
 export default Html.component({ name: "GridColumns", model: Schema.Struct({}), message: Schema.Never }).make({
   init: () => ({}),

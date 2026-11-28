@@ -1,8 +1,8 @@
 import { Schema } from "effect"
 export const ToneSchema = Schema.Literals(["primary", "neutral", "danger", "ghost"])
 
-export const ControlSizeSchema = Schema.Literals(["sm", "md"])
-export const AvatarSizeSchema = Schema.Literals(["sm", "md", "lg"])
+export const ControlSizeSchema = Schema.Literals(["1", "2"])
+export const AvatarSizeSchema = Schema.Literals(["1", "2", "3"])
 export const ShapeSchema = Schema.Literals(["circle", "square"])
 export const HueSchema = Schema.Literals(["blue", "green", "amber", "rose"])
 export const DrawerSideSchema = Schema.Literals(["right", "left", "bottom"])
@@ -19,6 +19,6 @@ export const SpanSchema = Schema.Literals(["1", "2", "3", "4", "full"])
 export const SurfaceSchema = Schema.Literals(["none", "base", "muted", "card"])
 export const SideSchema = Schema.Literals(["start", "end"])
 
-export const TextSizeSchema = Schema.Literals(["xs", "sm", "md", "lg", "xl", "2xl"])
+export const TextSizeSchema = Schema.Literals(["1", "2", "3", "4", "5", "6"])
 export const TextToneSchema = Schema.Literals(["default", "muted", "accent", "danger"])
 export const TextWeightSchema = Schema.Literals(["regular", "medium", "semibold"])

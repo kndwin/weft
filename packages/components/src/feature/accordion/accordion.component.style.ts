@@ -18,7 +18,7 @@ export const AccordionStyle = Style.make(AccordionParts)({
       paddingBlock: Spacing[4],
       paddingInline: 0,
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       fontWeight: Weight.medium,
       textAlign: "left",
       color: Colors.fg,
@@ -44,6 +44,6 @@ export const AccordionStyle = Style.make(AccordionParts)({
       transitionDuration: Motion.fast,
       states: { starting: { height: 0 }, ending: { height: 0 } }
     },
-    content: { paddingBottom: Spacing[4], fontSize: Text.sm, lineHeight: 1.6, color: Colors.fgMuted }
+    content: { paddingBottom: Spacing[4], fontSize: Text[2], lineHeight: 1.6, color: Colors.fgMuted }
   }
 })

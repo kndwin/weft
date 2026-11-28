@@ -129,8 +129,8 @@ export default Html.component({ name: "WizardSignup", model: ModelSchema, messag
       })
     const review = (label: string, value: string) =>
       HStack(h.div, { justify: "between", gap: "3" }).children(
-        Text(h.span, { size: "sm", tone: "muted" }).children(label),
-        Text(h.span, { size: "sm", weight: "medium" }).children(value)
+        Text(h.span, { size: "2", tone: "muted" }).children(label),
+        Text(h.span, { size: "2", weight: "medium" }).children(value)
       )
     const body = Match.value(model.step).pipe(
       Match.when(0, () => [
@@ -176,7 +176,7 @@ export default Html.component({ name: "WizardSignup", model: ModelSchema, messag
         }),
         Match.value(errors.terms).pipe(
           Match.when(undefined, () => h.span),
-          Match.orElse((text) => Text(h.p, { size: "sm", tone: "danger" }).attr("role", "alert").children(text))
+          Match.orElse((text) => Text(h.p, { size: "2", tone: "danger" }).attr("role", "alert").children(text))
         )
       ])
     )
@@ -186,8 +186,8 @@ export default Html.component({ name: "WizardSignup", model: ModelSchema, messag
         ...Match.value(model.done).pipe(
           Match.when(true, () => [
             VStack(h.div, { gap: "2" }).children(
-              Text(h.h2, { size: "xl", weight: "semibold" }).children(`${model.workspace} is ready`),
-              Text(h.p, { size: "sm", tone: "muted" }).children(`We sent a confirmation to ${model.email}.`)
+              Text(h.h2, { size: "5", weight: "semibold" }).children(`${model.workspace} is ready`),
+              Text(h.p, { size: "2", tone: "muted" }).children(`We sent a confirmation to ${model.email}.`)
             ),
             HStack(h.div, { justify: "end" }).children(
               Button(h, { onPress: Msg.PressedRestart(), children: "Start over" })
@@ -195,15 +195,15 @@ export default Html.component({ name: "WizardSignup", model: ModelSchema, messag
           ]),
           Match.orElse(() => [
             VStack(h.div, { gap: "3" }).children(
-              Text(h.span, { size: "xs", tone: "muted" }).children(`Step ${model.step + 1} of ${steps.length}`),
-              Text(h.h2, { size: "xl", weight: "semibold" }).children(steps[model.step] ?? ""),
+              Text(h.span, { size: "1", tone: "muted" }).children(`Step ${model.step + 1} of ${steps.length}`),
+              Text(h.h2, { size: "5", weight: "semibold" }).children(steps[model.step] ?? ""),
               Progress(h, { key: "progress", label: "Setup progress", value: ((model.step + 1) / steps.length) * 100 }),
               Grid(h.ol, { columns: "4", gap: "2" })
                 .attr("style", "margin:0;padding:0;list-style:none")
                 .children(
                   ...Array.map(steps, (name, index) =>
                     Text(h.li, {
-                      size: "xs",
+                      size: "1",
                       weight: Match.value(index === model.step).pipe(
                         Match.when(true, () => "semibold" as const),
                         Match.orElse(() => "regular" as const)
