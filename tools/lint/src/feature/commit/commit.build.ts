@@ -1,6 +1,6 @@
 import { text } from "node:stream/consumers"
 import { BunRuntime, BunServices } from "@effect/platform-bun"
-import { Array, Console, Effect, String } from "effect"
+import { Array, Console, Effect, Match, String } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { repoRoot } from "../../platform/discover/discover.build.ts"
 import { getPushRanges } from "./commit.pure.ts"
@@ -14,9 +14,17 @@ const loadSubjects = Effect.fn("lint/commit/loadSubjects")(function* (range: Rea
   return Array.filter(String.split(output, "\n"), (line) => line !== "")
 })
 
-const main = Effect.gen(function* () {
+const loadPushSubjects = Effect.fn("lint/commit/loadPushSubjects")(function* () {
   const input = yield* Effect.promise(() => text(process.stdin))
-  const commits = Array.flatten(yield* Effect.forEach(getPushRanges({ input }), loadSubjects))
+  return Array.flatten(yield* Effect.forEach(getPushRanges({ input }), loadSubjects))
+})
+
+const main = Effect.gen(function* () {
+  const title = process.env["PR_TITLE"]
+  const commits = yield* Match.value(title).pipe(
+    Match.when(undefined, () => loadPushSubjects()),
+    Match.orElse((subject) => Effect.succeed([`PR ${subject}`]))
+  )
   const invalid = Array.filter(
     commits,
     (line) => !isConventionalSubject({ subject: line.slice(line.indexOf(" ") + 1) })
