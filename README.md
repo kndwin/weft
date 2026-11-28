@@ -9,7 +9,7 @@
   <br />
   <a href="https://weft-docs.kndwin.workers.dev"><strong>Docs</strong></a> ·
   <a href="https://weft-docs.kndwin.workers.dev/get-started">Get started</a> ·
-  <a href="https://weft-docs.kndwin.workers.dev/design-system">Design system</a>
+  <a href="https://weft-docs.kndwin.workers.dev/system">How it works</a>
 </p>
 
 Components are styled against a token contract, and a theme fills that contract in. Like shadcn,

@@ -1,12 +1,21 @@
 import { Schema } from "effect"
+import { SystemPageIdSchema } from "./system.schema.ts"
 
 export const PageSchema = Schema.Struct({
   id: Schema.String,
-  section: Schema.Literals(["Getting started", "Components", "Templates", "Foundations"]),
+  section: Schema.Literals([
+    "Getting started",
+    "Components",
+    "Templates",
+    "Foundations",
+    "Design system",
+    "CSS engine"
+  ]),
   title: Schema.String,
   lead: Schema.String,
   kit: Schema.optionalKey(Schema.String),
   style: Schema.optionalKey(Schema.String),
-  styleFile: Schema.optionalKey(Schema.String)
+  styleFile: Schema.optionalKey(Schema.String),
+  system: Schema.optionalKey(SystemPageIdSchema)
 })
 export type Page = typeof PageSchema.Type

@@ -1,4 +1,5 @@
 import { Button, ButtonLink } from "@weft/components/button"
+import { Grid } from "@weft/components/layout/grid"
 import { Layout, LayoutContent, LayoutHeader, LayoutPanel } from "@weft/components/layout/layout"
 import { Popover } from "@weft/components/popover"
 import { HStack, VStack } from "@weft/components/layout/stack"
@@ -18,16 +19,17 @@ import { TemplatePage } from "../../feature/templates/templates.view.ts"
 import { ThemingPage } from "../../feature/theming/theming.view.ts"
 import { LlmsPage } from "../../feature/llms/llms.view.ts"
 import { TokensPage } from "../../feature/tokens/tokens.view.ts"
-import { DesignSystemPage } from "../../feature/design-system/design-system.view.ts"
+import { SystemPage } from "../../feature/system/system.view.ts"
 import { getLlmsIndex, getMarkdownPath } from "../markdown/markdown.pure.ts"
 import { pages } from "../content/content.constant.ts"
 import type { Page } from "../content/content.schema.ts"
+import type { Area } from "../content/system.schema.ts"
 import { getTheme, getThemeVars } from "../theme/theme.pure.ts"
 import { Logo } from "../ui/ui.view.ts"
 import type { Look } from "../theme/theme.schema.ts"
 import { themes } from "../theme/themes.constant.ts"
 import { AppDef } from "./app.define.ts"
-import { getPage, getPageRoute } from "./app.pure.ts"
+import { getPage, getPageArea, getPageRoute } from "./app.pure.ts"
 import { AppRoute } from "./app.route.ts"
 import { type AppModel, AppMessageSchema } from "./app.schema.ts"
 
@@ -105,23 +107,39 @@ const PageLink = (h: H, model: AppModel, page: Page, text: string, current: bool
     { tone: "ghost", size: "1", fill }
   ).children(text)
 
-const Sidebar = AppDef.fragment((h, model: AppModel, current: Page | undefined) =>
-  VStack(h.div, { gap: "6" }).children(
-    ...Array.dedupe(pages.map((page) => page.section)).map((section) =>
+const getAreaPages = (area: Area) => pages.filter((page) => getPageArea({ page }) === area)
+
+const AreaTabs = AppDef.fragment((h, model: AppModel) => {
+  const current = getPageArea({ page: getPage({ route: model.route }) })
+  return Grid(h.nav, { columns: "2", gap: "1" })
+    .attr("aria-label", "Docs")
+    .children(
+      ...(["Components", "System"] as const).map((area) =>
+        PageLink(h, model, getAreaPages(area)[0]!, area, area === current, true)
+      )
+    )
+})
+
+const Sidebar = AppDef.fragment((h, model: AppModel, current: Page | undefined) => {
+  const areaPages = getAreaPages(getPageArea({ page: current }))
+  return VStack(h.div, { gap: "6" }).children(
+    AreaTabs(h, model),
+    ...Array.dedupe(areaPages.map((page) => page.section)).map((section) =>
       VStack(h.div, { gap: "1" }).children(
         Text(h.div, { size: "1", weight: "semibold", tone: "muted", caps: true }).children(section),
-        ...pages
+        ...areaPages
           .filter((page) => page.section === section)
           .map((page) => PageLink(h, model, page, page.title, page.id === current?.id, true))
       )
     )
   )
-)
+})
 
 const Pager = AppDef.fragment((h, model: AppModel, page: Page) => {
-  const index = pages.indexOf(page)
+  const areaPages = getAreaPages(getPageArea({ page }))
+  const index = areaPages.indexOf(page)
   const link = (at: number, label: (p: Page) => string) =>
-    Match.value(Array.get(pages, at)).pipe(
+    Match.value(Array.get(areaPages, at)).pipe(
       Match.tag("None", () => h.span),
       Match.tag("Some", ({ value }) => PageLink(h, model, value, label(value), false, false)),
       Match.exhaustive
@@ -156,7 +174,8 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
     Component: () => ComponentDocsPage(h, page, getLook(model)),
     Template: () => TemplatePage(h, page, getLook(model)),
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),
-    DesignSystem: () => DesignSystemPage(h),
+    System: () => SystemPage(h, "overview"),
+    SystemPage: ({ params }) => SystemPage(h, params.id),
     Tokens: () => {
       const { theme, mode } = model.route.search
       const base = getTheme({ name: theme })
