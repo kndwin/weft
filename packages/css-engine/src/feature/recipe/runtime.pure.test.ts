@@ -4,9 +4,9 @@ import { composeRecipe } from "./runtime.pure.ts"
 const card = composeRecipe({
   runtime: {
     base: "base",
-    variants: { size: { sm: "sm", lg: "lg" }, wide: { true: "wide", false: "narrow" } },
-    defaults: { size: "sm", wide: "false" },
-    compound: [{ variants: { size: "lg", wide: "true" }, className: "lg-wide" }]
+    variants: { size: { 1: "size-1", 3: "size-3" }, wide: { true: "wide", false: "narrow" } },
+    defaults: { size: "1", wide: "false" },
+    compound: [{ variants: { size: "3", wide: "true" }, className: "size-3-wide" }]
   }
 })
 
@@ -17,16 +17,16 @@ describe("recipe runtime", () => {
     // Act
     const classes = card(props)
     // Assert
-    assert.strictEqual(classes, "base sm narrow")
+    assert.strictEqual(classes, "base size-1 narrow")
   })
 
   it("uses given props, booleans included", () => {
     // Arrange
-    const props = { size: "lg", wide: true }
+    const props = { size: "3", wide: true }
     // Act
     const classes = card(props)
     // Assert
-    assert.strictEqual(classes, "base lg wide lg-wide")
+    assert.strictEqual(classes, "base size-3 wide size-3-wide")
   })
 
   it("ignores undefined props", () => {
@@ -35,6 +35,6 @@ describe("recipe runtime", () => {
     // Act
     const classes = card(props)
     // Assert
-    assert.strictEqual(classes, "base sm narrow")
+    assert.strictEqual(classes, "base size-1 narrow")
   })
 })

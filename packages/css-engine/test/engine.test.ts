@@ -8,13 +8,13 @@ describe("css-engine", () => {
     // Arrange
     const card = Card as unknown as Compiled
     // Act
-    const sm = card.classes.root()
-    const lg = card.classes.root({ size: "lg" })
+    const size1 = card.classes.root()
+    const size3 = card.classes.root({ size: "3" })
     // Assert
     assert.strictEqual(card.name, "Card")
-    assert.match(sm, /Card_root.* .*size_sm/)
-    assert.match(lg, /size_lg/)
-    assert.notMatch(lg, /size_sm/)
+    assert.match(size1, /Card_root.* .*size_1/)
+    assert.match(size3, /size_3/)
+    assert.notMatch(size3, /size_1/)
   })
 
   it("leaves exports the adapter ignores alone", () => {

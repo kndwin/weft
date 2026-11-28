@@ -11,8 +11,8 @@ export const composeOutput = ({ value, exportName }: ComposeOutputInput): Output
         kind: "recipe",
         debugId: `${exportName}_root`,
         base: { color, selectors: { "&:hover": { opacity: 0.8 } } },
-        variants: { size: { sm: { padding: 4 }, lg: { padding: 16 } } },
-        defaultVariants: { size: "sm" },
+        variants: { size: { 1: { padding: 4 }, 3: { padding: 16 } } },
+        defaultVariants: { size: "1" },
         compoundVariants: []
       }
     },
