@@ -1,7 +1,7 @@
 # rule: loom files
 
 A `*.loom.ts` file sits next to a component and gives it a **playground** and **scenarios** in
-Loom (`apps/loom`). Its default export is one `Loom.make({ title, args, render, scenarios })`:
+Loom (`/__weft/loom`, served by `@weft/vite` in dev). It exports each Loom by name, `export const SelectLoom = Loom.make({ title, args, render, scenarios })`, and has no default export. Loom shows every Loom a file exports:
 
 - `args` are the props the playground starts from.
 - `render(h, args)` draws the component. A handler returns a partial args object, which Loom
@@ -18,7 +18,7 @@ Loom files are dev-only: they're left out of the package build and `weft add` do
 ```ts good path=packages/components/src/feature/__rules__/toggle.loom.ts
 import * as Loom from "@weft/loom/Loom"
 
-export default Loom.make({
+export const ToggleLoom = Loom.make({
   title: "Toggle",
   args: { pressed: false },
   render: (h, args) => h.button.children(String(args.pressed)),
@@ -26,8 +26,10 @@ export default Loom.make({
 })
 ```
 
-## ❌ no Loom.make default export → loom-files/default-loom
+## ❌ a default export → loom-files/named-loom
 
 ```ts bad path=packages/components/src/feature/__rules__/untitled.loom.ts
-export const scenarios = {}
+import * as Loom from "@weft/loom/Loom"
+
+export default Loom.make({ title: "Untitled", args: {}, render: (h) => h.div, scenarios: {} })
 ```

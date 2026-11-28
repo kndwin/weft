@@ -13,14 +13,14 @@ describe("getGlobBase", () => {
 })
 
 describe("getEntrySource", () => {
-  it("imports the config and every loom file, and mounts the viewer", () => {
+  it("imports the config and every Loom each loom file exports, and mounts the viewer", () => {
     // Arrange
     const input = { config: "/app/weft.config.ts", files: ["/app/src/select.loom.ts"] }
     // Act
     const source = getEntrySource(input)
     // Assert
     assert.include(source, 'import config from "/@fs/app/weft.config.ts"')
-    assert.include(source, 'import loom0 from "/@fs/app/src/select.loom.ts"')
+    assert.include(source, 'import * as loom0 from "/@fs/app/src/select.loom.ts"')
     assert.include(source, "BrowserHost.mount(App")
   })
 

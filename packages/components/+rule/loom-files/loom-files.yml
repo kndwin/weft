@@ -1,10 +1,14 @@
-id: loom-files/default-loom
+id: loom-files/named-loom
 language: TypeScript
 severity: error
-message: A *.loom.ts file has `export default Loom.make({ … })`. See packages/components/+rule/loom-files/loom-files.md.
+message: A *.loom.ts file exports its Looms by name, `export const SelectLoom = Loom.make({ … })`, and has no default export. See packages/components/+rule/loom-files/loom-files.md.
 rule:
   kind: program
-  not:
-    has:
-      kind: export_statement
-      regex: ^export default Loom\.make\(
+  any:
+    - has:
+        kind: export_statement
+        regex: ^export default
+    - not:
+        has:
+          kind: export_statement
+          regex: ^export const \w+Loom = Loom\.make\(

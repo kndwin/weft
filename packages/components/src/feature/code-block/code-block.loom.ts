@@ -3,12 +3,12 @@ import { HtmlLocator } from "@effect/ui/html/testing"
 import { CodeBlock } from "./code-block.component.ts"
 import { CodeBlockMessageSchema } from "./code-block.schema.ts"
 
-export default Loom.make({
+export const CodeBlockLoom = Loom.make({
   title: "CodeBlock",
   args: {
     title: "select.loom.ts",
     language: "ts",
-    code: `export default Loom.make({
+    code: `export const CodeBlockLoom = Loom.make({
   title: "Select",
   args: { label: "Fruit", value: null, items },
   render: (h, args) => Select(h, { ...args, onPick: ({ value }) => ({ value }) }),

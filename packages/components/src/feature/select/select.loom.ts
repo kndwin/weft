@@ -3,7 +3,7 @@ import { HtmlLocator } from "@effect/ui/html/testing"
 import { Select } from "./select.component.ts"
 import { SelectMessageSchema } from "./select.schema.ts"
 
-export default Loom.make({
+export const SelectLoom = Loom.make({
   title: "Select",
   args: {
     label: "Fruit",

@@ -7,10 +7,11 @@ export type Step = unknown
 export type Scenario = ReadonlyArray<Step> | ScenarioWithArgs
 
 export interface Loom<A extends Args = Args> {
+  readonly "~weft": "Loom"
   readonly title: string
   readonly args: A
   readonly render: (h: Html.H<Args>, args: A) => Child<Args>
   readonly scenarios: Readonly<Record<string, Scenario>>
 }
 
-export const make = <const A extends Args>(loom: Loom<A>): Loom<A> => loom
+export const make = <const A extends Args>(loom: Omit<Loom<A>, "~weft">): Loom<A> => ({ "~weft": "Loom", ...loom })
