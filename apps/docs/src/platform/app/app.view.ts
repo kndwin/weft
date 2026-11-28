@@ -1,5 +1,4 @@
 import { Button, ButtonLink } from "@weft/components/button"
-import { Grid } from "@weft/components/layout/grid"
 import { Layout, LayoutContent, LayoutHeader, LayoutPanel } from "@weft/components/layout/layout"
 import { Popover } from "@weft/components/popover"
 import { HStack, VStack } from "@weft/components/layout/stack"
@@ -43,9 +42,12 @@ const getLook = (model: AppModel): Look => {
 
 const Header = AppDef.fragment((h, model: AppModel) =>
   LayoutHeader(h.header).children(
-    ButtonLink(h.a.attr("href", AppRoute.print(getPageRoute({ id: "introduction", route: model.route }))), {
-      tone: "ghost"
-    }).children(Logo(h, 20), Text(h.span, { weight: "semibold", tone: "default" }).children("weft")),
+    HStack(h.div, { gap: "2", align: "center" }).children(
+      ButtonLink(h.a.attr("href", AppRoute.print(getPageRoute({ id: "introduction", route: model.route }))), {
+        tone: "ghost"
+      }).children(Logo(h, 20), Text(h.span, { weight: "semibold", tone: "default" }).children("weft")),
+      AreaTabs(h, model)
+    ),
     HStack(h.div, { gap: "2", wrap: true, justify: "end" }).children(
       Button(h, {
         size: "1",
@@ -111,11 +113,11 @@ const getAreaPages = (area: Area) => pages.filter((page) => getPageArea({ page }
 
 const AreaTabs = AppDef.fragment((h, model: AppModel) => {
   const current = getPageArea({ page: getPage({ route: model.route }) })
-  return Grid(h.nav, { columns: "2", gap: "1" })
+  return HStack(h.nav, { gap: "1" })
     .attr("aria-label", "Docs")
     .children(
       ...(["Components", "System"] as const).map((area) =>
-        PageLink(h, model, getAreaPages(area)[0]!, area, area === current, true)
+        PageLink(h, model, getAreaPages(area)[0]!, area, area === current, false)
       )
     )
 })
@@ -123,7 +125,6 @@ const AreaTabs = AppDef.fragment((h, model: AppModel) => {
 const Sidebar = AppDef.fragment((h, model: AppModel, current: Page | undefined) => {
   const areaPages = getAreaPages(getPageArea({ page: current }))
   return VStack(h.div, { gap: "6" }).children(
-    AreaTabs(h, model),
     ...Array.dedupe(areaPages.map((page) => page.section)).map((section) =>
       VStack(h.div, { gap: "1" }).children(
         Text(h.div, { size: "1", weight: "semibold", tone: "muted", caps: true }).children(section),

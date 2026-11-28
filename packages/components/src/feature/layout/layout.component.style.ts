@@ -54,7 +54,17 @@ export const LayoutHeaderStyle = Style.make(LayoutHeaderParts)({
       paddingInline: Spacing[6],
       background: Colors.surface,
       borderBottomWidth: Stroke.border,
-      media: { narrow: { paddingInline: Spacing[4], position: "static" } }
+      media: {
+        narrow: {
+          flexWrap: "wrap",
+          rowGap: Spacing[2],
+          height: "auto",
+          minHeight: Size.header,
+          paddingInline: Spacing[4],
+          paddingBlock: Spacing[2],
+          position: "static"
+        }
+      }
     }
   }
 })
