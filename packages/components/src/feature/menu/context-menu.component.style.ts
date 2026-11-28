@@ -1,8 +1,8 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Colors, Font, Radius, Size, Spacing, Stroke, Text } from "../../platform/token/contract.token.ts"
 import { ContextMenuParts } from "./context-menu.parts.constant.ts"
 
-export const ContextMenuStyle = Style.make(ContextMenuParts)({
+export const ContextMenuStyle = Recipe.make(ContextMenuParts)({
   base: {
     area: {
       boxSizing: "border-box",

@@ -1,4 +1,4 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
@@ -9,7 +9,7 @@ import type { SelectItem } from "./select.schema.ts"
 import { update } from "./select.update.ts"
 import { view } from "./select.view.ts"
 
-export type SelectProps = Style.Props<typeof SelectStyle>
+export type SelectProps = Recipe.Props<typeof SelectStyle>
 
 const SelectImpl = SelectDef.make({ init: () => ({ open: false }), update, view })
 

@@ -1,4 +1,4 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { Collapsible as KitCollapsible } from "@effect/ui-kit/Collapsible"
 import type { Html } from "@effect/ui/html"
@@ -6,7 +6,7 @@ import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
 import { CollapsibleStyle } from "./collapsible.component.style.ts"
 
-export type CollapsibleProps = Style.Props<typeof CollapsibleStyle>
+export type CollapsibleProps = Recipe.Props<typeof CollapsibleStyle>
 
 export const Collapsible = <Msg>(
   h: Html.H<Msg>,

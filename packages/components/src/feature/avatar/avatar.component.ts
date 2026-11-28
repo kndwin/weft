@@ -1,4 +1,4 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { Avatar as KitAvatar } from "@effect/ui-kit/Avatar"
 import type { Html } from "@effect/ui/html"
@@ -10,7 +10,7 @@ import { getByName } from "./avatar.pure.ts"
 import { mapNameToInitials } from "./avatar.pure.map.ts"
 import { Match } from "effect"
 
-export type AvatarProps = Style.Props<typeof AvatarStyle>
+export type AvatarProps = Recipe.Props<typeof AvatarStyle>
 
 export const Avatar = <Msg>(h: Html.H<Msg>, options: AvatarOptions & AvatarProps): Child<Msg> => {
   const classes = getStyleClasses({

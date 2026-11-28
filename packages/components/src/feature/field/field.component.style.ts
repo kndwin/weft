@@ -1,8 +1,8 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Colors, Font, Size, Spacing, Text, Weight } from "../../platform/token/contract.token.ts"
 import { FieldParts } from "./field.parts.constant.ts"
 
-export const FieldStyle = Style.make(FieldParts)({
+export const FieldStyle = Recipe.make(FieldParts)({
   base: {
     root: {
       display: "flex",

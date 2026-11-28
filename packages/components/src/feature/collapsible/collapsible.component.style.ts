@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import * as Variant from "@weft/design-system/Variant"
@@ -15,7 +15,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { CollapsibleParts } from "./collapsible.parts.constant.ts"
 
-export const CollapsibleStyle = Style.make(CollapsibleParts)({
+export const CollapsibleStyle = Recipe.make(CollapsibleParts)({
   base: {
     root: { width: "100%", maxWidth: Size.field, fontFamily: Font.body },
     trigger: {

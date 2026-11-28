@@ -1,9 +1,9 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import { Colors, Radius, Shadow, Size, Stroke } from "../../platform/token/contract.token.ts"
 import { SliderParts } from "./slider.parts.constant.ts"
 
-export const SliderStyle = Style.make(SliderParts)({
+export const SliderStyle = Recipe.make(SliderParts)({
   base: {
     root: { width: Size.field, maxWidth: "100%", states: { disabled: { opacity: 0.5 } } },
     control: {

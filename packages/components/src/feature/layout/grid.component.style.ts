@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Variant from "@weft/design-system/Variant"
 import { GridParts, GridSpanParts } from "./layout.parts.constant.ts"
 import { ColumnsSchema, SpaceSchema, SpanSchema } from "../../platform/scale/scales.schema.ts"
@@ -7,7 +7,7 @@ import { composeSpaceVariants } from "./space.pure.ts"
 
 const cols = (n: number) => ({ root: { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` } })
 
-export const GridStyle = Style.make(GridParts)({
+export const GridStyle = Recipe.make(GridParts)({
   base: { root: { display: "grid", minWidth: 0 } },
   variants: {
     columns: Variant.make(
@@ -29,7 +29,7 @@ export const GridStyle = Style.make(GridParts)({
   }
 })
 
-export const GridSpanStyle = Style.make(GridSpanParts)({
+export const GridSpanStyle = Recipe.make(GridSpanParts)({
   base: { root: { minWidth: 0 } },
   variants: {
     span: Variant.make(SpanSchema, {

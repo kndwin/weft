@@ -1,10 +1,10 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Variant from "@weft/design-system/Variant"
 import { OrientationSchema } from "../../platform/scale/scales.schema.ts"
 import { Colors, Font, Motion, Radius, Spacing, Stroke, Text, Weight } from "../../platform/token/contract.token.ts"
 import { NavigationMenuParts } from "./navigation-menu.parts.constant.ts"
 
-export const NavigationMenuStyle = Style.make(NavigationMenuParts)({
+export const NavigationMenuStyle = Recipe.make(NavigationMenuParts)({
   base: {
     root: { fontFamily: Font.body },
     list: { display: "flex", gap: Spacing[1], margin: 0, padding: 0, listStyle: "none" },

@@ -1,10 +1,10 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Variant from "@weft/design-system/Variant"
 import { OrientationSchema } from "../../platform/scale/scales.schema.ts"
 import { Colors, Stroke } from "../../platform/token/contract.token.ts"
 import { SeparatorParts } from "./separator.parts.constant.ts"
 
-export const SeparatorStyle = Style.make(SeparatorParts)({
+export const SeparatorStyle = Recipe.make(SeparatorParts)({
   base: { root: { flexShrink: 0, background: Colors.border } },
   variants: {
     orientation: Variant.make(

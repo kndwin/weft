@@ -1,11 +1,11 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Variant from "@weft/design-system/Variant"
 import { SectionParts } from "./layout.parts.constant.ts"
 import { Colors, Radius, Stroke } from "../../platform/token/contract.token.ts"
 import { SpaceSchema, SurfaceSchema } from "../../platform/scale/scales.schema.ts"
 import { composeSpaceVariants } from "./space.pure.ts"
 
-export const SectionStyle = Style.make(SectionParts)({
+export const SectionStyle = Recipe.make(SectionParts)({
   base: { root: { display: "flex", flexDirection: "column", minWidth: 0, boxSizing: "border-box" } },
   variants: {
     gap: Variant.make(SpaceSchema, composeSpaceVariants({ property: "gap" }), { default: "0" }),

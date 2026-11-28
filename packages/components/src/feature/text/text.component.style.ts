@@ -1,33 +1,40 @@
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Style from "@weft/design-system/Style"
 import * as Variant from "@weft/design-system/Variant"
 import { TextParts } from "./text.parts.constant.ts"
-import { Colors, Font, Text, Weight } from "../../platform/token/contract.token.ts"
+import * as Tokens from "../../platform/token/contract.token.ts"
 import { TextSizeSchema, TextToneSchema, TextWeightSchema } from "../../platform/scale/scales.schema.ts"
 
-export const TextStyle = Style.make(TextParts)({
-  base: { root: { margin: 0, minWidth: 0 } },
+export const TextStyle = Recipe.make(TextParts)({
+  base: { root: { margin: Style.Length.Zero, minWidth: Style.Length.Zero } },
   variants: {
     size: Variant.make(TextSizeSchema, {
-      1: { root: { fontSize: Text[1], lineHeight: 1.5 } },
-      2: { root: { fontSize: Text[2], lineHeight: 1.55 } },
-      3: { root: { fontSize: Text[3], lineHeight: 1.6 } },
-      4: { root: { fontSize: Text[4], lineHeight: 1.55 } },
-      5: { root: { fontSize: Text[5], lineHeight: 1.35 } },
-      6: { root: { fontSize: Text[6], lineHeight: 1.2 } }
+      1: { root: { fontSize: Tokens.Text(1), lineHeight: Style.LineHeight(1.5) } },
+      2: { root: { fontSize: Tokens.Text(2), lineHeight: Style.LineHeight(1.55) } },
+      3: { root: { fontSize: Tokens.Text(3), lineHeight: Style.LineHeight(1.6) } },
+      4: { root: { fontSize: Tokens.Text(4), lineHeight: Style.LineHeight(1.55) } },
+      5: { root: { fontSize: Tokens.Text(5), lineHeight: Style.LineHeight(1.35) } },
+      6: { root: { fontSize: Tokens.Text(6), lineHeight: Style.LineHeight(1.2) } }
     }),
     tone: Variant.make(TextToneSchema, {
-      default: { root: { color: Colors.fg } },
-      muted: { root: { color: Colors.fgMuted } },
-      accent: { root: { color: Colors.accent } },
-      danger: { root: { color: Colors.danger } }
+      default: { root: { color: Tokens.Colors("fg") } },
+      muted: { root: { color: Tokens.Colors("fgMuted") } },
+      accent: { root: { color: Tokens.Colors("accent") } },
+      danger: { root: { color: Tokens.Colors("danger") } }
     }),
     weight: Variant.make(TextWeightSchema, {
-      regular: { root: { fontWeight: Weight.regular } },
-      medium: { root: { fontWeight: Weight.medium } },
-      semibold: { root: { fontWeight: Weight.semibold } }
+      regular: { root: { fontWeight: Tokens.Weight("regular") } },
+      medium: { root: { fontWeight: Tokens.Weight("medium") } },
+      semibold: { root: { fontWeight: Tokens.Weight("semibold") } }
     }),
-    mono: Variant.makeFlag({ root: { fontFamily: Font.mono } }),
-    truncate: Variant.makeFlag({ root: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }),
-    caps: Variant.makeFlag({ root: { textTransform: "uppercase" } })
+    mono: Variant.makeFlag({ root: { fontFamily: Tokens.Font("mono") } }),
+    truncate: Variant.makeFlag({
+      root: {
+        overflow: Style.Overflow.Hidden,
+        textOverflow: Style.TextOverflow.Ellipsis,
+        whiteSpace: Style.WhiteSpace.NoWrap
+      }
+    }),
+    caps: Variant.makeFlag({ root: { textTransform: Style.TextTransform.Uppercase } })
   }
 })

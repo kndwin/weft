@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import {
   Colors,
@@ -13,7 +13,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { NumberFieldParts } from "./number-field.parts.constant.ts"
 
-export const NumberFieldStyle = Style.make(NumberFieldParts)({
+export const NumberFieldStyle = Recipe.make(NumberFieldParts)({
   base: {
     root: {
       display: "flex",

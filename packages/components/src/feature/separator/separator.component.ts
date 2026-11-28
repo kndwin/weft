@@ -1,11 +1,11 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { Separator as KitSeparator } from "@effect/ui-kit/Separator"
 import type { Html } from "@effect/ui/html"
 import { Match } from "effect"
 import { SeparatorStyle } from "./separator.component.style.ts"
 
-export type SeparatorProps = Style.Props<typeof SeparatorStyle>
+export type SeparatorProps = Recipe.Props<typeof SeparatorStyle>
 
 export const Separator = <Msg>(h: Html.H<Msg>, options: SeparatorProps & { readonly decorative?: boolean } = {}) =>
   KitSeparator(h, {

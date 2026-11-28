@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import {
   Colors,
@@ -13,7 +13,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { MenuParts } from "./menu.parts.constant.ts"
 
-export const MenuStyle = Style.make(MenuParts, { extend: ["dangerItem"] })({
+export const MenuStyle = Recipe.make(MenuParts, { extend: ["dangerItem"] })({
   base: {
     positioner: { margin: 0, borderWidth: 0, background: TokenColor.makeAlpha(Colors.surface, 0), overflow: "visible" },
     popup: {

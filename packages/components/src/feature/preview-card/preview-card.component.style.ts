@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import {
   Colors,
@@ -14,7 +14,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { PreviewCardParts } from "./preview-card.parts.constant.ts"
 
-export const PreviewCardStyle = Style.make(PreviewCardParts)({
+export const PreviewCardStyle = Recipe.make(PreviewCardParts)({
   base: {
     trigger: {
       color: Colors.accent,

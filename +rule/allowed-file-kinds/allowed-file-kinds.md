@@ -9,7 +9,7 @@ lint fails without one.
 | :------------------------------------------------------------------------------------------- | :---------------------------------------------------------- | :----------------------------------------------------- |
 | `*.component.ts`                                                                             | UI; the rule lives in `packages/components` and `apps/docs` | `+rule/component-files/component-files.md`             |
 | `*.define.ts`, `*.update.ts`, `*.view.ts`, `*.command.ts`, `*.subscription.ts`, `*.route.ts` | the parts of an `@effect/ui` component                      | `+rule/component-parts/component-parts.md`             |
-| `*.component.style.ts`                                                                       | only `Style.make(Parts)({…})`, tokens only                  | `+rule/component-style-files/component-style-files.md` |
+| `*.component.style.ts`                                                                       | only `Recipe.make(Parts)({…})`, tokens only                 | `+rule/component-style-files/component-style-files.md` |
 | `*.token.ts`                                                                                 | the token contract                                          | `+rule/token-files/token-files.md`                     |
 | `*.theme.ts`                                                                                 | only `Theme.make(Tokens, …)`                                | `+rule/theme-files/theme-files.md`                     |
 | `*.make.ts`                                                                                  | a module's interface: exports `make`                        | `+rule/make-files/make-files.md`                       |

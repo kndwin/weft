@@ -1,10 +1,10 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { Input as KitInput, type InputElement } from "@effect/ui-kit/Input"
 import { Html } from "@effect/ui/html"
 import { InputStyle } from "./input.component.style.ts"
 
-export type InputProps = Style.Props<typeof InputStyle>
+export type InputProps = Recipe.Props<typeof InputStyle>
 
 export const Input = <Msg, R = never>(
   h: { readonly input: InputElement<Msg> },

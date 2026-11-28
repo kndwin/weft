@@ -1,4 +1,4 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { SortableList as KitSortableList } from "@effect/ui-kit/SortableList"
 import type { Html } from "@effect/ui/html"
@@ -6,7 +6,7 @@ import type { Child, Input } from "@effect/ui/View"
 import { Array, Match, Option } from "effect"
 import { SortableListStyle } from "./sortable-list.component.style.ts"
 
-export type SortableListProps = Style.Props<typeof SortableListStyle>
+export type SortableListProps = Recipe.Props<typeof SortableListStyle>
 
 export const SortableList = <Msg>(
   h: Html.H<Msg>,

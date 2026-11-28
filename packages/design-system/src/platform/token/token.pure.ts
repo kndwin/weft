@@ -19,7 +19,9 @@ export interface TokenService<P extends string> {
   readonly "~weft/ds/TokenService": P
 }
 
-export type Group<P extends string, K extends Kind, Keys extends Key, Encoded> = {
+export type Group<P extends string, K extends Kind, Keys extends Key, Encoded> = (<const X extends Keys>(
+  key: X
+) => Ref<K, `var(--${P}-${SafeKey<X>})`>) & {
   readonly [X in Keys]: Ref<K, `var(--${P}-${SafeKey<X>})`>
 } & { readonly [GroupTypeId]: Meta<P, K, Keys, Encoded> } & Context.Key<
     TokenService<P>,
@@ -42,10 +44,17 @@ export const composeTokenKind =
     prefix: P,
     keys: Keys
   ): Group<P, K, Keys[number], Encoded> => {
-    const group = Object.create(Object.getPrototypeOf(Context.Service(`@weft/token/${prefix}`)))
+    const refs: Record<string, string> = {}
+    const group = Object.setPrototypeOf(
+      (key: Key) => refs[String(key)],
+      Object.getPrototypeOf(Context.Service(`@weft/token/${prefix}`))
+    )
     Object.defineProperty(group, "key", { value: `@weft/token/${prefix}` })
-    for (const key of keys) group[key] = `var(${mapTokenKeyToCssVarName({ prefix, key })})`
-    group[GroupTypeId] = { prefix, kind, keys, value }
+    for (const key of keys) {
+      refs[String(key)] = `var(${mapTokenKeyToCssVarName({ prefix, key })})`
+      Object.defineProperty(group, String(key), { value: refs[String(key)], enumerable: true })
+    }
+    Object.defineProperty(group, GroupTypeId, { value: { prefix, kind, keys, value } })
     return group
   }
 

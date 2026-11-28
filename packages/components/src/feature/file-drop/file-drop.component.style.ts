@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import {
   Colors,
   Font,
@@ -12,7 +12,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { FileDropParts } from "./file-drop.parts.constant.ts"
 
-export const FileDropStyle = Style.make(FileDropParts)({
+export const FileDropStyle = Recipe.make(FileDropParts)({
   base: {
     root: {
       boxSizing: "border-box",

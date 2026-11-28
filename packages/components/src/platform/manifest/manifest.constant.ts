@@ -37,7 +37,7 @@ import { SliderStyle } from "../../feature/slider/slider.component.style.ts"
 import { SwitchStyle } from "../../feature/switch/switch.component.style.ts"
 import { ToggleStyle } from "../../feature/toggle/toggle.component.style.ts"
 import { AvatarStyle } from "../../feature/avatar/avatar.component.style.ts"
-import { ButtonStyle } from "../button/button.component.style.ts"
+import { ButtonWebStyle } from "../button/button-web.component.style.ts"
 import { CodeBlockStyle } from "../../feature/code-block/code-block.component.style.ts"
 import { Tokens } from "../token/contract.token.ts"
 import { CenterStyle } from "../../feature/layout/center.component.style.ts"
@@ -57,7 +57,7 @@ import { TextStyle } from "../../feature/text/text.component.style.ts"
 export const manifest = Manifest.make({
   tokens: Tokens,
   styles: [
-    ButtonStyle,
+    ButtonWebStyle,
     AvatarStyle,
     CodeBlockStyle,
     InputStyle,

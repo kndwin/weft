@@ -1,10 +1,10 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import { Colors, Font, Motion, Size, Spacing, Stroke, Text, Weight } from "../../platform/token/contract.token.ts"
 import { AccordionParts } from "./accordion.parts.constant.ts"
 
-export const AccordionStyle = Style.make(AccordionParts)({
+export const AccordionStyle = Recipe.make(AccordionParts)({
   base: {
     root: { width: "100%", maxWidth: Size.content, fontFamily: Font.body },
     item: { borderBottomWidth: Stroke.border, borderBottomStyle: "solid", borderBottomColor: Colors.border },

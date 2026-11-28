@@ -1,4 +1,4 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { NavigationMenu as KitNavigationMenu } from "@effect/ui-kit/NavigationMenu"
 import type { Html } from "@effect/ui/html"
@@ -6,7 +6,7 @@ import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
 import { NavigationMenuStyle } from "./navigation-menu.component.style.ts"
 
-export type NavigationMenuProps = Style.Props<typeof NavigationMenuStyle>
+export type NavigationMenuProps = Recipe.Props<typeof NavigationMenuStyle>
 
 export const NavigationMenu = <Msg>(
   h: Html.H<Msg>,

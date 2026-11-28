@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import {
   Colors,
@@ -13,7 +13,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { SwitchParts } from "./switch.parts.constant.ts"
 
-export const SwitchStyle = Style.make(SwitchParts)({
+export const SwitchStyle = Recipe.make(SwitchParts)({
   base: {
     root: {
       display: "inline-flex",

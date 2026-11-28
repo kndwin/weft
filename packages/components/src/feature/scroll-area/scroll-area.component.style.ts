@@ -1,8 +1,8 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Colors, Motion, Radius, Size, Spacing, Stroke } from "../../platform/token/contract.token.ts"
 import { ScrollAreaParts } from "./scroll-area.parts.constant.ts"
 
-export const ScrollAreaStyle = Style.make(ScrollAreaParts)({
+export const ScrollAreaStyle = Recipe.make(ScrollAreaParts)({
   base: {
     root: {
       width: "100%",

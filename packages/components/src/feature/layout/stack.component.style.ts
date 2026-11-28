@@ -1,10 +1,10 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Variant from "@weft/design-system/Variant"
 import { StackParts, StackItemParts } from "./layout.parts.constant.ts"
 import { AlignSchema, DirectionSchema, JustifySchema, SpaceSchema } from "../../platform/scale/scales.schema.ts"
 import { composeSpaceVariants } from "./space.pure.ts"
 
-export const StackStyle = Style.make(StackParts)({
+export const StackStyle = Recipe.make(StackParts)({
   base: { root: { display: "flex", minWidth: 0 } },
   variants: {
     direction: Variant.make(
@@ -30,7 +30,7 @@ export const StackStyle = Style.make(StackParts)({
   }
 })
 
-export const StackItemStyle = Style.make(StackItemParts)({
+export const StackItemStyle = Recipe.make(StackItemParts)({
   base: { root: { minWidth: 0 } },
   variants: {
     grow: Variant.makeFlag({ root: { flexGrow: 1 } }),

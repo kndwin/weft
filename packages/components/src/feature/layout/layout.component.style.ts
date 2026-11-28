@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import * as Variant from "@weft/design-system/Variant"
 import {
@@ -13,7 +13,7 @@ import { SideSchema } from "../../platform/scale/scales.schema.ts"
 
 const rule = { borderStyle: "solid", borderColor: Colors.border, borderWidth: 0 } as const
 
-export const LayoutStyle = Style.make(LayoutParts)({
+export const LayoutStyle = Recipe.make(LayoutParts)({
   base: {
     root: {
       display: "grid",
@@ -37,7 +37,7 @@ export const LayoutStyle = Style.make(LayoutParts)({
   }
 })
 
-export const LayoutHeaderStyle = Style.make(LayoutHeaderParts)({
+export const LayoutHeaderStyle = Recipe.make(LayoutHeaderParts)({
   base: {
     root: {
       ...rule,
@@ -69,7 +69,7 @@ export const LayoutHeaderStyle = Style.make(LayoutHeaderParts)({
   }
 })
 
-export const LayoutPanelStyle = Style.make(LayoutPanelParts)({
+export const LayoutPanelStyle = Recipe.make(LayoutPanelParts)({
   base: {
     root: {
       ...rule,
@@ -103,7 +103,7 @@ export const LayoutPanelStyle = Style.make(LayoutPanelParts)({
   }
 })
 
-export const LayoutContentStyle = Style.make(LayoutContentParts)({
+export const LayoutContentStyle = Recipe.make(LayoutContentParts)({
   base: {
     root: {
       gridArea: "content",
@@ -117,7 +117,7 @@ export const LayoutContentStyle = Style.make(LayoutContentParts)({
   }
 })
 
-export const LayoutFooterStyle = Style.make(LayoutFooterParts)({
+export const LayoutFooterStyle = Recipe.make(LayoutFooterParts)({
   base: {
     root: {
       ...rule,

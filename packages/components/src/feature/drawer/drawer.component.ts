@@ -1,5 +1,5 @@
 import { Button } from "../../platform/button/button.component.ts"
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { Drawer as KitDrawer } from "@effect/ui-kit/Drawer"
 import type { Html } from "@effect/ui/html"
@@ -7,7 +7,7 @@ import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
 import { DrawerStyle } from "./drawer.component.style.ts"
 
-export type DrawerProps = Style.Props<typeof DrawerStyle>
+export type DrawerProps = Recipe.Props<typeof DrawerStyle>
 
 const getSwipeDirection = (side: DrawerProps["side"]) =>
   Match.value(side).pipe(

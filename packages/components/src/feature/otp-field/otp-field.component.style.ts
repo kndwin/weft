@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import {
   Colors,
   Font,
@@ -12,7 +12,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { OtpFieldParts } from "./otp-field.parts.constant.ts"
 
-export const OtpFieldStyle = Style.make(OtpFieldParts)({
+export const OtpFieldStyle = Recipe.make(OtpFieldParts)({
   base: {
     root: { display: "inline-flex", gap: Spacing[2], states: { disabled: { opacity: 0.6 } } },
     slot: {

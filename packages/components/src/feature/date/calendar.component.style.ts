@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import {
   Colors,
@@ -13,7 +13,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { CalendarParts } from "./calendar.parts.constant.ts"
 
-export const CalendarStyle = Style.make(CalendarParts)({
+export const CalendarStyle = Recipe.make(CalendarParts)({
   base: {
     root: {
       display: "inline-flex",

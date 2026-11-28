@@ -1,7 +1,7 @@
 import { Layer, Schema } from "effect"
 import { assert, describe, it } from "@effect/vitest"
 import * as Kit from "../kit/kit.make.ts"
-import * as Style from "../../feature/style/style.make.ts"
+import * as Recipe from "../../feature/style/style.make.ts"
 import * as Theme from "../../feature/theme/theme.make.ts"
 import * as TokenColor from "../token/token-color.make.ts"
 import * as Variant from "../variant/variant.make.ts"
@@ -13,7 +13,7 @@ const Parts = Kit.makeSingle("Card", { open: "[data-open]" })
 describe("compile (the css-engine adapter)", () => {
   it("turns a Style into one recipe per slot, with states as selectors", () => {
     // Arrange
-    const CardStyle = Style.make(Parts)({ base: { root: { color: Colors.accent, states: { open: { opacity: 1 } } } } })
+    const CardStyle = Recipe.make(Parts)({ base: { root: { color: Colors.accent, states: { open: { opacity: 1 } } } } })
     // Act
     const out = composeOutput({ value: CardStyle, exportName: "CardStyle" })
     // Assert
@@ -27,7 +27,7 @@ describe("compile (the css-engine adapter)", () => {
 
   it("keeps a compound rule on each slot it styles", () => {
     // Arrange
-    const CardStyle = Style.make(Parts)({
+    const CardStyle = Recipe.make(Parts)({
       variants: {
         tone: Variant.make(Schema.Literals(["plain", "loud"]), { plain: {}, loud: {} }),
         raised: Variant.makeFlag({})

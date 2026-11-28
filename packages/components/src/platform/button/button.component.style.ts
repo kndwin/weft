@@ -1,49 +1,27 @@
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Style from "@weft/design-system/Style"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as Variant from "@weft/design-system/Variant"
 import { ButtonParts } from "./button.parts.constant.ts"
 import { ControlSizeSchema, ToneSchema } from "../scale/scales.schema.ts"
-import {
-  Colors,
-  Font,
-  Motion,
-  Radius,
-  Shadow,
-  Size as Sizes,
-  Spacing,
-  Stroke,
-  Text,
-  Weight
-} from "../token/contract.token.ts"
+import * as Tokens from "../token/contract.token.ts"
 
-export const ButtonStyle = Style.make(ButtonParts)({
+export const ButtonStyle = Recipe.make(ButtonParts)({
   base: {
     root: {
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: Spacing[2],
-      fontFamily: Font.body,
-      fontSize: Text[2],
-      fontWeight: Weight.medium,
-      whiteSpace: "nowrap",
-      borderRadius: Radius.control,
-      borderWidth: Stroke.border,
-      borderStyle: "solid",
-      boxShadow: Shadow.control,
-      cursor: "pointer",
-      textDecoration: "none",
-      transitionProperty: "background-color, color, border-color",
-      transitionDuration: Motion.fast,
-      states: {
-        disabled: { opacity: 0.5, cursor: "not-allowed" },
-        focusVisible: {
-          outlineStyle: "solid",
-          outlineWidth: Stroke.focus,
-          outlineOffset: Stroke.focusOffset,
-          outlineColor: Colors.ring
-        }
-      }
+      display: Style.Display.InlineFlex,
+      alignItems: Style.Align.Center,
+      justifyContent: Style.Justify.Center,
+      gap: Tokens.Spacing(2),
+      fontFamily: Tokens.Font("body"),
+      fontSize: Tokens.Text(2),
+      fontWeight: Tokens.Weight("medium"),
+      whiteSpace: Style.WhiteSpace.NoWrap,
+      borderWidth: Tokens.Stroke("border"),
+      borderStyle: Style.BorderStyle.Solid,
+      textDecoration: Style.TextDecoration.None,
+      transitionDuration: Tokens.Motion("fast"),
+      states: { disabled: { opacity: Style.Opacity(0.5) } }
     }
   },
   variants: {
@@ -52,43 +30,43 @@ export const ButtonStyle = Style.make(ButtonParts)({
       {
         primary: {
           root: {
-            background: Colors.accent,
-            color: Colors.accentFg,
-            borderColor: Colors.accent,
-            states: { hover: { background: TokenColor.makeAlpha(Colors.accent, 88) } }
+            background: Tokens.Colors("accent"),
+            color: Tokens.Colors("accentFg"),
+            borderColor: Tokens.Colors("accent")
           }
         },
         neutral: {
           root: {
-            background: Colors.surface,
-            color: Colors.fg,
-            borderColor: Colors.border,
+            background: Tokens.Colors("surface"),
+            color: Tokens.Colors("fg"),
+            borderColor: Tokens.Colors("border"),
             states: {
-              hover: { background: Colors.surfaceMuted },
-              pressed: { borderColor: Colors.accent, background: TokenColor.makeAlpha(Colors.accent, 8) },
-              current: { borderColor: Colors.accent, background: TokenColor.makeAlpha(Colors.accent, 8) }
+              pressed: {
+                borderColor: Tokens.Colors("accent"),
+                background: TokenColor.makeAlpha(Tokens.Colors("accent"), 8)
+              },
+              current: {
+                borderColor: Tokens.Colors("accent"),
+                background: TokenColor.makeAlpha(Tokens.Colors("accent"), 8)
+              }
             }
           }
         },
         danger: {
           root: {
-            background: Colors.danger,
-            color: Colors.dangerFg,
-            borderColor: Colors.danger,
-            states: { hover: { background: TokenColor.makeAlpha(Colors.danger, 88) } }
+            background: Tokens.Colors("danger"),
+            color: Tokens.Colors("dangerFg"),
+            borderColor: Tokens.Colors("danger")
           }
         },
-
         ghost: {
           root: {
-            background: TokenColor.makeAlpha(Colors.fg, 0),
-            color: Colors.fgMuted,
-            borderColor: TokenColor.makeAlpha(Colors.fg, 0),
-            boxShadow: "none",
+            background: TokenColor.makeAlpha(Tokens.Colors("fg"), 0),
+            color: Tokens.Colors("fgMuted"),
+            borderColor: TokenColor.makeAlpha(Tokens.Colors("fg"), 0),
             states: {
-              hover: { background: Colors.surfaceMuted, color: Colors.fg },
-              pressed: { background: Colors.surfaceMuted, color: Colors.fg },
-              current: { background: Colors.surfaceMuted, color: Colors.fg }
+              pressed: { background: Tokens.Colors("surfaceMuted"), color: Tokens.Colors("fg") },
+              current: { background: Tokens.Colors("surfaceMuted"), color: Tokens.Colors("fg") }
             }
           }
         }
@@ -96,12 +74,12 @@ export const ButtonStyle = Style.make(ButtonParts)({
       { default: "neutral" }
     ),
 
-    fill: Variant.makeFlag({ root: { width: "100%", justifyContent: "flex-start" } }),
+    fill: Variant.makeFlag({ root: { width: Style.Length.Fill, justifyContent: Style.Justify.Start } }),
     size: Variant.make(
       ControlSizeSchema,
       {
-        1: { root: { height: Sizes.control1, paddingInline: Spacing[3] } },
-        2: { root: { height: Sizes.control2, paddingInline: Spacing[4] } }
+        1: { root: { height: Tokens.Size("control1"), paddingInline: Tokens.Spacing(3) } },
+        2: { root: { height: Tokens.Size("control2"), paddingInline: Tokens.Spacing(4) } }
       },
       { default: "2" }
     )

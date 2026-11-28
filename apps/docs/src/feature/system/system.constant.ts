@@ -1,8 +1,17 @@
+import buttonRecipe from "../../../../../packages/components/src/platform/button/button.component.style.ts?raw"
+import buttonTuiRecipe from "../../../../../packages/components/src/platform/button/button-tui.component.style.ts?raw"
+import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button-web.component.style.ts?raw"
+import buttonTuiComponent from "../../../../../packages/components/src/platform/button/button-tui.component.ts?raw"
+import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
+import { Schema } from "effect"
+import terminalFrame from "./engine-target.frame.json?raw"
 import {
   CardsBlockSchema,
   CodeBlockSchema,
   type ContentSection,
   NoticeBlockSchema,
+  TerminalBlockSchema,
+  TerminalFrameSchema,
   TextBlockSchema
 } from "../../platform/content/block.schema.ts"
 import type { SystemPageId } from "../../platform/content/system.schema.ts"
@@ -18,7 +27,10 @@ export const modulesList = `@weft/design-system/TokenColor     Color tokens, and
 @weft/design-system/Token          the Ref, Group and Input types
 @weft/design-system/Kit            Kit.make and Kit.makeSingle: parts and their states
 @weft/design-system/Variant        Variant.make and Variant.makeFlag
-@weft/design-system/Style          Style.make, and Style.Props for a component's props
+@weft/design-system/Recipe         Recipe.make and Recipe.makeOverride, and Recipe.Props for a component's props
+@weft/design-system/Style          typed values: Style.Display.Flex, Style.Length.Px(4), Style.Opacity(0.5)
+@weft/design-system/EngineTarget   EngineTarget.make: a target an engine renders, with its own styles and states
+@weft/design-system/Web            the web target, for Recipe.makeOverride
 @weft/design-system/Rule           Decl, the typed CSS declarations a slot takes
 @weft/design-system/StyleClasses   getStyleClasses: a compiled style's class names per slot
 @weft/design-system/Element        Element.make: a styled element with one root
@@ -69,14 +81,14 @@ export const CardParts: CardParts = CardDescriptor
 
 export const BadgeParts = Kit.makeSingle("Badge", { active: "[data-active]" })`
 
-export const styleFile = `import * as Style from "@weft/design-system/Style"
+export const styleFile = `import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as Variant from "@weft/design-system/Variant"
 import { Schema } from "effect"
 import { BadgeParts, CardParts } from "./card.parts.constant.ts"
 import { Colors, Motion, Radius, Spacing, Weight } from "./tokens.ts"
 
-export const CardStyle = Style.make(CardParts)({
+export const CardStyle = Recipe.make(CardParts)({
   base: {
     root: {
       display: "flex",
@@ -111,7 +123,7 @@ export const CardStyle = Style.make(CardParts)({
   compound: [{ when: { tone: "accent", compact: true }, root: { borderRadius: Radius.full } }]
 })
 
-export const BadgeStyle = Style.make(BadgeParts)({
+export const BadgeStyle = Recipe.make(BadgeParts)({
   base: { root: { paddingInline: Spacing[1], borderRadius: Radius.full, states: { active: { color: Colors.accent } } } }
 })`
 
@@ -121,12 +133,12 @@ padding: Colors.accent             // a Color where a Length goes
 states: { open: { opacity: 1 } }   // Badge has no "open" state`
 
 export const componentFile = `import * as Element from "@weft/design-system/Element"
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import type { Html } from "@effect/ui/html"
 import { BadgeStyle, CardStyle } from "./card.component.style.ts"
 
-export type CardProps = Style.Props<typeof CardStyle>
+export type CardProps = Recipe.Props<typeof CardStyle>
 
 export const Card = <Msg>(h: Html.H<Msg>, options: CardProps & { readonly title: string; readonly body: string }) => {
   const classes = getStyleClasses({ style: CardStyle, props: options })
@@ -224,7 +236,7 @@ export default defineConfig({
 export const pipelineDiagram = `badge.component.style.ts
   │  1. Vite transforms a file that matches include
   ▼
-evaluated in Vite's SSR runner        Style.make and Theme.make run as ordinary code
+evaluated in Vite's SSR runner        Recipe.make and Theme.make run as ordinary code
   │  2. each export goes to the adapter
   ▼
 adapter.composeOutput(export)         a recipe per slot, global rules, runtime data
@@ -238,7 +250,7 @@ badge.component.style.ts              now a small module of class names`
 
 export const systemFlow = `tokens.ts                 TokenColor.make, TokenLength.make, …   names and kinds
 badge.parts.constant.ts   Kit.make                               parts and states
-badge.component.style.ts  Style.make, Variant.make               declarations per part
+badge.component.style.ts  Recipe.make, Variant.make               declarations per part
 brand.theme.ts            Theme.make                             a value for every token
                              │
                              ▼  vite build, through @weft/css-engine
@@ -249,14 +261,14 @@ badge.component.style.ts  a small module of class names
 getStyleClasses(props)    "Badge_root__3f7lgg Badge_root_tone_accent__p02oh …"`
 
 export const badgeStyleFile = `import * as Kit from "@weft/design-system/Kit"
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Variant from "@weft/design-system/Variant"
 import { Schema } from "effect"
 import { Colors, Radius, Spacing, Weight } from "./tokens.ts"
 
 const BadgeParts = Kit.makeSingle("Badge", { active: "[data-active]" })
 
-export const BadgeStyle = Style.make(BadgeParts)({
+export const BadgeStyle = Recipe.make(BadgeParts)({
   base: {
     root: {
       paddingInline: Spacing[1],
@@ -390,7 +402,105 @@ export interface SystemPageContent {
   readonly sections: ReadonlyArray<ContentSection>
 }
 
+const targetTokens = `import * as Tokens from "./tokens.ts"
+
+gap: Tokens.Spacing(2),
+color: Tokens.Colors("fg"),
+fontSize: Tokens.Text(2)`
+
+const targetUse = `const look = { theme: shadcnTui, mode: "dark" }
+
+h.box.children(
+  ButtonTui(h, look, { tone: "primary", label: "Save" }),
+  ButtonTui(h, look, { tone: "neutral", label: "Cancel", focused: true })
+)`
+
 export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } = {
+  targets: {
+    notice: NoticeBlockSchema.make({
+      text: "This is a spike. Text and Button are written this way so far; every other component still uses the older, untyped CSS values. @weft/css-engine is the web engine, and will be renamed @weft/engine-html-css."
+    }),
+    sections: [
+      {
+        heading: "One recipe",
+        blocks: [
+          text(
+            "A recipe says how a component looks using only portable styles: layout, spacing, colour, weight, states. Values are typed, so an engine reads data instead of parsing CSS strings. Keywords and numbers come from @weft/design-system/Style, and tokens are called with their key."
+          ),
+          CodeBlockSchema.make({ code: targetTokens }),
+          CodeBlockSchema.make({
+            code: buttonRecipe,
+            title: "button.component.style.ts",
+            lineNumbers: true,
+            collapsible: true
+          })
+        ]
+      },
+      {
+        heading: "An override per target",
+        blocks: [
+          text(
+            "Each engine declares an EngineTarget: its name, the extra styles it understands, and which states it can show. What only one target can do goes in an override of the recipe for that target. The recipe never names an engine; the override does. Recipe.makeOverride checks the override against its target, so a cursor in the terminal override, or a hover state, is a type error."
+          ),
+          CodeBlockSchema.make({ code: buttonWebRecipe, title: "button-web.component.style.ts" }),
+          CodeBlockSchema.make({ code: buttonTuiRecipe, title: "button-tui.component.style.ts" }),
+          text(
+            "An override is a whole recipe for its target: the recipe's styles with the target's merged in. The web engine compiles web overrides and leaves other targets' alone, so terminal styles never reach the browser. The web Button's CSS is the same as before the split."
+          )
+        ]
+      },
+      {
+        heading: "A theme per target",
+        blocks: [
+          text(
+            "A theme can extend another and change only some of its groups. In a terminal a length is a number of cells, so the terminal theme gives Spacing, Size and Stroke in cells and keeps every colour and mode from shadcn. The terminal engine converts oklch(), rgb() and hex colours to the hex a terminal takes."
+          ),
+          CodeBlockSchema.make({ code: shadcnTuiTheme, title: "shadcn-tui.theme.ts", collapsible: true })
+        ]
+      },
+      {
+        heading: "In a terminal",
+        blocks: [
+          text(
+            "@weft/engine-tui resolves a recipe at runtime: it picks the variants and compound rules for the props, applies the active states, reads tokens from the theme and returns OpenTUI box and text styles per slot. The component only puts them on OpenTUI elements."
+          ),
+          CodeBlockSchema.make({ code: buttonTuiComponent, title: "button-tui.component.ts" }),
+          CodeBlockSchema.make({ code: targetUse }),
+          text(
+            "This is what Text and Button render in the shadcn terminal theme, dark. It's captured by a test that mounts them in OpenTUI's headless renderer, so CI fails if the output changes and this frame isn't updated."
+          ),
+          TerminalBlockSchema.make({
+            title: "OpenTUI, 72 × 10",
+            frame: Schema.decodeUnknownSync(TerminalFrameSchema)(JSON.parse(terminalFrame))
+          })
+        ]
+      },
+      {
+        heading: "What a terminal shows",
+        blocks: [
+          CardsBlockSchema.make({
+            cards: [
+              {
+                title: "Mapped",
+                text: "display, flex direction and alignment, gap, padding, margin, sizes, colour, background, border, weight (semibold and up is bold), underline, uppercase, and opacity below 1 as dim.",
+                mono: false
+              },
+              {
+                title: "Dropped",
+                text: "font size, line height, font family, overflow and transitions. The engine lists what it dropped for each slot, so nothing is skipped silently.",
+                mono: false
+              },
+              {
+                title: "Terminal only",
+                text: "border (single, rounded, double, heavy) and attributes (bold, dim, italic, underline, inverse), in a terminal override.",
+                mono: false
+              }
+            ]
+          })
+        ]
+      }
+    ]
+  },
   overview: {
     notice: NoticeBlockSchema.make({
       text: "The Components docs are about using Weft's components. These pages are about what's underneath: the design-system interface those components are written in, and the engine that compiles it to CSS. Read them to write your own components, change the token contract, or see exactly what ships to the browser."
@@ -514,14 +624,14 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
   styles: {
     sections: [
       {
-        heading: "Style.make",
+        heading: "Recipe.make",
         blocks: [
           text(
-            "Style.make takes a descriptor and returns a builder for that component's styles: base declarations per part, variants, and compound rules for combinations of variants. Under states, a key is one of the part's states and its declarations apply in that state. Under media, narrow applies at 860px and below."
+            "Recipe.make takes a descriptor and returns a builder for that component's styles: base declarations per part, variants, and compound rules for combinations of variants. Under states, a key is one of the part's states and its declarations apply in that state. Under media, narrow applies at 860px and below."
           ),
           CodeBlockSchema.make({ code: styleFile, title: "card.component.style.ts", lineNumbers: true }),
           text(
-            "When a component renders an element that isn't one of the kit's parts, pass extend to add slots: Style.make(MenuParts, { extend: [\"dangerItem\"] }). Extra slots can use the descriptor's pseudo states."
+            "When a component renders an element that isn't one of the kit's parts, pass extend to add slots: Recipe.make(MenuParts, { extend: [\"dangerItem\"] }). Extra slots can use the descriptor's pseudo states."
           )
         ]
       },
@@ -546,7 +656,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "Using a style",
         blocks: [
           text(
-            "Style files are named *.component.style.ts, and the build replaces each one with its class names. getStyleClasses gives you a class name per part for the props passed, with defaults filled in and compound rules applied. Style.Props is the props type, built from the variants."
+            "Style files are named *.component.style.ts, and the build replaces each one with its class names. getStyleClasses gives you a class name per part for the props passed, with defaults filled in and compound rules applied. Recipe.Props is the props type, built from the variants."
           ),
           CodeBlockSchema.make({ code: componentFile, title: "card.ts" }),
           text(
@@ -674,7 +784,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "1. Evaluate",
         blocks: [
           text(
-            "When Vite transforms a file that matches include, the engine runs it in a separate Vite SSR environment, with your aliases. It's real code: Style.make builds its definition, Theme.make builds its layer and decodes every value, and whatever the file imports is evaluated too. That's why a bad theme value fails the build: the theme is constructed at build time, not in the browser."
+            "When Vite transforms a file that matches include, the engine runs it in a separate Vite SSR environment, with your aliases. It's real code: Recipe.make builds its definition, Theme.make builds its layer and decodes every value, and whatever the file imports is evaluated too. That's why a bad theme value fails the build: the theme is constructed at build time, not in the browser."
           )
         ]
       },

@@ -10,7 +10,7 @@ A `*.component.ts` file **exports UI**, as either:
 Conventions:
 
 - A component's look lives next to it in a `*.component.style.ts`, applied with
-  `Style.classes(XStyle, options)` or `Element.make(XStyle)`. The component file writes no CSS.
+  `Recipe.classes(XStyle, options)` or `Element.make(XStyle)`. The component file writes no CSS.
   The two files stay apart because the CSS engine replaces the style file with generated class
   lookups at build time.
 - A component exports itself. There is no registry and no barrel.

@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import {
   Colors,
@@ -14,7 +14,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { ToastParts } from "./toast.parts.constant.ts"
 
-export const ToastStyle = Style.make(ToastParts)({
+export const ToastStyle = Recipe.make(ToastParts)({
   base: {
     viewport: {
       position: "fixed",

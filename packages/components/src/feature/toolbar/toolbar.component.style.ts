@@ -1,8 +1,8 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Colors, Radius, Shadow, Spacing, Stroke } from "../../platform/token/contract.token.ts"
 import { ToolbarParts } from "./toolbar.parts.constant.ts"
 
-export const ToolbarStyle = Style.make(ToolbarParts)({
+export const ToolbarStyle = Recipe.make(ToolbarParts)({
   base: {
     root: {
       display: "inline-flex",

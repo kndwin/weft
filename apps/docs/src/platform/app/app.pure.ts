@@ -51,5 +51,6 @@ export const getPageArea = ({ page }: GetPageAreaInput): Area =>
   Match.value(page?.section).pipe(
     Match.when("Design system", () => "System" as const),
     Match.when("CSS engine", () => "System" as const),
+    Match.when("Engine targets", () => "System" as const),
     Match.orElse(() => "Components" as const)
   )

@@ -1,4 +1,4 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { ToggleGroup as KitToggleGroup } from "@effect/ui-kit/ToggleGroup"
 import type { Html } from "@effect/ui/html"
@@ -7,7 +7,7 @@ import { Match } from "effect"
 import { ToggleStyle } from "./toggle.component.style.ts"
 import { ToggleGroupStyle } from "./toggle-group.component.style.ts"
 
-export type ToggleGroupProps = Style.Props<typeof ToggleStyle>
+export type ToggleGroupProps = Recipe.Props<typeof ToggleStyle>
 
 export const ToggleGroup = <Msg>(
   h: Html.H<Msg>,

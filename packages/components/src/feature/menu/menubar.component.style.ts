@@ -1,9 +1,9 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import { Colors, Font, Radius, Size, Spacing, Stroke, Text, Weight } from "../../platform/token/contract.token.ts"
 import { MenubarParts } from "./menubar.parts.constant.ts"
 
-export const MenubarStyle = Style.make(MenubarParts)({
+export const MenubarStyle = Recipe.make(MenubarParts)({
   base: {
     root: {
       display: "inline-flex",

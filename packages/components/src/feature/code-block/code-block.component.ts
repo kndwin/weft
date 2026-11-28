@@ -1,4 +1,4 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
@@ -9,7 +9,7 @@ import type { CodeBlockOptions, LineMark } from "./code-block.schema.ts"
 import { update } from "./code-block.update.ts"
 import { view } from "./code-block.view.ts"
 
-export type CodeBlockProps = Style.Props<typeof CodeBlockStyle>
+export type CodeBlockProps = Recipe.Props<typeof CodeBlockStyle>
 
 const CodeBlockImpl = CodeBlockDef.make({ init: () => ({ copied: false, expanded: false }), update, view })
 

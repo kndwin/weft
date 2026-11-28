@@ -1,8 +1,8 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Font, Size, Spacing } from "../../platform/token/contract.token.ts"
 import { FormParts } from "./form.parts.constant.ts"
 
-export const FormStyle = Style.make(FormParts)({
+export const FormStyle = Recipe.make(FormParts)({
   base: {
     root: {
       display: "flex",

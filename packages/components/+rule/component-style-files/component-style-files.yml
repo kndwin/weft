@@ -1,7 +1,7 @@
 id: component-style-files/exports
 language: TypeScript
 severity: error
-message: A style file only exports `Style.make(Kit)({ … })`. See +rule/component-style-files/component-style-files.md.
+message: A style file only exports `Recipe.make(Kit)({ … })` or `Recipe.makeOverride(XStyle, Target)({ … })`. See +rule/component-style-files/component-style-files.md.
 rule:
   kind: lexical_declaration
   inside:
@@ -11,7 +11,9 @@ rule:
     has:
       field: value
       not:
-        pattern: Style.make($$$)($$$)
+        any:
+          - pattern: Recipe.make($$$)($$$)
+          - pattern: Recipe.makeOverride($$$)($$$)
 ---
 id: component-style-files/imports
 language: TypeScript

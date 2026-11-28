@@ -1,9 +1,9 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import { Colors, Font, Radius, Size, Spacing, Text } from "../../platform/token/contract.token.ts"
 import { TooltipParts } from "./tooltip.parts.constant.ts"
 
-export const TooltipStyle = Style.make(TooltipParts)({
+export const TooltipStyle = Recipe.make(TooltipParts)({
   base: {
     positioner: {
       margin: 0,

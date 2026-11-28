@@ -24,14 +24,17 @@
     "./Theme": "./src/feature/theme/theme.make.ts",
     "./ThemeSchema": "./src/feature/theme/theme.schema.ts",
     "./ThemeSource": "./src/feature/theme/theme-source.pure.map.ts",
-    "./Style": "./src/feature/style/style.make.ts",
+    "./Recipe": "./src/feature/style/style.make.ts",
     "./StyleClasses": "./src/feature/style/style.pure.ts",
     "./Rule": "./src/feature/style/rule.constant.ts",
     "./Variant": "./src/platform/variant/variant.make.ts",
     "./Kit": "./src/platform/kit/kit.make.ts",
     "./Element": "./src/feature/style/element.make.ts",
     "./Manifest": "./src/platform/manifest/manifest.make.ts",
-    "./Compile": "./src/platform/compile/compile.pure.ts"
+    "./Compile": "./src/platform/compile/compile.pure.ts",
+    "./Style": "./src/feature/style/style-value.make.ts",
+    "./EngineTarget": "./src/platform/target/engine-target.make.ts",
+    "./Web": "./src/platform/compile/web.constant.ts"
   },
   "publishConfig": {
     "exports": {
@@ -45,14 +48,17 @@
       "./Theme": "./dist/feature/theme/theme.make.js",
       "./ThemeSchema": "./dist/feature/theme/theme.schema.js",
       "./ThemeSource": "./dist/feature/theme/theme-source.pure.map.js",
-      "./Style": "./dist/feature/style/style.make.js",
+      "./Recipe": "./dist/feature/style/style.make.js",
       "./StyleClasses": "./dist/feature/style/style.pure.js",
       "./Rule": "./dist/feature/style/rule.constant.js",
       "./Variant": "./dist/platform/variant/variant.make.js",
       "./Kit": "./dist/platform/kit/kit.make.js",
       "./Element": "./dist/feature/style/element.make.js",
       "./Manifest": "./dist/platform/manifest/manifest.make.js",
-      "./Compile": "./dist/platform/compile/compile.pure.js"
+      "./Compile": "./dist/platform/compile/compile.pure.js",
+      "./Style": "./dist/feature/style/style-value.make.js",
+      "./EngineTarget": "./dist/platform/target/engine-target.make.js",
+      "./Web": "./dist/platform/compile/web.constant.js"
     }
   },
   "scripts": {

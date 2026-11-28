@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import {
@@ -14,7 +14,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { TabsParts } from "./tabs.parts.constant.ts"
 
-export const TabsStyle = Style.make(TabsParts)({
+export const TabsStyle = Recipe.make(TabsParts)({
   base: {
     root: { display: "flex", flexDirection: "column", gap: Spacing[4], width: "100%", fontFamily: Font.body },
     list: {

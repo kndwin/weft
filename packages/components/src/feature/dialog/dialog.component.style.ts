@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Variant from "@weft/design-system/Variant"
 import { ControlSizeSchema } from "../../platform/scale/scales.schema.ts"
 import {
@@ -15,7 +15,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { DialogParts } from "./dialog.parts.constant.ts"
 
-export const DialogStyle = Style.make(DialogParts)({
+export const DialogStyle = Recipe.make(DialogParts)({
   base: {
     backdrop: {
       position: "fixed",

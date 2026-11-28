@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import * as Variant from "@weft/design-system/Variant"
@@ -16,7 +16,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { PopoverParts } from "./popover.parts.constant.ts"
 
-export const PopoverStyle = Style.make(PopoverParts)({
+export const PopoverStyle = Recipe.make(PopoverParts)({
   base: {
     positioner: { margin: 0, borderWidth: 0, background: TokenColor.makeAlpha(Colors.surface, 0), overflow: "visible" },
     popup: {

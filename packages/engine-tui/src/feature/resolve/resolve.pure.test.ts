@@ -1,0 +1,92 @@
+import { assert, describe, it } from "@effect/vitest"
+import * as EngineTarget from "@weft/design-system/EngineTarget"
+import * as Kit from "@weft/design-system/Kit"
+import * as Recipe from "@weft/design-system/Recipe"
+import * as Style from "@weft/design-system/Style"
+import * as Theme from "@weft/design-system/Theme"
+import * as TokenColor from "@weft/design-system/TokenColor"
+import * as TokenLength from "@weft/design-system/TokenLength"
+import * as TokenWeight from "@weft/design-system/TokenWeight"
+import * as Variant from "@weft/design-system/Variant"
+import { Layer, Schema } from "effect"
+import { getTuiStyles } from "./resolve.pure.ts"
+
+const Colors = TokenColor.make("color", ["fg", "accent"])
+const Spacing = TokenLength.make("spacing", [1, 2])
+const Weight = TokenWeight.make("weight", ["regular", "semibold"])
+const theme = Theme.make(
+  { Colors, Spacing, Weight },
+  {
+    name: "t",
+    layer: Layer.mergeAll(
+      Layer.succeed(Colors, { fg: "#000000", accent: "oklch(1 0 0)" }),
+      Layer.succeed(Spacing, { 1: 1, 2: 2 }),
+      Layer.succeed(Weight, { regular: 400, semibold: 600 })
+    ),
+    modes: { dark: Layer.succeed(Colors, { fg: "#ffffff", accent: "#ff0000" }) }
+  }
+)
+const Parts = Kit.makeSingle("Chip", { disabled: "[data-disabled]" })
+const ChipStyle = Recipe.make(Parts)({
+  base: {
+    root: {
+      display: Style.Display.Flex,
+      paddingInline: Spacing(2),
+      fontSize: Style.Length.Px(14),
+      states: { disabled: { opacity: Style.Opacity(0.5) } }
+    }
+  },
+  variants: {
+    tone: Variant.make(
+      Schema.Literals(["plain", "accent"]),
+      {
+        plain: { root: { color: Colors.fg } },
+        accent: { root: { color: Colors.accent, fontWeight: Weight.semibold } }
+      },
+      { default: "plain" }
+    )
+  }
+})
+const Terminal = EngineTarget.make("terminal", {
+  extensions: Schema.Struct({ border: Schema.optionalKey(Schema.Literal("rounded")) })
+})
+const ChipTuiStyle = Recipe.makeOverride(ChipStyle, Terminal)({ base: { root: { border: "rounded" } } })
+
+describe("getTuiStyles", () => {
+  it("resolves the recipe's variants through the theme into box and text styles", () => {
+    // Arrange
+    const input = { recipe: ChipTuiStyle, theme, props: { tone: "accent" as const } }
+    // Act
+    const { root } = getTuiStyles(input)
+    // Assert
+    assert.deepStrictEqual(root.box, { visible: true, paddingRight: 2, paddingLeft: 2, borderStyle: "rounded" })
+    assert.deepStrictEqual(root.text, { fg: "#ffffff", attributes: 1 })
+  })
+
+  it("reads a mode's tokens over the base ones", () => {
+    // Arrange
+    const input = { recipe: ChipTuiStyle, theme, mode: "dark", props: { tone: "accent" as const } }
+    // Act
+    const { root } = getTuiStyles(input)
+    // Assert
+    assert.strictEqual(root.text.fg, "#ff0000")
+  })
+
+  it("applies a state only while it's active", () => {
+    // Arrange
+    const states = [{ disabled: false }, { disabled: true }]
+    // Act
+    const attributes = states.map((s) => getTuiStyles({ recipe: ChipTuiStyle, theme, states: s }).root.attributes)
+    // Assert
+    assert.deepStrictEqual(attributes, [[], ["dim"]])
+  })
+
+  it("lists the styles a terminal can't show", () => {
+    // Arrange
+    const input = { recipe: ChipTuiStyle, theme }
+    // Act
+    const { root } = getTuiStyles(input)
+    // Assert
+    assert.deepStrictEqual(root.dropped, ["fontSize"])
+  })
+})

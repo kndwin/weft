@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import * as Variant from "@weft/design-system/Variant"
@@ -19,7 +19,7 @@ import {
   Weight
 } from "../../platform/token/contract.token.ts"
 
-export const CodeBlockStyle = Style.make(CodeBlockParts)({
+export const CodeBlockStyle = Recipe.make(CodeBlockParts)({
   base: {
     root: {
       position: "relative",

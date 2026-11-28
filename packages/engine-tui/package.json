@@ -1,0 +1,51 @@
+{
+  "name": "@weft/engine-tui",
+  "version": "0.0.0",
+  "description": "The Weft terminal engine: resolves recipes to OpenTUI styles at runtime.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kndwin/weft.git",
+    "directory": "packages/engine-tui"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    "./Tui": "./src/platform/target/tui.constant.ts",
+    "./Styles": "./src/feature/resolve/resolve.pure.ts",
+    "./StylesSchema": "./src/feature/resolve/resolve.schema.ts",
+    "./Color": "./src/platform/color/color.pure.map.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./Tui": "./dist/platform/target/tui.constant.js",
+      "./Styles": "./dist/feature/resolve/resolve.pure.js",
+      "./StylesSchema": "./dist/feature/resolve/resolve.schema.js",
+      "./Color": "./dist/platform/color/color.pure.map.js"
+    }
+  },
+  "scripts": {
+    "test": "bun --bun x vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@weft/design-system": "workspace:*"
+  },
+  "devDependencies": {
+    "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
+    "@effect/ui-opentui": "link:../../vendor/effect-ui/packages/ui-opentui",
+    "@effect/vitest": "4.1.6",
+    "@opentui/core": "0.9.9",
+    "@types/node": "22",
+    "effect": "4.1.6",
+    "vitest": "5.1.1"
+  },
+  "peerDependencies": {
+    "@effect/ui-opentui": "*",
+    "@opentui/core": "^0.9.9",
+    "effect": "^4.1.6"
+  }
+}

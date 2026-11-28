@@ -1,5 +1,5 @@
 import { Button } from "../../platform/button/button.component.ts"
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { Dialog as KitDialog } from "@effect/ui-kit/Dialog"
 import type { Html } from "@effect/ui/html"
@@ -7,7 +7,7 @@ import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
 import { DialogStyle } from "./dialog.component.style.ts"
 
-export type DialogProps = Style.Props<typeof DialogStyle>
+export type DialogProps = Recipe.Props<typeof DialogStyle>
 
 export const Dialog = <Msg>(
   h: Html.H<Msg>,

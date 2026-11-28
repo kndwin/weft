@@ -38,9 +38,10 @@ pnpm weft theme shadcn --name brand
 
 | package               | what it is                                                   |
 | :-------------------- | :----------------------------------------------------------- |
-| `@weft/design-system` | token kinds, `Theme`, `Variant` and `Style`                  |
+| `@weft/design-system` | token kinds, `Theme`, `Variant`, `Recipe` and `Style` values |
 | `@weft/vite`          | the Vite plugin: compiles styles at build time, serves Loom  |
-| `@weft/css-engine`    | the engine that compiles styles to CSS                       |
+| `@weft/css-engine`    | the web engine: compiles recipes to CSS                      |
+| `@weft/engine-tui`    | the terminal engine: resolves recipes to OpenTUI styles      |
 | `@weft/loom`          | Loom: `Loom.make` for `*.loom.ts`, and its viewer            |
 | `@weft/cli`           | `weft install`, `weft add` and `weft theme`                  |
 | `@weft/components`    | the components as source, which `weft add` copies from       |

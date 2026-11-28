@@ -1,10 +1,10 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Variant from "@weft/design-system/Variant"
 import { ControlSizeSchema } from "../../platform/scale/scales.schema.ts"
 import { Colors, Font, Motion, Radius, Size, Spacing, Stroke, Text } from "../../platform/token/contract.token.ts"
 import { InputParts } from "./input.parts.constant.ts"
 
-export const InputStyle = Style.make(InputParts)({
+export const InputStyle = Recipe.make(InputParts)({
   base: {
     root: {
       boxSizing: "border-box",

@@ -1,4 +1,4 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { Field as KitField } from "@effect/ui-kit/Field"
 import type { Html } from "@effect/ui/html"
@@ -7,7 +7,7 @@ import { Match } from "effect"
 import { Input } from "./input.component.ts"
 import { FieldStyle } from "./field.component.style.ts"
 
-export type FieldProps = Style.Props<typeof FieldStyle>
+export type FieldProps = Recipe.Props<typeof FieldStyle>
 
 export const Field = <Msg>(
   h: Html.H<Msg>,

@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Variant from "@weft/design-system/Variant"
 import { DrawerSideSchema } from "../../platform/scale/scales.schema.ts"
 import {
@@ -17,7 +17,7 @@ import { DrawerParts } from "./drawer.parts.constant.ts"
 
 const swipe = "translate(var(--drawer-swipe-movement-x, 0%), var(--drawer-swipe-movement-y, 0%))"
 
-export const DrawerStyle = Style.make(DrawerParts)({
+export const DrawerStyle = Recipe.make(DrawerParts)({
   base: {
     backdrop: {
       position: "fixed",

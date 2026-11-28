@@ -1,6 +1,6 @@
 import { Button } from "../../platform/button/button.component.ts"
 import type { ToneSchema } from "../../platform/scale/scales.schema.ts"
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { Popover as KitPopover } from "@effect/ui-kit/Popover"
 import type { Html } from "@effect/ui/html"
@@ -8,7 +8,7 @@ import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
 import { PopoverStyle } from "./popover.component.style.ts"
 
-export type PopoverProps = Style.Props<typeof PopoverStyle>
+export type PopoverProps = Recipe.Props<typeof PopoverStyle>
 
 export const Popover = <Msg>(
   h: Html.H<Msg>,

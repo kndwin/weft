@@ -1,10 +1,10 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as Variant from "@weft/design-system/Variant"
 import { AvatarParts } from "./avatar.parts.constant.ts"
 import { AvatarSizeSchema, HueSchema, ShapeSchema } from "../../platform/scale/scales.schema.ts"
 import { Colors, Font, Hues, Radius, Size, Stroke, Text, Weight } from "../../platform/token/contract.token.ts"
 
-export const AvatarStyle = Style.make(AvatarParts)({
+export const AvatarStyle = Recipe.make(AvatarParts)({
   base: {
     root: {
       display: "inline-flex",

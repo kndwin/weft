@@ -50,8 +50,14 @@ const schemaOf = (tokens: Contract, partial: boolean): Schema.Codec<unknown> => 
   return Schema.Struct(groups) as unknown as Schema.Codec<unknown>
 }
 
-const decode = (tokens: Contract, values: unknown, theme: string, mode?: string): Record<string, string> => {
-  const exit = Schema.decodeUnknownExit(schemaOf(tokens, mode !== undefined), {
+const decode = (
+  tokens: Contract,
+  values: unknown,
+  theme: string,
+  mode?: string,
+  partial: boolean = mode !== undefined
+): Record<string, string> => {
+  const exit = Schema.decodeUnknownExit(schemaOf(tokens, partial), {
     errors: "all",
     onExcessProperty: "error"
   })(values)
@@ -82,9 +88,11 @@ export const make = <const T extends Contract, const Name extends string, const 
   options: {
     readonly name: Name
     readonly default?: boolean
-    readonly layer: Layer.Layer<Services<T>>
     readonly modes?: { readonly [M in Mode]: Layer.Layer<never> }
-  }
+  } & (
+    | { readonly extends?: undefined; readonly layer: Layer.Layer<Services<T>> }
+    | { readonly extends: Theme<string, string>; readonly layer: Layer.Layer<never> }
+  )
 ): Theme<Name, Mode> => {
   const { name } = options
   const scope = (mode?: string) => {
@@ -104,9 +112,22 @@ export const make = <const T extends Contract, const Name extends string, const 
       Match.orElse(() => self)
     )
   }
-  const base = decode(tokens, valuesOf(tokens, options.layer as Layer.Layer<never>), name)
-  const modes = Record.map((options.modes ?? {}) as Record<string, Layer.Layer<never>>, (layer, mode) =>
-    changedFrom(base, decode(tokens, valuesOf(tokens, layer), name, mode))
+  const parent = options.extends
+  const own = decode(
+    tokens,
+    valuesOf(tokens, options.layer as Layer.Layer<never>),
+    name,
+    undefined,
+    parent !== undefined
+  )
+  const base = { ...parent?.vars.base, ...own }
+  const ownModes = Record.map((options.modes ?? {}) as Record<string, Layer.Layer<never>>, (layer, mode) =>
+    decode(tokens, valuesOf(tokens, layer), name, mode)
+  )
+  const parentModes = (parent?.vars.modes ?? {}) as Readonly<Record<string, Readonly<Record<string, string>>>>
+  const modes = Record.map(
+    Record.union(parentModes, ownModes, (a, b) => ({ ...a, ...b })),
+    (_vars, mode) => changedFrom(base, { ...base, ...parentModes[mode], ...own, ...ownModes[mode] })
   )
   return {
     "~weft": "Theme",

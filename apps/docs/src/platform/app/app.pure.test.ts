@@ -43,6 +43,7 @@ describe("app pages", () => {
     // Arrange
     const routes = [
       AppRoute.SystemPage({ params: { id: "runtime" }, search }),
+      AppRoute.SystemPage({ params: { id: "targets" }, search }),
       AppRoute.System({ search }),
       AppRoute.Component({ params: { id: "button" }, search }),
       AppRoute.NotFound({ params: { "*": "x" }, search })
@@ -50,6 +51,6 @@ describe("app pages", () => {
     // Act
     const areas = routes.map((route) => getPageArea({ page: getPage({ route }) }))
     // Assert
-    assert.deepStrictEqual(areas, ["System", "System", "Components", "Components"])
+    assert.deepStrictEqual(areas, ["System", "System", "System", "Components", "Components"])
   })
 })

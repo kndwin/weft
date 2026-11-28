@@ -1,11 +1,11 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import * as Variant from "@weft/design-system/Variant"
 import { OrientationSchema } from "../../platform/scale/scales.schema.ts"
 import { Colors, Font, Motion, Radius, Size, Spacing, Stroke, Text } from "../../platform/token/contract.token.ts"
 import { RadioGroupParts } from "./radio-group.parts.constant.ts"
 
-export const RadioGroupStyle = Style.make(RadioGroupParts)({
+export const RadioGroupStyle = Recipe.make(RadioGroupParts)({
   base: {
     root: { display: "flex", gap: Spacing[3], fontFamily: Font.body, fontSize: Text[2], color: Colors.fg },
     item: { display: "inline-flex", alignItems: "center", gap: Spacing[2], cursor: "pointer" },

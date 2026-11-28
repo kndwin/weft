@@ -1,8 +1,8 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Colors, Radius, Spacing, Stroke } from "../../platform/token/contract.token.ts"
 import { ToggleGroupParts } from "./toggle-group.parts.constant.ts"
 
-export const ToggleGroupStyle = Style.make(ToggleGroupParts)({
+export const ToggleGroupStyle = Recipe.make(ToggleGroupParts)({
   base: {
     root: {
       display: "inline-flex",

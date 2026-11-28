@@ -9,7 +9,8 @@ export const PageSchema = Schema.Struct({
     "Templates",
     "Foundations",
     "Design system",
-    "CSS engine"
+    "CSS engine",
+    "Engine targets"
   ]),
   title: Schema.String,
   lead: Schema.String,

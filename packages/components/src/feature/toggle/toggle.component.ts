@@ -1,4 +1,4 @@
-import type * as Style from "@weft/design-system/Style"
+import type * as Recipe from "@weft/design-system/Recipe"
 import { getStyleClasses } from "@weft/design-system/StyleClasses"
 import { Toggle as KitToggle, type ToggleElement } from "@effect/ui-kit/Toggle"
 import { Html } from "@effect/ui/html"
@@ -6,7 +6,7 @@ import type * as View from "@effect/ui/View"
 import { Match } from "effect"
 import { ToggleStyle } from "./toggle.component.style.ts"
 
-export type ToggleProps = Style.Props<typeof ToggleStyle>
+export type ToggleProps = Recipe.Props<typeof ToggleStyle>
 
 export const Toggle = <Msg, R = never>(
   h: { readonly button: ToggleElement<Msg> },

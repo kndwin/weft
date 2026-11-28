@@ -1,8 +1,8 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Colors, Font, Motion, Radius, Size, Spacing, Text, Weight } from "../../platform/token/contract.token.ts"
 import { ProgressParts } from "./progress.parts.constant.ts"
 
-export const ProgressStyle = Style.make(ProgressParts)({
+export const ProgressStyle = Recipe.make(ProgressParts)({
   base: {
     root: {
       display: "flex",

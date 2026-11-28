@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as Variant from "@weft/design-system/Variant"
 import { ControlSizeSchema } from "../../platform/scale/scales.schema.ts"
@@ -15,7 +15,7 @@ import {
 } from "../../platform/token/contract.token.ts"
 import { ToggleParts } from "./toggle.parts.constant.ts"
 
-export const ToggleStyle = Style.make(ToggleParts)({
+export const ToggleStyle = Recipe.make(ToggleParts)({
   base: {
     root: {
       display: "inline-flex",

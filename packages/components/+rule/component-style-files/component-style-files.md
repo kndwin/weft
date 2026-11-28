@@ -1,8 +1,10 @@
 # rule: component style files
 
 A `*.component.style.ts` file **declares how a component looks, as data**. Each export is one
-`Style.make(Kit)({ base, variants, compound })`. `@weft/css-engine` compiles it to static CSS at
-build time, and importers get class names. It is a data file, so `+rule/pure-files/pure-files.md` applies too.
+`Recipe.make(Kit)({ base, variants, compound })`, or an override of a recipe for one engine target,
+`Recipe.makeOverride(XStyle, Target)({ … })`, in an `x-web.component.style.ts` or
+`x-tui.component.style.ts` next to it. `@weft/css-engine` compiles recipes and web overrides to static
+CSS at build time, and importers get class names. It is a data file, so `+rule/pure-files/pure-files.md` applies too.
 
 **Values are tokens.** Colours, lengths, durations, shadows, fonts and weights come from the
 contract (`Colors.accent`, `Spacing[4]`, `Radius.control`), or are derived from it
@@ -19,25 +21,35 @@ variant's Schema must be styled.
 ## ✅
 
 ```ts good
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Button } from "@weft/design-system/kit/button"
 import { Colors, Radius } from "./contract.token.ts"
 
-export const ButtonStyle = Style.make(Button)({
+export const ButtonStyle = Recipe.make(Button)({
   base: { root: { background: Colors.accent, borderRadius: Radius.control, display: "inline-flex" } }
 })
+```
+
+## ✅ an override for one target
+
+```ts good
+import * as Recipe from "@weft/design-system/Recipe"
+import * as Web from "@weft/design-system/Web"
+import { ButtonStyle } from "./button.component.style.ts"
+
+export const ButtonWebStyle = Recipe.makeOverride(ButtonStyle, Web.Target)({ base: { root: { cursor: "pointer" } } })
 ```
 
 ## ❌ raw value → component-style-files/tokens-only
 
 ```ts bad
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Button } from "@weft/design-system/kit/button"
 
-export const ButtonStyle = Style.make(Button)({ base: { root: { background: "#7c5cff" } } })
+export const ButtonStyle = Recipe.make(Button)({ base: { root: { background: "#7c5cff" } } })
 ```
 
-## ❌ not a Style.make export → component-style-files/exports
+## ❌ not a Recipe.make export → component-style-files/exports
 
 ```ts bad
 export const double = (n: number) => n * 2

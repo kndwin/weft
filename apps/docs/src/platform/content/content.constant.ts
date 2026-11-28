@@ -415,7 +415,7 @@ export const pages: ReadonlyArray<Page> = [
     system: "styles",
     section: "Design system",
     title: "Styles",
-    lead: "Style.make writes declarations per part with tokens only, plus variants and compound rules. getStyleClasses and Element.make apply them."
+    lead: "Recipe.make writes declarations per part with tokens only, plus variants and compound rules. getStyleClasses and Element.make apply them."
   },
   {
     id: "system-themes",
@@ -458,6 +458,13 @@ export const pages: ReadonlyArray<Page> = [
     section: "CSS engine",
     title: "Adapters",
     lead: "The engine compiles whatever an adapter returns. The adapter contract, and a minimal adapter of your own."
+  },
+  {
+    id: "system-targets",
+    system: "targets",
+    section: "Engine targets",
+    title: "Web and terminal",
+    lead: "A recipe is portable. Each engine declares a target, adds its own styles as an override, and renders the same component: as CSS on the web, and as OpenTUI styles in a terminal."
   }
 ]
 

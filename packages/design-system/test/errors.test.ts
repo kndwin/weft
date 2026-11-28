@@ -2,7 +2,7 @@ import { assert, describe, it } from "@effect/vitest"
 import { Effect, Layer } from "effect"
 import * as Kit from "../src/platform/kit/kit.make.ts"
 import * as Manifest from "../src/platform/manifest/manifest.make.ts"
-import * as Style from "../src/feature/style/style.make.ts"
+import * as Recipe from "../src/feature/style/style.make.ts"
 import { getStyleClasses } from "../src/feature/style/style.pure.ts"
 import { mapSlotRuleToSelectors } from "../src/feature/style/style.pure.map.ts"
 import * as Theme from "../src/feature/theme/theme.make.ts"
@@ -36,14 +36,14 @@ describe("typed errors", () => {
       assert.deepStrictEqual(error.groups, ["Colors", "Other"])
     })
   )
-  it.effect("Style.classes fails with UncompiledStyleError outside the CSS engine", () =>
+  it.effect("Recipe.classes fails with UncompiledStyleError outside the CSS engine", () =>
     Effect.gen(function* () {
       // Arrange
-      const CardStyle = Style.make(Kit.makeSingle("Card"))({ base: { root: { color: Colors.fg } } })
+      const CardStyle = Recipe.make(Kit.makeSingle("Card"))({ base: { root: { color: Colors.fg } } })
       // Act
-      const error = yield* failure<Style.UncompiledStyleError>(() => getStyleClasses({ style: CardStyle, props: {} }))
+      const error = yield* failure<Recipe.UncompiledStyleError>(() => getStyleClasses({ style: CardStyle, props: {} }))
       // Assert
-      assert.instanceOf(error, Style.UncompiledStyleError)
+      assert.instanceOf(error, Recipe.UncompiledStyleError)
       assert.strictEqual(error.kit, "Card")
     })
   )
@@ -52,9 +52,9 @@ describe("typed errors", () => {
       // Arrange
       const rule = { states: { open: { opacity: 1 } } }
       // Act
-      const error = yield* failure<Style.UnknownStateError>(() => mapSlotRuleToSelectors({ rule, partStates: {} }))
+      const error = yield* failure<Recipe.UnknownStateError>(() => mapSlotRuleToSelectors({ rule, partStates: {} }))
       // Assert
-      assert.instanceOf(error, Style.UnknownStateError)
+      assert.instanceOf(error, Recipe.UnknownStateError)
       assert.strictEqual(error.state, "open")
     })
   )

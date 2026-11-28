@@ -2,7 +2,7 @@ import { assert, describe, it } from "@effect/vitest"
 import { isStyleDefinition } from "./style.pure.predicate.ts"
 
 describe("isStyleDefinition", () => {
-  it("is true only for an uncompiled Style.make definition", () => {
+  it("is true only for an uncompiled Recipe.make definition", () => {
     // Arrange
     const values = [{ "~weft": "Style" }, { "~weft": "Theme" }, null, "Style"]
     // Act

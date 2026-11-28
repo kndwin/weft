@@ -1,8 +1,8 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Colors, Font, Radius, Size, Spacing, Stroke, Text } from "../../platform/token/contract.token.ts"
 import { VirtualListParts } from "./virtual-list.parts.constant.ts"
 
-export const VirtualListStyle = Style.make(VirtualListParts)({
+export const VirtualListStyle = Recipe.make(VirtualListParts)({
   base: {
     viewport: {
       boxSizing: "border-box",

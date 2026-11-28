@@ -1,4 +1,4 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import {
   Colors,
@@ -21,7 +21,7 @@ const focusRing = {
   outlineColor: Colors.ring
 } as const
 
-export const DateFieldStyle = Style.make(DateFieldParts)({
+export const DateFieldStyle = Recipe.make(DateFieldParts)({
   base: {
     root: {
       display: "flex",

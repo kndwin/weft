@@ -6,7 +6,7 @@ import { Schema } from "effect"
 export const title = "Line numbers and highlighted lines"
 export const order = 2
 
-const code = `export const ButtonStyle = Style.make(Button)({
+const code = `export const ButtonStyle = Recipe.make(Button)({
   base: { root: { borderRadius: Radius.control } },
   variants: {
     tone: Variant.make(Tone, {

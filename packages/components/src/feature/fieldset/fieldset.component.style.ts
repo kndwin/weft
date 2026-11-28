@@ -1,8 +1,8 @@
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/Recipe"
 import { Colors, Font, Radius, Size, Spacing, Stroke, Text, Weight } from "../../platform/token/contract.token.ts"
 import { FieldsetParts } from "./fieldset.parts.constant.ts"
 
-export const FieldsetStyle = Style.make(FieldsetParts)({
+export const FieldsetStyle = Recipe.make(FieldsetParts)({
   base: {
     root: {
       boxSizing: "border-box",
