@@ -1,0 +1,14 @@
+id: loom-files/named-loom
+language: TypeScript
+severity: error
+message: A *.loom.ts file exports its Looms by name, `export const SelectLoom = Loom.make({ … })`, and has no default export. See packages/components/+rule/loom-files/loom-files.md.
+rule:
+  kind: program
+  any:
+    - has:
+        kind: export_statement
+        regex: ^export default
+    - not:
+        has:
+          kind: export_statement
+          regex: ^export const \w+Loom = Loom\.make\(
