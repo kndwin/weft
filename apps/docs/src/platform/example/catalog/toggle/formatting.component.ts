@@ -26,7 +26,7 @@ export default Html.component({
     HStack(h.div, { gap: "1" }).children(
       ...formats.map(([format, glyph, label]) =>
         Toggle(h, {
-          size: "sm",
+          size: "1",
           label,
           pressed: model[format],
           onToggle: ({ pressed }) => Msg.Toggled({ format, pressed }),

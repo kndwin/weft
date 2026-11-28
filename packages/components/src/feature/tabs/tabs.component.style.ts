@@ -26,10 +26,10 @@ export const TabsStyle = Style.make(TabsParts)({
       borderBottomColor: Colors.border
     },
     tab: {
-      height: Size.controlMd,
+      height: Size.control2,
       paddingInline: Spacing[3],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       fontWeight: Weight.medium,
       color: Colors.fgMuted,
       background: TokenColor.makeAlpha(Colors.surface, 0),
@@ -61,6 +61,6 @@ export const TabsStyle = Style.make(TabsParts)({
       transitionProperty: "left, width",
       transitionDuration: Motion.fast
     },
-    panel: { fontSize: Text.sm, color: Colors.fg, lineHeight: 1.6, outlineStyle: "none" }
+    panel: { fontSize: Text[2], color: Colors.fg, lineHeight: 1.6, outlineStyle: "none" }
   }
 })

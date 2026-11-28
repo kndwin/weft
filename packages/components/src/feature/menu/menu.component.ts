@@ -16,7 +16,7 @@ export const Menu = <Msg>(
     readonly onPick: (event: { readonly value: string }) => NoInfer<Msg> | undefined
     readonly trigger: string
     readonly items: ReadonlyArray<MenuItem | "separator">
-    readonly size?: "sm" | "md" | undefined
+    readonly size?: "1" | "2" | undefined
     readonly key?: string | undefined
   }
 ): Child<Msg> => {

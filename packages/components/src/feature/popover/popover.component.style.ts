@@ -30,7 +30,7 @@ export const PopoverStyle = Style.make(PopoverParts)({
       overflowY: "auto",
       padding: Spacing[4],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       color: Colors.fg,
       background: Colors.surface,
       borderWidth: Stroke.border,
@@ -47,7 +47,7 @@ export const PopoverStyle = Style.make(PopoverParts)({
         ending: { opacity: 0, transform: "scale(0.96)" }
       }
     },
-    title: { margin: 0, fontSize: Text.sm, fontWeight: Weight.semibold },
+    title: { margin: 0, fontSize: Text[2], fontWeight: Weight.semibold },
     description: { margin: 0, color: Colors.fgMuted, lineHeight: 1.5 },
     body: { display: "flex", flexDirection: "column", gap: Spacing[2] }
   },

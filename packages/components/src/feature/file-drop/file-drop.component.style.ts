@@ -37,12 +37,12 @@ export const FileDropStyle = Style.make(FileDropParts)({
         disabled: { opacity: 0.6 }
       }
     },
-    label: { fontSize: Text.sm, fontWeight: Weight.medium, color: Colors.fg },
+    label: { fontSize: Text[2], fontWeight: Weight.medium, color: Colors.fg },
     trigger: {
-      height: Size.controlSm,
+      height: Size.control1,
       paddingInline: Spacing[3],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       fontWeight: Weight.medium,
       color: Colors.fg,
       background: Colors.surface,
@@ -62,6 +62,6 @@ export const FileDropStyle = Style.make(FileDropParts)({
         disabled: { cursor: "not-allowed" }
       }
     },
-    hint: { margin: 0, fontSize: Text.xs, color: Colors.fgMuted }
+    hint: { margin: 0, fontSize: Text[1], color: Colors.fgMuted }
   }
 })

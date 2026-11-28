@@ -19,13 +19,13 @@ export const view = ThemeBuilderDef.view((h) => {
   const choose = (patch: Partial<Choices>) =>
     ThemeBuilderMessageSchema.PressedChoice({ choices: { ...choices, ...patch, custom: true } })
   const row = (title: string, content: ReturnType<(typeof h)["div"]["class"]>) =>
-    VStack(h.section, { gap: "2" }).children(Text(h.h3, { size: "sm", weight: "semibold" }).children(title), content)
+    VStack(h.section, { gap: "2" }).children(Text(h.h3, { size: "2", weight: "semibold" }).children(title), content)
   return VStack(h.div, { gap: "6" }).children(
     HStack(h.div, { justify: "between", align: "center", gap: "2" }).children(
-      Text(h.h2, { size: "lg", weight: "semibold" }).children("Theme"),
+      Text(h.h2, { size: "4", weight: "semibold" }).children("Theme"),
       Button(h, {
         tone: "ghost",
-        size: "sm",
+        size: "1",
         onPress: ThemeBuilderMessageSchema.PressedClose(),
         label: "Close",
         children: "✕"
@@ -50,7 +50,7 @@ export const view = ThemeBuilderDef.view((h) => {
         ToggleGroup(h, {
           key: "mode",
           label: "Mode",
-          size: "sm",
+          size: "1",
           items: ModeSchema.literals.map((m) => ({
             value: m,
             label: Match.value(m).pipe(
@@ -75,21 +75,21 @@ export const view = ThemeBuilderDef.view((h) => {
             control.title,
             HStack(h.div, { gap: "2", wrap: true }).children(
               Button(h, {
-                size: "sm",
+                size: "1",
                 pressed: choices[control.id] === null,
                 onPress: choose({ [control.id]: null }),
                 children: "Default"
               }),
               ...control.options.map((option) =>
                 Button(h, {
-                  size: "sm",
+                  size: "1",
                   pressed: choices[control.id] === option.id,
                   onPress: choose({ [control.id]: option.id }),
                   label: option.source,
                   children: [
                     ...Match.value(option.getSwatch).pipe(
                       Match.when(undefined, () => []),
-                      Match.orElse((getSwatch) => [Swatch(h.span, { color: getSwatch(mode), size: "sm", round: true })])
+                      Match.orElse((getSwatch) => [Swatch(h.span, { color: getSwatch(mode), size: "1", round: true })])
                     ),
                     Match.value(control.id === "font" || control.id === "mono").pipe(
                       Match.when(true, () =>
@@ -114,7 +114,7 @@ export const view = ThemeBuilderDef.view((h) => {
             ToggleGroup(h, {
               key: "scale",
               label: "Scale",
-              size: "sm",
+              size: "1",
               items: scales.map((s) => ({ value: String(s), label: `${s}%` })),
               value: [String(choices.scale)],
               onToggle: ({ value }) =>
@@ -125,7 +125,7 @@ export const view = ThemeBuilderDef.view((h) => {
             })
           )
         ),
-        Button(h, { size: "sm", fill: true, onPress: ThemeBuilderMessageSchema.PressedReset(), children: "Reset" })
+        Button(h, { size: "1", fill: true, onPress: ThemeBuilderMessageSchema.PressedReset(), children: "Reset" })
       ])
     )
   )

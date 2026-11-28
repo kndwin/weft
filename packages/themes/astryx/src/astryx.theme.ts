@@ -52,11 +52,11 @@ export const astryx = Theme.make(Tokens, {
       "12": "3rem"
     }),
     Layer.succeed(Tokens.Size, {
-      controlSm: 28,
-      controlMd: 32,
-      avatarSm: 24,
-      avatarMd: 32,
-      avatarLg: 40,
+      control1: 28,
+      control2: 32,
+      avatar1: 24,
+      avatar2: 32,
+      avatar3: 40,
       header: 56,
       sidebar: 248,
       panel: 360,
@@ -87,12 +87,12 @@ export const astryx = Theme.make(Tokens, {
       focusOffset: 3
     }),
     Layer.succeed(Tokens.Text, {
-      xs: "0.75rem",
-      sm: "0.875rem",
-      md: "1.0625rem",
-      lg: "1.25rem",
-      xl: "1.5rem",
-      "2xl": "2.1875rem",
+      "1": "0.75rem",
+      "2": "0.875rem",
+      "3": "1.0625rem",
+      "4": "1.25rem",
+      "5": "1.5rem",
+      "6": "2.1875rem",
       code: "0.8125rem"
     }),
     Layer.succeed(Tokens.Font, {

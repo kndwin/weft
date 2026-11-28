@@ -16,17 +16,17 @@ import { ToneSchema } from "../src/platform/scale/scales.schema.ts"
 const M = UiSchema.TaggedEnum({ A: {} })
 declare const h: Html.H<typeof M.Type>
 
-Button(h, { tone: "primary", size: "sm", onPress: M.A(), children: "ok" })
-Avatar(h, { name: "Ada Lovelace", size: "lg", shape: "square" })
+Button(h, { tone: "primary", size: "1", onPress: M.A(), children: "ok" })
+Avatar(h, { name: "Ada Lovelace", size: "3", shape: "square" })
 export type P = Style.Props<typeof ButtonStyle>
 
 // @ts-expect-error
 Button(h, { tone: "warning", children: "x" })
 // @ts-expect-error
-Button(h, { size: "lg", children: "x" })
+Button(h, { size: "3", children: "x" })
 
 // @ts-expect-error
-Avatar(h, { size: "sm" })
+Avatar(h, { size: "1" })
 
 // @ts-expect-error
 Style.make(ButtonKit)({ base: { icon: {} } })

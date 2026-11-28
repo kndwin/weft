@@ -19,9 +19,9 @@ export default Html.component({ name: "InputAlone", model: Schema.String, messag
         value,
         label: "Search",
         placeholder: "Search…",
-        size: "sm",
+        size: "1",
         onUpdate: (event) => Msg.Updated({ value: event.value })
       }),
-      Text(h.span, { size: "sm", tone: "muted" }).children(`${value.length} characters`)
+      Text(h.span, { size: "2", tone: "muted" }).children(`${value.length} characters`)
     )
 })

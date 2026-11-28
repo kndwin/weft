@@ -28,11 +28,11 @@ export const AvatarStyle = Style.make(AvatarParts)({
     size: Variant.make(
       AvatarSizeSchema,
       {
-        sm: { root: { width: Size.avatarSm, height: Size.avatarSm }, fallback: { fontSize: Text.xs } },
-        md: { root: { width: Size.avatarMd, height: Size.avatarMd }, fallback: { fontSize: Text.sm } },
-        lg: { root: { width: Size.avatarLg, height: Size.avatarLg }, fallback: { fontSize: Text.md } }
+        1: { root: { width: Size.avatar1, height: Size.avatar1 }, fallback: { fontSize: Text[1] } },
+        2: { root: { width: Size.avatar2, height: Size.avatar2 }, fallback: { fontSize: Text[2] } },
+        3: { root: { width: Size.avatar3, height: Size.avatar3 }, fallback: { fontSize: Text[3] } }
       },
-      { default: "md" }
+      { default: "2" }
     ),
     shape: Variant.make(
       ShapeSchema,

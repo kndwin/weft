@@ -18,6 +18,6 @@ export default Html.component({ name: "ButtonTones", model: Schema.Number, messa
       Button(h, { tone: "primary", onPress: Msg.Pressed(), children: "Primary" }),
       Button(h, { tone: "neutral", onPress: Msg.Pressed(), children: "Neutral" }),
       Button(h, { tone: "danger", onPress: Msg.Pressed(), children: "Danger" }),
-      Text(h.span, { size: "sm", tone: "muted" }).children(`${presses} presses`)
+      Text(h.span, { size: "2", tone: "muted" }).children(`${presses} presses`)
     )
 })

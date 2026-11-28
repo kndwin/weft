@@ -42,7 +42,7 @@ export const ToastStyle = Style.make(ToastParts)({
       paddingInline: Spacing[4],
       paddingInlineEnd: Spacing[8],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       color: Colors.fg,
       background: Colors.surface,
       borderWidth: Stroke.border,

@@ -3,12 +3,12 @@ import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
 
 export const Heading = <Msg>(h: Html.H<Msg>, text: string) =>
-  Text(h.h2, { size: "xl", weight: "semibold" }).children(text)
+  Text(h.h2, { size: "5", weight: "semibold" }).children(text)
 
-export const InlineCode = <Msg>(h: Html.H<Msg>, text: string) => Text(h.code, { mono: true, size: "xs" }).children(text)
+export const InlineCode = <Msg>(h: Html.H<Msg>, text: string) => Text(h.code, { mono: true, size: "1" }).children(text)
 
 export const Pill = <Msg>(h: Html.H<Msg>, text: string) =>
-  Text(Section(h.code, { surface: "muted", pad: "1" }), { mono: true, size: "xs", tone: "muted" }).children(text)
+  Text(Section(h.code, { surface: "muted", pad: "1" }), { mono: true, size: "1", tone: "muted" }).children(text)
 
 const logoWarp = "M12.5 4.5V27.5M19.5 4.5V27.5"
 const logoWeft = "M4.5 8.5H23.25a3.75 3.75 0 0 1 0 7.5H8.75a3.75 3.75 0 0 0 0 7.5H27.5"

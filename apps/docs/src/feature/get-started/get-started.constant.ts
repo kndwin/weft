@@ -79,7 +79,7 @@ export const App = Html.component({ name: "App", model: Schema.Number, message: 
     Layout(h.div).children(
       LayoutContent(h.main).children(
         VStack(h.div, { gap: "3" }).children(
-          Text(h.h1, { size: "2xl", weight: "semibold" }).children("Hello, Weft"),
+          Text(h.h1, { size: "6", weight: "semibold" }).children("Hello, Weft"),
           Button(h, { tone: "primary", onPress: Msg.Pressed(), children: \`Pressed \${count} times\` })
         )
       )

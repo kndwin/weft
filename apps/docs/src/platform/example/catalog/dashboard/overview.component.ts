@@ -92,12 +92,12 @@ export default Html.component({
         .children(
           ...Array.filter(activity, (item) => !mentionsOnly || item.mention).map((item) =>
             HStack(h.li, { gap: "3", align: "center" }).children(
-              Avatar(h, { key: `${mentionsOnly}-${item.who}`, name: item.who, size: "sm" }),
-              StackItem(Text(h.span, { size: "sm" }), { grow: true }).children(
+              Avatar(h, { key: `${mentionsOnly}-${item.who}`, name: item.who, size: "1" }),
+              StackItem(Text(h.span, { size: "2" }), { grow: true }).children(
                 Text(h.strong, { weight: "medium" }).children(item.who),
                 ` ${item.what}`
               ),
-              Text(h.span, { size: "xs", tone: "muted" }).children(item.when)
+              Text(h.span, { size: "1", tone: "muted" }).children(item.when)
             )
           )
         )
@@ -106,8 +106,8 @@ export default Html.component({
       .children(
         HStack(h.div, { justify: "between", align: "end", gap: "3", wrap: true }).children(
           VStack(h.div, { gap: "1" }).children(
-            Text(h.h2, { size: "xl", weight: "semibold" }).children("Overview"),
-            Text(h.p, { size: "sm", tone: "muted" }).children("How the business is doing, at a glance.")
+            Text(h.h2, { size: "5", weight: "semibold" }).children("Overview"),
+            Text(h.p, { size: "2", tone: "muted" }).children("How the business is doing, at a glance.")
           ),
           HStack(h.div, { gap: "2", align: "end" }).children(
             Select(h, {
@@ -133,10 +133,10 @@ export default Html.component({
         Grid(h.div, { columns: "4", gap: "3", stack: true }).children(
           ...stats[model.range].map(([label, value, delta, up]) =>
             Section(h.div, { surface: "card", pad: "4", gap: "1" }).children(
-              Text(h.span, { size: "sm", tone: "muted" }).children(label),
-              Text(h.span, { size: "2xl", weight: "semibold" }).children(value),
+              Text(h.span, { size: "2", tone: "muted" }).children(label),
+              Text(h.span, { size: "6", weight: "semibold" }).children(value),
               Text(h.span, {
-                size: "xs",
+                size: "1",
                 tone: Match.value(up).pipe(
                   Match.when(true, () => "accent" as const),
                   Match.orElse(() => "danger" as const)

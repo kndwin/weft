@@ -53,11 +53,11 @@ export const shadcn = Theme.make(Tokens, {
       "12": 48
     }),
     Layer.succeed(Tokens.Size, {
-      controlSm: 32,
-      controlMd: 36,
-      avatarSm: 24,
-      avatarMd: 32,
-      avatarLg: 40,
+      control1: 32,
+      control2: 36,
+      avatar1: 24,
+      avatar2: 32,
+      avatar3: 40,
       header: 56,
       sidebar: 240,
       panel: 360,
@@ -88,12 +88,12 @@ export const shadcn = Theme.make(Tokens, {
       focusOffset: 0
     }),
     Layer.succeed(Tokens.Text, {
-      xs: "0.75rem",
-      sm: "0.875rem",
-      md: "1rem",
-      lg: "1.125rem",
-      xl: "1.25rem",
-      "2xl": "2rem",
+      "1": "0.75rem",
+      "2": "0.875rem",
+      "3": "1rem",
+      "4": "1.125rem",
+      "5": "1.25rem",
+      "6": "2rem",
       code: "0.8125rem"
     }),
     Layer.succeed(Tokens.Font, {

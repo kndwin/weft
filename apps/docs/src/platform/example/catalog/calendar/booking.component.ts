@@ -37,7 +37,7 @@ export default Html.component({
         onPick: ({ date }) => Msg.Picked({ date }),
         onMonthChange: ({ month }) => Msg.ChangedMonth({ month })
       }),
-      Text(h.p, { size: "sm", tone: "muted" }).children(
+      Text(h.p, { size: "2", tone: "muted" }).children(
         Match.value(model.date).pipe(
           Match.when(null, () => "No day picked."),
           Match.orElse((date) => `Picked ${DateTime.formatIsoDateUtc(date)}`)

@@ -29,7 +29,7 @@ export default Html.component({
           trigger: `Open ${side}`,
           title: "Filters",
           description: "Swipe it away, press Escape or use the button.",
-          children: [Text(h.p, { size: "sm" }).children("Anything can go here: a form, a list, a cart.")]
+          children: [Text(h.p, { size: "2" }).children("Anything can go here: a form, a list, a cart.")]
         })
       )
     )

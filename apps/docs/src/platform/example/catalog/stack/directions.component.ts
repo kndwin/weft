@@ -15,13 +15,13 @@ export default Html.component({ name: "StackDirections", model: Schema.Struct({}
     VStack(h.div, { gap: "4" }).children(
       HStack(h.div, { gap: "2", align: "center" }).children(
         StackItem(Text(h.span, { weight: "medium" }), { grow: true }).children("HStack, the title grows"),
-        Button(h, { size: "sm", tone: "ghost", children: "Cancel" }),
-        Button(h, { size: "sm", tone: "primary", children: "Save" })
+        Button(h, { size: "1", tone: "ghost", children: "Cancel" }),
+        Button(h, { size: "1", tone: "primary", children: "Save" })
       ),
       VStack(h.div, { gap: "2" }).children(
         ...["One", "Two", "Three"].map((label) =>
           Section(h.div, { surface: "muted", pad: "3" }).children(
-            Text(h.span, { size: "sm" }).children(`VStack · ${label}`)
+            Text(h.span, { size: "2" }).children(`VStack · ${label}`)
           )
         )
       )

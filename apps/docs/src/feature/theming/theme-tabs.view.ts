@@ -40,7 +40,7 @@ export const view = ThemeTabsDef.view((h, model) => {
         content: [
           VStack(h.div, { gap: "3" }).children(
             HStack(h.div, { gap: "3", align: "center", justify: "between", wrap: true }).children(
-              Text(h.p, { size: "sm", tone: "muted" }).children(
+              Text(h.p, { size: "2", tone: "muted" }).children(
                 Match.value(customized).pipe(
                   Match.when(
                     true,
@@ -52,9 +52,9 @@ export const view = ThemeTabsDef.view((h, model) => {
                   )
                 )
               ),
-              Button(h, { size: "sm", onPress: ThemeTabsMessageSchema.PressedCustomize(), children: "Customize" })
+              Button(h, { size: "1", onPress: ThemeTabsMessageSchema.PressedCustomize(), children: "Customize" })
             ),
-            Text(h.p, { size: "sm", tone: "muted" }).children(
+            Text(h.p, { size: "2", tone: "muted" }).children(
               "Install it with weft theme. It rebuilds this exact file from the same choices, wired to your copy of the contract. Run it again with --overwrite after changing your choices."
             ),
             CodeBlock(h, { code: command, language: "shell", key: "theme-command" }),

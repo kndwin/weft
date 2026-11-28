@@ -14,7 +14,7 @@ export default Html.component({ name: "CodeBlockTerminal", model: Schema.Null, m
       CodeBlock(h, {
         code: "pnpm add @weft/components @weft/theme-shadcn # then import the theme once",
         language: "shell",
-        size: "sm",
+        size: "1",
         key: "shell"
       })
     )

@@ -21,7 +21,7 @@ export const AlertDialog = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: DialogStyle, props: { size: "sm" } })
+  const classes = getStyleClasses({ style: DialogStyle, props: { size: "1" } })
   return KitAlertDialog(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

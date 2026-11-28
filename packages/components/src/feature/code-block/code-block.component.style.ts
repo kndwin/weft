@@ -48,7 +48,7 @@ export const CodeBlockStyle = Style.make(CodeBlockParts)({
       textOverflow: "ellipsis",
       whiteSpace: "nowrap",
       fontFamily: Font.mono,
-      fontSize: Text.xs,
+      fontSize: Text[1],
       fontWeight: Weight.medium,
       color: Code.muted
     },
@@ -57,8 +57,8 @@ export const CodeBlockStyle = Style.make(CodeBlockParts)({
       alignItems: "center",
       justifyContent: "center",
       flexShrink: 0,
-      width: Sizes.controlSm,
-      height: Sizes.controlSm,
+      width: Sizes.control1,
+      height: Sizes.control1,
       padding: 0,
       borderWidth: 0,
       borderRadius: Radius.control,
@@ -100,10 +100,10 @@ export const CodeBlockStyle = Style.make(CodeBlockParts)({
       backgroundImage: `linear-gradient(to bottom, ${TokenColor.makeAlpha(Code.surface, 0)}, ${Code.surface})`
     },
     expandButton: {
-      height: Sizes.controlSm,
+      height: Sizes.control1,
       paddingInline: Spacing[3],
       fontFamily: Font.body,
-      fontSize: Text.sm,
+      fontSize: Text[2],
       fontWeight: Weight.medium,
       color: Code.fg,
       background: Code.surface,
@@ -155,10 +155,10 @@ export const CodeBlockStyle = Style.make(CodeBlockParts)({
     size: Variant.make(
       ControlSizeSchema,
       {
-        sm: { content: { fontSize: Text.xs, paddingBlock: Spacing[3] }, line: { paddingInline: Spacing[3] } },
-        md: { content: { fontSize: Text.code } }
+        1: { content: { fontSize: Text[1], paddingBlock: Spacing[3] }, line: { paddingInline: Spacing[3] } },
+        2: { content: { fontSize: Text.code } }
       },
-      { default: "md" }
+      { default: "2" }
     ),
     tone: Variant.make(
       CodeToneSchema,

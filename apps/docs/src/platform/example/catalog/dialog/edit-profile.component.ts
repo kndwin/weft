@@ -40,6 +40,6 @@ export default Html.component({
         ],
         footer: [Button(h, { tone: "primary", onPress: Msg.PressedSave(), children: "Save" })]
       }),
-      Text(h.span, { size: "sm", tone: "muted" }).children(`Saved name: ${saved}`)
+      Text(h.span, { size: "2", tone: "muted" }).children(`Saved name: ${saved}`)
     )
 })
