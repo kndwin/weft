@@ -70,15 +70,13 @@ export const MenubarNative = <Msg>(
                 .style({ ...(getTrigger(name).view as UiNative.ViewStyle), height: 0, opacity: 0 })
                 .children(h.text.style(getTrigger(name).text as UiNative.TextStyle).children(name))
             ),
-            h.view
-              .style({ flexGrow: 1 })
-              .children(
-                MenuPopupNative(h, look, {
-                  items: value.items,
-                  highlighted: options.highlighted,
-                  onPick: options.onPick
-                })
-              )
+            h.view.style({ flexGrow: 1 }).children(
+              MenuPopupNative(h, look, {
+                items: value.items,
+                highlighted: options.highlighted,
+                onPick: options.onPick
+              })
+            )
           )
       ]),
       Match.orElse(() => [])

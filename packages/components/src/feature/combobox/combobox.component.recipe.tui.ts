@@ -19,6 +19,7 @@ export const ComboboxTuiRecipe = Recipe.makeOverride(
       paddingBlock: Style.Length.Zero,
       color: Tokens.Gray({ value: 12 }),
       states: {
+        highlighted: { background: Tokens.Accent({ value: 9 }), color: Tokens.Accent.Contrast },
         selected: { fontWeight: Tokens.Weight.Semibold }
       }
     }

@@ -18,7 +18,11 @@ export const ToastNativeRecipe = Recipe.makeOverride(
     root: {
       paddingRight: Tokens.Spacing({ value: 8 }),
       borderRadius: Tokens.Radius.Container,
-      borderCurve: Native.BorderCurve.Continuous
+      borderCurve: Native.BorderCurve.Continuous,
+      states: {
+        success: { borderColor: Tokens.Accent({ value: 7 }) },
+        error: { borderColor: Tokens.Danger({ value: 7 }) }
+      }
     }
   }
 })

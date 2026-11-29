@@ -3,7 +3,19 @@ import { ExtensionsSchema } from "./tui.schema.ts"
 
 export const Target = EngineTarget.make("tui", {
   extensions: ExtensionsSchema,
-  states: ["disabled", "pressed", "current", "checked", "selected", "open", "focusVisible"]
+  states: [
+    "disabled",
+    "pressed",
+    "current",
+    "checked",
+    "indeterminate",
+    "selected",
+    "highlighted",
+    "open",
+    "success",
+    "error",
+    "focusVisible"
+  ]
 })
 
 export const Border = {

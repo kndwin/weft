@@ -19,7 +19,11 @@ export const ToastTuiRecipe = Recipe.makeOverride(
     root: {
       border: Tui.Border.Rounded,
       paddingBlock: Tokens.Spacing({ value: 1 }),
-      paddingInline: Tokens.Spacing({ value: 2 })
+      paddingInline: Tokens.Spacing({ value: 2 }),
+      states: {
+        success: { borderColor: Tokens.Accent({ value: 9 }) },
+        error: { borderColor: Tokens.Danger({ value: 9 }) }
+      }
     }
   }
 })

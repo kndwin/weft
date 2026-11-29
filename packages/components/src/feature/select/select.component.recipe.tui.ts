@@ -16,7 +16,8 @@ export const SelectTuiRecipe = Recipe.makeOverride(
     popup: { border: Tui.Border.Rounded },
     item: {
       paddingBlock: Style.Length.Zero,
-      color: Tokens.Gray({ value: 12 })
+      color: Tokens.Gray({ value: 12 }),
+      states: { highlighted: { background: Tokens.Accent({ value: 9 }), color: Tokens.Accent.Contrast } }
     }
   }
 })

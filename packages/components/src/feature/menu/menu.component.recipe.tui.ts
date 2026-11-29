@@ -9,6 +9,9 @@ export const MenuTuiRecipe = Recipe.makeOverride(
 )({
   base: {
     popup: { border: Tui.Border.Rounded },
-    item: { paddingBlock: Tokens.Spacing({ value: 1 }) }
+    item: {
+      paddingBlock: Tokens.Spacing({ value: 1 }),
+      states: { highlighted: { background: Tokens.Accent({ value: 9 }), color: Tokens.Accent.Contrast } }
+    }
   }
 })
