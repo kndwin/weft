@@ -79,19 +79,15 @@ const Shipping = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
   Pane(h, look, "Shipping", [
     FieldTui(h, look, { label: "Full name", value: "Ada Lovelace" }),
     FieldTui(h, look, { label: "Address", value: "12 St James's Square, London" }),
-    Labelled(
-      h,
-      look,
-      "Country",
-      SelectTui(h, look, {
-        value: "gb",
-        items: [
-          { value: "gb", label: "United Kingdom" },
-          { value: "us", label: "United States" },
-          { value: "au", label: "Australia" }
-        ]
-      })
-    ),
+    SelectTui(h, look, {
+      label: "Country",
+      value: "gb",
+      items: [
+        { value: "gb", label: "United Kingdom" },
+        { value: "us", label: "United States" },
+        { value: "au", label: "Australia" }
+      ]
+    }),
     Labelled(
       h,
       look,

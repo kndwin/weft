@@ -8,7 +8,7 @@
   │                                                                          │
   │  Search settings           Notifications                                 │
   │  ╭──────────────────────╮                                                │
-  │  │ e.g. digest          │  ────────────────────────────────              │
+  │  │ e.g. digest          │  ────────────────────────────────────────────  │
   │  ╰──────────────────────╯                                                │
   │                               ● Email                                    │
   │    General                      Replies and mentions, as they happen.    │

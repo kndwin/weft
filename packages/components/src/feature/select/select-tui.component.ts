@@ -3,6 +3,7 @@ import type * as Recipe from "@weft/design-system/Recipe"
 import { getTuiStyles } from "@weft/engine-tui/Styles"
 import type { Look } from "@weft/engine-tui/StylesSchema"
 import { Array, Match, Option } from "effect"
+import { TextTui } from "../../platform/text/text-tui.component.ts"
 import { SelectTuiRecipe } from "./select.component.recipe.tui.ts"
 
 export const SelectTui = <Msg>(
@@ -11,6 +12,7 @@ export const SelectTui = <Msg>(
   options: Recipe.Props<typeof SelectTuiRecipe> & {
     readonly value: string | null
     readonly items: ReadonlyArray<{ readonly value: string; readonly label: string; readonly disabled?: boolean }>
+    readonly label?: string | undefined
     readonly placeholder?: string | undefined
     readonly open?: boolean | undefined
     readonly highlighted?: string | undefined
@@ -73,6 +75,10 @@ export const SelectTui = <Msg>(
     )
   )
   return h.box.style({ ...root.box, flexDirection: "column" }).children(
+    ...Match.value(options.label).pipe(
+      Match.when(undefined, () => []),
+      Match.orElse((text) => [TextTui(h, look, { weight: "semibold", children: text })])
+    ),
     field,
     ...Match.value(open).pipe(
       Match.when(true, () => [

@@ -50,20 +50,15 @@ const Shipping = <Msg>(h: UiNative.H<Msg>, look: Look) =>
   Group(h, look, "Shipping", [
     FieldNative(h, look, { label: "Full name", value: "Ada Lovelace" }),
     FieldNative(h, look, { label: "Address", value: "12 St James's Square, London" }),
-    Labelled(
-      h,
-      look,
-      "Country",
-      SelectNative(h, look, {
-        label: "Country",
-        value: "gb",
-        items: [
-          { value: "gb", label: "United Kingdom" },
-          { value: "us", label: "United States" },
-          { value: "au", label: "Australia" }
-        ]
-      })
-    ),
+    SelectNative(h, look, {
+      label: "Country",
+      value: "gb",
+      items: [
+        { value: "gb", label: "United Kingdom" },
+        { value: "us", label: "United States" },
+        { value: "au", label: "Australia" }
+      ]
+    }),
     Labelled(
       h,
       look,

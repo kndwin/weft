@@ -12,17 +12,17 @@
   ╭────────────────────────────────────╮ ╭───────────────────────────────────╮
   │ Goals                              │ │ Activity                          │
   │                                    │ │                                   │
-  │ Monthly revenue target       74%   │ │  All  Mentions                    │
-  │ ████████████████████████████████   │ │ ━━━━━──────────────────           │
+  │ Monthly revenue target         74% │ │  All  Mentions                    │
+  │                                    │ │ ━━━━━──────────────────           │
   │                                    │ │                                   │
-  │ New sign-ups                 58%   │ │ 4 events in the last 24 hours     │
-  │ ████████████████████████████████   │ │                                   │
+  │ New sign-ups                   58% │ │ 4 events in the last 24 hours     │
+  │                                    │ │                                   │
   │                                    │ │ ▐GH▌ Grace Hopper              2m │
-  │ Support replies under 1h     91%   │ │      upgraded to the Team plan    │
-  │ ████████████████████████████████   │ │                                   │
+  │ Support replies under 1h       91% │ │      upgraded to the Team plan    │
+  │                                    │ │                                   │
   │                                    │ │ ▐AT▌ Alan Turing              18m │
-  │ Seats used              42 of 50   │ │      mentioned you in Q4          │
-  │ ████████████████████████████████   │ │      planning                     │
+  │ Seats used                42 of 50 │ │      mentioned you in Q4          │
+  │                                    │ │      planning                     │
   ╰────────────────────────────────────╯ │                                   │
                                          │ ▐KJ▌ Katherine Johnson         1h │
                                          │      invited 3 teammates          │

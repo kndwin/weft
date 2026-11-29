@@ -75,18 +75,15 @@ export const SettingsNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
         value: "Writes the first programs.",
         description: "Shown on your profile and next to your comments."
       }),
-      h.view.style({ flexDirection: "column", gap: 8 }).children(
-        TextNative(h, look, { weight: "semibold", children: "Language" }),
-        SelectNative(h, look, {
-          label: "Language",
-          value: "en",
-          items: [
-            { value: "en", label: "English" },
-            { value: "fr", label: "Français" },
-            { value: "ja", label: "日本語" }
-          ]
-        })
-      )
+      SelectNative(h, look, {
+        label: "Language",
+        value: "en",
+        items: [
+          { value: "en", label: "English" },
+          { value: "fr", label: "Français" },
+          { value: "ja", label: "日本語" }
+        ]
+      })
     ]),
     Group(
       h,

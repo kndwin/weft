@@ -8,12 +8,12 @@
   │                                  │ │ before Thursday? I left notes on    │
   │  All  Unread only                │ │ the error recovery path.            │
   │                                  │ │                                     │
-  │ ▌ Grace Hopper             09:41 │ │ ────────────────────────────────    │
+  │ ▌ Grace Hopper             09:41 │ │ ─────────────────────────────────── │
   │   Compiler review on Thursday    │ │                                     │
   │                                  │ │ Reply to Grace Hopper               │
-  │   Alan Turing              08:15 │ │ ╭──────────────────────────────╮    │
-  │   Re: Q4 planning              ● │ │ │ Happy to, tomorrow at 10?▏   │    │
-  │                                  │ │ ╰──────────────────────────────╯    │
+  │   Alan Turing              08:15 │ │ ╭─────────────────────────────────╮ │
+  │   Re: Q4 planning              ● │ │ │ Happy to, tomorrow at 10?▏      │ │
+  │                                  │ │ ╰─────────────────────────────────╯ │
   │   Katherine Johnson    Yesterday │ │                                     │
   │   Launch window numbers          │ │                ▄▄▄▄▄▄▄▄▄▄▄ ▄▄▄▄▄▄▄▄ │
   │                                  │ │  Mark unread     Archive     Send   │

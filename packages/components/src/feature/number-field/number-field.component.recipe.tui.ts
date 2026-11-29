@@ -1,4 +1,5 @@
 import * as Recipe from "@weft/design-system/Recipe"
+import * as Style from "@weft/design-system/Style"
 import * as Tui from "@weft/engine-tui/Tui"
 import * as Tokens from "../../platform/token/contract.token.ts"
 import { NumberFieldBaseRecipe } from "./number-field.component.recipe.ts"
@@ -8,6 +9,7 @@ export const NumberFieldTuiRecipe = Recipe.makeOverride(
   Tui.Target
 )({
   base: {
+    root: { maxWidth: Style.Length.Fill },
     group: { border: Tui.Border.Rounded },
     input: { attributes: [Tui.Attribute.Bold] },
     step: {

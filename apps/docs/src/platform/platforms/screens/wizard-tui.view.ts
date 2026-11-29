@@ -67,18 +67,16 @@ export const WizardTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
               placeholder: "weft.app/acme",
               description: "Leave empty to use the name."
             }),
-            h.box.style({ flexDirection: "column" }).children(
-              TextTui(h, look, { weight: "semibold", children: "Team size" }),
-              SelectTui(h, look, {
-                value: "2-10",
-                items: [
-                  { value: "1", label: "Just me" },
-                  { value: "2-10", label: "2 to 10" },
-                  { value: "11-50", label: "11 to 50" },
-                  { value: "51+", label: "More than 50" }
-                ]
-              })
-            )
+            SelectTui(h, look, {
+              label: "Team size",
+              value: "2-10",
+              items: [
+                { value: "1", label: "Just me" },
+                { value: "2-10", label: "2 to 10" },
+                { value: "11-50", label: "11 to 50" },
+                { value: "51+", label: "More than 50" }
+              ]
+            })
           ]
         })
       )

@@ -20,6 +20,7 @@ describe("Button through the native engine", () => {
         borderStyle: "solid",
         borderRadius: 8,
         borderCurve: "continuous",
+        flexDirection: "row",
         backgroundColor: "#e5e5e5",
         borderColor: "#e5e5e5",
         height: 36,

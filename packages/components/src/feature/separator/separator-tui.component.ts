@@ -11,20 +11,19 @@ export const SeparatorTui = <Msg>(
   options: Recipe.Props<typeof SeparatorTuiRecipe> & { readonly items?: ReadonlyArray<string> | undefined } = {}
 ) => {
   const { root } = getTuiStyles({ recipe: SeparatorTuiRecipe, ...look, props: options })
-  const { backgroundColor, width, height: _height, minHeight: _minHeight, ...layout } = root.box
+  const { backgroundColor, width: _width, height: _height, minHeight: _minHeight, ...layout } = root.box
   const line = { fg: backgroundColor ?? "transparent" }
   const vertical = options.orientation === "vertical"
   const rule = Match.value(vertical).pipe(
     Match.when(true, () => h.text.style(line).children("│")),
     Match.orElse(() =>
-      h.text.style(line).children(
-        "─".repeat(
-          Match.value(width).pipe(
-            Match.when(Match.number, (n) => n),
-            Match.orElse(() => Math.max(1, ...(options.items ?? []).map((item) => item.length)))
-          )
-        )
-      )
+      h.box.style({
+        width: "100%",
+        height: 1,
+        border: ["top"],
+        borderStyle: "single",
+        borderColor: backgroundColor ?? "transparent"
+      })
     )
   )
   const items = options.items ?? []

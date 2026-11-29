@@ -4,6 +4,7 @@ import type * as Recipe from "@weft/design-system/Recipe"
 import type { Look } from "@weft/design-system/ResolveSchema"
 import { getNativeStyles } from "@weft/engine-native/Styles"
 import { Array, Match, Option } from "effect"
+import { TextNative } from "../../platform/text/text-native.component.ts"
 import { SelectNativeRecipe } from "./select.component.recipe.native.ts"
 
 export const SelectNative = <Msg>(
@@ -53,6 +54,10 @@ export const SelectNative = <Msg>(
       )
   }
   return h.view.style({ ...(root.view as UiNative.ViewStyle), flexDirection: "column" }).children(
+    ...Match.value(options.label).pipe(
+      Match.when(undefined, () => []),
+      Match.orElse((text) => [TextNative(h, look, { weight: "semibold", children: text })])
+    ),
     Pressable(h, { onPress: options.onToggle, props: { disabled: options.disabled } })
       .attr("role", "combobox")
       .attr("accessibilityLabel", options.label ?? "")

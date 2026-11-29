@@ -10,7 +10,6 @@ export const SeparatorTuiRecipe = Recipe.makeOverride(
   base: { root: { color: Tokens.Gray({ value: 12 }) } },
   variants: {
     orientation: {
-      horizontal: { root: { width: Tokens.Size.Field } },
       vertical: { root: { marginInline: Tokens.Spacing({ value: 2 }) } }
     }
   }

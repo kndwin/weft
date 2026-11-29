@@ -48,17 +48,15 @@ export const SettingsTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
         h.box.style({ flexDirection: "row", gap: 4, width: "100%" }).children(
           h.box.style({ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 }).children(
             FieldTui(h, look, { label: "Display name", value: "Ada Lovelace", focused: true }),
-            h.box.style({ flexDirection: "column" }).children(
-              TextTui(h, look, { weight: "semibold", children: "Language" }),
-              SelectTui(h, look, {
-                value: "en",
-                items: [
-                  { value: "en", label: "English" },
-                  { value: "fr", label: "Français" },
-                  { value: "ja", label: "日本語" }
-                ]
-              })
-            )
+            SelectTui(h, look, {
+              label: "Language",
+              value: "en",
+              items: [
+                { value: "en", label: "English" },
+                { value: "fr", label: "Français" },
+                { value: "ja", label: "日本語" }
+              ]
+            })
           ),
           h.box.style({ flexDirection: "column", flexGrow: 1, flexBasis: 0 }).children(
             FieldTui(h, look, {
