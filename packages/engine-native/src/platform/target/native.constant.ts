@@ -16,7 +16,21 @@ export type Extensions = { readonly [K in (typeof radiusKeys)[number]]?: Ref<"Le
 
 export const Target = EngineTarget.make("native", {
   extensions: Schema.declare((u: unknown): u is Extensions => Predicate.isObject(u)),
-  states: ["disabled", "busy", "pressed", "current", "checked", "selected", "open", "active", "focusVisible"]
+  states: [
+    "disabled",
+    "busy",
+    "pressed",
+    "current",
+    "checked",
+    "indeterminate",
+    "selected",
+    "highlighted",
+    "open",
+    "success",
+    "error",
+    "active",
+    "focusVisible"
+  ]
 })
 
 export const BorderCurve = { Circular: "circular", Continuous: "continuous" } as const

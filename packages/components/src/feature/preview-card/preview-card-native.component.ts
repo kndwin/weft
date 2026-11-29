@@ -1,0 +1,45 @@
+import { Pressable } from "@effect/ui-native/kit/Pressable"
+import type * as UiNative from "@effect/ui-native/Native"
+import type { Look } from "@weft/design-system/ResolveSchema"
+import { getNativeStyles } from "@weft/engine-native/Styles"
+import { Match } from "effect"
+import { PreviewCardNativeRecipe } from "./preview-card.component.recipe.native.ts"
+
+export const PreviewCardNative = <Msg>(
+  h: UiNative.H<Msg>,
+  look: Look,
+  options: {
+    readonly trigger: string
+    readonly title: string
+    readonly description?: string | undefined
+    readonly before?: string | undefined
+    readonly after?: string | undefined
+    readonly onPress?: Msg | undefined
+  }
+) => {
+  const { trigger, positioner, popup } = getNativeStyles({ recipe: PreviewCardNativeRecipe, ...look })
+  const base = popup.text as UiNative.TextStyle
+  return h.view.style({ ...(positioner.view as UiNative.ViewStyle), alignItems: "flex-start" }).children(
+    Pressable(h, { onPress: options.onPress })
+      .attr("role", "link")
+      .children(
+        h.text
+          .style(base)
+          .children(
+            options.before ?? "",
+            h.text.style({ ...base, ...(trigger.text as UiNative.TextStyle) }).children(options.trigger),
+            options.after ?? ""
+          )
+      ),
+    h.view
+      .attr("role", "dialog")
+      .style(popup.view as UiNative.ViewStyle)
+      .children(
+        h.text.style({ ...base, fontWeight: "600" }).children(options.title),
+        ...Match.value(options.description).pipe(
+          Match.when(undefined, () => []),
+          Match.orElse((text) => [h.text.style({ ...base, opacity: 0.7 }).children(text)])
+        )
+      )
+  )
+}

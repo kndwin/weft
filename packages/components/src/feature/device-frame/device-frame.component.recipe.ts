@@ -98,13 +98,7 @@ export const DeviceFrameBaseRecipe = Recipe.make(DeviceFrameParts)({
       DeviceSchema,
       {
         browser: {},
-        terminal: {
-          frame: { background: Tokens.BlackA({ value: 12 }), borderColor: Tokens.BlackA({ value: 12 }) },
-          chrome: { background: Tokens.BlackA({ value: 12 }) },
-          dot: { background: Tokens.Gray({ value: 9 }) },
-          address: { background: Tokens.BlackA({ value: 1 }), color: Tokens.Gray({ value: 9 }) },
-          screen: { padding: Tokens.Spacing({ value: 3 }) }
-        },
+        terminal: { screen: { padding: Style.Length.Zero } },
         ios: {
           ...phone,
           notch: { ...phone.notch, top: Tokens.Spacing({ value: 2 }), height: Tokens.Spacing({ value: 6 }) }

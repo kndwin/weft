@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { mapNativeStyleToCss } from "./platforms.pure.map.ts"
+import { mapNativeStyleToCss, mapSpecimensToSource } from "./platforms.pure.map.ts"
 
 describe("mapNativeStyleToCss", () => {
   it("writes points as px and keeps unitless numbers", () => {
@@ -26,5 +26,51 @@ describe("mapNativeStyleToCss", () => {
     const css = mapNativeStyleToCss({ style })
     // Assert
     assert.strictEqual(css, 'font-family:"Geist";box-shadow:0px 1px 2px rgba(0, 0, 0, 0.05)')
+  })
+})
+
+describe("mapSpecimensToSource", () => {
+  it("writes a terminal row of component calls", () => {
+    // Arrange
+    const specimens = [
+      { tone: "primary", label: "Save" },
+      { label: "Cancel", focused: true }
+    ]
+    // Act
+    const source = mapSpecimensToSource({
+      component: "ButtonTui",
+      module: "button-tui",
+      layout: "row",
+      native: false,
+      specimens
+    })
+    // Assert
+    assert.strictEqual(
+      source,
+      [
+        'import { ButtonTui } from "@/components/ui/button-tui"',
+        "",
+        'h.box.style({ flexDirection: "row", gap: 1 }).children(',
+        '  ButtonTui(h, look, { tone: "primary", label: "Save" }),',
+        '  ButtonTui(h, look, { label: "Cancel", focused: true }),',
+        ")"
+      ].join("\n")
+    )
+  })
+
+  it("writes a native column, with nested values", () => {
+    // Arrange
+    const specimens = [{ value: 40, items: ["a", "b"] }]
+    // Act
+    const source = mapSpecimensToSource({
+      component: "ProgressNative",
+      module: "progress-native",
+      layout: "column",
+      native: true,
+      specimens
+    })
+    // Assert
+    assert.include(source, 'h.view.style({ flexDirection: "column", gap: 12 }).children(')
+    assert.include(source, '  ProgressNative(h, look, { value: 40, items: ["a", "b"] }),')
   })
 })

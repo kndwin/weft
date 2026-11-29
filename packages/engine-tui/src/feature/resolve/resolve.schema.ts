@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { AttributeSchema, BorderSchema } from "../../platform/target/tui.schema.ts"
+import { AttributeSchema, BoxBorderSchema } from "../../platform/target/tui.schema.ts"
 
 const SizeSchema = Schema.Union([Schema.Number, Schema.Literal("auto"), Schema.TemplateLiteral([Schema.Number, "%"])])
 
@@ -38,7 +38,7 @@ export const BoxStyleSchema = Schema.Struct({
   backgroundColor: Schema.optionalKey(Schema.String),
   border: Schema.optionalKey(Schema.Boolean),
   borderColor: Schema.optionalKey(Schema.String),
-  borderStyle: Schema.optionalKey(BorderSchema)
+  borderStyle: Schema.optionalKey(BoxBorderSchema)
 })
 export type BoxStyle = typeof BoxStyleSchema.Type
 
@@ -53,6 +53,7 @@ export const SlotStyleSchema = Schema.Struct({
   text: TextStyleSchema,
   attributes: Schema.Array(AttributeSchema),
   uppercase: Schema.Boolean,
+  half: Schema.Boolean,
   dropped: Schema.Array(Schema.String)
 })
 export type SlotStyle = typeof SlotStyleSchema.Type
@@ -73,6 +74,7 @@ export const FlatStyleSchema = Schema.Struct({
   fg: Schema.UndefinedOr(Schema.String),
   attributes: Schema.Array(AttributeSchema),
   uppercase: Schema.Boolean,
+  half: Schema.Boolean,
   dropped: Schema.Array(Schema.String)
 })
 export type FlatStyle = typeof FlatStyleSchema.Type

@@ -5,6 +5,32 @@ import { Text } from "@weft/components/text"
 import { ExampleDef } from "./example.define.ts"
 import { mapSourceToRecipe } from "./example.pure.map.ts"
 import { examples } from "./registry.constant.ts"
+import { Match } from "effect"
+import { PlatformPreview } from "../platforms/platforms.view.ts"
+import { mapSpecimensToSource } from "../platforms/platforms.pure.map.ts"
+import type { Platform } from "../platforms/platforms.schema.ts"
+import { platformEntries } from "../platforms/platforms.constant.ts"
+
+const WebExample = (h: Parameters<Parameters<typeof ExampleDef.view>[0]>[0], example: (typeof examples)[number]) => [
+  Section(h.div, { surface: "base", pad: "6", gap: "4" })
+    .attr("data-example-preview", "")
+    .children(Center(h.div).children(example.component(h, { key: example.id }))),
+  Section(h.div, { pad: "3" }).children(
+    CodeBlock(h, {
+      code: mapSourceToRecipe({ source: example.source.trim() }),
+      title: example.file,
+      lineNumbers: true,
+      collapsible: true,
+      key: `code-${example.id}`
+    })
+  )
+]
+
+const platformSuffix = (platform: Platform) =>
+  Match.value(platform).pipe(
+    Match.when("terminal", () => ".tui.ts"),
+    Match.orElse(() => ".native.ts")
+  )
 
 export const view = ExampleDef.view((h) => {
   const example = examples.find((e) => e.id === h.props.id)!
@@ -12,16 +38,43 @@ export const view = ExampleDef.view((h) => {
     Section(h.div, { pad: "3", divided: true }).children(
       Text(h.h3, { size: "2", weight: "medium" }).children(example.title)
     ),
-    Section(h.div, { surface: "base", pad: "6", gap: "4" })
-      .attr("data-example-preview", "")
-      .children(Center(h.div).children(example.component(h, { key: example.id }))),
-    Section(h.div, { pad: "3" }).children(
-      CodeBlock(h, {
-        code: mapSourceToRecipe({ source: example.source.trim() }),
-        title: example.file,
-        lineNumbers: true,
-        collapsible: true,
-        key: `code-${example.id}`
+    ...Match.value(h.props.platform ?? "web").pipe(
+      Match.when("web", () => WebExample(h, example)),
+      Match.orElse((platform) => {
+        const entry = platformEntries[example.page]
+        const renderer = Match.value(platform).pipe(
+          Match.when("terminal", () => entry?.tui),
+          Match.orElse(() => entry?.native)
+        )
+        return Match.value({ renderer, specimens: example.specimens }).pipe(
+          Match.when({ renderer: Match.defined, specimens: Match.defined }, ({ renderer: found, specimens }) => [
+            Section(h.div, { surface: "base", pad: "6", gap: "4" }).children(
+              PlatformPreview(h, {
+                platform,
+                vars: h.props.vars ?? {},
+                name: example.title,
+                entry,
+                specimens,
+                web: () => example.component(h, { key: example.id })
+              })
+            ),
+            Section(h.div, { pad: "3" }).children(
+              CodeBlock(h, {
+                code: mapSpecimensToSource({
+                  component: found.component,
+                  module: found.module,
+                  layout: entry?.layout ?? "row",
+                  native: platform !== "terminal",
+                  specimens
+                }),
+                title: example.file.replace(".component.ts", platformSuffix(platform)),
+                lineNumbers: true,
+                key: `code-${example.id}-${platform}`
+              })
+            )
+          ]),
+          Match.orElse(() => WebExample(h, example))
+        )
       })
     )
   )

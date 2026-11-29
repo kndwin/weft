@@ -4,30 +4,45 @@ import type { Page } from "../../platform/content/content.schema.ts"
 import { ExampleBlock } from "../../platform/example/example.component.ts"
 import { examples } from "../../platform/example/registry.constant.ts"
 import type { Look, Vars } from "../../platform/theme/theme.schema.ts"
-import { PlatformsBlock } from "../../platform/platforms/platforms.component.ts"
-import { PlatformsIntro } from "../../platform/platforms/platforms.view.ts"
-import { Match } from "effect"
+import type { Platform } from "../../platform/platforms/platforms.schema.ts"
+import { PlatformsSection } from "../../platform/platforms/platforms.view.ts"
+import { platformEntries, recipeAliases } from "../../platform/platforms/platforms.constant.ts"
+import { Center } from "@weft/components/layout/center"
+import { Text } from "@weft/components/text"
+import { Array, Option } from "effect"
 import { Blocks } from "../../platform/ui/blocks.view.ts"
 import { Heading } from "../../platform/ui/ui.view.ts"
 import { getInstallationSection } from "./component-docs.pure.ts"
 
-export const ComponentDocsPage = <Msg>(h: Html.H<Msg>, page: Page, look: Look, vars: Vars) => [
-  ...Match.value(page.id).pipe(
-    Match.when("button", () => [
-      VStack(h.section, { gap: "4" }).children(
-        Heading(h, "Platforms"),
-        PlatformsIntro(h),
-        PlatformsBlock(h, `platforms-${page.id}`, vars)
-      )
-    ]),
-    Match.orElse(() => [])
-  ),
-  VStack(h.section, { gap: "4" }).children(
-    Heading(h, "Examples"),
-    ...examples.filter((e) => e.page === page.id).map((e) => ExampleBlock(h, { id: e.id, ...look }))
-  ),
-  VStack(h.section, { gap: "3" }).children(
-    Heading(h, "Installation"),
-    ...Blocks(h, `installation-${page.id}`, getInstallationSection({ page }).blocks, false)
-  )
-]
+export const ComponentDocsPage = <Msg>(
+  h: Html.H<Msg>,
+  page: Page,
+  look: Look,
+  options: { readonly vars: Vars; readonly platform: Platform; readonly onPlatform: (platform: Platform) => Msg }
+) => {
+  const pageExamples = examples.filter((e) => e.page === page.id)
+  const platform = options.platform
+  return [
+    PlatformsSection(h, {
+      platform,
+      vars: options.vars,
+      name: page.title,
+      recipe: platformEntries[page.id]?.recipe ?? recipeAliases[page.id] ?? page.id,
+      entry: platformEntries[page.id],
+      web: () =>
+        Option.match(Array.head(pageExamples), {
+          onNone: () => Text(h.p, { tone: "muted" }).children("See the examples below."),
+          onSome: (first) => Center(h.div).children(first.component(h, { key: `platform-${first.id}` }))
+        }),
+      onSelect: options.onPlatform
+    }),
+    VStack(h.section, { gap: "4" }).children(
+      Heading(h, "Examples"),
+      ...pageExamples.map((e) => ExampleBlock(h, { id: e.id, ...look, platform, vars: options.vars }))
+    ),
+    VStack(h.section, { gap: "3" }).children(
+      Heading(h, "Installation"),
+      ...Blocks(h, `installation-${page.id}`, getInstallationSection({ page }).blocks, false)
+    )
+  ]
+}

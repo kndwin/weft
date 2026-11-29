@@ -1,5 +1,5 @@
 import { Match, Predicate } from "effect"
-import type { MapNativeStyleToCssInput } from "./platforms.schema.ts"
+import type { MapNativeStyleToCssInput, MapSpecimensToSourceInput, MapValueToSourceInput } from "./platforms.schema.ts"
 
 const unitless = ["opacity", "flexGrow", "flexShrink", "zIndex", "fontWeight", "aspectRatio"]
 
@@ -52,3 +52,39 @@ export const mapNativeStyleToCss = ({ style }: MapNativeStyleToCssInput): string
   )
   return [...declarations, ...shadow].join(";")
 }
+
+export const mapValueToSource = ({ value }: MapValueToSourceInput): string =>
+  Match.value(value).pipe(
+    Match.when(Match.string, (text) => JSON.stringify(text)),
+    Match.when(
+      (v: unknown) => Array.isArray(v),
+      (items) => `[${(items as ReadonlyArray<unknown>).map((item) => mapValueToSource({ value: item })).join(", ")}]`
+    ),
+    Match.when(
+      (v: unknown) => typeof v === "object" && v !== null,
+      (object) =>
+        `{ ${Object.entries(object as Record<string, unknown>)
+          .filter(([, entry]) => entry !== undefined)
+          .map(([key, entry]) => `${key}: ${mapValueToSource({ value: entry })}`)
+          .join(", ")} }`
+    ),
+    Match.orElse((other) => String(other))
+  )
+
+export const mapSpecimensToSource = ({
+  component,
+  module,
+  layout,
+  native,
+  specimens
+}: MapSpecimensToSourceInput): string =>
+  [
+    `import { ${component} } from "@/components/ui/${module}"`,
+    "",
+    Match.value(native).pipe(
+      Match.when(true, () => `h.view.style({ flexDirection: "${layout}", gap: 12 }).children(`),
+      Match.orElse(() => `h.box.style({ flexDirection: "${layout}", gap: 1 }).children(`)
+    ),
+    ...specimens.map((specimen) => `  ${component}(h, look, ${mapValueToSource({ value: specimen })}),`),
+    ")"
+  ].join("\n")

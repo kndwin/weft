@@ -204,8 +204,12 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
       const { theme, mode } = model.route.search
       const base = getTheme({ name: theme })
       return ComponentDocsPage(h, page, getLook(model), {
-        ...getThemeVars({ theme: base, mode }),
-        ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+        vars: {
+          ...getThemeVars({ theme: base, mode }),
+          ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+        },
+        platform: model.route.search.platform,
+        onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
       })
     },
     Template: () => TemplatePage(h, page, getLook(model)),

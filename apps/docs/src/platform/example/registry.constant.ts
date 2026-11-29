@@ -3,12 +3,18 @@ import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Array, Order, Record } from "effect"
 import { mapSourceToExampleMeta } from "./example.pure.map.ts"
+import type { Specimen } from "../platforms/platforms.schema.ts"
 
 const modules = import.meta.glob<Component.Any>("./catalog/*/*.component.ts", { import: "default" })
 const sources = import.meta.glob<string>("./catalog/*/*.component.ts", {
   eager: true,
   query: "?raw",
   import: "default"
+})
+
+const specimenModules = import.meta.glob<ReadonlyArray<Specimen>>("./catalog/*/*.constant.ts", {
+  eager: true,
+  import: "specimens"
 })
 
 const makeExample = (id: string, path: string) => {
@@ -30,6 +36,7 @@ export interface Example {
   readonly file: string
   readonly component: ReturnType<typeof makeExample>
   readonly source: string
+  readonly specimens: ReadonlyArray<Specimen> | undefined
 }
 
 const byOrder = Order.mapInput(Order.Number, (e: Example) => e.order)
@@ -44,7 +51,8 @@ export const examples: ReadonlyArray<Example> = Array.sort(
       ...mapSourceToExampleMeta({ source, file: file! }),
       file: path.slice(2),
       component: makeExample(id, path),
-      source
+      source,
+      specimens: specimenModules[path.replace(/\.component\.ts$/, ".constant.ts")]
     }
   }),
   byOrder

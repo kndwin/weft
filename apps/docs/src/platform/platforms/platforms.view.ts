@@ -1,153 +1,217 @@
-import { Button } from "@weft/components/button"
-import { ButtonNativeRecipe } from "@weft/components/button-native-recipe"
 import { CodeBlock } from "@weft/components/code-block"
 import { DeviceFrame } from "@weft/components/device-frame"
 import { Center } from "@weft/components/layout/center"
-import { HStack, VStack } from "@weft/components/layout/stack"
+import { VStack } from "@weft/components/layout/stack"
 import { Tabs } from "@weft/components/tabs"
 import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
 import type { Input } from "@effect/ui/View"
-import { getNativeStyles } from "@weft/engine-native/Styles"
-import { Schema } from "effect"
-import buttonRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.ts?raw"
-import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.web.ts?raw"
-import buttonTuiRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.tui.ts?raw"
-import buttonNativeRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.native.ts?raw"
-import terminalFrame from "../content/engine-target.frame.json?raw"
-import { TerminalFrameSchema } from "../content/block.schema.ts"
+import { mapCssColorToHex } from "@weft/design-system/Color"
+import { Array, Match, Option, Schema } from "effect"
+import * as MockHost from "../mock-host/mock-host.make.ts"
+import { NativeTree, TuiTree } from "../mock-host/mock-host.view.ts"
 import type { Vars } from "../theme/theme.schema.ts"
-import { TerminalScreen } from "../ui/blocks.view.ts"
-import { PlatformsDef } from "./platforms.define.ts"
-import { mapNativeStyleToCss } from "./platforms.pure.map.ts"
-import { PlatformsMessageSchema } from "./platforms.schema.ts"
+import { Heading } from "../ui/ui.view.ts"
+import { platformTabs, recipeSources, terminalCells } from "./platforms.constant.ts"
+import { getRecipeFiles, getTerminalVars } from "./platforms.pure.ts"
+import {
+  type Platform,
+  type PlatformEntry,
+  type PlatformRenderer,
+  PlatformSchema,
+  type Specimen
+} from "./platforms.schema.ts"
 
-const frame = Schema.decodeUnknownSync(TerminalFrameSchema)(JSON.parse(terminalFrame))
+const terminalH = MockHost.make([
+  "box",
+  "text",
+  "span",
+  "b",
+  "i",
+  "u",
+  "scrollbox",
+  "input",
+  "select",
+  "tabSelect",
+  "slider"
+])
+const nativeH = MockHost.make(["view", "text", "image", "scrollView", "textInput", "switch", "activityIndicator"])
 
-const tones = ["primary", "neutral", "danger", "ghost"] as const
-const labelOf = (tone: string) => `${tone.charAt(0).toUpperCase()}${tone.slice(1)}`
+const hexOf = (color: string | undefined, fallback: string) =>
+  Option.getOrElse(mapCssColorToHex({ color: color ?? "" }), () => fallback)
 
-const nativeView = "display:flex;flex-direction:column;box-sizing:border-box;position:relative;flex-shrink:0"
+const lookOf = (vars: Vars) => ({ theme: { vars: { base: vars, modes: {} } } })
 
-const NativeButton = <Msg>(
+const Placeholder = <Msg>(h: Html.H<Msg>, text: string) =>
+  Center(h.div)
+    .attr("style", "min-height:8em;padding:1em;text-align:center")
+    .children(Text(h.p, { tone: "muted", size: "2" }).children(text))
+
+const TerminalScreen = <Msg>(
   h: Html.H<Msg>,
-  vars: Vars,
-  options: {
-    readonly tone: (typeof tones)[number]
-    readonly label: string
-    readonly active?: boolean
-    readonly disabled?: boolean
-  }
+  pageVars: Vars,
+  renderer: PlatformRenderer,
+  layout: PlatformEntry["layout"],
+  specimens: ReadonlyArray<Specimen>
 ) => {
-  const { root } = getNativeStyles({
-    recipe: ButtonNativeRecipe,
-    theme: { vars: { base: vars, modes: {} } },
-    props: { tone: options.tone },
-    states: { active: options.active === true, disabled: options.disabled === true }
-  })
-  return h.div
-    .attr("style", `${nativeView};${mapNativeStyleToCss({ style: root.view })}`)
-    .children(h.span.attr("style", mapNativeStyleToCss({ style: root.text })).children(options.label))
+  const vars = getTerminalVars({ vars: pageVars, cells: terminalCells })
+  const screen = hexOf(vars["--gray-1"], "#000000")
+  const fg = hexOf(vars["--gray-12"], "#ffffff")
+  return Text(h.div, { mono: true, size: "1" })
+    .attr(
+      "style",
+      [
+        `background:${screen}`,
+        `color:${fg}`,
+        "line-height:1.2",
+        "padding:1.2em 2ch",
+        "display:flex",
+        `flex-direction:${layout}`,
+        "flex-wrap:wrap",
+        "align-items:flex-start",
+        "column-gap:2ch",
+        "row-gap:1.2em"
+      ].join(";")
+    )
+    .children(
+      ...specimens.flatMap((specimen) =>
+        TuiTree(h, MockHost.makeTree(renderer.render(terminalH as never, lookOf(vars), specimen)), screen, fg)
+      )
+    )
 }
 
-const NativeScreen = <Msg>(h: Html.H<Msg>, vars: Vars) => [
-  ...tones.map((tone) => NativeButton(h, vars, { tone, label: labelOf(tone) })),
-  NativeButton(h, vars, { tone: "primary", label: "Pressed", active: true }),
-  NativeButton(h, vars, { tone: "neutral", label: "Disabled", disabled: true })
-]
-
-const Recipe = <Msg>(h: Html.H<Msg>, key: string, override: { readonly name: string; readonly code: string }) =>
-  CodeBlock(h, {
-    key: `recipe-${key}`,
-    code: override.code,
-    files: [override, { name: "button.component.recipe.ts", code: buttonRecipe }],
-    lineNumbers: true,
-    collapsible: true
-  })
-
-export const view = PlatformsDef.view((h, platform) => {
-  const vars = h.props.vars
-  const panel = (
-    key: string,
-    preview: Input<typeof PlatformsMessageSchema.Type, unknown>,
-    override: { readonly name: string; readonly code: string }
-  ) => [VStack(h.div, { gap: "4" }).children(preview, Recipe(h, key, override))]
-  return Tabs(h, {
-    key: "platform-tabs",
-    label: "Platform",
-    value: platform,
-    onSelect: ({ value }) => PlatformsMessageSchema.Picked({ value }),
-    tabs: [
-      {
-        value: "web",
-        label: "Web",
-        content: panel(
-          "web",
-          DeviceFrame(h, {
-            device: "browser",
-            label: "Web",
-            caption: "@weft/engine-html-css · live, follows the theme panel",
-            children: [
-              HStack(h.div, { gap: "2", wrap: true, align: "center", justify: "center" }).children(
-                ...tones.map((tone) => Button(h, { tone, children: labelOf(tone) })),
-                Button(h, { disabled: true, children: "Disabled" })
-              )
-            ]
-          }),
-          { name: "button.component.recipe.web.ts", code: buttonWebRecipe }
+const NativeScreen = <Msg>(
+  h: Html.H<Msg>,
+  vars: Vars,
+  renderer: PlatformRenderer,
+  layout: PlatformEntry["layout"],
+  specimens: ReadonlyArray<Specimen>
+) => {
+  const nodes = specimens.flatMap((specimen) =>
+    NativeTree(h, MockHost.makeTree(renderer.render(nativeH as never, lookOf(vars), specimen)))
+  )
+  return Match.value(layout).pipe(
+    Match.when("row", () => [
+      h.div
+        .attr(
+          "style",
+          "display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px"
         )
-      },
-      {
-        value: "terminal",
+        .children(...nodes)
+    ]),
+    Match.orElse(() => nodes)
+  )
+}
+
+export const PlatformPreview = <Msg>(
+  h: Html.H<Msg>,
+  options: {
+    readonly platform: Platform
+    readonly vars: Vars
+    readonly name: string
+    readonly entry: PlatformEntry | undefined
+    readonly specimens: ReadonlyArray<Specimen>
+    readonly web: () => Input<Msg, never>
+  }
+) =>
+  Match.value(options.platform).pipe(
+    Match.when("web", () => DeviceFrame(h, { device: "browser", label: "Web", children: [options.web()] })),
+    Match.when("terminal", () =>
+      DeviceFrame(h, {
+        device: "terminal",
         label: "Terminal",
-        content: panel(
-          "terminal",
-          DeviceFrame(h, {
-            device: "terminal",
-            label: "Terminal",
-            caption: "@weft/engine-tui · captured from OpenTUI, shadcn terminal theme, dark",
-            children: [TerminalScreen(h, "Button in a terminal", frame)]
-          }),
-          { name: "button.component.recipe.tui.ts", code: buttonTuiRecipe }
-        )
-      },
-      {
-        value: "ios",
-        label: "iOS",
-        content: panel(
-          "ios",
-          Center(h.div).children(
-            DeviceFrame(h, {
-              device: "ios",
-              label: "iOS (mocked)",
-              caption: "@weft/engine-native · mocked in the browser from getNativeStyles",
-              children: NativeScreen(h, vars)
-            })
+        children: [
+          Match.value(options.entry?.tui).pipe(
+            Match.when(undefined, () =>
+              Placeholder(
+                h,
+                `${options.name} has no terminal version yet: it needs a terminal recipe override and component.`
+              )
+            ),
+            Match.orElse((renderer) =>
+              TerminalScreen(h, options.vars, renderer, options.entry?.layout ?? "row", options.specimens)
+            )
+          )
+        ]
+      })
+    ),
+    Match.orElse((device) =>
+      Center(h.div).children(
+        DeviceFrame(h, {
+          device,
+          label: Match.value(device).pipe(
+            Match.when("ios", () => "iOS (mocked)"),
+            Match.orElse(() => "Android (mocked)")
           ),
-          { name: "button.component.recipe.native.ts", code: buttonNativeRecipe }
-        )
-      },
-      {
-        value: "android",
-        label: "Android",
-        content: panel(
-          "android",
-          Center(h.div).children(
-            DeviceFrame(h, {
-              device: "android",
-              label: "Android (mocked)",
-              caption: "@weft/engine-native · mocked in the browser from getNativeStyles",
-              children: NativeScreen(h, vars)
-            })
-          ),
-          { name: "button.component.recipe.native.ts", code: buttonNativeRecipe }
-        )
-      }
-    ]
-  })
-})
+          children: Match.value(options.entry?.native).pipe(
+            Match.when(undefined, () => [
+              Placeholder(
+                h,
+                `${options.name} has no native version yet: it needs a native recipe override and component.`
+              )
+            ]),
+            Match.orElse((renderer) =>
+              NativeScreen(h, options.vars, renderer, options.entry?.nativeLayout ?? "column", options.specimens)
+            )
+          )
+        })
+      )
+    )
+  )
 
-export const PlatformsIntro = <Msg>(h: Html.H<Msg>) =>
-  Text(h.p, { tone: "muted" }).children(
-    "One recipe, an override per engine. The phones are mocked: they draw the styles @weft/engine-native resolves for your theme, in the browser."
+export const PlatformsSection = <Msg>(
+  h: Html.H<Msg>,
+  options: {
+    readonly platform: Platform
+    readonly vars: Vars
+    readonly name: string
+    readonly recipe: string
+    readonly entry: PlatformEntry | undefined
+    readonly web: () => Input<Msg, never>
+    readonly onSelect: (platform: Platform) => Msg
+  }
+) =>
+  VStack(h.section, { gap: "4" }).children(
+    Heading(h, "Platforms"),
+    Text(h.p, { tone: "muted" }).children(
+      "One recipe, an override per engine, drawn in your theme. Pick a platform and the examples below follow it. The terminal and phones run the real terminal and native components, drawn in the browser."
+    ),
+    Tabs(h, {
+      key: "platform-tabs",
+      label: "Platform",
+      value: options.platform,
+      onSelect: ({ value }) =>
+        Option.getOrUndefined(Option.map(Schema.decodeUnknownOption(PlatformSchema)(value), options.onSelect)),
+      tabs: platformTabs.map(({ value, label }) => {
+        const files = getRecipeFiles({ recipe: options.recipe, platform: value, sources: recipeSources })
+        return {
+          value,
+          label,
+          content: [
+            VStack(h.div, { gap: "4" }).children(
+              PlatformPreview(h, {
+                platform: value,
+                vars: options.vars,
+                name: options.name,
+                entry: options.entry,
+                specimens: options.entry?.showcase ?? [],
+                web: options.web
+              }),
+              ...Option.match(Array.head(files), {
+                onNone: () => [],
+                onSome: (first) => [
+                  CodeBlock(h, {
+                    key: `recipe-${value}`,
+                    code: first.code,
+                    files,
+                    lineNumbers: true,
+                    collapsible: true
+                  })
+                ]
+              })
+            )
+          ]
+        }
+      })
+    })
   )

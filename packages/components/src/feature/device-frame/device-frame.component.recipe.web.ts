@@ -11,8 +11,8 @@ const centered = {
 } as const
 
 const phoneFrame = {
-  width: TokenLength.makeCalc`${Tokens.Spacing({ value: 12 })} * 5`,
-  height: TokenLength.makeCalc`${Tokens.Spacing({ value: 12 })} * 10.5`
+  width: TokenLength.makeCalc`${Tokens.Spacing({ value: 12 })} * 6.5`,
+  height: TokenLength.makeCalc`${Tokens.Spacing({ value: 12 })} * 12`
 } as const
 
 export const DeviceFrameWebRecipe = Recipe.makeOverride(
@@ -33,7 +33,6 @@ export const DeviceFrameWebRecipe = Recipe.makeOverride(
   },
   variants: {
     device: {
-      terminal: { chrome: { borderBottomColor: Tokens.BlackA({ value: 12 }) } },
       ios: {
         frame: {
           ...phoneFrame,
