@@ -59,8 +59,8 @@ const NativeScreen = <Msg>(h: Html.H<Msg>, vars: Vars) => [
 const Recipe = <Msg>(h: Html.H<Msg>, key: string, override: { readonly name: string; readonly code: string }) =>
   CodeBlock(h, {
     key: `recipe-${key}`,
-    code: buttonRecipe,
-    files: [{ name: "button.component.recipe.ts", code: buttonRecipe }, override],
+    code: override.code,
+    files: [override, { name: "button.component.recipe.ts", code: buttonRecipe }],
     lineNumbers: true,
     collapsible: true
   })

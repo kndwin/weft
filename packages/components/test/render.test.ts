@@ -21,7 +21,12 @@ const Demo = Html.component({ name: "Demo", model: Schema.Struct({}), message: M
         lineNumbers: true,
         marks: { 2: "added" }
       }),
-      CodeBlock(h, { key: "folded", code: "const folded = 1", collapsible: true })
+      CodeBlock(h, {
+        key: "folded",
+        code: Array.from({ length: 30 }, (_, i) => `const line${i} = ${i}`).join("\n"),
+        collapsible: true
+      }),
+      CodeBlock(h, { key: "short", code: "const short = 1", collapsible: true })
     )
 })
 
@@ -75,7 +80,7 @@ describe("components", () => {
     })
   )
 
-  it.effect("CodeBlock: collapsible starts clipped with a View code button", () =>
+  it.effect("CodeBlock: collapsible clips long code behind View code, and leaves short code open", () =>
     Effect.gen(function* () {
       // Arrange
       const demo = Demo

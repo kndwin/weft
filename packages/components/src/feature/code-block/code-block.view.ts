@@ -25,6 +25,8 @@ const copyIcon = <Msg>(h: Html.H<Msg>) =>
   )
 const checkIcon = <Msg>(h: Html.H<Msg>) => icon(h, "M20 6 9 17l-5-5")
 
+const collapseAfter = 24
+
 export const view = CodeBlockDef.view((h, model) => {
   const p = h.props
   const c = p.classes
@@ -34,7 +36,7 @@ export const view = CodeBlockDef.view((h, model) => {
   const language = file?.language ?? p.language ?? "ts"
   const lines = code.replace(/\n$/, "").split("\n")
   const floating = p.title === undefined && p.files === undefined
-  const collapsed = p.collapsible === true && !model.expanded
+  const collapsed = p.collapsible === true && !model.expanded && lines.length > collapseAfter
   const copy = Match.value(p.copy === false).pipe(
     Match.when(true, () => undefined),
     Match.orElse(() =>
