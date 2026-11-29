@@ -65,6 +65,17 @@ describe("overlays", () => {
     })
   )
 
+  it.effect("a Popover names its trigger after its key, so it reopens against the same element", () =>
+    Effect.gen(function* () {
+      // Arrange
+      const page = render
+      // Act
+      const html = yield* page
+      // Assert
+      assert.match(html, /<button[^>]*id="popover-trigger"[^>]*>Options<\/button>/)
+    })
+  )
+
   it.effect("every trigger is a styled button that says what it opens", () =>
     Effect.gen(function* () {
       // Arrange

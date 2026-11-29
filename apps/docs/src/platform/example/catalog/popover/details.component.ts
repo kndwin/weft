@@ -21,6 +21,7 @@ export default Html.component({
   },
   view: (h, { open, compact }) =>
     Popover(h, {
+      key: "view-options",
       open,
       onOpenChange: (event) => Msg.ChangedOpen({ open: event.open }),
       trigger: "View options",
