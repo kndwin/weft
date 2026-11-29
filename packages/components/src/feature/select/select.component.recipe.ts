@@ -68,6 +68,15 @@ export const SelectBaseRecipe = Recipe.make(SelectParts)({
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
+    itemText: { display: Style.Display.Flex, alignItems: Style.Align.Center, gap: Tokens.Spacing({ value: 2 }) },
+    itemSwatch: {
+      flexShrink: Style.FlexFactor({ value: 0 }),
+      width: Tokens.Spacing({ value: 3 }),
+      height: Tokens.Spacing({ value: 3 }),
+      borderWidth: Tokens.Stroke.Border,
+      borderStyle: Style.BorderStyle.Solid,
+      borderColor: Tokens.Gray({ value: 6 })
+    },
     indicator: { color: Tokens.Accent({ value: 9 }) }
   },
   variants: {

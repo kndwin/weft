@@ -1,3 +1,4 @@
+import { StepDiagramEdgeSchema, StepDiagramNodeSchema, StepDiagramStepSchema } from "@weft/components/StepDiagramSchema"
 import { Schema } from "effect"
 
 export const LanguageSchema = Schema.Literals(["ts", "shell", "plain"])
@@ -14,8 +15,25 @@ export const CodeBlockSchema = Schema.TaggedStruct("Code", {
   collapsible: Schema.optionalKey(Schema.Boolean)
 })
 
-export const CardsBlockSchema = Schema.TaggedStruct("Cards", {
-  cards: Schema.Array(Schema.Struct({ title: Schema.String, text: Schema.String, mono: Schema.Boolean }))
+export const EntrySchema = Schema.Struct({
+  title: Schema.String,
+  text: Schema.String,
+  mono: Schema.Boolean,
+  code: Schema.optionalKey(Schema.String),
+  language: Schema.optionalKey(LanguageSchema)
+})
+export type Entry = typeof EntrySchema.Type
+
+export const EntriesBlockSchema = Schema.TaggedStruct("Entries", { entries: Schema.Array(EntrySchema) })
+
+export const DiagramBlockSchema = Schema.TaggedStruct("Diagram", {
+  title: Schema.String,
+  idle: Schema.String,
+  width: Schema.Number,
+  height: Schema.Number,
+  nodes: Schema.Array(StepDiagramNodeSchema),
+  edges: Schema.Array(StepDiagramEdgeSchema),
+  steps: Schema.Array(StepDiagramStepSchema)
 })
 
 export const TerminalSpanSchema = Schema.Struct({
@@ -43,7 +61,8 @@ export const BlockSchema = Schema.Union([
   TextBlockSchema,
   NoticeBlockSchema,
   CodeBlockSchema,
-  CardsBlockSchema,
+  EntriesBlockSchema,
+  DiagramBlockSchema,
   TerminalBlockSchema
 ])
 export type Block = typeof BlockSchema.Type

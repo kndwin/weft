@@ -102,6 +102,15 @@ export const LayoutPanelWebRecipe = Recipe.makeOverride(
           media: { narrow: { borderLeftWidth: Style.Length.Zero, borderTopWidth: Tokens.Stroke.Border } }
         }
       }
+    },
+    flush: {
+      true: {
+        root: {
+          height: TokenLength.makeCalc`100vh - ${Tokens.Size.Header}`,
+          overflowY: Style.Overflow.Hidden,
+          media: { narrow: { height: Style.Length.Auto, padding: Style.Length.Zero } }
+        }
+      }
     }
   }
 })

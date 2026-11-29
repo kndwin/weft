@@ -33,6 +33,7 @@ export const SelectWebRecipe = Recipe.makeOverride(
       boxShadow: Tokens.Shadow.Control,
       outlineStyle: Web.OutlineStyle.None
     },
+    itemSwatch: { borderRadius: Tokens.Radius.Full },
     item: {
       borderRadius: Tokens.Radius.Control,
       cursor: Web.Cursor.Pointer,

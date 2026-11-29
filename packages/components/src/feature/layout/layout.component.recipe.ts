@@ -59,7 +59,8 @@ export const LayoutPanelBaseRecipe = Recipe.make(LayoutPanelParts)({
         end: { root: { width: Tokens.Size.Panel, background: Tokens.Gray({ value: 1 }) } }
       },
       { default: "start" }
-    )
+    ),
+    flush: Variant.makeFlag({ root: { padding: Style.Length.Zero } })
   }
 })
 

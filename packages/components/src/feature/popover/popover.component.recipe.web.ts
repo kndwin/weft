@@ -21,5 +21,6 @@ export const PopoverWebRecipe = Recipe.makeOverride(
       transitionProperty: Web.TransitionProperty({ value: ["opacity", "transform"] }),
       states: { starting: { transform: Web.Scale({ value: 0.96 }) }, ending: { transform: Web.Scale({ value: 0.96 }) } }
     }
-  }
+  },
+  variants: { flush: { true: { popup: { overflowY: Style.Overflow.Hidden } } } }
 })

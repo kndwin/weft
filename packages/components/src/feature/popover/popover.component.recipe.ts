@@ -42,5 +42,8 @@ export const PopoverBaseRecipe = Recipe.make(PopoverParts)({
     },
     body: { display: Style.Display.Flex, flexDirection: Style.FlexDirection.Column, gap: Tokens.Spacing({ value: 2 }) }
   },
-  variants: { wide: Variant.makeFlag({ popup: { width: Tokens.Size.Panel } }) }
+  variants: {
+    wide: Variant.makeFlag({ popup: { width: Tokens.Size.Panel } }),
+    flush: Variant.makeFlag({ popup: { padding: Style.Length.Zero, overflow: Style.Overflow.Hidden } })
+  }
 })

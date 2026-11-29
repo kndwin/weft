@@ -1,4 +1,5 @@
 import * as Recipe from "@weft/design-system/Recipe"
+import * as Variant from "@weft/design-system/Variant"
 import { ScrollAreaParts } from "./scroll-area.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
@@ -22,9 +23,20 @@ export const ScrollAreaBaseRecipe = Recipe.make(ScrollAreaParts)({
       transitionDuration: Tokens.Motion.Fast,
       states: {
         scrolling: { opacity: Style.Opacity({ value: 1 }) },
-        hovering: { opacity: Style.Opacity({ value: 1 }) }
+        hovering: { opacity: Style.Opacity({ value: 1 }) },
+        horizontal: { width: Style.Length.Auto, height: Tokens.Spacing({ value: 2 }) }
       }
     },
-    thumb: { width: Style.Length.Fill, background: Tokens.Gray({ value: 6 }) }
+    thumb: {
+      width: Style.Length.Fill,
+      background: Tokens.Gray({ value: 6 }),
+      states: { horizontal: { width: Style.Length.Auto, height: Style.Length.Fill } }
+    }
+  },
+  variants: {
+    bare: Variant.makeFlag({
+      root: { height: Style.Length.Fill, borderWidth: Style.Length.Zero },
+      content: { padding: Style.Length.Zero }
+    })
   }
 })

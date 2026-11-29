@@ -1,4 +1,4 @@
-import { CardsBlockSchema, type ContentSection, TextBlockSchema } from "../../platform/content/block.schema.ts"
+import { EntriesBlockSchema, type ContentSection, TextBlockSchema } from "../../platform/content/block.schema.ts"
 
 export const introductionSections: ReadonlyArray<ContentSection> = [
   {
@@ -15,8 +15,8 @@ export const introductionSections: ReadonlyArray<ContentSection> = [
   {
     heading: "What's inside",
     blocks: [
-      CardsBlockSchema.make({
-        cards: [
+      EntriesBlockSchema.make({
+        entries: [
           {
             title: "49 components",
             text: "Every ui-kit component with something to style, plus layout primitives and Text.",
@@ -39,8 +39,8 @@ export const introductionSections: ReadonlyArray<ContentSection> = [
   {
     heading: "How it fits together",
     blocks: [
-      CardsBlockSchema.make({
-        cards: [
+      EntriesBlockSchema.make({
+        entries: [
           {
             title: "@weft/design-system",
             text: "Token kinds, Theme, Variant and Style. The one package your app depends on.",

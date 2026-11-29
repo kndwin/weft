@@ -6,8 +6,14 @@ const ScrollAreaDescriptor = Kit.make({
     root: { states: {} },
     viewport: { states: {} },
     content: { states: {} },
-    scrollbar: { states: { scrolling: "[data-scrolling]", hovering: "[data-hovering]" } },
-    thumb: { states: {} }
+    scrollbar: {
+      states: {
+        scrolling: "[data-scrolling]",
+        hovering: "[data-hovering]",
+        horizontal: "[data-orientation=horizontal]"
+      }
+    },
+    thumb: { states: { horizontal: "[data-orientation=horizontal]" } }
   },
   vars: {},
   pseudo: ["hover"]
