@@ -14,6 +14,7 @@ export const DialogNative = <Msg>(
     readonly title: string
     readonly description?: string | undefined
     readonly body?: string | undefined
+    readonly children?: ReadonlyArray<UiNative.NoTextInput<Msg, unknown>> | undefined
     readonly field?: { readonly label: string; readonly value: string } | undefined
     readonly actions?:
       | ReadonlyArray<{
@@ -73,6 +74,14 @@ export const DialogNative = <Msg>(
           ...Match.value(options.body).pipe(
             Match.when(undefined, () => []),
             Match.orElse((text) => [h.text.style({ ...base, ...(body.text as UiNative.TextStyle) }).children(text)])
+          ),
+          ...Match.value((options.children ?? []).length).pipe(
+            Match.when(0, () => []),
+            Match.orElse(() => [
+              h.view
+                .style({ ...(body.view as UiNative.ViewStyle), gap: (header.view as UiNative.ViewStyle).gap })
+                .children(...(options.children ?? []))
+            ])
           ),
           ...Match.value(options.field).pipe(
             Match.when(undefined, () => []),

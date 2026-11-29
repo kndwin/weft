@@ -40,7 +40,10 @@ export const PopoverTui = <Msg>(
           Match.orElse(() => [
             h.box
               .style({ ...body.box, flexDirection: "column" })
-              .children(...[options.body ?? []].flat().map((line) => h.text.style(body.text).children(line)), ...(options.children ?? []))
+              .children(
+                ...[options.body ?? []].flat().map((line) => h.text.style(body.text).children(line)),
+                ...(options.children ?? [])
+              )
           ])
         )
       )

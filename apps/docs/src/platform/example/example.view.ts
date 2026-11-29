@@ -26,6 +26,13 @@ const WebExample = (h: Parameters<Parameters<typeof ExampleDef.view>[0]>[0], exa
   )
 ]
 
+const getRendererNames = (side: "tui" | "native") =>
+  Object.fromEntries(
+    Object.entries(platformEntries).flatMap(([id, entry]) =>
+      [entry[side] ?? []].flat().map(({ component, module }) => [id, { component, module }] as const)
+    )
+  )
+
 const platformSuffix = (platform: Platform) =>
   Match.value(platform).pipe(
     Match.when("terminal", () => ".tui.ts"),
@@ -67,7 +74,13 @@ export const view = ExampleDef.view((h) => {
                   module: found.module,
                   layout: entry?.layout ?? "row",
                   native: platform !== "terminal",
-                  specimens
+                  specimens,
+                  renderers: getRendererNames(
+                    Match.value(platform).pipe(
+                      Match.when("terminal", () => "tui" as const),
+                      Match.orElse(() => "native" as const)
+                    )
+                  )
                 }),
                 title: example.file.replace(".component.ts", platformSuffix(platform)),
                 lineNumbers: true,

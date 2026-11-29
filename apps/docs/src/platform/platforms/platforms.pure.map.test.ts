@@ -73,4 +73,44 @@ describe("mapSpecimensToSource", () => {
     assert.include(source, 'h.view.style({ flexDirection: "column", gap: 12 }).children(')
     assert.include(source, '  ProgressNative(h, look, { value: 40, items: ["a", "b"] }),')
   })
+
+  it("writes nested children as calls to their own components, and imports them", () => {
+    // Arrange
+    const specimens = [
+      {
+        trigger: "View options",
+        children: [{ component: "switch", props: { label: "Compact rows", checked: false } }]
+      }
+    ]
+    const renderers = {
+      popover: { component: "PopoverTui", module: "popover-tui" },
+      switch: { component: "SwitchTui", module: "switch-tui" }
+    }
+    // Act
+    const source = mapSpecimensToSource({
+      component: "PopoverTui",
+      module: "popover-tui",
+      layout: "column",
+      native: false,
+      specimens,
+      renderers
+    })
+    // Assert
+    assert.strictEqual(
+      source,
+      [
+        'import { PopoverTui } from "@/components/ui/popover-tui"',
+        'import { SwitchTui } from "@/components/ui/switch-tui"',
+        "",
+        'h.box.style({ flexDirection: "column", gap: 1 }).children(',
+        "  PopoverTui(h, look, {",
+        '    trigger: "View options",',
+        "    children: [",
+        '      SwitchTui(h, look, { label: "Compact rows", checked: false })',
+        "    ]",
+        "  }),",
+        ")"
+      ].join("\n")
+    )
+  })
 })

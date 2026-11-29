@@ -49,10 +49,11 @@ describe("mapTuiTextToCss", () => {
   })
 })
 
+const leaf = (text: string) => ({ tag: "text", style: {}, props: {}, handlers: {}, children: [text] })
+
 describe("mapMockNodeToText", () => {
   it("joins the text of every node below, so a click can name what it hit", () => {
     // Arrange
-    const leaf = (text: string) => ({ tag: "text", style: {}, props: {}, handlers: {}, children: [text] })
     const node = { tag: "box", style: {}, props: {}, handlers: {}, children: [leaf("●"), leaf("Express")] }
     // Act
     const text = mapMockNodeToText({ node })

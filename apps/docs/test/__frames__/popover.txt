@@ -8,6 +8,11 @@
   │  Anyone with the link    │
   │  can view.               │
   │                          │
-  │  weft.dev/p/4f9a2c       │
+  │  Link                    │
+  │  ╭────────────────────╮  │
+  │  │ weft.dev/p/4f9a2c  │  │
+  │  ╰────────────────────╯  │
+  │                          │
+  │     ● Allow comments     │
   │                          │
   ╰──────────────────────────╯

@@ -28,6 +28,11 @@ export const LayoutTui = <Msg>(
   const footer = getTuiStyles({ recipe: LayoutFooterTuiRecipe, ...look }).root
   const getPanel = (side: "start" | "end") =>
     getTuiStyles({ recipe: LayoutPanelTuiRecipe, ...look, props: { side } }).root
+  const withoutStrayBorder = ({ borderColor, borderStyle, focusedBorderColor, ...box }: typeof root.box) =>
+    Match.value(box.border === true).pipe(
+      Match.when(true, () => ({ ...box, borderColor, borderStyle, focusedBorderColor })),
+      Match.orElse(() => box)
+    )
   const region = (
     slot: string | ReadonlyArray<OpenTui.NoTextInput<Msg, unknown>> | undefined,
     box: typeof root.box,
@@ -36,7 +41,7 @@ export const LayoutTui = <Msg>(
     [slot ?? []]
       .filter((value) => value.length > 0)
       .map((value) =>
-        h.box.style(box).children(
+        h.box.style(withoutStrayBorder(box)).children(
           ...Match.value(value).pipe(
             Match.when(Match.string, (label) => [text(label)]),
             Match.orElse((children) => children)
@@ -50,7 +55,9 @@ export const LayoutTui = <Msg>(
       h.box
         .style({ flexDirection: "row" })
         .children(
-          ...region(options.start, getPanel("start").box, (label) => TextTui(h, look, { tone: "muted", children: label })),
+          ...region(options.start, getPanel("start").box, (label) =>
+            TextTui(h, look, { tone: "muted", children: label })
+          ),
           ...region(options.content ?? " ", content.box, (label) => TextTui(h, look, { children: label })),
           ...region(options.end, getPanel("end").box, (label) => TextTui(h, look, { tone: "muted", children: label }))
         ),
