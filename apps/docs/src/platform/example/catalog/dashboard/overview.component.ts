@@ -24,7 +24,12 @@ const Msg = UiSchema.TaggedEnum({
   Exported: {}
 })
 
-const stats: Record<Range, ReadonlyArray<readonly [label: string, value: string, delta: string, up: boolean]>> = {
+const stats: Record<
+  Range,
+  ReadonlyArray<
+    readonly [label: string, value: string, delta: string, up: boolean]
+  >
+> = {
   "7d": [
     ["Revenue", "$12,480", "+4.2%", true],
     ["Active users", "3,214", "+1.8%", true],
@@ -45,7 +50,10 @@ const stats: Record<Range, ReadonlyArray<readonly [label: string, value: string,
   ]
 }
 
-const goals: Record<Range, ReadonlyArray<readonly [label: string, value: number]>> = {
+const goals: Record<
+  Range,
+  ReadonlyArray<readonly [label: string, value: number]>
+> = {
   "7d": [
     ["Weekly revenue target", 62],
     ["New sign-ups", 81],
@@ -64,22 +72,48 @@ const goals: Record<Range, ReadonlyArray<readonly [label: string, value: number]
 }
 
 const activity = [
-  { who: "Grace Hopper", what: "upgraded to the Team plan", when: "2m ago", mention: false },
-  { who: "Alan Turing", what: "mentioned you in Q4 planning", when: "18m ago", mention: true },
-  { who: "Katherine Johnson", what: "invited 3 teammates", when: "1h ago", mention: false },
-  { who: "Margaret Hamilton", what: "mentioned you in Release notes", when: "3h ago", mention: true }
+  {
+    who: "Grace Hopper",
+    what: "upgraded to the Team plan",
+    when: "2m ago",
+    mention: false
+  },
+  {
+    who: "Alan Turing",
+    what: "mentioned you in Q4 planning",
+    when: "18m ago",
+    mention: true
+  },
+  {
+    who: "Katherine Johnson",
+    what: "invited 3 teammates",
+    when: "1h ago",
+    mention: false
+  },
+  {
+    who: "Margaret Hamilton",
+    what: "mentioned you in Release notes",
+    when: "3h ago",
+    mention: true
+  }
 ]
 
 export default Html.component({
   name: "DashboardOverview",
-  model: Schema.Struct({ range: RangeSchema, feed: Schema.String, exported: Schema.Boolean }),
+  model: Schema.Struct({
+    range: RangeSchema,
+    feed: Schema.String,
+    exported: Schema.Boolean
+  }),
   message: Msg
 }).make({
   init: () => ({ range: "30d" as const, feed: "all", exported: false }),
   update: {
     PickedRange: ($, { value }) =>
       Match.value(value).pipe(
-        Match.when(Schema.is(RangeSchema), (range) => $.evolve({ range, exported: false })),
+        Match.when(Schema.is(RangeSchema), (range) =>
+          $.evolve({ range, exported: false })
+        ),
         Match.orElse(() => $.model)
       ),
     PickedFeed: ($, { value }) => $.evolve({ feed: value }),
@@ -90,9 +124,16 @@ export default Html.component({
       VStack(h.ul, { gap: "3" })
         .attr("style", "margin:0;padding:0;list-style:none")
         .children(
-          ...Array.filter(activity, (item) => !mentionsOnly || item.mention).map((item) =>
+          ...Array.filter(
+            activity,
+            (item) => !mentionsOnly || item.mention
+          ).map((item) =>
             HStack(h.li, { gap: "3", align: "center" }).children(
-              Avatar(h, { key: `${mentionsOnly}-${item.who}`, name: item.who, size: "1" }),
+              Avatar(h, {
+                key: `${mentionsOnly}-${item.who}`,
+                name: item.who,
+                size: "1"
+              }),
               StackItem(Text(h.span, { size: "2" }), { grow: true }).children(
                 Text(h.strong, { weight: "medium" }).children(item.who),
                 ` ${item.what}`
@@ -104,10 +145,17 @@ export default Html.component({
     return VStack(h.div, { gap: "6" })
       .attr("style", "width:100%")
       .children(
-        HStack(h.div, { justify: "between", align: "end", gap: "3", wrap: true }).children(
+        HStack(h.div, {
+          justify: "between",
+          align: "end",
+          gap: "3",
+          wrap: true
+        }).children(
           VStack(h.div, { gap: "1" }).children(
             Text(h.h2, { size: "5", weight: "semibold" }).children("Overview"),
-            Text(h.p, { size: "2", tone: "muted" }).children("How the business is doing, at a glance.")
+            Text(h.p, { size: "2", tone: "muted" }).children(
+              "How the business is doing, at a glance."
+            )
           ),
           HStack(h.div, { gap: "2", align: "end" }).children(
             Select(h, {
@@ -151,7 +199,13 @@ export default Html.component({
             ...goals[model.range].map(([label, value]) =>
               Progress(h, { key: label, label, value, valueText: `${value}%` })
             ),
-            Meter(h, { key: "seats", label: "Seats used", value: 42, max: 50, valueText: "42 of 50" })
+            Meter(h, {
+              key: "seats",
+              label: "Seats used",
+              value: 42,
+              max: 50,
+              valueText: "42 of 50"
+            })
           ),
           Section(h.div, { surface: "card", pad: "4", gap: "3" }).children(
             Text(h.h3, { weight: "semibold" }).children("Activity"),

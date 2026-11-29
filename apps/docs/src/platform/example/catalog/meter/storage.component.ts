@@ -12,5 +12,6 @@ export default Html.component({
 }).make({
   init: () => ({}),
   update: ($) => $.model,
-  view: (h) => Meter(h, { label: "Storage", value: 72, valueText: "7.2 of 10 GB" })
+  view: (h) =>
+    Meter(h, { label: "Storage", value: 72, valueText: "7.2 of 10 GB" })
 })

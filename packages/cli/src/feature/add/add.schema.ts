@@ -19,6 +19,13 @@ export const GetImportLineInputSchema = Schema.Struct({
 })
 export type GetImportLineInput = typeof GetImportLineInputSchema.Type
 
+export const GetPlatformDirInputSchema = Schema.Struct({
+  dir: Schema.String,
+  platform: PlatformSchema,
+  platforms: Schema.Array(PlatformSchema)
+})
+export type GetPlatformDirInput = typeof GetPlatformDirInputSchema.Type
+
 export const GetPlatformPackagesInputSchema = Schema.Struct({ platform: PlatformSchema })
 export type GetPlatformPackagesInput = typeof GetPlatformPackagesInputSchema.Type
 

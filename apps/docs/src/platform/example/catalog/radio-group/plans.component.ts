@@ -14,9 +14,18 @@ const plans = [
 ]
 const Msg = UiSchema.TaggedEnum({ Picked: { value: Schema.String } })
 
-export default Html.component({ name: "RadioGroupPlans", model: Schema.String, message: Msg }).make({
+export default Html.component({
+  name: "RadioGroupPlans",
+  model: Schema.String,
+  message: Msg
+}).make({
   init: () => "pro",
   update: { Picked: (_, { value }) => value },
   view: (h, value) =>
-    RadioGroup(h, { label: "Plan", value, items: plans, onPick: (event) => Msg.Picked({ value: event.value }) })
+    RadioGroup(h, {
+      label: "Plan",
+      value,
+      items: plans,
+      onPick: (event) => Msg.Picked({ value: event.value })
+    })
 })

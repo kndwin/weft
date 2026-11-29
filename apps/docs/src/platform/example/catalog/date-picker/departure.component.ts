@@ -24,7 +24,12 @@ export default Html.component({
 }).make({
   init: () => {
     const today = DateTime.removeTime(DateTime.nowUnsafe())
-    return { date: null, month: DateTime.startOf(today, "month"), today, open: false }
+    return {
+      date: null,
+      month: DateTime.startOf(today, "month"),
+      today,
+      open: false
+    }
   },
   update: {
     Picked: ($, { date }) => $.evolve({ date }),

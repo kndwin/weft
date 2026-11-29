@@ -17,7 +17,11 @@ const Msg = UiSchema.TaggedEnum({
 
 export default Html.component({
   name: "FieldsetBilling",
-  model: Schema.Struct({ locked: Schema.Boolean, company: Schema.String, taxId: Schema.String }),
+  model: Schema.Struct({
+    locked: Schema.Boolean,
+    company: Schema.String,
+    taxId: Schema.String
+  }),
   message: Msg
 }).make({
   init: () => ({ locked: false, company: "Acme", taxId: "" }),

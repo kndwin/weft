@@ -1,19 +1,16 @@
 import type { PlatformEntry } from "../platforms.schema.ts"
-import { ProductGalleryNative } from "../screens/product-gallery-native.view.ts"
-import { ProductGalleryTui } from "../screens/product-gallery-tui.view.ts"
+import * as ProductGalleryNative from "../screens/product-gallery-native.component.ts"
+import * as ProductGalleryTui from "../screens/product-gallery-tui.component.ts"
+import * as Screen from "../screens/screen.make.ts"
 
 export const Platform: PlatformEntry = {
   recipe: "product-gallery",
   layout: "column",
   showcase: [{}],
-  tui: {
-    component: "ProductGalleryTui",
-    module: "product-gallery-tui",
-    render: (h, look) => ProductGalleryTui(h, look as never)
-  },
+  tui: { component: "ProductGalleryTui", module: "product-gallery-tui", render: Screen.make(ProductGalleryTui) },
   native: {
     component: "ProductGalleryNative",
     module: "product-gallery-native",
-    render: (h, look) => ProductGalleryNative(h, look as never)
+    render: Screen.make(ProductGalleryNative)
   }
 }

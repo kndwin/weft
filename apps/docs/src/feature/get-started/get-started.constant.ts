@@ -151,7 +151,12 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
       CodeBlockSchema.make({ code: terminalCommand, language: "shell" }),
       text("For iOS and Android, add React Native and the native engine, then pass --platform native."),
       CodeBlockSchema.make({ code: nativeCommand, language: "shell" }),
-      text("Or list them in weft.config.ts, and weft add copies every version."),
+      text(
+        'Each version keeps the web name: switch.ts exports Switch, so you write import { Switch } from "@/components/ui/switch" and call Switch(h, look, { … }) on every platform.'
+      ),
+      text(
+        "Or list them in weft.config.ts, and weft add copies every version. With more than one platform, the terminal and native copies go in src/components/ui/terminal and src/components/ui/native."
+      ),
       CodeBlockSchema.make({ code: platformsConfig, title: "weft.config.ts" })
     ]
   },

@@ -15,7 +15,10 @@ const Msg = UiSchema.TaggedEnum({
 
 export default Html.component({
   name: "MenubarEditor",
-  model: Schema.Struct({ open: Schema.NullOr(Schema.String), last: Schema.String }),
+  model: Schema.Struct({
+    open: Schema.NullOr(Schema.String),
+    last: Schema.String
+  }),
   message: Msg
 }).make({
   init: () => ({ open: null, last: "Nothing yet." }),

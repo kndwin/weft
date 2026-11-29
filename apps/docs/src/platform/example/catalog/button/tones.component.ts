@@ -10,13 +10,25 @@ export const order = 1
 
 const Msg = UiSchema.TaggedEnum({ Pressed: {} })
 
-export default Html.component({ name: "ButtonTones", model: Schema.Number, message: Msg }).make({
+export default Html.component({
+  name: "ButtonTones",
+  model: Schema.Number,
+  message: Msg
+}).make({
   init: () => 0,
   update: { Pressed: ($) => $.model + 1 },
   view: (h, presses) =>
     HStack(h.div, { gap: "3", wrap: true, justify: "center" }).children(
-      Button(h, { tone: "primary", onPress: Msg.Pressed(), children: "Primary" }),
-      Button(h, { tone: "neutral", onPress: Msg.Pressed(), children: "Neutral" }),
+      Button(h, {
+        tone: "primary",
+        onPress: Msg.Pressed(),
+        children: "Primary"
+      }),
+      Button(h, {
+        tone: "neutral",
+        onPress: Msg.Pressed(),
+        children: "Neutral"
+      }),
       Button(h, { tone: "danger", onPress: Msg.Pressed(), children: "Danger" }),
       Text(h.span, { size: "2", tone: "muted" }).children(`${presses} presses`)
     )

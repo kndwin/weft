@@ -17,4 +17,4 @@
   │ Size      3 KB          Where     weft/packages/components               │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-  ↑↓ move   ←→ column   ⏎ open   d download   / search   q quit
+  ↑↓ move   ⏎ open   d download   ctrl+c quit

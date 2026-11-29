@@ -7,11 +7,18 @@ export const title = "Editor toolbar"
 export const order = 1
 
 const Format = Schema.Literals(["bold", "italic", "underline"])
-const Msg = UiSchema.TaggedEnum({ Toggled: { format: Format }, Pressed: { action: Schema.String } })
+const Msg = UiSchema.TaggedEnum({
+  Toggled: { format: Format },
+  Pressed: { action: Schema.String }
+})
 
 export default Html.component({
   name: "ToolbarEditor",
-  model: Schema.Struct({ bold: Schema.Boolean, italic: Schema.Boolean, underline: Schema.Boolean }),
+  model: Schema.Struct({
+    bold: Schema.Boolean,
+    italic: Schema.Boolean,
+    underline: Schema.Boolean
+  }),
   message: Msg
 }).make({
   init: () => ({ bold: true, italic: false, underline: false }),
@@ -23,7 +30,13 @@ export default Html.component({
     Toolbar(h, {
       label: "Formatting",
       items: [
-        { value: "bold", label: "Bold", glyph: "B", pressed: model.bold, onPress: Msg.Toggled({ format: "bold" }) },
+        {
+          value: "bold",
+          label: "Bold",
+          glyph: "B",
+          pressed: model.bold,
+          onPress: Msg.Toggled({ format: "bold" })
+        },
         {
           value: "italic",
           label: "Italic",
@@ -39,8 +52,17 @@ export default Html.component({
           onPress: Msg.Toggled({ format: "underline" })
         },
         "separator",
-        { value: "link", label: "Insert link", onPress: Msg.Pressed({ action: "link" }) },
-        { value: "image", label: "Insert image", disabled: true, onPress: Msg.Pressed({ action: "image" }) }
+        {
+          value: "link",
+          label: "Insert link",
+          onPress: Msg.Pressed({ action: "link" })
+        },
+        {
+          value: "image",
+          label: "Insert image",
+          disabled: true,
+          onPress: Msg.Pressed({ action: "image" })
+        }
       ]
     })
 })

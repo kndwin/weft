@@ -7,7 +7,8 @@ export const specimens: ReadonlyArray<Specimen> = [
       {
         value: "themes",
         title: "Can I write my own theme?",
-        content: "Yes. A theme fills in every token of the contract; the compiler checks it."
+        content:
+          "Yes. A theme fills in every token of the contract; the compiler checks it."
       },
       {
         value: "engine",

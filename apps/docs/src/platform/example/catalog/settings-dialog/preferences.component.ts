@@ -14,10 +14,22 @@ import { Array, Match, Schema } from "effect"
 export const title = "Preferences dialog"
 export const order = 1
 
-const SectionSchema = Schema.Literals(["general", "notifications", "privacy", "shortcuts"])
+const SectionSchema = Schema.Literals([
+  "general",
+  "notifications",
+  "privacy",
+  "shortcuts"
+])
 type Section = typeof SectionSchema.Type
 
-const ToggleSchema = Schema.Literals(["email", "push", "digest", "analytics", "profile", "vim"])
+const ToggleSchema = Schema.Literals([
+  "email",
+  "push",
+  "digest",
+  "analytics",
+  "profile",
+  "vim"
+])
 type ToggleKey = typeof ToggleSchema.Type
 
 const Msg = UiSchema.TaggedEnum({
@@ -30,7 +42,9 @@ const Msg = UiSchema.TaggedEnum({
   Saved: {}
 })
 
-const sections: ReadonlyArray<readonly [Section, string, ReadonlyArray<string>]> = [
+const sections: ReadonlyArray<
+  readonly [Section, string, ReadonlyArray<string>]
+> = [
   ["general", "General", ["language", "start page"]],
   ["notifications", "Notifications", ["email", "push", "digest"]],
   ["privacy", "Privacy", ["analytics", "public profile"]],
@@ -83,11 +97,17 @@ export default Html.component({
     const matches = Array.filter(
       sections,
       ([, label, keywords]) =>
-        query === "" || label.toLowerCase().includes(query) || keywords.some((k) => k.includes(query))
+        query === "" ||
+        label.toLowerCase().includes(query) ||
+        keywords.some((k) => k.includes(query))
     )
     const toggle = (key: ToggleKey, label: string, description: string) =>
       VStack(h.div, { gap: "1" }).children(
-        Switch(h, { label, checked: model[key], onToggle: ({ checked }) => Msg.Toggled({ key, checked }) }),
+        Switch(h, {
+          label,
+          checked: model[key],
+          onToggle: ({ checked }) => Msg.Toggled({ key, checked })
+        }),
         Text(h.span, { size: "1", tone: "muted" }).children(description)
       )
     const panel = Match.value(model.section).pipe(
@@ -121,13 +141,23 @@ export default Html.component({
         toggle("digest", "Weekly digest", "One summary every Monday.")
       ]),
       Match.when("privacy", () => [
-        toggle("analytics", "Usage analytics", "Share anonymous usage to help improve Weft."),
-        toggle("profile", "Public profile", "Let people outside your workspace see your name.")
+        toggle(
+          "analytics",
+          "Usage analytics",
+          "Share anonymous usage to help improve Weft."
+        ),
+        toggle(
+          "profile",
+          "Public profile",
+          "Let people outside your workspace see your name."
+        )
       ]),
       Match.orElse(() => [
         toggle("vim", "Vim keys", "Move through lists with j and k."),
         HStack(h.div, { justify: "between", gap: "2" }).children(
-          Text(h.span, { size: "2", weight: "medium" }).children("Command palette"),
+          Text(h.span, { size: "2", weight: "medium" }).children(
+            "Command palette"
+          ),
           Text(h.kbd, { size: "2", mono: true, tone: "muted" }).children("⌘ K")
         )
       ])
@@ -162,7 +192,11 @@ export default Html.component({
                   onUpdate: ({ value }) => Msg.Searched({ value })
                 }),
                 ...Match.value(matches.length).pipe(
-                  Match.when(0, () => [Text(h.p, { size: "2", tone: "muted" }).children("No settings match.")]),
+                  Match.when(0, () => [
+                    Text(h.p, { size: "2", tone: "muted" }).children(
+                      "No settings match."
+                    )
+                  ]),
                   Match.orElse(() =>
                     matches.map(([section, label]) =>
                       Button(h, {
@@ -181,7 +215,9 @@ export default Html.component({
               .attr("style", "flex-basis:16rem")
               .children(
                 Text(h.h3, { weight: "semibold" }).children(
-                  sections.find(([section]) => section === model.section)?.[1] ?? ""
+                  sections.find(
+                    ([section]) => section === model.section
+                  )?.[1] ?? ""
                 ),
                 Separator(h),
                 ...panel
@@ -189,7 +225,10 @@ export default Html.component({
           )
         ],
         footer: [
-          Button(h, { onPress: Msg.ChangedOpen({ open: false }), children: "Cancel" }),
+          Button(h, {
+            onPress: Msg.ChangedOpen({ open: false }),
+            children: "Cancel"
+          }),
           Button(h, { tone: "primary", onPress: Msg.Saved(), children: "Save" })
         ]
       })

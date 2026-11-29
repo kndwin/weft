@@ -1,12 +1,22 @@
 import { fileURLToPath } from "node:url"
-import { Console, Effect, FileSystem, HashSet, Path, Record, Schema } from "effect"
+import { Console, Data, Effect, FileSystem, Path, Record, Schema } from "effect"
+import { getRecipeCollisions } from "./recipe.pure.ts"
 import {
   mapPathToRecipeFile,
   mapPathToSourcePath,
+  mapSourcesToRenames,
   mapSourceToImports,
   mapSourceToRecipeSource
 } from "./recipe.pure.map.ts"
 import { ComponentPackageSchema, type WriteRecipeOptions } from "./recipe.schema.ts"
+
+export class RecipeCollisionError extends Data.TaggedError("RecipeCollisionError")<{
+  readonly files: ReadonlyArray<string>
+}> {
+  override get message() {
+    return `weft: more than one component would be written to ${this.files.join(", ")}`
+  }
+}
 
 export const loadPackageRoot = Effect.fn("cli/recipe/loadPackageRoot")(function* (file: string) {
   const fs = yield* FileSystem.FileSystem
@@ -78,14 +88,15 @@ export const runWriteRecipes = Effect.fn("cli/recipe/runWriteRecipes")(function*
 ) {
   const path = yield* Path.Path
   const sources = yield* scanRecipeFiles(root, entries)
+  const collisions = getRecipeCollisions({ paths: [...sources.keys()] })
+  if (collisions.length > 0) return yield* new RecipeCollisionError({ files: collisions })
+  const renames = mapSourcesToRenames({ sources: Object.fromEntries(sources) })
   const written: Array<string> = []
-  const seen = HashSet.empty<string>()
   for (const [file, source] of sources) {
     const target = mapPathToRecipeFile({ path: file })
-    if (HashSet.has(seen, target)) continue
     const wrote = yield* runWriteFile(
       path.join(options.dir, target),
-      mapSourceToRecipeSource({ path: file, source }),
+      mapSourceToRecipeSource({ path: file, source, renames }),
       options.overwrite
     )
     if (wrote) written.push(target)

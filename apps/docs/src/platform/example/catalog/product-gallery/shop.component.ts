@@ -14,12 +14,54 @@ export const title = "Product grid"
 export const order = 1
 
 const products = [
-  { id: "tote", name: "Weft tote bag", category: "accessories", price: 24, hue: "blue", featured: 1 },
-  { id: "poster", name: "Token contract poster", category: "prints", price: 18, hue: "amber", featured: 2 },
-  { id: "tee", name: "Warp and weft tee", category: "apparel", price: 32, hue: "green", featured: 3 },
-  { id: "mug", name: "Theme switcher mug", category: "accessories", price: 14, hue: "rose", featured: 4 },
-  { id: "hoodie", name: "Dark mode hoodie", category: "apparel", price: 58, hue: "blue", featured: 5 },
-  { id: "print", name: "Woven grid print", category: "prints", price: 40, hue: "green", featured: 6 }
+  {
+    id: "tote",
+    name: "Weft tote bag",
+    category: "accessories",
+    price: 24,
+    hue: "blue",
+    featured: 1
+  },
+  {
+    id: "poster",
+    name: "Token contract poster",
+    category: "prints",
+    price: 18,
+    hue: "amber",
+    featured: 2
+  },
+  {
+    id: "tee",
+    name: "Warp and weft tee",
+    category: "apparel",
+    price: 32,
+    hue: "green",
+    featured: 3
+  },
+  {
+    id: "mug",
+    name: "Theme switcher mug",
+    category: "accessories",
+    price: 14,
+    hue: "rose",
+    featured: 4
+  },
+  {
+    id: "hoodie",
+    name: "Dark mode hoodie",
+    category: "apparel",
+    price: 58,
+    hue: "blue",
+    featured: 5
+  },
+  {
+    id: "print",
+    name: "Woven grid print",
+    category: "prints",
+    price: 40,
+    hue: "green",
+    featured: 6
+  }
 ] as const
 
 type Product = (typeof products)[number]
@@ -40,9 +82,15 @@ const sorts = [
 
 const getOrder = (sort: string): Order.Order<Product> =>
   Match.value(sort).pipe(
-    Match.when("low", () => Order.mapInput(Order.Number, (p: Product) => p.price)),
-    Match.when("high", () => Order.flip(Order.mapInput(Order.Number, (p: Product) => p.price))),
-    Match.when("name", () => Order.mapInput(Order.String, (p: Product) => p.name)),
+    Match.when("low", () =>
+      Order.mapInput(Order.Number, (p: Product) => p.price)
+    ),
+    Match.when("high", () =>
+      Order.flip(Order.mapInput(Order.Number, (p: Product) => p.price))
+    ),
+    Match.when("name", () =>
+      Order.mapInput(Order.String, (p: Product) => p.name)
+    ),
     Match.orElse(() => Order.mapInput(Order.Number, (p: Product) => p.featured))
   )
 
@@ -77,18 +125,29 @@ export default Html.component({
     const shown = Array.sort(
       Array.filter(
         products,
-        (p) => (model.category === "all" || p.category === model.category) && p.name.toLowerCase().includes(query)
+        (p) =>
+          (model.category === "all" || p.category === model.category) &&
+          p.name.toLowerCase().includes(query)
       ),
       getOrder(model.sort)
     )
-    const total = Number.sumAll(model.cart.map((id) => products.find((p) => p.id === id)?.price ?? 0))
+    const total = Number.sumAll(
+      model.cart.map((id) => products.find((p) => p.id === id)?.price ?? 0)
+    )
     return VStack(h.div, { gap: "4" })
       .attr("style", "width:100%")
       .children(
-        HStack(h.div, { justify: "between", align: "center", gap: "3", wrap: true }).children(
+        HStack(h.div, {
+          justify: "between",
+          align: "center",
+          gap: "3",
+          wrap: true
+        }).children(
           VStack(h.div, { gap: "1" }).children(
             Text(h.h2, { size: "5", weight: "semibold" }).children("Shop"),
-            Text(h.p, { size: "2", tone: "muted" }).children(`${shown.length} of ${products.length} products`)
+            Text(h.p, { size: "2", tone: "muted" }).children(
+              `${shown.length} of ${products.length} products`
+            )
           ),
           Text(h.span, { size: "2", weight: "medium" })
             .attr("aria-live", "polite")
@@ -126,7 +185,13 @@ export default Html.component({
           Match.when(0, () =>
             Section(h.div, { surface: "muted", pad: "6", gap: "3" }).children(
               Text(h.p, { weight: "medium" }).children("No products match."),
-              HStack(h.div).children(Button(h, { size: "1", onPress: Msg.Cleared(), children: "Clear filters" }))
+              HStack(h.div).children(
+                Button(h, {
+                  size: "1",
+                  onPress: Msg.Cleared(),
+                  children: "Clear filters"
+                })
+              )
             )
           ),
           Match.orElse(() =>
@@ -148,11 +213,18 @@ export default Html.component({
                       VStack(h.div, { gap: "1" }).children(
                         Text(h.span, { weight: "medium" }).children(p.name),
                         Text(h.span, { size: "1", tone: "muted" }).children(
-                          categories.find((c) => c.value === p.category)?.label ?? p.category
+                          categories.find((c) => c.value === p.category)
+                            ?.label ?? p.category
                         )
                       ),
-                      HStack(h.div, { justify: "between", align: "center", gap: "2" }).children(
-                        Text(h.span, { weight: "semibold" }).children(`$${p.price}`),
+                      HStack(h.div, {
+                        justify: "between",
+                        align: "center",
+                        gap: "2"
+                      }).children(
+                        Text(h.span, { weight: "semibold" }).children(
+                          `$${p.price}`
+                        ),
                         Button(h, {
                           size: "1",
                           tone: Match.value(inCart > 0).pipe(

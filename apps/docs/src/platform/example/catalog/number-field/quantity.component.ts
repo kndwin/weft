@@ -6,7 +6,9 @@ import { Schema } from "effect"
 export const title = "Quantity"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ Updated: { value: Schema.NullOr(Schema.Number) } })
+const Msg = UiSchema.TaggedEnum({
+  Updated: { value: Schema.NullOr(Schema.Number) }
+})
 
 export default Html.component({
   name: "NumberFieldQuantity",

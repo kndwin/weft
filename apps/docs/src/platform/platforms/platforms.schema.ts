@@ -26,12 +26,16 @@ export type Layout = typeof LayoutSchema.Type
 export const MapSpecimensToSourceInputSchema = Schema.Struct({
   component: Schema.String,
   module: Schema.String,
+  name: Schema.optional(Schema.String),
   layout: LayoutSchema,
   native: Schema.Boolean,
   specimens: Schema.Array(SpecimenSchema),
   renderers: Schema.optional(Schema.Record(Schema.String, RendererNameSchema))
 })
 export type MapSpecimensToSourceInput = typeof MapSpecimensToSourceInputSchema.Type
+
+export const MapScreenSourceToCodeInputSchema = Schema.Struct({ source: Schema.String })
+export type MapScreenSourceToCodeInput = typeof MapScreenSourceToCodeInputSchema.Type
 
 export const MapValueToSourceInputSchema = Schema.Struct({
   value: Schema.Unknown,

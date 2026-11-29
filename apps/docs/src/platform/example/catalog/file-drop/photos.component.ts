@@ -8,16 +8,25 @@ import { Array, Match, Schema } from "effect"
 export const title = "Photos"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ Picked: { names: Schema.Array(Schema.String) }, Rejected: { reason: Schema.String } })
+const Msg = UiSchema.TaggedEnum({
+  Picked: { names: Schema.Array(Schema.String) },
+  Rejected: { reason: Schema.String }
+})
 
 export default Html.component({
   name: "FileDropPhotos",
-  model: Schema.Struct({ names: Schema.Array(Schema.String), error: Schema.NullOr(Schema.String) }),
+  model: Schema.Struct({
+    names: Schema.Array(Schema.String),
+    error: Schema.NullOr(Schema.String)
+  }),
   message: Msg
 }).make({
   init: () => ({ names: [], error: null }),
   update: {
-    Picked: ($, { names }) => ({ names: [...$.model.names, ...names], error: null }),
+    Picked: ($, { names }) => ({
+      names: [...$.model.names, ...names],
+      error: null
+    }),
     Rejected: ($, { reason }) => $.evolve({ error: reason })
   },
   view: (h, model) =>
@@ -28,7 +37,8 @@ export default Html.component({
         hint: "PNG or JPEG, or drop them here",
         accept: ["image/*"],
         multiple: true,
-        onPick: ({ files }) => Msg.Picked({ names: files.map((file) => file.name) }),
+        onPick: ({ files }) =>
+          Msg.Picked({ names: files.map((file) => file.name) }),
         onReject: ({ reason }) => Msg.Rejected({ reason })
       }),
       Text(h.p, { size: "2", tone: "muted" }).children(

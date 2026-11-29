@@ -9,7 +9,11 @@ export const order = 1
 
 const Msg = UiSchema.TaggedEnum({ Selected: { value: Schema.String } })
 
-export default Html.component({ name: "TabsAccount", model: Schema.String, message: Msg }).make({
+export default Html.component({
+  name: "TabsAccount",
+  model: Schema.String,
+  message: Msg
+}).make({
   init: () => "profile",
   update: { Selected: (_, { value }) => value },
   view: (h, value) =>
@@ -18,9 +22,21 @@ export default Html.component({ name: "TabsAccount", model: Schema.String, messa
       value,
       onSelect: (event) => Msg.Selected({ value: event.value }),
       tabs: [
-        { value: "profile", label: "Profile", content: [Text(h.p).children("Your name, photo and bio.")] },
-        { value: "security", label: "Security", content: [Text(h.p).children("Passwords and two-factor sign-in.")] },
-        { value: "billing", label: "Billing", content: [Text(h.p).children("Invoices and payment methods.")] },
+        {
+          value: "profile",
+          label: "Profile",
+          content: [Text(h.p).children("Your name, photo and bio.")]
+        },
+        {
+          value: "security",
+          label: "Security",
+          content: [Text(h.p).children("Passwords and two-factor sign-in.")]
+        },
+        {
+          value: "billing",
+          label: "Billing",
+          content: [Text(h.p).children("Invoices and payment methods.")]
+        },
         { value: "danger", label: "Danger zone", disabled: true, content: [] }
       ]
     })

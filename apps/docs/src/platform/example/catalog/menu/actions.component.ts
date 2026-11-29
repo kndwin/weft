@@ -8,7 +8,10 @@ import { Schema } from "effect"
 export const title = "Actions"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ ChangedOpen: { open: Schema.Boolean }, Picked: { value: Schema.String } })
+const Msg = UiSchema.TaggedEnum({
+  ChangedOpen: { open: Schema.Boolean },
+  Picked: { value: Schema.String }
+})
 
 export default Html.component({
   name: "MenuActions",
@@ -35,6 +38,8 @@ export default Html.component({
           { value: "delete", label: "Delete", danger: true }
         ]
       }),
-      Text(h.span, { size: "2", tone: "muted" }).children(`Last picked: ${last}`)
+      Text(h.span, { size: "2", tone: "muted" }).children(
+        `Last picked: ${last}`
+      )
     )
 })

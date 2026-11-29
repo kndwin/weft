@@ -10,9 +10,9 @@ import { AppRoute } from "./app.route.ts"
 export const update = AppDef.update({
   ChangedRoute: ($, { route }) =>
     Match.value(getCanonicalRoute({ route })).pipe(
-      Match.when(undefined, () => $.evolve({ route })),
+      Match.when(undefined, () => $.evolve({ route, menu: false })),
       Match.orElse((canonical) =>
-        $.evolve({ route: canonical }).run(Router.replace(AppRoute, canonical).pipe(Command.asNoop))
+        $.evolve({ route: canonical, menu: false }).run(Router.replace(AppRoute, canonical).pipe(Command.asNoop))
       )
     ),
   PressedMode: ($) =>
@@ -31,6 +31,7 @@ export const update = AppDef.update({
     $.evolve({ choices: initialChoices }).run(
       Router.patchSearch(AppRoute, $.model.route, { theme }).pipe(Command.asNoop)
     ),
+  ToggledMenu: ($) => $.evolve({ menu: (menu) => !menu }),
   ChangedPanel: ($, { open }) => $.evolve({ panel: open }),
   Chose: ($, { choices }) => $.evolve({ choices }),
   PressedCopyPage: ($) =>

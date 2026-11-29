@@ -7,13 +7,19 @@ import { Schema } from "effect"
 export const title = "Horizontal and vertical"
 export const order = 1
 
-export default Html.component({ name: "SeparatorSections", model: Schema.Null, message: Schema.Never }).make({
+export default Html.component({
+  name: "SeparatorSections",
+  model: Schema.Null,
+  message: Schema.Never
+}).make({
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
     VStack(h.div, { gap: "3" }).children(
       Text(h.strong, { weight: "semibold" }).children("weft"),
-      Text(h.span, { size: "2", tone: "muted" }).children("Typed styles for @effect/ui-kit."),
+      Text(h.span, { size: "2", tone: "muted" }).children(
+        "Typed styles for @effect/ui-kit."
+      ),
       Separator(h),
       HStack(h.div, { gap: "3" }).children(
         Text(h.span, { size: "2" }).children("Docs"),

@@ -16,11 +16,20 @@ export default Html.component({
   message: Msg
 }).make({
   init: () => ({ value: 40 }),
-  update: { Advanced: ($) => $.evolve({ value: Number.clamp($.model.value + 20, { minimum: 0, maximum: 100 }) }) },
+  update: {
+    Advanced: ($) =>
+      $.evolve({
+        value: Number.clamp($.model.value + 20, { minimum: 0, maximum: 100 })
+      })
+  },
   view: (h, { value }) =>
     VStack(h.div, { gap: "4" }).children(
       Progress(h, { key: "upload", label: "Uploading", value }),
       Progress(h, { key: "sync", label: "Syncing", value: null }),
-      Button(h, { element: h.button.on("click", Msg.Advanced()), size: "1", children: "Advance" })
+      Button(h, {
+        element: h.button.on("click", Msg.Advanced()),
+        size: "1",
+        children: "Advance"
+      })
     )
 })

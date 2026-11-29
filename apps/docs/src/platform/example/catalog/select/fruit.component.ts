@@ -15,9 +15,15 @@ const fruit = [
   { value: "durian", label: "Durian", disabled: true },
   { value: "elderberry", label: "Elderberry" }
 ]
-const Msg = UiSchema.TaggedEnum({ Picked: { value: Schema.NullOr(Schema.String) } })
+const Msg = UiSchema.TaggedEnum({
+  Picked: { value: Schema.NullOr(Schema.String) }
+})
 
-export default Html.component({ name: "SelectFruit", model: Schema.NullOr(Schema.String), message: Msg }).make({
+export default Html.component({
+  name: "SelectFruit",
+  model: Schema.NullOr(Schema.String),
+  message: Msg
+}).make({
   init: () => null,
   update: { Picked: (_, { value }) => value },
   view: (h, value) =>
@@ -29,6 +35,8 @@ export default Html.component({ name: "SelectFruit", model: Schema.NullOr(Schema
         items: fruit,
         onPick: (event) => Msg.Picked({ value: event.value })
       }),
-      Text(h.span, { size: "2", tone: "muted" }).children(`Picked: ${value ?? "nothing yet"}`)
+      Text(h.span, { size: "2", tone: "muted" }).children(
+        `Picked: ${value ?? "nothing yet"}`
+      )
     )
 })

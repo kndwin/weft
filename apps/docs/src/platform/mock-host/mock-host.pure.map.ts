@@ -185,6 +185,10 @@ export const mapTuiBoxToCss = ({ style, direction = "column" }: MapTuiBoxToCssIn
       ]),
       Match.orElse(() => [])
     ),
+    Match.value(style["overflow"]).pipe(
+      Match.when("hidden", () => "overflow:hidden"),
+      Match.orElse(() => undefined)
+    ),
     Match.value(style["visible"]).pipe(
       Match.when(false, () => "display:none"),
       Match.orElse(() => undefined)

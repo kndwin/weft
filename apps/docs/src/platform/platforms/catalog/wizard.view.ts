@@ -1,19 +1,12 @@
 import type { PlatformEntry } from "../platforms.schema.ts"
-import { WizardNative } from "../screens/wizard-native.view.ts"
-import { WizardTui } from "../screens/wizard-tui.view.ts"
+import * as Screen from "../screens/screen.make.ts"
+import * as WizardNative from "../screens/wizard-native.component.ts"
+import * as WizardTui from "../screens/wizard-tui.component.ts"
 
 export const Platform: PlatformEntry = {
   recipe: "wizard",
   layout: "column",
   showcase: [{}],
-  tui: {
-    component: "WizardTui",
-    module: "wizard-tui",
-    render: (h, look) => WizardTui(h, look as never)
-  },
-  native: {
-    component: "WizardNative",
-    module: "wizard-native",
-    render: (h, look) => WizardNative(h, look as never)
-  }
+  tui: { component: "WizardTui", module: "wizard-tui", render: Screen.make(WizardTui) },
+  native: { component: "WizardNative", module: "wizard-native", render: Screen.make(WizardNative) }
 }

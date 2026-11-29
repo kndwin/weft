@@ -29,11 +29,14 @@ const lanes: ReadonlyArray<readonly [Lane, string]> = [
   ["done", "Done"]
 ]
 
-const getLaneTitle = (lane: Lane) => lanes.find(([id]) => id === lane)?.[1] ?? lane
+const getLaneTitle = (lane: Lane) =>
+  lanes.find(([id]) => id === lane)?.[1] ?? lane
 
 const moveWithin = (cards: ReadonlyArray<Card>, from: number, to: number) =>
   Array.get(cards, from).pipe(
-    Option.flatMap((card) => Array.insertAt(Array.remove(cards, from), to, card)),
+    Option.flatMap((card) =>
+      Array.insertAt(Array.remove(cards, from), to, card)
+    ),
     Option.getOrElse(() => cards)
   )
 
@@ -61,7 +64,10 @@ export default Html.component({
     menu: null
   }),
   update: {
-    Reordered: ($, { lane, from, to }) => ({ ...$.model, [lane]: moveWithin($.model[lane], from, to) }),
+    Reordered: ($, { lane, from, to }) => ({
+      ...$.model,
+      [lane]: moveWithin($.model[lane], from, to)
+    }),
     Moved: ($, { id, to }) =>
       Match.value(to).pipe(
         Match.when(Schema.is(LaneSchema), (target) => {
@@ -75,7 +81,10 @@ export default Html.component({
               todo: Array.filter($.model.todo, (c) => c.id !== id),
               doing: Array.filter($.model.doing, (c) => c.id !== id),
               done: Array.filter($.model.done, (c) => c.id !== id),
-              [target]: [...Array.filter($.model[target], (c) => c.id !== id), found],
+              [target]: [
+                ...Array.filter($.model[target], (c) => c.id !== id),
+                found
+              ],
               menu: null
             })
           })
@@ -96,14 +105,22 @@ export default Html.component({
       .children(
         ...lanes.map(([lane, laneTitle]) =>
           Section(h.section, { surface: "muted", pad: "3", gap: "3" }).children(
-            HStack(h.div, { justify: "between", align: "center", gap: "2" }).children(
+            HStack(h.div, {
+              justify: "between",
+              align: "center",
+              gap: "2"
+            }).children(
               Text(h.h3, { size: "2", weight: "semibold" }).children(laneTitle),
-              Text(h.span, { size: "1", tone: "muted" }).children(String(model[lane].length))
+              Text(h.span, { size: "1", tone: "muted" }).children(
+                String(model[lane].length)
+              )
             ),
             Match.value(model[lane].length).pipe(
               Match.when(0, () =>
                 VStack(h.div, { gap: "1" }).children(
-                  Text(h.p, { size: "2", tone: "muted" }).children("Nothing here. Move a card in with its menu.")
+                  Text(h.p, { size: "2", tone: "muted" }).children(
+                    "Nothing here. Move a card in with its menu."
+                  )
                 )
               ),
               Match.orElse(() =>
@@ -112,18 +129,24 @@ export default Html.component({
                   label: laneTitle,
                   items: model[lane],
                   stacked: true,
-                  onReorder: ({ from, to }) => Msg.Reordered({ lane, from, to }),
+                  onReorder: ({ from, to }) =>
+                    Msg.Reordered({ lane, from, to }),
                   onTrailing: (card) =>
                     Menu(h, {
                       key: `menu-${card.id}`,
                       open: model.menu === card.id,
-                      onOpenChange: ({ open }) => Msg.ChangedMenu({ id: card.id, open }),
-                      onPick: ({ value }) => Msg.Moved({ id: card.id, to: value }),
+                      onOpenChange: ({ open }) =>
+                        Msg.ChangedMenu({ id: card.id, open }),
+                      onPick: ({ value }) =>
+                        Msg.Moved({ id: card.id, to: value }),
                       trigger: "Move",
                       size: "1",
                       items: lanes
                         .filter(([other]) => other !== lane)
-                        .map(([other]) => ({ value: other, label: getLaneTitle(other) }))
+                        .map(([other]) => ({
+                          value: other,
+                          label: getLaneTitle(other)
+                        }))
                     })
                 })
               )

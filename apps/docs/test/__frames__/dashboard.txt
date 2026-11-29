@@ -32,4 +32,4 @@
                                          │      notes                        │
                                          ╰───────────────────────────────────╯
 
-  ←→ range  tab pane  e export  q quit                           updated 09:41
+  ←→ range  tab activity  e export  ctrl+c quit                  updated 09:41

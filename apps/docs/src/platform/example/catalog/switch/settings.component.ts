@@ -7,7 +7,10 @@ import { Schema } from "effect"
 export const title = "Settings"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ ToggledEmail: { checked: Schema.Boolean }, ToggledPush: { checked: Schema.Boolean } })
+const Msg = UiSchema.TaggedEnum({
+  ToggledEmail: { checked: Schema.Boolean },
+  ToggledPush: { checked: Schema.Boolean }
+})
 
 export default Html.component({
   name: "SwitchSettings",
@@ -21,12 +24,21 @@ export default Html.component({
   },
   view: (h, { email, push }) =>
     VStack(h.div, { gap: "3" }).children(
-      Switch(h, { label: "Email updates", checked: email, onToggle: ({ checked }) => Msg.ToggledEmail({ checked }) }),
+      Switch(h, {
+        label: "Email updates",
+        checked: email,
+        onToggle: ({ checked }) => Msg.ToggledEmail({ checked })
+      }),
       Switch(h, {
         label: "Push notifications",
         checked: push,
         onToggle: ({ checked }) => Msg.ToggledPush({ checked })
       }),
-      Switch(h, { label: "SMS (unavailable)", checked: false, disabled: true, onToggle: () => undefined })
+      Switch(h, {
+        label: "SMS (unavailable)",
+        checked: false,
+        disabled: true,
+        onToggle: () => undefined
+      })
     )
 })

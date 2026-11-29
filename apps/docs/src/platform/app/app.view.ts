@@ -1,5 +1,5 @@
 import { Button, ButtonLink } from "@weft/components/button"
-import { Layout, LayoutContent, LayoutHeader, LayoutPanel } from "@weft/components/layout/layout"
+import { Layout, LayoutContent, LayoutHeader, LayoutPanel, LayoutSlot } from "@weft/components/layout/layout"
 import { Popover } from "@weft/components/popover"
 import { ScrollArea } from "@weft/components/scroll-area"
 import { HStack, VStack } from "@weft/components/layout/stack"
@@ -49,15 +49,36 @@ const getLook = (model: AppModel): Look => {
   return { theme, mode, style: mapVarsToInlineStyle({ vars }) || undefined }
 }
 
+const GitHubLink = (h: H) =>
+  Text(h.a, { size: "2", tone: "muted" })
+    .attr("href", "https://github.com/kndwin/weft")
+    .attr("target", "_blank")
+    .children("GitHub")
+
 const Header = AppDef.fragment((h, model: AppModel) =>
   LayoutHeader(h.header).children(
     HStack(h.div, { gap: "2", align: "center" }).children(
+      LayoutSlot(h.div, { show: "narrow" }).children(
+        Button(h, {
+          size: "1",
+          tone: "ghost",
+          onPress: AppMessageSchema.ToggledMenu(),
+          label: Match.value(model.menu).pipe(
+            Match.when(true, () => "Close menu"),
+            Match.orElse(() => "Open menu")
+          ),
+          children: Match.value(model.menu).pipe(
+            Match.when(true, () => "✕"),
+            Match.orElse(() => "☰")
+          )
+        })
+      ),
       ButtonLink(h.a.attr("href", AppRoute.print(getPageRoute({ id: "introduction", route: model.route }))), {
         tone: "ghost"
       }).children(Logo(h, 20), Text(h.span, { weight: "semibold", tone: "default" }).children("weft")),
-      AreaTabs(h, model)
+      LayoutSlot(h.div, { show: "wide" }).children(AreaTabs(h, model))
     ),
-    HStack(h.div, { gap: "2", wrap: true, justify: "end" }).children(
+    HStack(h.div, { gap: "2", align: "center", justify: "end" }).children(
       Button(h, {
         size: "1",
         onPress: AppMessageSchema.PressedMode(),
@@ -113,10 +134,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
           })
         ]
       }),
-      Text(h.a, { size: "2", tone: "muted" })
-        .attr("href", "https://github.com/kndwin/weft")
-        .attr("target", "_blank")
-        .children("GitHub")
+      LayoutSlot(h.div, { show: "wide" }).children(GitHubLink(h))
     )
   )
 )
@@ -137,7 +155,7 @@ const getAreaPages = (area: Area) => pages.filter((page) => getPageArea({ page }
 
 const AreaTabs = AppDef.fragment((h, model: AppModel) => {
   const current = getPageArea({ page: getPage({ route: model.route }) })
-  return HStack(h.nav, { gap: "1" })
+  return HStack(h.nav, { gap: "1", wrap: true })
     .attr("aria-label", "Docs")
     .children(
       ...AreaSchema.literals.map((area) => PageLink(h, model, getAreaPages(area)[0]!, area, area === current, false))
@@ -147,6 +165,9 @@ const AreaTabs = AppDef.fragment((h, model: AppModel) => {
 const Sidebar = AppDef.fragment((h, model: AppModel, current: Page | undefined) => {
   const areaPages = getAreaPages(getPageArea({ page: current }))
   return Section(h.div, { gap: "6", pad: "6" }).children(
+    LayoutSlot(h.div, { show: "narrow" }).children(
+      VStack(h.div, { gap: "3" }).children(AreaTabs(h, model), GitHubLink(h))
+    ),
     ...Array.dedupe(areaPages.map((page) => page.section)).map((section) =>
       VStack(h.div, { gap: "1" }).children(
         Text(h.div, {
@@ -321,7 +342,12 @@ export const view = AppDef.view((h, model) => {
     .attr("style", look.style)
     .children(
       Header(h, model),
-      LayoutPanel(h.nav, { side: "start", flush: true })
+      LayoutPanel(h.nav, {
+        side: "start",
+        flush: true,
+        drawer: true,
+        collapse: !model.menu
+      })
         .attr("aria-label", "Pages")
         .children(
           ScrollArea(h, {

@@ -3,6 +3,7 @@ import {
   type ChildSpecimen,
   ChildSpecimenSchema,
   type MapNativeStyleToCssInput,
+  type MapScreenSourceToCodeInput,
   type MapSpecimensToSourceInput,
   type MapValueToSourceInput,
   type RendererName
@@ -146,25 +147,104 @@ export const mapValueToSource = ({ value, renderers = {}, indent = "" }: MapValu
     Match.orElse((other) => String(other))
   )
 
+export const mapRendererToUiName = ({ component, module }: RendererName): RendererName => ({
+  component: component.replace(/(?:Tui|Native)$/, ""),
+  module: module.replace(/-(?:tui|native)$/, "")
+})
+
+const weftImport = /import \{ ([^}]+) \} from "@weft\/components\/[^"]+"/g
+
+export const mapScreenSourceToCode = ({ source }: MapScreenSourceToCodeInput): string =>
+  [...source.matchAll(weftImport)]
+    .flatMap((match) => (match[1] ?? "").split(",").map((name) => name.trim()))
+    .reduce(
+      (code, name) =>
+        code.replaceAll(
+          new RegExp(`\\b${name}\\b`, "g"),
+          mapRendererToUiName({ component: name, module: "" }).component
+        ),
+      source
+    )
+    .replaceAll(/"@weft\/components\/(?:layout\/)?([a-z-]+?)(?:-tui|-native)?"/g, '"@/components/ui/$1"')
+
+const mapCallToSource = (
+  call: string,
+  value: unknown,
+  renderers: Readonly<Record<string, RendererName>>,
+  indent: string
+) => {
+  const line = `${indent}${call}(h, look, ${mapValueToSource({ value, renderers, indent })}),`
+  return Match.value(line.length > 80 && typeof value === "object" && value !== null && !Array.isArray(value)).pipe(
+    Match.when(true, () =>
+      [
+        `${indent}${call}(h, look, {`,
+        ...Object.entries(value as Record<string, unknown>)
+          .filter(([, entry]) => entry !== undefined)
+          .map(
+            ([key, entry]) =>
+              `${indent}  ${key}: ${mapValueToSource({ value: entry, renderers, indent: `${indent}  ` })},`
+          ),
+        `${indent}}),`
+      ]
+        .join("\n")
+        .replace(/,\n(\s*)\}\),$/, "\n$1}),")
+    ),
+    Match.orElse(() => line)
+  )
+}
+
 export const mapSpecimensToSource = ({
-  component,
-  module,
   layout,
   native,
   specimens,
-  renderers = {}
-}: MapSpecimensToSourceInput): string =>
-  [
+  name,
+  renderers: given = {},
+  ...renderer
+}: MapSpecimensToSourceInput): string => {
+  const { component, module } = mapRendererToUiName(renderer)
+  const renderers = Object.fromEntries(
+    Object.entries(given).map(([key, renderer]) => [key, mapRendererToUiName(renderer)])
+  )
+  const host = Match.value(native).pipe(
+    Match.when(true, () => ({
+      import: 'import * as Native from "@effect/ui-native/Native"',
+      define: "Native.component",
+      root: `h.view.style({ flexDirection: "${layout}", gap: 12 })`
+    })),
+    Match.orElse(() => ({
+      import: 'import * as OpenTui from "@effect/ui-opentui/OpenTui"',
+      define: "OpenTui.component",
+      root: `h.box.style({ flexDirection: "${layout}", gap: 1 })`
+    }))
+  )
+  return [
+    host.import,
     ...[{ component, module }, ...getChildRenderers(specimens, renderers)]
       .filter((renderer, index, all) => all.findIndex((other) => other.component === renderer.component) === index)
       .map((renderer) => `import { ${renderer.component} } from "@/components/ui/${renderer.module}"`),
+    'import { LookSchema } from "@weft/design-system/ResolveSchema"',
+    'import { Schema } from "effect"',
     "",
-    Match.value(native).pipe(
-      Match.when(true, () => `h.view.style({ flexDirection: "${layout}", gap: 12 }).children(`),
-      Match.orElse(() => `h.box.style({ flexDirection: "${layout}", gap: 1 }).children(`)
-    ),
-    ...specimens.map(
-      (specimen) => `  ${component}(h, look, ${mapValueToSource({ value: specimen, renderers, indent: "  " })}),`
-    ),
-    ")"
+    `export default ${host.define}({`,
+    `  name: "${name ?? component}",`,
+    "  props: Schema.Struct({ look: LookSchema }),",
+    "  model: Schema.Struct({}),",
+    "  message: Schema.Never",
+    "}).make({",
+    "  init: () => ({}),",
+    "  view: (h) => {",
+    "    const { look } = h.props",
+    `    return ${host.root}.children(`,
+    ...specimens
+      .map((specimen) => mapCallToSource(component, specimen, renderers, "      "))
+      .map((line, index, all) =>
+        Match.value(index === all.length - 1).pipe(
+          Match.when(true, () => line.replace(/,$/, "")),
+          Match.orElse(() => line)
+        )
+      ),
+    "    )",
+    "  }",
+    "})"
   ].join("\n")
+}

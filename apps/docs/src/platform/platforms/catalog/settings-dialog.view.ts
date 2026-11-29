@@ -1,19 +1,16 @@
 import type { PlatformEntry } from "../platforms.schema.ts"
-import { SettingsDialogNative } from "../screens/settings-dialog-native.view.ts"
-import { SettingsDialogTui } from "../screens/settings-dialog-tui.view.ts"
+import * as Screen from "../screens/screen.make.ts"
+import * as SettingsDialogNative from "../screens/settings-dialog-native.component.ts"
+import * as SettingsDialogTui from "../screens/settings-dialog-tui.component.ts"
 
 export const Platform: PlatformEntry = {
   recipe: "settings-dialog",
   layout: "column",
   showcase: [{}],
-  tui: {
-    component: "SettingsDialogTui",
-    module: "settings-dialog-tui",
-    render: (h, look) => SettingsDialogTui(h, look as never)
-  },
+  tui: { component: "SettingsDialogTui", module: "settings-dialog-tui", render: Screen.make(SettingsDialogTui) },
   native: {
     component: "SettingsDialogNative",
     module: "settings-dialog-native",
-    render: (h, look) => SettingsDialogNative(h, look as never)
+    render: Screen.make(SettingsDialogNative)
   }
 }

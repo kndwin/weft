@@ -1,19 +1,12 @@
 import type { PlatformEntry } from "../platforms.schema.ts"
-import { LoginNative } from "../screens/login-native.view.ts"
-import { LoginTui } from "../screens/login-tui.view.ts"
+import * as LoginNative from "../screens/login-native.component.ts"
+import * as LoginTui from "../screens/login-tui.component.ts"
+import * as Screen from "../screens/screen.make.ts"
 
 export const Platform: PlatformEntry = {
   recipe: "login",
   layout: "column",
   showcase: [{}],
-  tui: {
-    component: "LoginTui",
-    module: "login-tui",
-    render: (h, look) => LoginTui(h, look as never)
-  },
-  native: {
-    component: "LoginNative",
-    module: "login-native",
-    render: (h, look) => LoginNative(h, look as never)
-  }
+  tui: { component: "LoginTui", module: "login-tui", render: Screen.make(LoginTui) },
+  native: { component: "LoginNative", module: "login-native", render: Screen.make(LoginNative) }
 }

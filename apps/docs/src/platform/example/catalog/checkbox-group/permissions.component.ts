@@ -6,7 +6,9 @@ import { Schema } from "effect"
 export const title = "Permissions with a parent"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ Updated: { value: Schema.Array(Schema.String) } })
+const Msg = UiSchema.TaggedEnum({
+  Updated: { value: Schema.Array(Schema.String) }
+})
 
 const items = [
   { value: "read", label: "Read" },

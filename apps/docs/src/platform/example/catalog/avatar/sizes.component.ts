@@ -6,7 +6,11 @@ import { Schema } from "effect"
 export const title = "Sizes and shapes"
 export const order = 2
 
-export default Html.component({ name: "AvatarSizes", model: Schema.Null, message: Schema.Never }).make({
+export default Html.component({
+  name: "AvatarSizes",
+  model: Schema.Null,
+  message: Schema.Never
+}).make({
   init: () => null,
   update: ($) => $.model,
   view: (h) =>

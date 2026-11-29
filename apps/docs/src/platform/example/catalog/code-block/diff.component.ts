@@ -14,11 +14,20 @@ const code = `export const Tokens = {
 + BlackA
 }`
 
-export default Html.component({ name: "CodeBlockDiff", model: Schema.Null, message: Schema.Never }).make({
+export default Html.component({
+  name: "CodeBlockDiff",
+  model: Schema.Null,
+  message: Schema.Never
+}).make({
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
     StackItem(h.div, { fill: true }).children(
-      CodeBlock(h, { code, title: "tokens.ts", marks: { 4: "removed", 5: "added", 6: "added" }, key: "diff" })
+      CodeBlock(h, {
+        code,
+        title: "tokens.ts",
+        marks: { 4: "removed", 5: "added", 6: "added" },
+        key: "diff"
+      })
     )
 })

@@ -8,23 +8,37 @@ import { Match, Schema } from "effect"
 export const title = "Sign-up with validation"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ UpdatedEmail: { value: Schema.String }, Submitted: {} })
+const Msg = UiSchema.TaggedEnum({
+  UpdatedEmail: { value: Schema.String },
+  Submitted: {}
+})
 
-const getError = (input: { readonly email: string; readonly submitted: boolean }) =>
+const getError = (input: {
+  readonly email: string
+  readonly submitted: boolean
+}) =>
   Match.value(input).pipe(
-    Match.when({ submitted: true, email: (email) => !email.includes("@") }, () => "Enter an email address with an @."),
+    Match.when(
+      { submitted: true, email: (email) => !email.includes("@") },
+      () => "Enter an email address with an @."
+    ),
     Match.orElse(() => undefined)
   )
 
 export default Html.component({
   name: "FormSignup",
-  model: Schema.Struct({ email: Schema.String, submitted: Schema.Boolean, sent: Schema.Boolean }),
+  model: Schema.Struct({
+    email: Schema.String,
+    submitted: Schema.Boolean,
+    sent: Schema.Boolean
+  }),
   message: Msg
 }).make({
   init: () => ({ email: "", submitted: false, sent: false }),
   update: {
     UpdatedEmail: ($, { value }) => $.evolve({ email: value }),
-    Submitted: ($) => $.evolve({ submitted: true, sent: $.model.email.includes("@") })
+    Submitted: ($) =>
+      $.evolve({ submitted: true, sent: $.model.email.includes("@") })
   },
   view: (h, model) => {
     const error = getError(model)

@@ -21,4 +21,4 @@
   │   Release notes draft            │ ╰─────────────────────────────────────╯
   ╰──────────────────────────────────╯
 
-  j/k move  ⏎ open  r reply  a archive  / search                    4 messages
+  j/k move  ⏎ open  a archive  ctrl+c quit                          4 messages

@@ -14,4 +14,4 @@
                              │ ▸ Done                 3 │
                              ╰──────────────────────────╯
 
-  ←→ lane  ↑↓ card  space lift  m move  q quit         moving: Kanban template
+  ←→ lane  ↑↓ card  space lift  m move  ctrl+c quit    moving: Kanban template

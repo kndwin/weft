@@ -10,7 +10,11 @@ export const order = 2
 
 const Msg = UiSchema.TaggedEnum({ Updated: { value: Schema.String } })
 
-export default Html.component({ name: "InputAlone", model: Schema.String, message: Msg }).make({
+export default Html.component({
+  name: "InputAlone",
+  model: Schema.String,
+  message: Msg
+}).make({
   init: () => "",
   update: { Updated: (_, { value }) => value },
   view: (h, value) =>
@@ -22,6 +26,8 @@ export default Html.component({ name: "InputAlone", model: Schema.String, messag
         size: "1",
         onUpdate: (event) => Msg.Updated({ value: event.value })
       }),
-      Text(h.span, { size: "2", tone: "muted" }).children(`${value.length} characters`)
+      Text(h.span, { size: "2", tone: "muted" }).children(
+        `${value.length} characters`
+      )
     )
 })

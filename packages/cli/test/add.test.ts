@@ -47,8 +47,9 @@ describe("runAdd", () => {
       yield* runAdd({ names: ["switch"], dir, overwrite: false, platforms: ["terminal"] })
       // Assert
       const files = readdirSync(dir)
-      assert.includeMembers(files, ["switch-tui.ts", "switch.component.recipe.ts", "switch.component.recipe.tui.ts"])
-      assert.notInclude(files, "switch.ts")
+      assert.includeMembers(files, ["switch.ts", "switch.component.recipe.ts", "switch.component.recipe.tui.ts"])
+      assert.notInclude(files, "switch-tui.ts")
+      assert.match(readFileSync(join(dir, "switch.ts"), "utf8"), /export const Switch = /)
     }).pipe(Effect.provide(NodeServices.layer))
   )
 
@@ -60,12 +61,39 @@ describe("runAdd", () => {
       yield* runAdd({ names: ["switch"], dir, overwrite: false, platforms: ["native"] })
       // Assert
       const files = readdirSync(dir)
-      assert.includeMembers(files, [
-        "switch-native.ts",
-        "switch.component.recipe.ts",
-        "switch.component.recipe.native.ts"
-      ])
-      assert.notMatch(readFileSync(join(dir, "switch-native.ts"), "utf8"), /from "\.\.\//)
+      assert.includeMembers(files, ["switch.ts", "switch.component.recipe.ts", "switch.component.recipe.native.ts"])
+      assert.notMatch(readFileSync(join(dir, "switch.ts"), "utf8"), /from "\.\.\//)
+    }).pipe(Effect.provide(NodeServices.layer))
+  )
+
+  it.effect("renames a terminal component and the components it imports", () =>
+    Effect.gen(function* () {
+      // Arrange
+      const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
+      // Act
+      yield* runAdd({ names: ["dialog"], dir, overwrite: false, platforms: ["terminal"] })
+      // Assert
+      const files = readdirSync(dir)
+      assert.includeMembers(files, ["dialog.ts", "button.ts"])
+      assert.notInclude(files, "dialog-tui.ts")
+      const dialog = readFileSync(join(dir, "dialog.ts"), "utf8")
+      assert.match(dialog, /export const Dialog = /)
+      assert.match(dialog, /import \{[^}]*\bButton\b[^}]*\} from "\.\/button\.ts"/)
+      assert.notMatch(dialog, /\bButtonTui\b|\bDialogTui\b/)
+      assert.match(readFileSync(join(dir, "button.ts"), "utf8"), /export type ButtonOptions = /)
+    }).pipe(Effect.provide(NodeServices.layer))
+  )
+
+  it.effect("puts each non-web platform in its own folder when adding for several", () =>
+    Effect.gen(function* () {
+      // Arrange
+      const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
+      // Act
+      const written = yield* runAdd({ names: ["button"], dir, overwrite: false, platforms: ["web", "terminal"] })
+      // Assert
+      assert.includeMembers(written, ["button.ts", "terminal/button.ts"])
+      assert.match(readFileSync(join(dir, "button.ts"), "utf8"), /export const Button = /)
+      assert.match(readFileSync(join(dir, "terminal", "button.ts"), "utf8"), /export const Button = /)
     }).pipe(Effect.provide(NodeServices.layer))
   )
 

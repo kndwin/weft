@@ -28,8 +28,16 @@ const Msg = UiSchema.TaggedEnum({
 })
 
 const notifications = [
-  ["mentions", "Mentions", "When someone @mentions you or replies to your thread."],
-  ["digest", "Weekly digest", "A Monday summary of what changed in your projects."],
+  [
+    "mentions",
+    "Mentions",
+    "When someone @mentions you or replies to your thread."
+  ],
+  [
+    "digest",
+    "Weekly digest",
+    "A Monday summary of what changed in your projects."
+  ],
   ["product", "Product updates", "New features and the occasional survey."]
 ] as const
 
@@ -63,8 +71,13 @@ export default Html.component({
     PickedTab: ($, { value }) => $.evolve({ tab: value }),
     UpdatedName: ($, { value }) => $.evolve({ name: value, saved: false }),
     UpdatedBio: ($, { value }) => $.evolve({ bio: value, saved: false }),
-    PickedLanguage: ($, { value }) => $.evolve({ language: value, saved: false }),
-    Toggled: ($, { key, checked }) => ({ ...$.model, [key]: checked, saved: false }),
+    PickedLanguage: ($, { value }) =>
+      $.evolve({ language: value, saved: false }),
+    Toggled: ($, { key, checked }) => ({
+      ...$.model,
+      [key]: checked,
+      saved: false
+    }),
     PickedDensity: ($, { value }) => $.evolve({ density: value, saved: false }),
     Saved: ($) => $.evolve({ saved: true })
   },
@@ -72,10 +85,17 @@ export default Html.component({
     Section(h.div, { surface: "card", pad: "6", gap: "6" })
       .attr("style", "width:100%")
       .children(
-        HStack(h.div, { justify: "between", align: "center", gap: "3", wrap: true }).children(
+        HStack(h.div, {
+          justify: "between",
+          align: "center",
+          gap: "3",
+          wrap: true
+        }).children(
           VStack(h.div, { gap: "1" }).children(
             Text(h.h2, { size: "5", weight: "semibold" }).children("Settings"),
-            Text(h.p, { size: "2", tone: "muted" }).children("Manage your profile and how Weft talks to you.")
+            Text(h.p, { size: "2", tone: "muted" }).children(
+              "Manage your profile and how Weft talks to you."
+            )
           ),
           HStack(h.div, { gap: "3", align: "center" }).children(
             Text(h.span, { size: "2", tone: "muted" }).children(
@@ -84,7 +104,11 @@ export default Html.component({
                 Match.orElse(() => "Unsaved changes")
               )
             ),
-            Button(h, { tone: "primary", onPress: Msg.Saved(), children: "Save" })
+            Button(h, {
+              tone: "primary",
+              onPress: Msg.Saved(),
+              children: "Save"
+            })
           )
         ),
         Tabs(h, {
@@ -102,7 +126,9 @@ export default Html.component({
                     Avatar(h, { name: model.name, size: "3" }),
                     VStack(h.div, { gap: "1" }).children(
                       Text(h.span, { weight: "medium" }).children(model.name),
-                      Text(h.span, { size: "2", tone: "muted" }).children("ada@example.com")
+                      Text(h.span, { size: "2", tone: "muted" }).children(
+                        "ada@example.com"
+                      )
                     )
                   ),
                   Field(h, {
@@ -114,7 +140,8 @@ export default Html.component({
                   Field(h, {
                     key: "bio",
                     label: "Bio",
-                    description: "Shown on your profile and next to your comments.",
+                    description:
+                      "Shown on your profile and next to your comments.",
                     value: model.bio,
                     onUpdate: ({ value }) => Msg.UpdatedBio({ value })
                   }),
@@ -144,7 +171,9 @@ export default Html.component({
                         checked: model[key],
                         onToggle: ({ checked }) => Msg.Toggled({ key, checked })
                       }),
-                      Text(h.span, { size: "2", tone: "muted" }).children(description)
+                      Text(h.span, { size: "2", tone: "muted" }).children(
+                        description
+                      )
                     )
                   )
                 )

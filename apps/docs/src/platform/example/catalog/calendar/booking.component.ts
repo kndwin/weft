@@ -8,7 +8,10 @@ import { DateTime, Match, Schema } from "effect"
 export const title = "Pick a day"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ Picked: { date: Schema.DateTimeUtc }, ChangedMonth: { month: Schema.DateTimeUtc } })
+const Msg = UiSchema.TaggedEnum({
+  Picked: { date: Schema.DateTimeUtc },
+  ChangedMonth: { month: Schema.DateTimeUtc }
+})
 
 export default Html.component({
   name: "CalendarBooking",

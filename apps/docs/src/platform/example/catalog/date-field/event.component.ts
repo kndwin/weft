@@ -8,7 +8,9 @@ import { DateTime, Match, Schema } from "effect"
 export const title = "Event date"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ Committed: { date: Schema.NullOr(Schema.DateTimeUtc) } })
+const Msg = UiSchema.TaggedEnum({
+  Committed: { date: Schema.NullOr(Schema.DateTimeUtc) }
+})
 
 export default Html.component({
   name: "DateFieldEvent",

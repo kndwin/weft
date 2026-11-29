@@ -13,17 +13,27 @@ const Msg = UiSchema.TaggedEnum({
   ChangedMonth: { month: Schema.DateTimeUtc }
 })
 
-const RangeSchema = Schema.Struct({ start: Schema.DateTimeUtc, end: Schema.DateTimeUtc })
+const RangeSchema = Schema.Struct({
+  start: Schema.DateTimeUtc,
+  end: Schema.DateTimeUtc
+})
 
 export default Html.component({
   name: "RangeCalendarStay",
-  model: Schema.Struct({ stay: Schema.NullOr(RangeSchema), month: Schema.DateTimeUtc, today: Schema.DateTimeUtc }),
+  model: Schema.Struct({
+    stay: Schema.NullOr(RangeSchema),
+    month: Schema.DateTimeUtc,
+    today: Schema.DateTimeUtc
+  }),
   message: Msg
 }).make({
   init: () => {
     const today = DateTime.removeTime(DateTime.nowUnsafe())
     return {
-      stay: { start: DateTime.add(today, { days: 2 }), end: DateTime.add(today, { days: 5 }) },
+      stay: {
+        start: DateTime.add(today, { days: 2 }),
+        end: DateTime.add(today, { days: 5 })
+      },
       month: DateTime.startOf(today, "month"),
       today
     }
@@ -45,7 +55,10 @@ export default Html.component({
       Text(h.p, { size: "2", tone: "muted" }).children(
         Match.value(model.stay).pipe(
           Match.when(null, () => "No stay picked."),
-          Match.orElse(({ start, end }) => `${DateTime.formatIsoDateUtc(start)} → ${DateTime.formatIsoDateUtc(end)}`)
+          Match.orElse(
+            ({ start, end }) =>
+              `${DateTime.formatIsoDateUtc(start)} → ${DateTime.formatIsoDateUtc(end)}`
+          )
         )
       )
     )

@@ -7,7 +7,10 @@ import { Schema } from "effect"
 export const title = "Label, description and error"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ UpdatedName: { value: Schema.String }, UpdatedEmail: { value: Schema.String } })
+const Msg = UiSchema.TaggedEnum({
+  UpdatedName: { value: Schema.String },
+  UpdatedEmail: { value: Schema.String }
+})
 
 export default Html.component({
   name: "FieldProfile",

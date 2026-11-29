@@ -12,9 +12,15 @@ const tools = [
   ["redo", "↷", "Redo"],
   ["print", "⎙", "Print"]
 ] as const
-const Msg = UiSchema.TaggedEnum({ ChangedTip: { tip: Schema.NullOr(Schema.String) } })
+const Msg = UiSchema.TaggedEnum({
+  ChangedTip: { tip: Schema.NullOr(Schema.String) }
+})
 
-export default Html.component({ name: "TooltipToolbar", model: Schema.NullOr(Schema.String), message: Msg }).make({
+export default Html.component({
+  name: "TooltipToolbar",
+  model: Schema.NullOr(Schema.String),
+  message: Msg
+}).make({
   init: () => null,
   update: { ChangedTip: (_, { tip }) => tip },
   view: (h, tip) =>

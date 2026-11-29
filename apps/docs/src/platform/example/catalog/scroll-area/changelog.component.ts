@@ -8,12 +8,20 @@ export const order = 1
 
 const releases = Array.from({ length: 30 }, (_, index) => `v0.${30 - index}.0`)
 
-export default Html.component({ name: "ScrollAreaChangelog", model: Schema.Null, message: Schema.Never }).make({
+export default Html.component({
+  name: "ScrollAreaChangelog",
+  model: Schema.Null,
+  message: Schema.Never
+}).make({
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
     ScrollArea(h, {
       label: "Releases",
-      children: releases.map((release) => Text(h.p, { size: "2" }).children(`${release}: fixes and small improvements`))
+      children: releases.map((release) =>
+        Text(h.p, { size: "2" }).children(
+          `${release}: fixes and small improvements`
+        )
+      )
     })
 })
