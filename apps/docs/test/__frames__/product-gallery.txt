@@ -35,4 +35,4 @@
   │                      │  │                      │  │                      │
   ╰──────────────────────╯  ╰──────────────────────╯  ╰──────────────────────╯
 
-  ←↑↓→ move   ⏎ add to cart   / search   s sort   c cart   q quit
+  ←↑↓→ move   ⏎ add to cart   s sort   tab category   ctrl+c quit
