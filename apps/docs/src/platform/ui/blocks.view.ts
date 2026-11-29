@@ -5,7 +5,39 @@ import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
 import { Match } from "effect"
-import type { Block } from "../content/block.schema.ts"
+import type { Block, TerminalFrame } from "../content/block.schema.ts"
+
+export const TerminalScreen = <Msg>(h: Html.H<Msg>, title: string, frame: TerminalFrame) =>
+  Text(h.pre, { mono: true, size: "1" })
+    .attr("aria-label", title)
+    .attr("style", `background:${frame.background};overflow-x:auto;line-height:1.2;padding:0`)
+    .children(
+      ...frame.lines.flatMap((line, row) => [
+        ...line.map((span) =>
+          h.span
+            .attr(
+              "style",
+              [
+                `color:${span.fg}`,
+                `background:${span.bg}`,
+                ...Match.value(span.bold).pipe(
+                  Match.when(true, () => ["font-weight:700"]),
+                  Match.orElse(() => [])
+                ),
+                ...Match.value(span.dim).pipe(
+                  Match.when(true, () => ["opacity:0.5"]),
+                  Match.orElse(() => [])
+                )
+              ].join(";")
+            )
+            .children(span.text)
+        ),
+        ...Match.value(row < frame.lines.length - 1).pipe(
+          Match.when(true, () => ["\n"]),
+          Match.orElse(() => [])
+        )
+      ])
+    )
 
 export const Blocks = <Msg>(h: Html.H<Msg>, key: string, blocks: ReadonlyArray<Block>, compact: boolean) =>
   blocks.map((block, index) =>
@@ -42,36 +74,7 @@ export const Blocks = <Msg>(h: Html.H<Msg>, key: string, blocks: ReadonlyArray<B
       Match.tag("Terminal", ({ frame, title }) =>
         Section(h.div, { surface: "card", pad: "3", gap: "2" }).children(
           Text(h.div, { size: "1", tone: "muted", mono: true }).children(title),
-          Text(h.pre, { mono: true, size: "1" })
-            .attr("aria-label", title)
-            .attr("style", `background:${frame.background};overflow-x:auto;line-height:1.2;padding:0`)
-            .children(
-              ...frame.lines.flatMap((line, row) => [
-                ...line.map((span) =>
-                  h.span
-                    .attr(
-                      "style",
-                      [
-                        `color:${span.fg}`,
-                        `background:${span.bg}`,
-                        ...Match.value(span.bold).pipe(
-                          Match.when(true, () => ["font-weight:700"]),
-                          Match.orElse(() => [])
-                        ),
-                        ...Match.value(span.dim).pipe(
-                          Match.when(true, () => ["opacity:0.5"]),
-                          Match.orElse(() => [])
-                        )
-                      ].join(";")
-                    )
-                    .children(span.text)
-                ),
-                ...Match.value(row < frame.lines.length - 1).pipe(
-                  Match.when(true, () => ["\n"]),
-                  Match.orElse(() => [])
-                )
-              ])
-            )
+          TerminalScreen(h, title, frame)
         )
       ),
       Match.exhaustive

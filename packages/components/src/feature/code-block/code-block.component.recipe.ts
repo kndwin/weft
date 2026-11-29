@@ -70,6 +70,23 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       whiteSpace: Style.WhiteSpace.Pre,
       states: { wrap: { whiteSpace: Style.WhiteSpace.PreWrap }, collapsed: { overflow: Style.Overflow.Hidden } }
     },
+    scroll: { position: Style.Position.Relative },
+    scrollbar: {
+      height: Tokens.Spacing({ value: 2 }),
+      padding: Tokens.Stroke.Border,
+      opacity: Style.Opacity({ value: 0 }),
+      transitionDuration: Tokens.Motion.Fast,
+      states: {
+        scrolling: { opacity: Style.Opacity({ value: 1 }) },
+        hovering: { opacity: Style.Opacity({ value: 1 }) },
+        vertical: { height: Style.Length.Auto, width: Tokens.Spacing({ value: 2 }) }
+      }
+    },
+    thumb: {
+      height: Style.Length.Fill,
+      background: Tokens.Gray({ value: 6 }),
+      states: { vertical: { height: Style.Length.Auto, width: Style.Length.Fill } }
+    },
     expand: {
       position: Style.Position.Absolute,
       bottom: Style.Length.Zero,

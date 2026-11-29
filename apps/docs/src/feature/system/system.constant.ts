@@ -8,7 +8,7 @@ import buttonTuiComponent from "../../../../../packages/components/src/platform/
 import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
 import { effectUiBase, effectUiCommit, weftBase } from "@weft/cli/templates"
 import { Schema } from "effect"
-import terminalFrame from "./engine-target.frame.json?raw"
+import terminalFrame from "../../platform/content/engine-target.frame.json?raw"
 import {
   DiagramBlockSchema,
   EntriesBlockSchema,

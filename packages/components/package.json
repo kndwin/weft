@@ -32,6 +32,7 @@
     "./layout/layout": "./src/feature/layout/layout.component.ts",
     "./text": "./src/feature/text/text.component.ts",
     "./step-diagram": "./src/feature/step-diagram/step-diagram.component.ts",
+    "./device-frame": "./src/feature/device-frame/device-frame.component.ts",
     "./StepDiagramSchema": "./src/feature/step-diagram/step-diagram.schema.ts",
     "./swatch": "./src/feature/swatch/swatch.component.ts",
     "./input": "./src/feature/field/input.component.ts",
@@ -78,6 +79,7 @@
     "./virtual-list": "./src/feature/virtual-list/virtual-list.component.ts",
     "./button-tui": "./src/platform/button/button-tui.component.ts",
     "./button-native": "./src/platform/button/button-native.component.ts",
+    "./button-native-recipe": "./src/platform/button/button.component.recipe.native.ts",
     "./text-tui": "./src/feature/text/text-tui.component.ts"
   },
   "publishConfig": {
@@ -99,6 +101,7 @@
       "./layout/layout": "./dist/feature/layout/layout.component.js",
       "./text": "./dist/feature/text/text.component.js",
       "./step-diagram": "./dist/feature/step-diagram/step-diagram.component.js",
+      "./device-frame": "./dist/feature/device-frame/device-frame.component.js",
       "./StepDiagramSchema": "./dist/feature/step-diagram/step-diagram.schema.js",
       "./swatch": "./dist/feature/swatch/swatch.component.js",
       "./input": "./dist/feature/field/input.component.js",
@@ -145,6 +148,7 @@
       "./virtual-list": "./dist/feature/virtual-list/virtual-list.component.js",
       "./button-tui": "./dist/platform/button/button-tui.component.js",
       "./button-native": "./dist/platform/button/button-native.component.js",
+      "./button-native-recipe": "./dist/platform/button/button.component.recipe.native.js",
       "./text-tui": "./dist/feature/text/text-tui.component.js"
     }
   },

@@ -200,7 +200,14 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
         },
         AppMessageSchema.ChangedPanel({ open: true })
       ),
-    Component: () => ComponentDocsPage(h, page, getLook(model)),
+    Component: () => {
+      const { theme, mode } = model.route.search
+      const base = getTheme({ name: theme })
+      return ComponentDocsPage(h, page, getLook(model), {
+        ...getThemeVars({ theme: base, mode }),
+        ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+      })
+    },
     Template: () => TemplatePage(h, page, getLook(model)),
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),
     System: () => SystemPage(h, "overview"),

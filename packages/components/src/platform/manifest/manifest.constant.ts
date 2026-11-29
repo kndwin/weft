@@ -38,6 +38,7 @@ import { SwitchWebRecipe } from "../../feature/switch/switch.component.recipe.we
 import { ToggleWebRecipe } from "../../feature/toggle/toggle.component.recipe.web.ts"
 import { AvatarWebRecipe } from "../../feature/avatar/avatar.component.recipe.web.ts"
 import { ButtonWebRecipe } from "../button/button.component.recipe.web.ts"
+import { DeviceFrameWebRecipe } from "../../feature/device-frame/device-frame.component.recipe.web.ts"
 import { StepDiagramWebRecipe } from "../../feature/step-diagram/step-diagram.component.recipe.web.ts"
 import { CodeBlockWebRecipe } from "../../feature/code-block/code-block.component.recipe.web.ts"
 import { Tokens } from "../token/contract.token.ts"
@@ -62,6 +63,7 @@ export const manifest = Manifest.make({
     AvatarWebRecipe,
     CodeBlockWebRecipe,
     StepDiagramWebRecipe,
+    DeviceFrameWebRecipe,
     InputWebRecipe,
     FieldBaseRecipe,
     CheckboxWebRecipe,
