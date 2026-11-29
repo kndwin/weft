@@ -240,7 +240,18 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
         onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
       })
     },
-    Template: () => TemplatePage(h, page, getLook(model)),
+    Template: () => {
+      const { theme, mode } = model.route.search
+      const base = getTheme({ name: theme })
+      return TemplatePage(h, page, getLook(model), {
+        vars: {
+          ...getThemeVars({ theme: base, mode }),
+          ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+        },
+        platform: model.route.search.platform,
+        onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
+      })
+    },
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),
     Tokens: () => ReferenceBody(h, model, page),
     Platforms: () => ReferenceBody(h, model, page),
