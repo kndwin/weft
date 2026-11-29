@@ -1,3 +1,4 @@
+import { themedScrollbar } from "../../platform/scrollbar/scrollbar.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
@@ -24,6 +25,7 @@ export const DrawerWebRecipe = Recipe.makeOverride(
       boxSizing: Web.BoxSizing.BorderBox,
       position: Web.Position.Fixed,
       overflowY: Style.Overflow.Auto,
+      ...themedScrollbar,
       pointerEvents: Web.PointerEvents.Auto,
       boxShadow: Tokens.Shadow.Overlay,
       outlineStyle: Web.OutlineStyle.None,

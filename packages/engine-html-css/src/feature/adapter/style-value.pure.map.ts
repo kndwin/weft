@@ -54,6 +54,7 @@ const printGrid = (value: Tagged): string =>
     Match.when("MinMax", () => `minmax(${print(value.min)}, ${print(value.max)})`),
     Match.when("Min", () => `min(${Array.map(value.value as ReadonlyArray<unknown>, print).join(", ")})`),
     Match.when("Repeat", () => `repeat(${value.count}, ${print(value.value)})`),
+    Match.when("ScrollbarColor", () => `${value.thumb} ${value.track}`),
     Match.when(
       "LinearGradient",
       () => `linear-gradient(${[value.direction, ...(value.stops as ReadonlyArray<string>)].join(", ")})`

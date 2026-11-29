@@ -76,7 +76,7 @@ describe("Text and Button in a terminal", () => {
       assert.include(app.captureFrame(), "Weft, in a terminal")
       yield* Effect.promise(() =>
         expect(`${JSON.stringify({ cols: frame.cols, background, lines }, null, 2)}\n`).toMatchFileSnapshot(
-          "../src/feature/system/engine-target.frame.json"
+          "../src/platform/content/engine-target.frame.json"
         )
       )
     }).pipe(Effect.scoped)

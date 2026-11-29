@@ -38,6 +38,8 @@ export const CodeBlockWebRecipe = Recipe.makeOverride(
         collapsed: { maxHeight: TokenLength.makeCalc`${Tokens.Size.Header} * 2` }
       }
     },
+    scrollbar: { transitionProperty: Web.TransitionProperty({ value: ["opacity"] }) },
+    thumb: { borderRadius: Tokens.Radius.Full },
     expand: {
       insetInline: Style.Length.Zero,
       backgroundImage: Web.LinearGradient({

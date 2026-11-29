@@ -196,6 +196,14 @@ export const RepeatSchema = Schema.TaggedStruct("Repeat", {
 export const GridTemplateSchema = Schema.TaggedStruct("GridTemplate", { value: Schema.Array(TrackSchema) })
 export type GridTemplate = typeof GridTemplateSchema.Type
 
+export const ScrollbarColorSchema = Schema.TaggedStruct("ScrollbarColor", { thumb: RefSchema, track: RefSchema })
+export type ScrollbarColor = typeof ScrollbarColorSchema.Type
+
+export const ScrollbarWidthSchema = Schema.TaggedStruct("ScrollbarWidth", {
+  value: Schema.Literals(["auto", "thin", "none"])
+})
+export type ScrollbarWidth = typeof ScrollbarWidthSchema.Type
+
 export const LinearGradientSchema = Schema.TaggedStruct("LinearGradient", {
   direction: Schema.Literals(["to bottom", "to top", "to right", "to left"]),
   stops: Schema.Array(RefSchema)

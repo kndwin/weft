@@ -22,6 +22,8 @@ import {
   GridSpanSchema,
   GridTemplateSchema,
   LinearGradientSchema,
+  ScrollbarColorSchema,
+  ScrollbarWidthSchema,
   ListStyleSchema,
   MinMaxSchema,
   MinSchema,
@@ -103,6 +105,8 @@ export const webProps = {
   transformOrigin: "Var",
   clipPath: "ClipInset",
   backgroundImage: "LinearGradient",
+  scrollbarColor: "ScrollbarColor",
+  scrollbarWidth: "ScrollbarWidth",
   gridTemplateAreas: "GridAreas",
   gridTemplateColumns: "GridTemplate",
   gridTemplateRows: "GridTemplate",
@@ -132,6 +136,8 @@ type WebOnlyValue =
   | Web<typeof TabSizeSchema>
   | Web<typeof ClipInsetSchema>
   | Web<typeof LinearGradientSchema>
+  | Web<typeof ScrollbarColorSchema>
+  | Web<typeof ScrollbarWidthSchema>
   | Web<typeof GridAreasSchema>
   | Web<typeof GridTemplateSchema>
   | Web<typeof GridAreaSchema>
@@ -221,6 +227,8 @@ export const TranslateX = TranslateXSchema.make
 export const TranslateY = TranslateYSchema.make
 export const ClipInset = ClipInsetSchema.make
 export const LinearGradient = LinearGradientSchema.make
+export const ScrollbarColor = ScrollbarColorSchema.make
+export const ScrollbarWidth = Keyword.make(ScrollbarWidthSchema)
 export const GridAreas = GridAreasSchema.make
 export const GridArea = GridAreaSchema.make
 export const GridSpan = GridSpanSchema.make

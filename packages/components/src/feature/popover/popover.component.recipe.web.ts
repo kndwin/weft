@@ -1,3 +1,4 @@
+import { themedScrollbar } from "../../platform/scrollbar/scrollbar.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
@@ -14,6 +15,7 @@ export const PopoverWebRecipe = Recipe.makeOverride(
       boxSizing: Web.BoxSizing.BorderBox,
       maxHeight: TokenLength.makeCalc`100vh - ${Tokens.Size.Header} - ${Tokens.Spacing({ value: 6 })}`,
       overflowY: Style.Overflow.Auto,
+      ...themedScrollbar,
       borderRadius: Tokens.Radius.Control,
       boxShadow: Tokens.Shadow.Overlay,
       outlineStyle: Web.OutlineStyle.None,

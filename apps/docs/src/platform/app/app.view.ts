@@ -6,7 +6,7 @@ import { HStack, VStack } from "@weft/components/layout/stack"
 import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
 import { Head } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import { type Html, HtmlHead } from "@effect/ui/html"
 import { Array, Match } from "effect"
 import { ComponentDocsPage } from "../../feature/component-docs/component-docs.view.ts"
 import { GetStartedPage } from "../../feature/get-started/get-started.view.ts"
@@ -200,7 +200,14 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
         },
         AppMessageSchema.ChangedPanel({ open: true })
       ),
-    Component: () => ComponentDocsPage(h, page, getLook(model)),
+    Component: () => {
+      const { theme, mode } = model.route.search
+      const base = getTheme({ name: theme })
+      return ComponentDocsPage(h, page, getLook(model), {
+        ...getThemeVars({ theme: base, mode }),
+        ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+      })
+    },
     Template: () => TemplatePage(h, page, getLook(model)),
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),
     System: () => SystemPage(h, "overview"),
@@ -299,6 +306,7 @@ export const view = AppDef.view((h, model) => {
 })
 
 export const head = ({ model }: { readonly model: AppModel }) => [
+  HtmlHead.meta({ name: "color-scheme", content: model.route.search.mode }),
   Head.title(
     Match.value(getPage({ route: model.route })).pipe(
       Match.when(undefined, () => "Not found · weft"),

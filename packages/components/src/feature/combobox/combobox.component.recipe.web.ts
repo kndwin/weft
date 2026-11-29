@@ -1,4 +1,3 @@
-import * as Style from "@weft/design-system/Style"
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenLength from "@weft/design-system/TokenLength"
@@ -30,7 +29,6 @@ export const ComboboxWebRecipe = Recipe.makeOverride(
     popup: {
       boxSizing: Web.BoxSizing.BorderBox,
       width: TokenLength.makeCalc`var(--anchor-width)`,
-      overflowY: Style.Overflow.Auto,
       borderRadius: Tokens.Radius.Control,
       boxShadow: Tokens.Shadow.Overlay,
       transitionProperty: Web.TransitionProperty({ value: ["opacity", "transform"] }),

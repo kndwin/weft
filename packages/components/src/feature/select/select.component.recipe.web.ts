@@ -1,4 +1,3 @@
-import * as Style from "@weft/design-system/Style"
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenLength from "@weft/design-system/TokenLength"
@@ -28,7 +27,6 @@ export const SelectWebRecipe = Recipe.makeOverride(
     popup: {
       boxSizing: Web.BoxSizing.BorderBox,
       minWidth: TokenLength.makeCalc`var(--anchor-width)`,
-      overflowY: Style.Overflow.Auto,
       borderRadius: Tokens.Radius.Control,
       boxShadow: Tokens.Shadow.Control,
       outlineStyle: Web.OutlineStyle.None

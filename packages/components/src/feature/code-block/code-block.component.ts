@@ -33,5 +33,5 @@ export const CodeBlock = <Msg>(h: Html.H<Msg>, options: CodeBlockOptions & CodeB
       extraClass: options.class,
       classes
     }
-  })
+  }) as Child<Msg>
 }

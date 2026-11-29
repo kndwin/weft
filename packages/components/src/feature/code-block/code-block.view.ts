@@ -1,4 +1,5 @@
 import { Button as KitButton } from "@effect/ui-kit/Button"
+import { ScrollArea as KitScrollArea } from "@effect/ui-kit/ScrollArea"
 import type { Html } from "@effect/ui/html"
 import { Match } from "effect"
 import { CodeBlockDef } from "./code-block.define.ts"
@@ -72,56 +73,73 @@ export const view = CodeBlockDef.view((h, model) => {
         )
     )
   )
+  const pre = h.pre
+    .class(c.content)
+    .attr(
+      "data-wrap",
+      Match.value(p.wrap).pipe(
+        Match.when(true, () => ""),
+        Match.orElse(() => undefined)
+      )
+    )
+    .attr(
+      "data-collapsed",
+      Match.value(collapsed).pipe(
+        Match.when(true, () => ""),
+        Match.orElse(() => undefined)
+      )
+    )
+    .attr("dir", "ltr")
+    .attr("tabindex", "0")
+    .children(
+      h.code.children(
+        ...lines.map((line, i) => {
+          const n = first + i
+          return h.span
+            .class(c.line)
+            .attr("data-mark", p.marks?.[String(n)])
+            .children(
+              Match.value(p.lineNumbers).pipe(
+                Match.when(true, () => h.span.class(c.lineNumber).attr("aria-hidden", "true").children(String(n))),
+                Match.orElse(() => undefined)
+              ),
+              ...Match.value(line === "").pipe(
+                Match.when(true, () => [" "]),
+                Match.orElse(() =>
+                  mapCodeToHighlightTokens({ code: line, language: p.language ?? "ts" }).map(([kind, text]) =>
+                    Match.value(kind === "plain").pipe(
+                      Match.when(true, () => text),
+                      Match.orElse(() => h.span.class(c.token).attr("data-token", kind).children(text))
+                    )
+                  )
+                )
+              )
+            )
+        })
+      )
+    )
   return h.div.class(c.root, p.extraClass).children(
     Match.value(floating).pipe(
       Match.when(true, () => copy),
       Match.orElse(() => h.div.class(c.header).children(h.span.class(c.title).children(p.title ?? ""), copy))
     ),
-    h.pre
-      .class(c.content)
-      .attr(
-        "data-wrap",
-        Match.value(p.wrap).pipe(
-          Match.when(true, () => ""),
-          Match.orElse(() => undefined)
-        )
+    Match.value(collapsed || p.wrap === true).pipe(
+      Match.when(true, () => pre),
+      Match.orElse(() =>
+        KitScrollArea(h, {
+          view: (area) =>
+            area.root(h.div.class(c.scroll)).children(
+              area.viewport(h.div).children(area.content(h.div).children(pre)),
+              area.scrollbar({
+                element: h.div.class(c.scrollbar),
+                thumb: h.div.class(c.thumb),
+                orientation: "horizontal"
+              }),
+              area.scrollbar({ element: h.div.class(c.scrollbar), thumb: h.div.class(c.thumb) })
+            )
+        })
       )
-      .attr(
-        "data-collapsed",
-        Match.value(collapsed).pipe(
-          Match.when(true, () => ""),
-          Match.orElse(() => undefined)
-        )
-      )
-      .attr("dir", "ltr")
-      .attr("tabindex", "0")
-      .children(
-        h.code.children(
-          ...lines.map((line, i) => {
-            const n = first + i
-            return h.span
-              .class(c.line)
-              .attr("data-mark", p.marks?.[String(n)])
-              .children(
-                Match.value(p.lineNumbers).pipe(
-                  Match.when(true, () => h.span.class(c.lineNumber).attr("aria-hidden", "true").children(String(n))),
-                  Match.orElse(() => undefined)
-                ),
-                ...Match.value(line === "").pipe(
-                  Match.when(true, () => [" "]),
-                  Match.orElse(() =>
-                    mapCodeToHighlightTokens({ code: line, language: p.language ?? "ts" }).map(([kind, text]) =>
-                      Match.value(kind === "plain").pipe(
-                        Match.when(true, () => text),
-                        Match.orElse(() => h.span.class(c.token).attr("data-token", kind).children(text))
-                      )
-                    )
-                  )
-                )
-              )
-          })
-        )
-      ),
+    ),
     Match.value(collapsed).pipe(
       Match.when(true, () =>
         h.div

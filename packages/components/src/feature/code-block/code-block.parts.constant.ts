@@ -8,6 +8,11 @@ const CodeBlockDescriptor = Kit.make({
     title: { states: {} },
     copy: { states: { copied: "[data-copied]", floating: "[data-floating]" } },
     content: { states: { wrap: "[data-wrap]", collapsed: "[data-collapsed]" } },
+    scroll: { states: {} },
+    scrollbar: {
+      states: { scrolling: "[data-scrolling]", hovering: "[data-hovering]", vertical: "[data-orientation=vertical]" }
+    },
+    thumb: { states: { vertical: "[data-orientation=vertical]" } },
     expand: { states: {} },
     expandButton: { states: {} },
     line: {
