@@ -20,7 +20,7 @@
         "dim": false
       },
       {
-        "text": "╭────────╮",
+        "text": "▄▄▄▄▄▄▄▄",
         "fg": "#e5e5e5",
         "bg": "#111111",
         "bold": false,
@@ -34,8 +34,8 @@
         "dim": false
       },
       {
-        "text": "╭──────────╮",
-        "fg": "#3a3a3a",
+        "text": "▄▄▄▄▄▄▄▄▄▄",
+        "fg": "#222222",
         "bg": "#111111",
         "bold": false,
         "dim": false
@@ -48,28 +48,28 @@
         "dim": false
       },
       {
-        "text": "╭──────────╮",
+        "text": "▄▄▄▄▄▄▄▄▄▄",
         "fg": "#e5484d",
         "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
-        "text": " ┌────────┐ ",
+        "text": "          ",
         "fg": "#ffffff",
         "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
-        "text": "╭────────────╮",
-        "fg": "#3a3a3a",
+        "text": "▄▄▄▄▄▄▄▄▄▄▄▄",
+        "fg": "#222222",
         "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
-        "text": " ",
+        "text": "           ",
         "fg": "#ffffff",
         "bg": "#111111",
         "bold": false,
@@ -80,13 +80,6 @@
       {
         "text": " ",
         "fg": "#ffffff",
-        "bg": "#111111",
-        "bold": false,
-        "dim": false
-      },
-      {
-        "text": "│",
-        "fg": "#e5e5e5",
         "bg": "#111111",
         "bold": false,
         "dim": false
@@ -113,13 +106,6 @@
         "dim": false
       },
       {
-        "text": "│",
-        "fg": "#e5e5e5",
-        "bg": "#111111",
-        "bold": false,
-        "dim": false
-      },
-      {
         "text": " ",
         "fg": "#ffffff",
         "bg": "#111111",
@@ -127,50 +113,29 @@
         "dim": false
       },
       {
-        "text": "│",
-        "fg": "#3a3a3a",
-        "bg": "#111111",
-        "bold": false,
-        "dim": false
-      },
-      {
         "text": "  ",
         "fg": "#ffffff",
-        "bg": "#111111",
+        "bg": "#222222",
         "bold": false,
         "dim": false
       },
       {
         "text": "Cancel",
         "fg": "#eeeeee",
-        "bg": "#111111",
+        "bg": "#222222",
         "bold": true,
         "dim": false
       },
       {
         "text": "  ",
         "fg": "#ffffff",
-        "bg": "#111111",
-        "bold": false,
-        "dim": false
-      },
-      {
-        "text": "│",
-        "fg": "#3a3a3a",
-        "bg": "#111111",
+        "bg": "#222222",
         "bold": false,
         "dim": false
       },
       {
         "text": " ",
         "fg": "#ffffff",
-        "bg": "#111111",
-        "bold": false,
-        "dim": false
-      },
-      {
-        "text": "│",
-        "fg": "#e5484d",
         "bg": "#111111",
         "bold": false,
         "dim": false
@@ -183,14 +148,7 @@
         "dim": false
       },
       {
-        "text": "│",
-        "fg": "#e5484d",
-        "bg": "#111111",
-        "bold": false,
-        "dim": false
-      },
-      {
-        "text": " │  ",
+        "text": "   ",
         "fg": "#ffffff",
         "bg": "#111111",
         "bold": false,
@@ -204,15 +162,8 @@
         "dim": false
       },
       {
-        "text": "  │ ",
+        "text": "   ",
         "fg": "#ffffff",
-        "bg": "#111111",
-        "bold": false,
-        "dim": false
-      },
-      {
-        "text": "│",
-        "fg": "#3a3a3a",
         "bg": "#111111",
         "bold": false,
         "dim": false
@@ -220,33 +171,26 @@
       {
         "text": "  ",
         "fg": "#ffffff",
-        "bg": "#111111",
+        "bg": "#222222",
         "bold": false,
         "dim": false
       },
       {
         "text": "Disabled",
         "fg": "#eeeeee",
-        "bg": "#111111",
+        "bg": "#222222",
         "bold": false,
         "dim": true
       },
       {
         "text": "  ",
         "fg": "#ffffff",
-        "bg": "#111111",
+        "bg": "#222222",
         "bold": false,
         "dim": false
       },
       {
-        "text": "│",
-        "fg": "#3a3a3a",
-        "bg": "#111111",
-        "bold": false,
-        "dim": false
-      },
-      {
-        "text": " ",
+        "text": "           ",
         "fg": "#ffffff",
         "bg": "#111111",
         "bold": false,
@@ -262,7 +206,7 @@
         "dim": false
       },
       {
-        "text": "╰────────╯",
+        "text": "▀▀▀▀▀▀▀▀",
         "fg": "#e5e5e5",
         "bg": "#111111",
         "bold": false,
@@ -276,8 +220,8 @@
         "dim": false
       },
       {
-        "text": "╰──────────╯",
-        "fg": "#3a3a3a",
+        "text": "▀▀▀▀▀▀▀▀▀▀",
+        "fg": "#222222",
         "bg": "#111111",
         "bold": false,
         "dim": false
@@ -290,28 +234,28 @@
         "dim": false
       },
       {
-        "text": "╰──────────╯",
+        "text": "▀▀▀▀▀▀▀▀▀▀",
         "fg": "#e5484d",
         "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
-        "text": " └────────┘ ",
+        "text": "          ",
         "fg": "#ffffff",
         "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
-        "text": "╰────────────╯",
-        "fg": "#3a3a3a",
+        "text": "▀▀▀▀▀▀▀▀▀▀▀▀",
+        "fg": "#222222",
         "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
-        "text": " ",
+        "text": "           ",
         "fg": "#ffffff",
         "bg": "#111111",
         "bold": false,

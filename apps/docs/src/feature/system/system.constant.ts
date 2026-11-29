@@ -1016,7 +1016,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
               },
               {
                 title: "Terminal only",
-                text: "border (single, rounded, double, heavy) and attributes (bold, dim, italic, underline, inverse), in a terminal override.",
+                text: "border (single, rounded, double, heavy, or half: a solid fill with half-height rows above and below) and attributes (bold, dim, italic, underline, inverse), in a terminal override.",
                 mono: false,
                 code: tuiOnly
               }
