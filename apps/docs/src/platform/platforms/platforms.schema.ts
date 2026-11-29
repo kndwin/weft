@@ -35,6 +35,7 @@ export interface PlatformRenderer {
 export interface PlatformEntry {
   readonly recipe: string
   readonly layout: Layout
+  readonly nativeLayout?: Layout | undefined
   readonly showcase: ReadonlyArray<Specimen>
   readonly tui?: PlatformRenderer | undefined
   readonly native?: PlatformRenderer | undefined

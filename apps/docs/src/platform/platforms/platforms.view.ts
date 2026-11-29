@@ -84,11 +84,24 @@ const NativeScreen = <Msg>(
   h: Html.H<Msg>,
   vars: Vars,
   renderer: PlatformRenderer,
+  layout: PlatformEntry["layout"],
   specimens: ReadonlyArray<Specimen>
-) =>
-  specimens.flatMap((specimen) =>
+) => {
+  const nodes = specimens.flatMap((specimen) =>
     NativeTree(h, MockHost.makeTree(renderer.render(nativeH as never, lookOf(vars), specimen)))
   )
+  return Match.value(layout).pipe(
+    Match.when("row", () => [
+      h.div
+        .attr(
+          "style",
+          "display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px"
+        )
+        .children(...nodes)
+    ]),
+    Match.orElse(() => nodes)
+  )
+}
 
 export const PlatformPreview = <Msg>(
   h: Html.H<Msg>,
@@ -137,7 +150,9 @@ export const PlatformPreview = <Msg>(
                 `${options.name} has no native version yet: it needs a native recipe override and component.`
               )
             ]),
-            Match.orElse((renderer) => NativeScreen(h, options.vars, renderer, options.specimens))
+            Match.orElse((renderer) =>
+              NativeScreen(h, options.vars, renderer, options.entry?.nativeLayout ?? "column", options.specimens)
+            )
           )
         })
       )
