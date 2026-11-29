@@ -21,6 +21,7 @@ export const VirtualListNativeRecipe = Recipe.makeOverride(
       right: Tokens.Spacing({ value: 1 }),
       width: Tokens.Spacing({ value: 1 }),
       color: Tokens.Gray({ value: 8 })
-    }
+    },
+    item: { flexDirection: Style.FlexDirection.Row }
   }
 })

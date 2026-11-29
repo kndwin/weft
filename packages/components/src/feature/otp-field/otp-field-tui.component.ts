@@ -46,9 +46,7 @@ export const OtpFieldTui = <Msg>(
   }
   return h.box.style({ flexDirection: "column" }).children(
     TextTui(h, look, { size: "2", weight: "medium", children: options.label }),
-    h.box
-      .style({ ...root.box, flexDirection: "row", gap: 0 })
-      .children(...Array.makeBy(options.length ?? 6, slot)),
+    h.box.style({ ...root.box, flexDirection: "row", gap: 0 }).children(...Array.makeBy(options.length ?? 6, slot)),
     Match.value(options.hint).pipe(
       Match.when(undefined, () => undefined),
       Match.orElse((text) => TextTui(h, look, { size: "2", tone: "muted", children: text }))

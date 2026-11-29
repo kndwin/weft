@@ -5,6 +5,8 @@ import { Array, Match, Number } from "effect"
 import { TextNative } from "../../platform/text/text-native.component.ts"
 import { VirtualListNativeRecipe } from "./virtual-list.component.recipe.native.ts"
 
+const format = (n: number) => n.toLocaleString("en-US")
+
 export const VirtualListNative = <Msg>(
   h: UiNative.H<Msg>,
   look: Look,
@@ -25,15 +27,14 @@ export const VirtualListNative = <Msg>(
     Match.when(0, () => 0),
     Match.orElse((r) => (offset / r) * (1 - size))
   )
-  const format = (n: number) => n.toLocaleString("en-US")
   const name = options.item ?? "Row"
   const { height: _height, ...frame } = viewport.view as UiNative.ViewStyle
   const separator = h.view.style({
     height: frame.borderWidth,
-    marginLeft: (item.view as { readonly paddingLeft?: number }).paddingLeft ?? 0,
+    marginLeft: (item.view as { readonly paddingInline?: number }).paddingInline ?? 0,
     backgroundColor: frame.borderColor
   } as UiNative.ViewStyle)
-  return h.view.style({ flexDirection: "column", gap: (item.view as { readonly paddingLeft?: number }).paddingLeft ?? 0 }).children(
+  return h.view.style({ flexDirection: "column", gap: (list.view as { readonly top?: number }).top ?? 0 }).children(
     h.view
       .attr("accessibilityLabel", options.label)
       .style(frame)

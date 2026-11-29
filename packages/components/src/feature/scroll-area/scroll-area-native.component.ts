@@ -41,20 +41,16 @@ export const ScrollAreaNative = <Msg>(
         .children(
           h.view
             .style(content.view as UiNative.ViewStyle)
-            .children(
-              ...options.rows.map((row) => TextNative(h, look, { size: "2", truncate: true, children: row }))
-            )
+            .children(...options.rows.map((row) => TextNative(h, look, { size: "2", truncate: true, children: row })))
         ),
-      h.view
-        .style(scrollbar.view as UiNative.ViewStyle)
-        .children(
-          h.view.style({
-            ...(thumb.view as UiNative.ViewStyle),
-            top: `${start * 100}%`,
-            height: `${size * 100}%`,
-            left: 0,
-            right: 0
-          } as UiNative.ViewStyle)
-        )
+      h.view.style(scrollbar.view as UiNative.ViewStyle).children(
+        h.view.style({
+          ...(thumb.view as UiNative.ViewStyle),
+          top: `${start * 100}%`,
+          height: `${size * 100}%`,
+          left: 0,
+          right: 0
+        } as UiNative.ViewStyle)
+      )
     )
 }

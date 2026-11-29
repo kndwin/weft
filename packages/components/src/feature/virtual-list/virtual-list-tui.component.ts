@@ -5,6 +5,8 @@ import { Array, Match, Number } from "effect"
 import { TextTui } from "../../platform/text/text-tui.component.ts"
 import { VirtualListTuiRecipe } from "./virtual-list.component.recipe.tui.ts"
 
+const format = (n: number) => n.toLocaleString("en-US")
+
 export const VirtualListTui = <Msg>(
   h: OpenTui.H<Msg>,
   look: Look,
@@ -29,32 +31,31 @@ export const VirtualListTui = <Msg>(
     Match.when(0, () => 0),
     Match.orElse((r) => Math.round((offset / r) * (visible - 1)))
   )
-  const format = (n: number) => n.toLocaleString("en-US")
   const name = options.item ?? "Row"
   const { height: _height, maxWidth: _maxWidth, ...frame } = viewport.box
   const { height: _itemHeight, ...row } = item.box
   return h.box.style({ flexDirection: "column", width: 34 }).children(
     h.box.style({ ...frame, flexDirection: "row" }).children(
-      h.box.style({ flexDirection: "column", flexGrow: 1 }).children(
-        ...Array.makeBy(visible, (index) =>
-          h.box
-            .style({ ...row, flexDirection: "row", justifyContent: "space-between" })
-            .children(
-              h.text.style(viewport.text).children(`${name} ${format(offset + index + 1)}`),
-              h.text.style(list.text).children(`#${format(offset + index)}`)
-            )
-        )
-      ),
       h.box
-        .style({ flexDirection: "column", flexShrink: 0 })
+        .style({ flexDirection: "column", flexGrow: 1 })
         .children(
           ...Array.makeBy(visible, (index) =>
-            Match.value(room > 0 && index === start).pipe(
-              Match.when(true, () => h.text.style(viewport.text).children("█")),
-              Match.orElse(() => h.text.style({ fg: viewport.box.borderColor ?? "" }).children("│"))
-            )
+            h.box
+              .style({ ...row, flexDirection: "row", justifyContent: "space-between" })
+              .children(
+                h.text.style(viewport.text).children(`${name} ${format(offset + index + 1)}`),
+                h.text.style(list.text).children(`#${format(offset + index)}`)
+              )
+          )
+        ),
+      h.box.style({ flexDirection: "column", flexShrink: 0 }).children(
+        ...Array.makeBy(visible, (index) =>
+          Match.value(room > 0 && index === start).pipe(
+            Match.when(true, () => h.text.style(viewport.text).children("█")),
+            Match.orElse(() => h.text.style({ fg: viewport.box.borderColor ?? "" }).children("│"))
           )
         )
+      )
     ),
     TextTui(h, look, {
       size: "1",

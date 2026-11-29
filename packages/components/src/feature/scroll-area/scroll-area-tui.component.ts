@@ -42,18 +42,16 @@ export const ScrollAreaTui = <Msg>(
   const { height: _height, width: _width, ...frame } = root.box
   const { height: _viewportHeight, ...port } = viewport.box
   return h.box.style({ ...frame, width, flexDirection: "row" }).children(
-    h.box.style({ ...port, ...content.box, flexDirection: "column", flexGrow: 1 }).children(
-      ...options.rows.map((row) => TextTui(h, look, { size: "2", children: fit(row) }))
-    ),
     h.box
-      .style({ flexDirection: "column", flexShrink: 0 })
-      .children(
-        ...Array.makeBy(visible, (index) =>
-          Match.value(room > 0 && index >= start && index < start + size).pipe(
-            Match.when(true, () => h.text.style(thumb.text).children("█")),
-            Match.orElse(() => h.text.style(scrollbar.text).children("│"))
-          )
+      .style({ ...port, ...content.box, flexDirection: "column", flexGrow: 1 })
+      .children(...options.rows.map((row) => TextTui(h, look, { size: "2", children: fit(row) }))),
+    h.box.style({ flexDirection: "column", flexShrink: 0 }).children(
+      ...Array.makeBy(visible, (index) =>
+        Match.value(room > 0 && index >= start && index < start + size).pipe(
+          Match.when(true, () => h.text.style(thumb.text).children("█")),
+          Match.orElse(() => h.text.style(scrollbar.text).children("│"))
         )
       )
+    )
   )
 }

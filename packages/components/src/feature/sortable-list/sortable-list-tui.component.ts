@@ -17,16 +17,16 @@ export const SortableListTui = <Msg>(
   const disabled = options.disabled === true
   const { list } = getTuiStyles({ recipe: SortableListTuiRecipe, ...look, states: { disabled } })
   const dim = list.text.attributes ?? 0
+  const ink = (text: { readonly fg?: string; readonly attributes?: number }) => ({
+    ...text,
+    attributes: (text.attributes ?? 0) | dim
+  })
   const row = (entry: { readonly id: string; readonly label: string }) => {
     const moving = entry.id === options.moving
     const { item, label, handle } = getTuiStyles({
       recipe: SortableListTuiRecipe,
       ...look,
       states: { disabled, focusVisible: moving }
-    })
-    const ink = (text: { readonly fg?: string; readonly attributes?: number }) => ({
-      ...text,
-      attributes: (text.attributes ?? 0) | dim
     })
     const { border: _border, borderColor: _borderColor, ...frame } = item.box
     return h.box.style({ ...frame, flexDirection: "row" }).children(

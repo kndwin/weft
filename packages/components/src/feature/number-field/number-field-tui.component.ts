@@ -39,7 +39,11 @@ export const NumberFieldTui = <Msg>(
     return h.box.style({ flexDirection: "column", flexShrink: 0 }).children(
       h.text.style(edge).children(Tui.HalfBlock.top.repeat(width)),
       h.box
-        .style({ backgroundColor: style.box.backgroundColor ?? "transparent", paddingLeft: left, paddingRight: right })
+        .style({
+          backgroundColor: style.box.backgroundColor ?? "transparent",
+          paddingLeft: left,
+          paddingRight: right
+        })
         .children(h.text.style({ ...style.text, attributes: (style.text.attributes ?? 0) | dim }).children(glyph)),
       h.text.style(edge).children(Tui.HalfBlock.bottom.repeat(width))
     )
@@ -50,14 +54,12 @@ export const NumberFieldTui = <Msg>(
     h.box.style({ flexDirection: "row", alignItems: "center", gap: 1 }).children(
       step("−", options.min !== undefined && value <= options.min, options.focused === "decrement"),
       h.box.style({ ...frame, flexDirection: "row", justifyContent: "center", flexGrow: 1 }).children(
-        h.text
-          .style({ ...input.text, attributes: (input.text.attributes ?? 0) | dim })
-          .children(
-            Match.value(options.value).pipe(
-              Match.when(null, () => "–"),
-              Match.orElse((n) => String(n))
-            )
-          ),
+        h.text.style({ ...input.text, attributes: (input.text.attributes ?? 0) | dim }).children(
+          Match.value(options.value).pipe(
+            Match.when(null, () => "–"),
+            Match.orElse((n) => String(n))
+          )
+        ),
         Match.value(options.focused === "input").pipe(
           Match.when(true, () => h.text.style({ fg: group.box.borderColor ?? "" }).children("▏")),
           Match.orElse(() => undefined)

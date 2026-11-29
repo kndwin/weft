@@ -30,7 +30,11 @@ export const SortableListNative = <Msg>(
       .style(item.view as UiNative.ViewStyle)
       .children(
         h.text
-          .style({ ...(list.text as UiNative.TextStyle), ...(label.view as UiNative.TextStyle), ...(label.text as UiNative.TextStyle) })
+          .style({
+            ...(list.text as UiNative.TextStyle),
+            ...(label.view as UiNative.TextStyle),
+            ...(label.text as UiNative.TextStyle)
+          })
           .children(entry.label),
         Pressable(h, { onPress: options.onLift, props: { disabled } })
           .attr("role", "button")

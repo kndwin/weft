@@ -56,35 +56,43 @@ export const FileDropTui = <Msg>(
   const side = h.box
     .style({ flexDirection: "column", flexShrink: 0 })
     .children(...body.map(() => h.text.style(frame).children("╎")))
-  const zone = h.box.style({ flexDirection: "column" }).children(
-    h.text.style(frame).children(`╭${"╌".repeat(width)}╮`),
-    h.box.style({ flexDirection: "row" }).children(
-      side,
+  const zone = h.box
+    .style({ flexDirection: "column" })
+    .children(
+      h.text.style(frame).children(`╭${"╌".repeat(width)}╮`),
       h.box
-        .style({ flexDirection: "column", alignItems: "center", width, backgroundColor: fill })
-        .children(...body),
-      side
-    ),
-    h.text.style(frame).children(`╰${"╌".repeat(width)}╯`)
-  )
+        .style({ flexDirection: "row" })
+        .children(
+          side,
+          h.box
+            .style({ flexDirection: "column", alignItems: "center", width, backgroundColor: fill })
+            .children(...body),
+          side
+        ),
+      h.text.style(frame).children(`╰${"╌".repeat(width)}╯`)
+    )
   const files = options.files ?? []
   return h.box.style({ flexDirection: "column", gap: 1 }).children(
     zone,
     ...Match.value(Array.isReadonlyArrayNonEmpty(files)).pipe(
       Match.when(true, () => [
-        h.box.style({ flexDirection: "column", width: width + 2 }).children(
-          ...files.map((file) =>
-            h.box.style({ flexDirection: "row", justifyContent: "space-between" }).children(
+        h.box
+          .style({ flexDirection: "column", width: width + 2 })
+          .children(
+            ...files.map((file) =>
               h.box
-                .style({ flexDirection: "row", gap: 1 })
+                .style({ flexDirection: "row", justifyContent: "space-between" })
                 .children(
-                  h.text.style(tint(hint.text)).children("▪"),
-                  h.text.style(tint(trigger.text)).children(file.name)
-                ),
-              h.text.style(tint(hint.text)).children(file.size ?? "")
+                  h.box
+                    .style({ flexDirection: "row", gap: 1 })
+                    .children(
+                      h.text.style(tint(hint.text)).children("▪"),
+                      h.text.style(tint(trigger.text)).children(file.name)
+                    ),
+                  h.text.style(tint(hint.text)).children(file.size ?? "")
+                )
             )
           )
-        )
       ]),
       Match.orElse(() => [])
     )
