@@ -15,7 +15,10 @@ const Msg = UiSchema.TaggedEnum({
 
 export default Html.component({
   name: "OtpFieldVerify",
-  model: Schema.Struct({ code: Schema.Redacted(Schema.String), complete: Schema.Boolean }),
+  model: Schema.Struct({
+    code: Schema.Redacted(Schema.String),
+    complete: Schema.Boolean
+  }),
   message: Msg
 }).make({
   init: () => ({ code: Redacted.make(""), complete: false }),

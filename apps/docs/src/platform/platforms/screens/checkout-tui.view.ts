@@ -23,33 +23,67 @@ const keys = [
 ]
 
 const Row = <Msg>(h: OpenTui.H<Msg>, children: Children<Msg>) =>
-  h.box.style({ flexDirection: "row", justifyContent: "space-between", gap: 2 }).children(...children)
+  h.box
+    .style({ flexDirection: "row", justifyContent: "space-between", gap: 2 })
+    .children(...children)
 
 const Inline = <Msg>(h: OpenTui.H<Msg>, children: Children<Msg>) =>
   h.box.style({ flexDirection: "row", gap: 1 }).children(...children)
 
 const Column = <Msg>(h: OpenTui.H<Msg>, children: Children<Msg>) =>
-  h.box.style({ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 }).children(...children)
+  h.box
+    .style({ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 })
+    .children(...children)
 
-const Half = <Msg>(h: OpenTui.H<Msg>, child: OpenTui.NoTextInput<Msg, unknown>) =>
-  h.box.style({ flexGrow: 1, flexBasis: 0 }).children(child)
+const Half = <Msg>(
+  h: OpenTui.H<Msg>,
+  child: OpenTui.NoTextInput<Msg, unknown>
+) => h.box.style({ flexGrow: 1, flexBasis: 0 }).children(child)
 
-const Labelled = <Msg>(h: OpenTui.H<Msg>, look: Look, label: string, child: OpenTui.NoTextInput<Msg, unknown>) =>
-  h.box.style({ flexDirection: "column" }).children(TextTui(h, look, { weight: "semibold", children: label }), child)
+const Labelled = <Msg>(
+  h: OpenTui.H<Msg>,
+  look: Look,
+  label: string,
+  child: OpenTui.NoTextInput<Msg, unknown>
+) =>
+  h.box
+    .style({ flexDirection: "column" })
+    .children(TextTui(h, look, { weight: "semibold", children: label }), child)
 
-const Pane = <Msg>(h: OpenTui.H<Msg>, look: Look, title: string, children: Children<Msg>) =>
+const Pane = <Msg>(
+  h: OpenTui.H<Msg>,
+  look: Look,
+  title: string,
+  children: Children<Msg>
+) =>
   SectionTui(h, look, { surface: "card", pad: "3", gap: "2", title, children })
 
 const Bar = <Msg>(h: OpenTui.H<Msg>, look: Look, children: Children<Msg>) =>
-  SectionTui(h, look, { surface: "muted", pad: "3", children: [Row(h, children)] })
+  SectionTui(h, look, {
+    surface: "muted",
+    pad: "3",
+    children: [Row(h, children)]
+  })
 
-const Line = <Msg>(h: OpenTui.H<Msg>, look: Look, label: string, value: string) =>
-  Row(h, [TextTui(h, look, { tone: "muted", children: label }), TextTui(h, look, { children: value })])
+const Line = <Msg>(
+  h: OpenTui.H<Msg>,
+  look: Look,
+  label: string,
+  value: string
+) =>
+  Row(h, [
+    TextTui(h, look, { tone: "muted", children: label }),
+    TextTui(h, look, { children: value })
+  ])
 
 const Header = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
   Bar(h, look, [
     Inline(h, [
-      TextTui(h, look, { tone: "accent", weight: "semibold", children: "weft shop" }),
+      TextTui(h, look, {
+        tone: "accent",
+        weight: "semibold",
+        children: "weft shop"
+      }),
       TextTui(h, look, { tone: "muted", children: "·" }),
       TextTui(h, look, { weight: "semibold", children: "Checkout" })
     ]),
@@ -78,7 +112,10 @@ const Footer = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
 const Shipping = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
   Pane(h, look, "Shipping", [
     FieldTui(h, look, { label: "Full name", value: "Ada Lovelace" }),
-    FieldTui(h, look, { label: "Address", value: "12 St James's Square, London" }),
+    FieldTui(h, look, {
+      label: "Address",
+      value: "12 St James's Square, London"
+    }),
     SelectTui(h, look, {
       label: "Country",
       value: "gb",
@@ -105,12 +142,26 @@ const Shipping = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
 
 const Payment = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
   Pane(h, look, "Payment", [
-    FieldTui(h, look, { label: "Card number", value: "4242 4242 4242", focused: true }),
+    FieldTui(h, look, {
+      label: "Card number",
+      value: "4242 4242 4242",
+      focused: true
+    }),
     h.box
       .style({ flexDirection: "row", gap: 2 })
       .children(
-        Half(h, FieldTui(h, look, { label: "Expiry", value: "", placeholder: "MM/YY" })),
-        Half(h, FieldTui(h, look, { label: "CVC", value: "", placeholder: "123" }))
+        Half(
+          h,
+          FieldTui(h, look, {
+            label: "Expiry",
+            value: "",
+            placeholder: "MM/YY"
+          })
+        ),
+        Half(
+          h,
+          FieldTui(h, look, { label: "CVC", value: "", placeholder: "123" })
+        )
       )
   ])
 
@@ -118,7 +169,11 @@ const Summary = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
   Pane(h, look, "Order summary", [
     h.box
       .style({ flexDirection: "column" })
-      .children(...products.map((product) => Line(h, look, `${product.quantity} × ${product.name}`, product.price))),
+      .children(
+        ...products.map((product) =>
+          Line(h, look, `${product.quantity} × ${product.name}`, product.price)
+        )
+      ),
     SeparatorTui(h, look),
     h.box
       .style({ flexDirection: "column" })
@@ -142,7 +197,9 @@ export const CheckoutTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
         .style({ flexDirection: "row", gap: 2, alignItems: "flex-start" })
         .children(
           Column(h, [
-            Pane(h, look, "Contact", [FieldTui(h, look, { label: "Email", value: "ada@example.com" })]),
+            Pane(h, look, "Contact", [
+              FieldTui(h, look, { label: "Email", value: "ada@example.com" })
+            ]),
             Shipping(h, look)
           ]),
           Column(h, [Payment(h, look), Summary(h, look)])

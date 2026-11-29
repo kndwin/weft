@@ -27,10 +27,18 @@ const activity = [
   { who: "Grace Hopper", what: "upgraded to the Team plan", when: "2m" },
   { who: "Alan Turing", what: "mentioned you in Q4 planning", when: "18m" },
   { who: "Katherine Johnson", what: "invited 3 teammates", when: "1h" },
-  { who: "Margaret Hamilton", what: "mentioned you in Release notes", when: "3h" }
+  {
+    who: "Margaret Hamilton",
+    what: "mentioned you in Release notes",
+    when: "3h"
+  }
 ]
 
-const Stat = <Msg>(h: UiNative.H<Msg>, look: Look, stat: (typeof stats)[number]) =>
+const Stat = <Msg>(
+  h: UiNative.H<Msg>,
+  look: Look,
+  stat: (typeof stats)[number]
+) =>
   h.view.style({ flexBasis: "47%", flexGrow: 1 }).children(
     SectionNative(h, look, {
       surface: "card",
@@ -38,7 +46,11 @@ const Stat = <Msg>(h: UiNative.H<Msg>, look: Look, stat: (typeof stats)[number])
       gap: "1",
       children: [
         TextNative(h, look, { size: "1", tone: "muted", children: stat.label }),
-        TextNative(h, look, { size: "5", weight: "semibold", children: stat.value }),
+        TextNative(h, look, {
+          size: "5",
+          weight: "semibold",
+          children: stat.value
+        }),
         TextNative(h, look, {
           size: "1",
           tone: Match.value(stat.up).pipe(
@@ -51,7 +63,11 @@ const Stat = <Msg>(h: UiNative.H<Msg>, look: Look, stat: (typeof stats)[number])
     })
   )
 
-const Event = <Msg>(h: UiNative.H<Msg>, look: Look, event: (typeof activity)[number]) =>
+const Event = <Msg>(
+  h: UiNative.H<Msg>,
+  look: Look,
+  event: (typeof activity)[number]
+) =>
   h.view
     .style({ flexDirection: "row", gap: 12, alignItems: "center" })
     .children(
@@ -59,8 +75,16 @@ const Event = <Msg>(h: UiNative.H<Msg>, look: Look, event: (typeof activity)[num
       h.view
         .style({ flexDirection: "column", flexGrow: 1, flexShrink: 1 })
         .children(
-          TextNative(h, look, { size: "2", weight: "medium", children: event.who }),
-          TextNative(h, look, { size: "1", tone: "muted", children: event.what })
+          TextNative(h, look, {
+            size: "2",
+            weight: "medium",
+            children: event.who
+          }),
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            children: event.what
+          })
         ),
       TextNative(h, look, { size: "1", tone: "muted", children: event.when })
     )
@@ -70,8 +94,16 @@ export const DashboardNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
     h.view
       .style({ flexDirection: "column", gap: 4 })
       .children(
-        TextNative(h, look, { size: "6", weight: "semibold", children: "Overview" }),
-        TextNative(h, look, { size: "2", tone: "muted", children: "How the business is doing, at a glance." })
+        TextNative(h, look, {
+          size: "6",
+          weight: "semibold",
+          children: "Overview"
+        }),
+        TextNative(h, look, {
+          size: "2",
+          tone: "muted",
+          children: "How the business is doing, at a glance."
+        })
       ),
     ToggleGroupNative(h, look, {
       label: "Range",
@@ -91,8 +123,15 @@ export const DashboardNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
       gap: "4",
       title: "Goals",
       children: [
-        ...goals.map((goal) => ProgressNative(h, look, { label: goal.label, value: goal.value })),
-        MeterNative(h, look, { label: "Seats used", value: 42, max: 50, valueText: "42 of 50" })
+        ...goals.map((goal) =>
+          ProgressNative(h, look, { label: goal.label, value: goal.value })
+        ),
+        MeterNative(h, look, {
+          label: "Seats used",
+          value: 42,
+          max: 50,
+          valueText: "42 of 50"
+        })
       ]
     }),
     SectionNative(h, look, {

@@ -9,7 +9,9 @@ export const title = "From the right and the bottom"
 export const order = 1
 
 const Side = Schema.Literals(["right", "bottom"])
-const Msg = UiSchema.TaggedEnum({ ChangedOpen: { side: Side, open: Schema.Boolean } })
+const Msg = UiSchema.TaggedEnum({
+  ChangedOpen: { side: Side, open: Schema.Boolean }
+})
 
 export default Html.component({
   name: "DrawerSides",
@@ -17,7 +19,9 @@ export default Html.component({
   message: Msg
 }).make({
   init: () => ({ right: false, bottom: false }),
-  update: { ChangedOpen: ($, { side, open }) => ({ ...$.model, [side]: open }) },
+  update: {
+    ChangedOpen: ($, { side, open }) => ({ ...$.model, [side]: open })
+  },
   view: (h, model) =>
     HStack(h.div, { gap: "3", justify: "center" }).children(
       ...Side.literals.map((side) =>
@@ -29,7 +33,11 @@ export default Html.component({
           trigger: `Open ${side}`,
           title: "Filters",
           description: "Swipe it away, press Escape or use the button.",
-          children: [Text(h.p, { size: "2" }).children("Anything can go here: a form, a list, a cart.")]
+          children: [
+            Text(h.p, { size: "2" }).children(
+              "Anything can go here: a form, a list, a cart."
+            )
+          ]
         })
       )
     )

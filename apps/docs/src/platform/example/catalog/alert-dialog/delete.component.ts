@@ -8,7 +8,10 @@ import { Match, Schema } from "effect"
 export const title = "Confirm a delete"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ ChangedOpen: { open: Schema.Boolean }, PressedDelete: {} })
+const Msg = UiSchema.TaggedEnum({
+  ChangedOpen: { open: Schema.Boolean },
+  PressedDelete: {}
+})
 
 export default Html.component({
   name: "AlertDialogDelete",
@@ -27,7 +30,8 @@ export default Html.component({
         onOpenChange: (event) => Msg.ChangedOpen({ open: event.open }),
         trigger: "Delete project",
         title: "Delete this project?",
-        description: "Its pages, history and settings go with it. You can't undo this.",
+        description:
+          "Its pages, history and settings go with it. You can't undo this.",
         confirm: "Delete",
         onConfirm: Msg.PressedDelete()
       }),

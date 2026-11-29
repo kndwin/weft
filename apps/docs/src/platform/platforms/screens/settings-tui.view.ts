@@ -14,9 +14,16 @@ export const SettingsTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
       surface: "muted",
       children: [
         h.box
-          .style({ flexDirection: "row", justifyContent: "space-between", paddingX: 1 })
+          .style({
+            flexDirection: "row",
+            justifyContent: "space-between",
+            paddingX: 1
+          })
           .children(
-            TextTui(h, look, { weight: "semibold", children: "◆ weft  Settings" }),
+            TextTui(h, look, {
+              weight: "semibold",
+              children: "◆ weft  Settings"
+            }),
             TextTui(h, look, { tone: "accent", children: "● Unsaved changes" })
           )
       ]
@@ -24,7 +31,11 @@ export const SettingsTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
     TabsTui(h, look, {
       value: "profile",
       tabs: [
-        { value: "profile", label: "Profile", content: "Your name, bio and language, as teammates see them." },
+        {
+          value: "profile",
+          label: "Profile",
+          content: "Your name, bio and language, as teammates see them."
+        },
         { value: "notifications", label: "Notifications" },
         { value: "appearance", label: "Appearance" }
       ]
@@ -41,37 +52,60 @@ export const SettingsTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
             h.box
               .style({ flexDirection: "column" })
               .children(
-                TextTui(h, look, { weight: "semibold", children: "Ada Lovelace" }),
+                TextTui(h, look, {
+                  weight: "semibold",
+                  children: "Ada Lovelace"
+                }),
                 TextTui(h, look, { tone: "muted", children: "ada@example.com" })
               )
           ),
         h.box.style({ flexDirection: "row", gap: 4, width: "100%" }).children(
-          h.box.style({ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 }).children(
-            FieldTui(h, look, { label: "Display name", value: "Ada Lovelace", focused: true }),
-            SelectTui(h, look, {
-              label: "Language",
-              value: "en",
-              items: [
-                { value: "en", label: "English" },
-                { value: "fr", label: "Français" },
-                { value: "ja", label: "日本語" }
-              ]
+          h.box
+            .style({
+              flexDirection: "column",
+              gap: 1,
+              flexGrow: 1,
+              flexBasis: 0
             })
-          ),
-          h.box.style({ flexDirection: "column", flexGrow: 1, flexBasis: 0 }).children(
-            FieldTui(h, look, {
-              label: "Bio",
-              value: "Writes the first programs.",
-              description: "Shown on your profile and next to your comments."
-            })
-          )
+            .children(
+              FieldTui(h, look, {
+                label: "Display name",
+                value: "Ada Lovelace",
+                focused: true
+              }),
+              SelectTui(h, look, {
+                label: "Language",
+                value: "en",
+                items: [
+                  { value: "en", label: "English" },
+                  { value: "fr", label: "Français" },
+                  { value: "ja", label: "日本語" }
+                ]
+              })
+            ),
+          h.box
+            .style({ flexDirection: "column", flexGrow: 1, flexBasis: 0 })
+            .children(
+              FieldTui(h, look, {
+                label: "Bio",
+                value: "Writes the first programs.",
+                description: "Shown on your profile and next to your comments."
+              })
+            )
         )
       ]
     }),
     h.box
-      .style({ flexDirection: "row", justifyContent: "space-between", alignItems: "center" })
+      .style({
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center"
+      })
       .children(
-        TextTui(h, look, { tone: "muted", children: "tab next field  ←→ section  ^s save  q quit" }),
+        TextTui(h, look, {
+          tone: "muted",
+          children: "tab next field  ←→ section  ^s save  q quit"
+        }),
         ButtonTui(h, look, { tone: "primary", label: "Save" })
       )
   )

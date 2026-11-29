@@ -33,6 +33,9 @@ export const MapSpecimensToSourceInputSchema = Schema.Struct({
 })
 export type MapSpecimensToSourceInput = typeof MapSpecimensToSourceInputSchema.Type
 
+export const MapScreenSourceToCodeInputSchema = Schema.Struct({ source: Schema.String })
+export type MapScreenSourceToCodeInput = typeof MapScreenSourceToCodeInputSchema.Type
+
 export const MapValueToSourceInputSchema = Schema.Struct({
   value: Schema.Unknown,
   renderers: Schema.optional(Schema.Record(Schema.String, RendererNameSchema)),

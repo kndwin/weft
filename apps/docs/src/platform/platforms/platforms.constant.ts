@@ -33,7 +33,7 @@ export const recipeAliases: Readonly<Record<string, string>> = {
   "range-calendar": "calendar"
 }
 
-export const screenSources = import.meta.glob<string>("./screens/*.view.ts", {
+export const screenSources = import.meta.glob<string>("./screens/*-{tui,native}.{view,component}.ts", {
   eager: true,
   query: "?raw",
   import: "default"

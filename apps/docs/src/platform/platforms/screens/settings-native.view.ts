@@ -10,9 +10,21 @@ import { TextNative } from "@weft/components/text-native"
 import type { Look } from "@weft/design-system/ResolveSchema"
 
 const notifications = [
-  { label: "Mentions", description: "When someone @mentions you or replies to your thread.", checked: true },
-  { label: "Weekly digest", description: "A Monday summary of what changed in your projects.", checked: true },
-  { label: "Product updates", description: "New features and the occasional survey.", checked: false }
+  {
+    label: "Mentions",
+    description: "When someone @mentions you or replies to your thread.",
+    checked: true
+  },
+  {
+    label: "Weekly digest",
+    description: "A Monday summary of what changed in your projects.",
+    checked: true
+  },
+  {
+    label: "Product updates",
+    description: "New features and the occasional survey.",
+    checked: false
+  }
 ]
 
 const Group = <Msg>(
@@ -26,28 +38,55 @@ const Group = <Msg>(
     .children(
       h.view
         .style({ paddingHorizontal: 4 })
-        .children(TextNative(h, look, { size: "1", tone: "muted", caps: true, children: title })),
+        .children(
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            caps: true,
+            children: title
+          })
+        ),
       SectionNative(h, look, { surface: "card", pad: "4", gap: "4", children })
     )
 
-const Toggle = <Msg>(h: UiNative.H<Msg>, look: Look, item: (typeof notifications)[number]) =>
+const Toggle = <Msg>(
+  h: UiNative.H<Msg>,
+  look: Look,
+  item: (typeof notifications)[number]
+) =>
   h.view
     .style({ flexDirection: "column", gap: 4 })
     .children(
       SwitchNative(h, look, { label: item.label, checked: item.checked }),
-      TextNative(h, look, { size: "1", tone: "muted", children: item.description })
+      TextNative(h, look, {
+        size: "1",
+        tone: "muted",
+        children: item.description
+      })
     )
 
 export const SettingsNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
   h.view.style({ flexDirection: "column", gap: 20 }).children(
     h.view
-      .style({ flexDirection: "row", justifyContent: "space-between", alignItems: "center" })
+      .style({
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center"
+      })
       .children(
         h.view
           .style({ flexDirection: "column" })
           .children(
-            TextNative(h, look, { size: "6", weight: "semibold", children: "Settings" }),
-            TextNative(h, look, { size: "1", tone: "muted", children: "Unsaved changes" })
+            TextNative(h, look, {
+              size: "6",
+              weight: "semibold",
+              children: "Settings"
+            }),
+            TextNative(h, look, {
+              size: "1",
+              tone: "muted",
+              children: "Unsaved changes"
+            })
           ),
         ButtonNative(h, look, { tone: "primary", size: "1", label: "Save" })
       ),
@@ -62,14 +101,25 @@ export const SettingsNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
             h.view
               .style({ flexDirection: "column", gap: 2 })
               .children(
-                TextNative(h, look, { weight: "semibold", children: "Ada Lovelace" }),
-                TextNative(h, look, { size: "2", tone: "muted", children: "ada@example.com" })
+                TextNative(h, look, {
+                  weight: "semibold",
+                  children: "Ada Lovelace"
+                }),
+                TextNative(h, look, {
+                  size: "2",
+                  tone: "muted",
+                  children: "ada@example.com"
+                })
               )
           )
       ]
     }),
     Group(h, look, "Profile", [
-      FieldNative(h, look, { label: "Display name", value: "Ada Lovelace", focused: true }),
+      FieldNative(h, look, {
+        label: "Display name",
+        value: "Ada Lovelace",
+        focused: true
+      }),
       FieldNative(h, look, {
         label: "Bio",
         value: "Writes the first programs.",

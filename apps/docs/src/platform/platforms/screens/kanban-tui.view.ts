@@ -42,20 +42,41 @@ const MoveMenu = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
     })
   )
 
-const Lane = <Msg>(h: OpenTui.H<Msg>, look: Look, lane: (typeof lanes)[number]) =>
-  h.box.style({ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 }).children(
-    h.box
-      .style({ flexDirection: "row", justifyContent: "space-between", paddingX: 1 })
-      .children(
-        TextTui(h, look, { weight: "semibold", caps: true, children: lane.title }),
-        TextTui(h, look, { tone: "muted", children: String(lane.cards.length) })
-      ),
-    SortableListTui(h, look, { label: lane.title, items: lane.cards, moving: "kanban" }),
-    ...Match.value(lane.id).pipe(
-      Match.when("doing", () => [MoveMenu(h, look)]),
-      Match.orElse(() => [])
+const Lane = <Msg>(
+  h: OpenTui.H<Msg>,
+  look: Look,
+  lane: (typeof lanes)[number]
+) =>
+  h.box
+    .style({ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 })
+    .children(
+      h.box
+        .style({
+          flexDirection: "row",
+          justifyContent: "space-between",
+          paddingX: 1
+        })
+        .children(
+          TextTui(h, look, {
+            weight: "semibold",
+            caps: true,
+            children: lane.title
+          }),
+          TextTui(h, look, {
+            tone: "muted",
+            children: String(lane.cards.length)
+          })
+        ),
+      SortableListTui(h, look, {
+        label: lane.title,
+        items: lane.cards,
+        moving: "kanban"
+      }),
+      ...Match.value(lane.id).pipe(
+        Match.when("doing", () => [MoveMenu(h, look)]),
+        Match.orElse(() => [])
+      )
     )
-  )
 
 export const KanbanTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
   h.box
@@ -73,7 +94,13 @@ export const KanbanTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
       h.box
         .style({ flexDirection: "row", justifyContent: "space-between" })
         .children(
-          TextTui(h, look, { tone: "muted", children: "←→ lane  ↑↓ card  space lift  m move  q quit" }),
-          TextTui(h, look, { tone: "accent", children: "moving: Kanban template" })
+          TextTui(h, look, {
+            tone: "muted",
+            children: "←→ lane  ↑↓ card  space lift  m move  q quit"
+          }),
+          TextTui(h, look, {
+            tone: "accent",
+            children: "moving: Kanban template"
+          })
         )
     )

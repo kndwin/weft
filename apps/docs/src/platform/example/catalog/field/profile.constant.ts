@@ -1,7 +1,11 @@
 import type { Specimen } from "../../../platforms/platforms.schema.ts"
 
 export const specimens: ReadonlyArray<Specimen> = [
-  { label: "Name", value: "Ada Lovelace", description: "Shown on your profile." },
+  {
+    label: "Name",
+    value: "Ada Lovelace",
+    description: "Shown on your profile."
+  },
   {
     label: "Email",
     type: "email",

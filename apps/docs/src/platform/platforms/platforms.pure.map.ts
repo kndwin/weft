@@ -3,6 +3,7 @@ import {
   type ChildSpecimen,
   ChildSpecimenSchema,
   type MapNativeStyleToCssInput,
+  type MapScreenSourceToCodeInput,
   type MapSpecimensToSourceInput,
   type MapValueToSourceInput,
   type RendererName
@@ -146,15 +147,33 @@ export const mapValueToSource = ({ value, renderers = {}, indent = "" }: MapValu
     Match.orElse((other) => String(other))
   )
 
-export const mapSpecimensToSource = ({
-  component,
-  module,
-  layout,
-  native,
-  specimens,
-  renderers = {}
-}: MapSpecimensToSourceInput): string =>
-  [
+export const mapRendererToUiName = ({ component, module }: RendererName): RendererName => ({
+  component: component.replace(/(?:Tui|Native)$/, ""),
+  module: module.replace(/-(?:tui|native)$/, "")
+})
+
+const weftImport = /import \{ ([^}]+) \} from "@weft\/components\/[^"]+"/g
+
+export const mapScreenSourceToCode = ({ source }: MapScreenSourceToCodeInput): string =>
+  [...source.matchAll(weftImport)]
+    .flatMap((match) => (match[1] ?? "").split(",").map((name) => name.trim()))
+    .reduce(
+      (code, name) =>
+        code.replaceAll(
+          new RegExp(`\\b${name}\\b`, "g"),
+          mapRendererToUiName({ component: name, module: "" }).component
+        ),
+      source
+    )
+    .replaceAll(/"@weft\/components\/(?:layout\/)?([a-z-]+?)(?:-tui|-native)?"/g, '"@/components/ui/$1"')
+
+export const mapSpecimensToSource = (input: MapSpecimensToSourceInput): string => {
+  const { layout, native, specimens } = input
+  const { component, module } = mapRendererToUiName(input)
+  const renderers = Object.fromEntries(
+    Object.entries(input.renderers ?? {}).map(([key, renderer]) => [key, mapRendererToUiName(renderer)])
+  )
+  return [
     ...[{ component, module }, ...getChildRenderers(specimens, renderers)]
       .filter((renderer, index, all) => all.findIndex((other) => other.component === renderer.component) === index)
       .map((renderer) => `import { ${renderer.component} } from "@/components/ui/${renderer.module}"`),
@@ -168,3 +187,4 @@ export const mapSpecimensToSource = ({
     ),
     ")"
   ].join("\n")
+}

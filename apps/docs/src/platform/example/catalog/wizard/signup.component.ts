@@ -16,7 +16,12 @@ import { Array, Match, Schema } from "effect"
 export const title = "Workspace setup"
 export const order = 1
 
-const TextFieldSchema = Schema.Literals(["email", "password", "workspace", "url"])
+const TextFieldSchema = Schema.Literals([
+  "email",
+  "password",
+  "workspace",
+  "url"
+])
 type TextField = typeof TextFieldSchema.Type
 
 const Msg = UiSchema.TaggedEnum({
@@ -51,7 +56,9 @@ const ModelSchema = Schema.Struct({
 })
 type Model = typeof ModelSchema.Type
 
-const getErrors = (model: Model): Partial<Record<TextField | "terms", string>> =>
+const getErrors = (
+  model: Model
+): Partial<Record<TextField | "terms", string>> =>
   Match.value(model.step).pipe(
     Match.when(0, () => ({
       ...Match.value(model.email.includes("@")).pipe(
@@ -91,21 +98,28 @@ const initial: Model = {
   done: false
 }
 
-export default Html.component({ name: "WizardSignup", model: ModelSchema, message: Msg }).make({
+export default Html.component({
+  name: "WizardSignup",
+  model: ModelSchema,
+  message: Msg
+}).make({
   init: () => initial,
   update: {
     Updated: ($, { field, value }) => ({ ...$.model, [field]: value }),
     PickedSize: ($, { value }) => $.evolve({ size: value }),
     PickedPlan: ($, { value }) => $.evolve({ plan: value }),
     ToggledTerms: ($, { checked }) => $.evolve({ terms: checked }),
-    PressedBack: ($) => $.evolve({ step: Math.max(0, $.model.step - 1), attempted: false }),
+    PressedBack: ($) =>
+      $.evolve({ step: Math.max(0, $.model.step - 1), attempted: false }),
     PressedNext: ($) =>
       Match.value(Object.keys(getErrors($.model)).length === 0).pipe(
         Match.when(false, () => $.evolve({ attempted: true })),
         Match.orElse(() =>
           Match.value($.model.step === steps.length - 1).pipe(
             Match.when(true, () => $.evolve({ done: true })),
-            Match.orElse(() => $.evolve({ step: $.model.step + 1, attempted: false }))
+            Match.orElse(() =>
+              $.evolve({ step: $.model.step + 1, attempted: false })
+            )
           )
         )
       ),
@@ -116,7 +130,12 @@ export default Html.component({ name: "WizardSignup", model: ModelSchema, messag
       Match.when(true, () => getErrors(model)),
       Match.orElse(() => ({}) as ReturnType<typeof getErrors>)
     )
-    const field = (name: TextField, label: string, type?: string, description?: string) =>
+    const field = (
+      name: TextField,
+      label: string,
+      type?: string,
+      description?: string
+    ) =>
       Field(h, {
         key: name,
         label,
@@ -166,7 +185,11 @@ export default Html.component({ name: "WizardSignup", model: ModelSchema, messag
         review("Email", model.email),
         review("Workspace", model.workspace),
         review("Team size", model.size ?? "Not set"),
-        review("Plan", plans.find((p) => p.value === model.plan)?.label.split(":")[0] ?? model.plan),
+        review(
+          "Plan",
+          plans.find((p) => p.value === model.plan)?.label.split(":")[0] ??
+            model.plan
+        ),
         Separator(h),
         Checkbox(h, {
           key: "terms",
@@ -176,7 +199,11 @@ export default Html.component({ name: "WizardSignup", model: ModelSchema, messag
         }),
         Match.value(errors.terms).pipe(
           Match.when(undefined, () => h.span),
-          Match.orElse((text) => Text(h.p, { size: "2", tone: "danger" }).attr("role", "alert").children(text))
+          Match.orElse((text) =>
+            Text(h.p, { size: "2", tone: "danger" })
+              .attr("role", "alert")
+              .children(text)
+          )
         )
       ])
     )
@@ -186,18 +213,33 @@ export default Html.component({ name: "WizardSignup", model: ModelSchema, messag
         ...Match.value(model.done).pipe(
           Match.when(true, () => [
             VStack(h.div, { gap: "2" }).children(
-              Text(h.h2, { size: "5", weight: "semibold" }).children(`${model.workspace} is ready`),
-              Text(h.p, { size: "2", tone: "muted" }).children(`We sent a confirmation to ${model.email}.`)
+              Text(h.h2, { size: "5", weight: "semibold" }).children(
+                `${model.workspace} is ready`
+              ),
+              Text(h.p, { size: "2", tone: "muted" }).children(
+                `We sent a confirmation to ${model.email}.`
+              )
             ),
             HStack(h.div, { justify: "end" }).children(
-              Button(h, { onPress: Msg.PressedRestart(), children: "Start over" })
+              Button(h, {
+                onPress: Msg.PressedRestart(),
+                children: "Start over"
+              })
             )
           ]),
           Match.orElse(() => [
             VStack(h.div, { gap: "3" }).children(
-              Text(h.span, { size: "1", tone: "muted" }).children(`Step ${model.step + 1} of ${steps.length}`),
-              Text(h.h2, { size: "5", weight: "semibold" }).children(steps[model.step] ?? ""),
-              Progress(h, { key: "progress", label: "Setup progress", value: ((model.step + 1) / steps.length) * 100 }),
+              Text(h.span, { size: "1", tone: "muted" }).children(
+                `Step ${model.step + 1} of ${steps.length}`
+              ),
+              Text(h.h2, { size: "5", weight: "semibold" }).children(
+                steps[model.step] ?? ""
+              ),
+              Progress(h, {
+                key: "progress",
+                label: "Setup progress",
+                value: ((model.step + 1) / steps.length) * 100
+              }),
               Grid(h.ol, { columns: "4", gap: "2" })
                 .attr("style", "margin:0;padding:0;list-style:none")
                 .children(
@@ -226,7 +268,11 @@ export default Html.component({ name: "WizardSignup", model: ModelSchema, messag
             ),
             VStack(h.div, { gap: "4" }).children(...body),
             HStack(h.div, { justify: "between", gap: "2" }).children(
-              Button(h, { disabled: model.step === 0, onPress: Msg.PressedBack(), children: "Back" }),
+              Button(h, {
+                disabled: model.step === 0,
+                onPress: Msg.PressedBack(),
+                children: "Back"
+              }),
               Button(h, {
                 tone: "primary",
                 onPress: Msg.PressedNext(),

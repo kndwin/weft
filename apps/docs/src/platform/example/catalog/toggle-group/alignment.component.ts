@@ -6,7 +6,9 @@ import { Schema } from "effect"
 export const title = "Text alignment"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ Toggled: { value: Schema.Array(Schema.String) } })
+const Msg = UiSchema.TaggedEnum({
+  Toggled: { value: Schema.Array(Schema.String) }
+})
 
 export default Html.component({
   name: "ToggleGroupAlignment",

@@ -8,13 +8,19 @@ import { Schema } from "effect"
 export const title = "Rows and columns"
 export const order = 1
 
-export default Html.component({ name: "StackDirections", model: Schema.Struct({}), message: Schema.Never }).make({
+export default Html.component({
+  name: "StackDirections",
+  model: Schema.Struct({}),
+  message: Schema.Never
+}).make({
   init: () => ({}),
   update: ($) => $.model,
   view: (h) =>
     VStack(h.div, { gap: "4" }).children(
       HStack(h.div, { gap: "2", align: "center" }).children(
-        StackItem(Text(h.span, { weight: "medium" }), { grow: true }).children("HStack, the title grows"),
+        StackItem(Text(h.span, { weight: "medium" }), { grow: true }).children(
+          "HStack, the title grows"
+        ),
         Button(h, { size: "1", tone: "ghost", children: "Cancel" }),
         Button(h, { size: "1", tone: "primary", children: "Save" })
       ),

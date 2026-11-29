@@ -8,7 +8,10 @@ export const title = "Checked, unchecked and indeterminate"
 export const order = 1
 
 const toppings = ["Cheese", "Basil", "Olives"] as const
-const Msg = UiSchema.TaggedEnum({ ToggledAll: { checked: Schema.Boolean }, Toggled: { index: Schema.Number } })
+const Msg = UiSchema.TaggedEnum({
+  ToggledAll: { checked: Schema.Boolean },
+  Toggled: { index: Schema.Number }
+})
 
 export default Html.component({
   name: "CheckboxStates",
@@ -18,7 +21,8 @@ export default Html.component({
   init: () => [true, false, false],
   update: {
     ToggledAll: (_, { checked }) => toppings.map(() => checked),
-    Toggled: ($, { index }) => $.model.map((checked, at) => checked !== (at === index))
+    Toggled: ($, { index }) =>
+      $.model.map((checked, at) => checked !== (at === index))
   },
   view: (h, picked) => {
     const count = picked.filter(Boolean).length

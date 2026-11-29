@@ -7,7 +7,11 @@ import { Schema } from "effect"
 export const title = "Centred content"
 export const order = 1
 
-export default Html.component({ name: "CenterCard", model: Schema.Struct({}), message: Schema.Never }).make({
+export default Html.component({
+  name: "CenterCard",
+  model: Schema.Struct({}),
+  message: Schema.Never
+}).make({
   init: () => ({}),
   update: ($) => $.model,
   view: (h) =>

@@ -12,5 +12,11 @@ export default Html.component({
 }).make({
   init: () => ({}),
   update: ($) => $.model,
-  view: (h) => VirtualList(h, { label: "Rows", count: 10000, itemSize: 36, onItem: ({ index }) => `Row ${index + 1}` })
+  view: (h) =>
+    VirtualList(h, {
+      label: "Rows",
+      count: 10000,
+      itemSize: 36,
+      onItem: ({ index }) => `Row ${index + 1}`
+    })
 })

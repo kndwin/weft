@@ -6,15 +6,19 @@ import type { Page } from "../../platform/content/content.schema.ts"
 import { ExampleBlock } from "../../platform/example/example.component.ts"
 import { examples } from "../../platform/example/registry.constant.ts"
 import { platformEntries, screenSources } from "../../platform/platforms/platforms.constant.ts"
+import { mapScreenSourceToCode } from "../../platform/platforms/platforms.pure.map.ts"
 import type { Platform } from "../../platform/platforms/platforms.schema.ts"
 import { PlatformsSection } from "../../platform/platforms/platforms.view.ts"
 import type { Look, Vars } from "../../platform/theme/theme.schema.ts"
 
+const findScreenSource = (prefix: string) =>
+  Object.entries(screenSources).find(([path]) => path.startsWith(prefix))?.[1]
+
 const getScreenSource = (id: string, platform: Platform) =>
   Match.value(platform).pipe(
     Match.when("web", () => undefined),
-    Match.when("terminal", () => screenSources[`./screens/${id}-tui.view.ts`]),
-    Match.orElse(() => screenSources[`./screens/${id}-native.view.ts`])
+    Match.when("terminal", () => findScreenSource(`./screens/${id}-tui.`)),
+    Match.orElse(() => findScreenSource(`./screens/${id}-native.`))
   )
 
 export const TemplatePage = <Msg>(
@@ -39,7 +43,7 @@ export const TemplatePage = <Msg>(
     Match.orElse((code) => [
       CodeBlock(h, {
         key: `screen-${page.id}-${options.platform}`,
-        code,
+        code: mapScreenSourceToCode({ source: code }),
         title: `screens/${page.id}.${Match.value(options.platform).pipe(
           Match.when("terminal", () => "tui"),
           Match.orElse(() => "native")

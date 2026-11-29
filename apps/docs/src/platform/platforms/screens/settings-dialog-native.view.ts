@@ -8,27 +8,55 @@ import { ToggleGroupNative } from "@weft/components/toggle-group-native"
 import type { Look } from "@weft/design-system/ResolveSchema"
 
 const toggles = [
-  { label: "Email", description: "Replies and mentions, as they happen.", checked: true },
-  { label: "Push", description: "On this device, when the app is closed.", checked: false },
-  { label: "Weekly digest", description: "One summary every Monday.", checked: true }
+  {
+    label: "Email",
+    description: "Replies and mentions, as they happen.",
+    checked: true
+  },
+  {
+    label: "Push",
+    description: "On this device, when the app is closed.",
+    checked: false
+  },
+  {
+    label: "Weekly digest",
+    description: "One summary every Monday.",
+    checked: true
+  }
 ]
 
-const Toggle = <Msg>(h: UiNative.H<Msg>, look: Look, item: (typeof toggles)[number]) =>
+const Toggle = <Msg>(
+  h: UiNative.H<Msg>,
+  look: Look,
+  item: (typeof toggles)[number]
+) =>
   h.view
     .style({ flexDirection: "column", gap: 4 })
     .children(
       SwitchNative(h, look, { label: item.label, checked: item.checked }),
-      TextNative(h, look, { size: "1", tone: "muted", children: item.description })
+      TextNative(h, look, {
+        size: "1",
+        tone: "muted",
+        children: item.description
+      })
     )
 
 export const SettingsDialogNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
   h.view.style({ flexDirection: "column", gap: 20 }).children(
     h.view
-      .style({ flexDirection: "row", justifyContent: "space-between", alignItems: "center" })
+      .style({
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center"
+      })
       .children(
         TextNative(h, look, { tone: "accent", children: "Cancel" }),
         TextNative(h, look, { weight: "semibold", children: "Preferences" }),
-        TextNative(h, look, { tone: "accent", weight: "semibold", children: "Save" })
+        TextNative(h, look, {
+          tone: "accent",
+          weight: "semibold",
+          children: "Save"
+        })
       ),
     FieldNative(h, look, { value: "", placeholder: "Search settings" }),
     ToggleGroupNative(h, look, {
@@ -45,15 +73,30 @@ export const SettingsDialogNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
     h.view.style({ flexDirection: "column", gap: 8 }).children(
       h.view
         .style({ paddingHorizontal: 4 })
-        .children(TextNative(h, look, { size: "1", tone: "muted", caps: true, children: "Notifications" })),
+        .children(
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            caps: true,
+            children: "Notifications"
+          })
+        ),
       SectionNative(h, look, {
         surface: "card",
         pad: "4",
         gap: "0",
-        children: toggles.flatMap((item) => [SeparatorNative(h, look), Toggle(h, look, item)]).slice(1)
+        children: toggles
+          .flatMap((item) => [SeparatorNative(h, look), Toggle(h, look, item)])
+          .slice(1)
       }),
       h.view
         .style({ paddingHorizontal: 4 })
-        .children(TextNative(h, look, { size: "1", tone: "muted", children: "Changes apply when you save." }))
+        .children(
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            children: "Changes apply when you save."
+          })
+        )
     )
   )

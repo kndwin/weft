@@ -8,7 +8,10 @@ import { Schema } from "effect"
 export const title = "Right-click a file"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ ChangedOpen: { open: Schema.Boolean }, Picked: { value: Schema.String } })
+const Msg = UiSchema.TaggedEnum({
+  ChangedOpen: { open: Schema.Boolean },
+  Picked: { value: Schema.String }
+})
 
 export default Html.component({
   name: "ContextMenuFile",

@@ -17,7 +17,11 @@ const code = `export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
   }
 })`
 
-export default Html.component({ name: "CodeBlockLineNumbers", model: Schema.Null, message: Schema.Never }).make({
+export default Html.component({
+  name: "CodeBlockLineNumbers",
+  model: Schema.Null,
+  message: Schema.Never
+}).make({
   init: () => null,
   update: ($) => $.model,
   view: (h) =>

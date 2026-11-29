@@ -7,7 +7,9 @@ export const title = "Reorder tasks"
 export const order = 1
 
 const TodoSchema = Schema.Struct({ id: Schema.String, label: Schema.String })
-const Msg = UiSchema.TaggedEnum({ Reordered: { from: Schema.Number, to: Schema.Number } })
+const Msg = UiSchema.TaggedEnum({
+  Reordered: { from: Schema.Number, to: Schema.Number }
+})
 
 export default Html.component({
   name: "SortableListTodos",
@@ -25,9 +27,14 @@ export default Html.component({
   update: {
     Reordered: ($, { from, to }) =>
       Array.get($.model.todos, from).pipe(
-        Option.map((todo) => Array.insertAt(Array.remove($.model.todos, from), to, todo)),
+        Option.map((todo) =>
+          Array.insertAt(Array.remove($.model.todos, from), to, todo)
+        ),
         Option.flatten,
-        Option.match({ onNone: () => $.model, onSome: (todos) => $.evolve({ todos }) })
+        Option.match({
+          onNone: () => $.model,
+          onSome: (todos) => $.evolve({ todos })
+        })
       )
   },
   view: (h, model) =>

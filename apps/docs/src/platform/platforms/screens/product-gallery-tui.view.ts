@@ -10,9 +10,19 @@ import { Match } from "effect"
 
 const products = [
   { name: "Weft tote bag", category: "Accessories", price: "$24", inCart: 1 },
-  { name: "Token contract poster", category: "Prints", price: "$18", inCart: 1 },
+  {
+    name: "Token contract poster",
+    category: "Prints",
+    price: "$18",
+    inCart: 1
+  },
   { name: "Warp and weft tee", category: "Apparel", price: "$32", inCart: 0 },
-  { name: "Theme switcher mug", category: "Accessories", price: "$14", inCart: 0 },
+  {
+    name: "Theme switcher mug",
+    category: "Accessories",
+    price: "$14",
+    inCart: 0
+  },
   { name: "Dark mode hoodie", category: "Apparel", price: "$58", inCart: 0 },
   { name: "Woven grid print", category: "Prints", price: "$40", inCart: 0 }
 ]
@@ -32,7 +42,14 @@ const sorts = [
   { value: "high", label: "Price: high to low" }
 ]
 
-const hints = ["←↑↓→ move", "⏎ add to cart", "/ search", "s sort", "c cart", "q quit"]
+const hints = [
+  "←↑↓→ move",
+  "⏎ add to cart",
+  "/ search",
+  "s sort",
+  "c cart",
+  "q quit"
+]
 
 type Product = (typeof products)[number]
 
@@ -50,13 +67,24 @@ const Card = <Msg>(h: OpenTui.H<Msg>, look: Look, product: Product) =>
             TextTui(h, look, { weight: "semibold", children: product.name }),
             TextTui(h, look, { tone: "muted", children: product.category })
           ),
-        h.box.style({ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }).children(
-          TextTui(h, look, { weight: "semibold", children: product.price }),
-          Match.value(product.inCart).pipe(
-            Match.when(0, () => ButtonTui(h, look, { label: "Add" })),
-            Match.orElse((count) => ButtonTui(h, look, { tone: "primary", label: `Added · ${count}` }))
+        h.box
+          .style({
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center"
+          })
+          .children(
+            TextTui(h, look, { weight: "semibold", children: product.price }),
+            Match.value(product.inCart).pipe(
+              Match.when(0, () => ButtonTui(h, look, { label: "Add" })),
+              Match.orElse((count) =>
+                ButtonTui(h, look, {
+                  tone: "primary",
+                  label: `Added · ${count}`
+                })
+              )
+            )
           )
-        )
       ]
     }).style({ flexGrow: 1 })
   )
@@ -74,14 +102,25 @@ export const ProductGalleryTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
               TextTui(h, look, { weight: "semibold", children: "Shop" }),
               TextTui(h, look, { tone: "muted", children: "6 of 6 products" })
             ),
-          TextTui(h, look, { tone: "accent", weight: "semibold", children: "Cart: 2 · $42" })
+          TextTui(h, look, {
+            tone: "accent",
+            weight: "semibold",
+            children: "Cart: 2 · $42"
+          })
         ),
       h.box
         .style({ flexDirection: "row", gap: 2, alignItems: "flex-end" })
         .children(
           h.box
             .style({ flexDirection: "column", flexGrow: 1 })
-            .children(FieldTui(h, look, { label: "Search", value: "", placeholder: "Product name", focused: true })),
+            .children(
+              FieldTui(h, look, {
+                label: "Search",
+                value: "",
+                placeholder: "Product name",
+                focused: true
+              })
+            ),
           h.box
             .style({ flexDirection: "column" })
             .children(
@@ -91,9 +130,17 @@ export const ProductGalleryTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
         ),
       h.box
         .style({ flexDirection: "row" })
-        .children(ToggleGroupTui(h, look, { label: "Category", items: categories, value: ["all"] })),
+        .children(
+          ToggleGroupTui(h, look, {
+            label: "Category",
+            items: categories,
+            value: ["all"]
+          })
+        ),
       ...rows.map((row) =>
-        h.box.style({ flexDirection: "row", gap: 2 }).children(...row.map((product) => Card(h, look, product)))
+        h.box
+          .style({ flexDirection: "row", gap: 2 })
+          .children(...row.map((product) => Card(h, look, product)))
       ),
       TextTui(h, look, { tone: "muted", children: hints.join("   ") })
     )

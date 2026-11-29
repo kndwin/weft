@@ -9,7 +9,11 @@ export const order = 1
 
 const surfaces = ["base", "card", "muted"] as const
 
-export default Html.component({ name: "SectionSurfaces", model: Schema.Struct({}), message: Schema.Never }).make({
+export default Html.component({
+  name: "SectionSurfaces",
+  model: Schema.Struct({}),
+  message: Schema.Never
+}).make({
   init: () => ({}),
   update: ($) => $.model,
   view: (h) =>
@@ -17,7 +21,9 @@ export default Html.component({ name: "SectionSurfaces", model: Schema.Struct({}
       ...surfaces.map((surface) =>
         Section(h.div, { surface, pad: "4", gap: "1" }).children(
           Text(h.strong, { size: "2", weight: "semibold" }).children(surface),
-          Text(h.span, { size: "1", tone: "muted" }).children(`surface: "${surface}"`)
+          Text(h.span, { size: "1", tone: "muted" }).children(
+            `surface: "${surface}"`
+          )
         )
       )
     )

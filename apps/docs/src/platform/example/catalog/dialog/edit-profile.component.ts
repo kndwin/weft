@@ -18,7 +18,11 @@ const Msg = UiSchema.TaggedEnum({
 
 export default Html.component({
   name: "DialogEditProfile",
-  model: Schema.Struct({ open: Schema.Boolean, name: Schema.String, saved: Schema.String }),
+  model: Schema.Struct({
+    open: Schema.Boolean,
+    name: Schema.String,
+    saved: Schema.String
+  }),
   message: Msg
 }).make({
   init: () => ({ open: false, name: "Ada Lovelace", saved: "Ada Lovelace" }),
@@ -36,10 +40,22 @@ export default Html.component({
         title: "Edit profile",
         description: "Changes show on your public page.",
         children: [
-          Field(h, { label: "Name", value: name, onUpdate: (event) => Msg.UpdatedName({ value: event.value }) })
+          Field(h, {
+            label: "Name",
+            value: name,
+            onUpdate: (event) => Msg.UpdatedName({ value: event.value })
+          })
         ],
-        footer: [Button(h, { tone: "primary", onPress: Msg.PressedSave(), children: "Save" })]
+        footer: [
+          Button(h, {
+            tone: "primary",
+            onPress: Msg.PressedSave(),
+            children: "Save"
+          })
+        ]
       }),
-      Text(h.span, { size: "2", tone: "muted" }).children(`Saved name: ${saved}`)
+      Text(h.span, { size: "2", tone: "muted" }).children(
+        `Saved name: ${saved}`
+      )
     )
 })

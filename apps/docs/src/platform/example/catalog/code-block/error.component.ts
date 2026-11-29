@@ -11,11 +11,22 @@ expected #hex, rgb(), hsl() or oklch()
   at ["Accent"]["9"]
     at make (packages/design-system/src/theme/theme.make.ts)`
 
-export default Html.component({ name: "CodeBlockError", model: Schema.Null, message: Schema.Never }).make({
+export default Html.component({
+  name: "CodeBlockError",
+  model: Schema.Null,
+  message: Schema.Never
+}).make({
   init: () => null,
   update: ($) => $.model,
   view: (h) =>
     StackItem(h.div, { fill: true }).children(
-      CodeBlock(h, { code, title: "vite build", tone: "destructive", language: "plain", wrap: true, key: "error" })
+      CodeBlock(h, {
+        code,
+        title: "vite build",
+        tone: "destructive",
+        language: "plain",
+        wrap: true,
+        key: "error"
+      })
     )
 })

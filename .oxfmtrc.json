@@ -3,5 +3,13 @@
   "printWidth": 120,
   "semi": false,
   "trailingComma": "none",
-  "ignorePatterns": ["vendor/**", "pnpm-lock.yaml", "**/screenshots/**"]
+  "ignorePatterns": ["vendor/**", "pnpm-lock.yaml", "**/screenshots/**"],
+  "overrides": [
+    {
+      "files": ["apps/docs/src/platform/platforms/screens/**", "apps/docs/src/platform/example/catalog/**"],
+      "options": {
+        "printWidth": 80
+      }
+    }
+  ]
 }

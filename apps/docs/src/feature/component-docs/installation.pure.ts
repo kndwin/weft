@@ -1,5 +1,5 @@
 import { Match, Option } from "effect"
-import { mapValueToSource } from "../../platform/platforms/platforms.pure.map.ts"
+import { mapRendererToUiName, mapValueToSource } from "../../platform/platforms/platforms.pure.map.ts"
 import { nativeInstallation, terminalInstallation, uiModule } from "./installation.constant.ts"
 import type { GetInstallationInput, Installation } from "./installation.schema.ts"
 
@@ -8,7 +8,8 @@ export const getInstallation = ({ id, platform, target }: GetInstallationInput):
     Match.when("terminal", () => terminalInstallation),
     Match.orElse(() => nativeInstallation)
   )
-  return Option.map(Option.fromNullishOr(target), ({ component, module, specimen }) => {
+  return Option.map(Option.fromNullishOr(target), ({ specimen, ...renderer }) => {
+    const { component, module } = mapRendererToUiName(renderer)
     const importLine = `import { ${component} } from "${uiModule}/${module}"`
     return {
       command: `pnpm weft add ${id} --platform ${recipe.flag}`,

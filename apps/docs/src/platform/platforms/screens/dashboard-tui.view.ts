@@ -27,10 +27,18 @@ const activity = [
   { who: "Grace Hopper", what: "upgraded to the Team plan", when: "2m" },
   { who: "Alan Turing", what: "mentioned you in Q4 planning", when: "18m" },
   { who: "Katherine Johnson", what: "invited 3 teammates", when: "1h" },
-  { who: "Margaret Hamilton", what: "mentioned you in Release notes", when: "3h" }
+  {
+    who: "Margaret Hamilton",
+    what: "mentioned you in Release notes",
+    when: "3h"
+  }
 ]
 
-const Stat = <Msg>(h: OpenTui.H<Msg>, look: Look, stat: (typeof stats)[number]) =>
+const Stat = <Msg>(
+  h: OpenTui.H<Msg>,
+  look: Look,
+  stat: (typeof stats)[number]
+) =>
   h.box.style({ flexGrow: 1, flexBasis: 0 }).children(
     SectionTui(h, look, {
       surface: "card",
@@ -49,7 +57,11 @@ const Stat = <Msg>(h: OpenTui.H<Msg>, look: Look, stat: (typeof stats)[number]) 
     })
   )
 
-const Event = <Msg>(h: OpenTui.H<Msg>, look: Look, event: (typeof activity)[number]) =>
+const Event = <Msg>(
+  h: OpenTui.H<Msg>,
+  look: Look,
+  event: (typeof activity)[number]
+) =>
   h.box
     .style({ flexDirection: "row", gap: 1, alignItems: "flex-start" })
     .children(
@@ -65,62 +77,91 @@ const Event = <Msg>(h: OpenTui.H<Msg>, look: Look, event: (typeof activity)[numb
 
 export const DashboardTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
   h.box.style({ flexDirection: "column", gap: 1, width: "100%" }).children(
-    h.box.style({ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }).children(
-      h.box
-        .style({ flexDirection: "column" })
-        .children(
-          TextTui(h, look, { weight: "semibold", children: "Overview" }),
-          TextTui(h, look, { tone: "muted", children: "How the business is doing, at a glance." })
-        ),
-      h.box.style({ flexDirection: "row", gap: 2, alignItems: "center" }).children(
-        NavigationMenuTui(h, look, {
-          label: "Range",
-          links: [
-            { href: "7d", label: "7d" },
-            { href: "30d", label: "30d", active: true },
-            { href: "90d", label: "90d" }
-          ]
-        }),
-        ButtonTui(h, look, { label: "Export" })
-      )
-    ),
-    h.box.style({ flexDirection: "row", gap: 1 }).children(...stats.map((stat) => Stat(h, look, stat))),
-    h.box.style({ flexDirection: "row", gap: 1, alignItems: "stretch" }).children(
-      h.box.style({ flexGrow: 1, flexBasis: 0 }).children(
-        SectionTui(h, look, {
-          surface: "card",
-          pad: "3",
-          gap: "2",
-          title: "Goals",
-          children: [
-            ...goals.map((goal) => ProgressTui(h, look, { label: goal.label, value: goal.value })),
-            MeterTui(h, look, { label: "Seats used", value: 42, max: 50, valueText: "42 of 50" })
-          ]
-        })
-      ),
-      h.box.style({ flexGrow: 1, flexBasis: 0 }).children(
-        SectionTui(h, look, {
-          surface: "card",
-          pad: "3",
-          gap: "2",
-          title: "Activity",
-          children: [
-            TabsTui(h, look, {
-              value: "all",
-              tabs: [
-                { value: "all", label: "All", content: "4 events in the last 24 hours" },
-                { value: "mentions", label: "Mentions" }
+    h.box
+      .style({
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center"
+      })
+      .children(
+        h.box
+          .style({ flexDirection: "column" })
+          .children(
+            TextTui(h, look, { weight: "semibold", children: "Overview" }),
+            TextTui(h, look, {
+              tone: "muted",
+              children: "How the business is doing, at a glance."
+            })
+          ),
+        h.box
+          .style({ flexDirection: "row", gap: 2, alignItems: "center" })
+          .children(
+            NavigationMenuTui(h, look, {
+              label: "Range",
+              links: [
+                { href: "7d", label: "7d" },
+                { href: "30d", label: "30d", active: true },
+                { href: "90d", label: "90d" }
               ]
             }),
-            ...activity.map((event) => Event(h, look, event))
-          ]
-        })
-      )
-    ),
+            ButtonTui(h, look, { label: "Export" })
+          )
+      ),
+    h.box
+      .style({ flexDirection: "row", gap: 1 })
+      .children(...stats.map((stat) => Stat(h, look, stat))),
+    h.box
+      .style({ flexDirection: "row", gap: 1, alignItems: "stretch" })
+      .children(
+        h.box.style({ flexGrow: 1, flexBasis: 0 }).children(
+          SectionTui(h, look, {
+            surface: "card",
+            pad: "3",
+            gap: "2",
+            title: "Goals",
+            children: [
+              ...goals.map((goal) =>
+                ProgressTui(h, look, { label: goal.label, value: goal.value })
+              ),
+              MeterTui(h, look, {
+                label: "Seats used",
+                value: 42,
+                max: 50,
+                valueText: "42 of 50"
+              })
+            ]
+          })
+        ),
+        h.box.style({ flexGrow: 1, flexBasis: 0 }).children(
+          SectionTui(h, look, {
+            surface: "card",
+            pad: "3",
+            gap: "2",
+            title: "Activity",
+            children: [
+              TabsTui(h, look, {
+                value: "all",
+                tabs: [
+                  {
+                    value: "all",
+                    label: "All",
+                    content: "4 events in the last 24 hours"
+                  },
+                  { value: "mentions", label: "Mentions" }
+                ]
+              }),
+              ...activity.map((event) => Event(h, look, event))
+            ]
+          })
+        )
+      ),
     h.box
       .style({ flexDirection: "row", justifyContent: "space-between" })
       .children(
-        TextTui(h, look, { tone: "muted", children: "←→ range  tab pane  e export  q quit" }),
+        TextTui(h, look, {
+          tone: "muted",
+          children: "←→ range  tab pane  e export  q quit"
+        }),
         TextTui(h, look, { tone: "muted", children: "updated 09:41" })
       )
   )

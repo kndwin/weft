@@ -7,7 +7,10 @@ import { Schema } from "effect"
 export const title = "Settings in a popover"
 export const order = 1
 
-const Msg = UiSchema.TaggedEnum({ ChangedOpen: { open: Schema.Boolean }, ToggledCompact: { checked: Schema.Boolean } })
+const Msg = UiSchema.TaggedEnum({
+  ChangedOpen: { open: Schema.Boolean },
+  ToggledCompact: { checked: Schema.Boolean }
+})
 
 export default Html.component({
   name: "PopoverDetails",

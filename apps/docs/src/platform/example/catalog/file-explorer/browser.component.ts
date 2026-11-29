@@ -13,20 +13,98 @@ export const order = 1
 const nodes = {
   root: { name: "weft", parent: null, folder: true, size: "", modified: "" },
   apps: { name: "apps", parent: "root", folder: true, size: "", modified: "" },
-  packages: { name: "packages", parent: "root", folder: true, size: "", modified: "" },
-  readme: { name: "README.md", parent: "root", folder: false, size: "9 KB", modified: "Today, 13:20" },
-  logo: { name: "logo.svg", parent: "root", folder: false, size: "1 KB", modified: "Today, 12:58" },
+  packages: {
+    name: "packages",
+    parent: "root",
+    folder: true,
+    size: "",
+    modified: ""
+  },
+  readme: {
+    name: "README.md",
+    parent: "root",
+    folder: false,
+    size: "9 KB",
+    modified: "Today, 13:20"
+  },
+  logo: {
+    name: "logo.svg",
+    parent: "root",
+    folder: false,
+    size: "1 KB",
+    modified: "Today, 12:58"
+  },
   docs: { name: "docs", parent: "apps", folder: true, size: "", modified: "" },
-  alchemy: { name: "alchemy.run.ts", parent: "docs", folder: false, size: "1 KB", modified: "Yesterday" },
-  build: { name: "docs.build.ts", parent: "docs", folder: false, size: "2 KB", modified: "Mon" },
-  components: { name: "components", parent: "packages", folder: true, size: "", modified: "" },
-  design: { name: "design-system", parent: "packages", folder: true, size: "", modified: "" },
-  engine: { name: "engine-html-css", parent: "packages", folder: true, size: "", modified: "" },
-  contract: { name: "contract.token.ts", parent: "components", folder: false, size: "3 KB", modified: "Today, 11:02" },
-  button: { name: "button.component.ts", parent: "components", folder: false, size: "2 KB", modified: "Tue" },
-  style: { name: "style.make.ts", parent: "design", folder: false, size: "4 KB", modified: "Last week" },
-  theme: { name: "theme.make.ts", parent: "design", folder: false, size: "5 KB", modified: "Last week" },
-  vite: { name: "vite.build.ts", parent: "engine", folder: false, size: "6 KB", modified: "Oct 30" }
+  alchemy: {
+    name: "alchemy.run.ts",
+    parent: "docs",
+    folder: false,
+    size: "1 KB",
+    modified: "Yesterday"
+  },
+  build: {
+    name: "docs.build.ts",
+    parent: "docs",
+    folder: false,
+    size: "2 KB",
+    modified: "Mon"
+  },
+  components: {
+    name: "components",
+    parent: "packages",
+    folder: true,
+    size: "",
+    modified: ""
+  },
+  design: {
+    name: "design-system",
+    parent: "packages",
+    folder: true,
+    size: "",
+    modified: ""
+  },
+  engine: {
+    name: "engine-html-css",
+    parent: "packages",
+    folder: true,
+    size: "",
+    modified: ""
+  },
+  contract: {
+    name: "contract.token.ts",
+    parent: "components",
+    folder: false,
+    size: "3 KB",
+    modified: "Today, 11:02"
+  },
+  button: {
+    name: "button.component.ts",
+    parent: "components",
+    folder: false,
+    size: "2 KB",
+    modified: "Tue"
+  },
+  style: {
+    name: "style.make.ts",
+    parent: "design",
+    folder: false,
+    size: "4 KB",
+    modified: "Last week"
+  },
+  theme: {
+    name: "theme.make.ts",
+    parent: "design",
+    folder: false,
+    size: "5 KB",
+    modified: "Last week"
+  },
+  vite: {
+    name: "vite.build.ts",
+    parent: "engine",
+    folder: false,
+    size: "6 KB",
+    modified: "Oct 30"
+  }
 } as const
 
 type NodeId = keyof typeof nodes
@@ -52,17 +130,31 @@ const Msg = UiSchema.TaggedEnum({
 
 export default Html.component({
   name: "FileExplorerBrowser",
-  model: Schema.Struct({ path: Schema.Array(Schema.String), selected: Schema.NullOr(Schema.String) }),
+  model: Schema.Struct({
+    path: Schema.Array(Schema.String),
+    selected: Schema.NullOr(Schema.String)
+  }),
   message: Msg
 }).make({
-  init: () => ({ path: ["root", "packages", "components"], selected: "contract" }),
+  init: () => ({
+    path: ["root", "packages", "components"],
+    selected: "contract"
+  }),
   update: {
-    Opened: ($, { depth, id }) => $.evolve({ path: [...$.model.path.slice(0, depth + 1), id], selected: null }),
+    Opened: ($, { depth, id }) =>
+      $.evolve({
+        path: [...$.model.path.slice(0, depth + 1), id],
+        selected: null
+      }),
     Selected: ($, { id }) => $.evolve({ selected: id }),
-    Climbed: ($, { depth }) => $.evolve({ path: $.model.path.slice(0, depth + 1), selected: null })
+    Climbed: ($, { depth }) =>
+      $.evolve({ path: $.model.path.slice(0, depth + 1), selected: null })
   },
   view: (h, model) => {
-    const path = Array.filter(model.path, (id: string): id is NodeId => id in nodes)
+    const path = Array.filter(
+      model.path,
+      (id: string): id is NodeId => id in nodes
+    )
     const selected = Option.fromNullishOr(model.selected).pipe(
       Option.filter((id): id is NodeId => id in nodes),
       Option.map((id) => nodes[id])
@@ -94,7 +186,9 @@ export default Html.component({
                         Match.orElse(() => nodes[id].name)
                       )
                     ),
-                    Text(h.span, { size: "1", tone: "muted" }).children(nodes[id].size)
+                    Text(h.span, { size: "1", tone: "muted" }).children(
+                      nodes[id].size
+                    )
                   )
               ]
             })
@@ -109,7 +203,11 @@ export default Html.component({
             ...path.flatMap((id, depth) => [
               Match.value(depth).pipe(
                 Match.when(0, () => h.span),
-                Match.orElse(() => Text(h.span, { size: "2", tone: "muted" }).attr("aria-hidden", "true").children("/"))
+                Match.orElse(() =>
+                  Text(h.span, { size: "2", tone: "muted" })
+                    .attr("aria-hidden", "true")
+                    .children("/")
+                )
               ),
               Button(h, {
                 tone: "ghost",
@@ -122,22 +220,34 @@ export default Html.component({
           ),
         HStack(h.div, { gap: "2", align: "start", wrap: true }).children(
           ...path.map((id, depth) => column(id, depth)),
-          StackItem(Section(h.aside, { surface: "muted", pad: "4", gap: "3" }), { grow: true })
+          StackItem(
+            Section(h.aside, { surface: "muted", pad: "4", gap: "3" }),
+            { grow: true }
+          )
             .attr("style", "flex-basis:12rem")
             .children(
               ...Option.match(selected, {
-                onNone: () => [Text(h.p, { size: "2", tone: "muted" }).children("Select a file to see its details.")],
+                onNone: () => [
+                  Text(h.p, { size: "2", tone: "muted" }).children(
+                    "Select a file to see its details."
+                  )
+                ],
                 onSome: (file) => [
                   Text(h.h3, { weight: "semibold" }).children(file.name),
                   Separator(h),
                   ...[
-                    ["Kind", file.name.split(".").pop()?.toUpperCase() ?? "File"],
+                    [
+                      "Kind",
+                      file.name.split(".").pop()?.toUpperCase() ?? "File"
+                    ],
                     ["Size", file.size],
                     ["Modified", file.modified],
                     ["Where", path.map((id) => nodes[id].name).join(" / ")]
                   ].map(([label, value]) =>
                     VStack(h.div, { gap: "0" }).children(
-                      Text(h.span, { size: "1", tone: "muted" }).children(label ?? ""),
+                      Text(h.span, { size: "1", tone: "muted" }).children(
+                        label ?? ""
+                      ),
                       Text(h.span, { size: "2" }).children(value ?? "")
                     )
                   ),

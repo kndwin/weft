@@ -6,7 +6,11 @@ import { Schema } from "effect"
 export const title = "No title: the copy button floats"
 export const order = 4
 
-export default Html.component({ name: "CodeBlockTerminal", model: Schema.Null, message: Schema.Never }).make({
+export default Html.component({
+  name: "CodeBlockTerminal",
+  model: Schema.Null,
+  message: Schema.Never
+}).make({
   init: () => null,
   update: ($) => $.model,
   view: (h) =>

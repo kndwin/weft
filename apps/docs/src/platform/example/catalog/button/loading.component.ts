@@ -9,7 +9,11 @@ export const order = 3
 
 const Msg = UiSchema.TaggedEnum({ PressedSave: {}, PressedReset: {} })
 
-export default Html.component({ name: "ButtonLoading", model: Schema.Boolean, message: Msg }).make({
+export default Html.component({
+  name: "ButtonLoading",
+  model: Schema.Boolean,
+  message: Msg
+}).make({
   init: () => false,
   update: { PressedSave: () => true, PressedReset: () => false },
   view: (h, saving) =>

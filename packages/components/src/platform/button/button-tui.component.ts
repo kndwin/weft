@@ -26,7 +26,7 @@ export const ButtonTui = <Msg>(h: OpenTui.H<Msg>, look: Look, options: ButtonTui
   })
   const { backgroundColor, paddingTop, paddingRight, paddingBottom, paddingLeft, ...borderOnly } = root.box
   const fill = h.box
-    .style({ backgroundColor, paddingTop, paddingRight, paddingBottom, paddingLeft, flexGrow: 1 })
+    .style({ backgroundColor, paddingTop, paddingRight, paddingBottom, paddingLeft, flexGrow: 1, alignItems: "center" })
     .children(h.text.style(root.text).children(options.label))
   return Match.value(root.half).pipe(
     Match.when(true, () => {
@@ -38,7 +38,7 @@ export const ButtonTui = <Msg>(h: OpenTui.H<Msg>, look: Look, options: ButtonTui
         Match.orElse(() => options.label.length + (paddingLeft ?? 0) + (paddingRight ?? 0))
       )
       return h.box
-        .style({ ...layout, flexDirection: "column", gap: 0, overflow: "hidden" })
+        .style({ ...layout, flexDirection: "column", alignItems: "stretch", gap: 0, overflow: "hidden" })
         .children(
           h.text.style(edge).children(Tui.HalfBlock.top.repeat(width)),
           fill,

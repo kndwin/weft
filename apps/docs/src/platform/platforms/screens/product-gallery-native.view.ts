@@ -11,9 +11,19 @@ import { Match } from "effect"
 
 const products = [
   { name: "Weft tote bag", category: "Accessories", price: "$24", inCart: 1 },
-  { name: "Token contract poster", category: "Prints", price: "$18", inCart: 1 },
+  {
+    name: "Token contract poster",
+    category: "Prints",
+    price: "$18",
+    inCart: 1
+  },
   { name: "Warp and weft tee", category: "Apparel", price: "$32", inCart: 0 },
-  { name: "Theme switcher mug", category: "Accessories", price: "$14", inCart: 0 },
+  {
+    name: "Theme switcher mug",
+    category: "Accessories",
+    price: "$14",
+    inCart: 0
+  },
   { name: "Dark mode hoodie", category: "Apparel", price: "$58", inCart: 0 },
   { name: "Woven grid print", category: "Prints", price: "$40", inCart: 0 }
 ]
@@ -53,16 +63,41 @@ const Card = <Msg>(h: UiNative.H<Msg>, look: Look, product: Product) =>
         h.view
           .style({ flexDirection: "column", gap: 2, flexGrow: 1 })
           .children(
-            TextNative(h, look, { size: "2", weight: "medium", children: product.name }),
-            TextNative(h, look, { size: "1", tone: "muted", children: product.category })
+            TextNative(h, look, {
+              size: "2",
+              weight: "medium",
+              children: product.name
+            }),
+            TextNative(h, look, {
+              size: "1",
+              tone: "muted",
+              children: product.category
+            })
           ),
-        h.view.style({ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }).children(
-          TextNative(h, look, { weight: "semibold", children: product.price }),
-          Match.value(product.inCart).pipe(
-            Match.when(0, () => ButtonNative(h, look, { size: "1", label: "Add" })),
-            Match.orElse((count) => ButtonNative(h, look, { size: "1", tone: "primary", label: `✓ ${count}` }))
+        h.view
+          .style({
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between"
+          })
+          .children(
+            TextNative(h, look, {
+              weight: "semibold",
+              children: product.price
+            }),
+            Match.value(product.inCart).pipe(
+              Match.when(0, () =>
+                ButtonNative(h, look, { size: "1", label: "Add" })
+              ),
+              Match.orElse((count) =>
+                ButtonNative(h, look, {
+                  size: "1",
+                  tone: "primary",
+                  label: `✓ ${count}`
+                })
+              )
+            )
           )
-        )
       ]
     }).style({ flexGrow: 1 })
   )
@@ -70,16 +105,29 @@ const Card = <Msg>(h: UiNative.H<Msg>, look: Look, product: Product) =>
 const TabBar = <Msg>(h: UiNative.H<Msg>, look: Look) =>
   h.view.style({ flexDirection: "column", gap: 8 }).children(
     SeparatorNative(h, look),
-    h.view.style({ flexDirection: "row", justifyContent: "space-around" }).children(
-      ...tabs.map((tab) =>
-        Match.value(tab.current).pipe(
-          Match.when(true, () =>
-            TextNative(h, look, { size: "1", weight: "semibold", tone: "accent", children: tab.label })
-          ),
-          Match.orElse(() => TextNative(h, look, { size: "1", tone: "muted", children: tab.label }))
+    h.view
+      .style({ flexDirection: "row", justifyContent: "space-around" })
+      .children(
+        ...tabs.map((tab) =>
+          Match.value(tab.current).pipe(
+            Match.when(true, () =>
+              TextNative(h, look, {
+                size: "1",
+                weight: "semibold",
+                tone: "accent",
+                children: tab.label
+              })
+            ),
+            Match.orElse(() =>
+              TextNative(h, look, {
+                size: "1",
+                tone: "muted",
+                children: tab.label
+              })
+            )
+          )
         )
       )
-    )
   )
 
 export const ProductGalleryNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
@@ -87,21 +135,48 @@ export const ProductGalleryNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
     .style({ flexDirection: "column", gap: 16 })
     .children(
       h.view
-        .style({ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between" })
+        .style({
+          flexDirection: "row",
+          alignItems: "flex-end",
+          justifyContent: "space-between"
+        })
         .children(
           h.view
             .style({ flexDirection: "column", gap: 2 })
             .children(
-              TextNative(h, look, { size: "6", weight: "semibold", children: "Shop" }),
-              TextNative(h, look, { size: "2", tone: "muted", children: "6 of 6 products" })
+              TextNative(h, look, {
+                size: "6",
+                weight: "semibold",
+                children: "Shop"
+              }),
+              TextNative(h, look, {
+                size: "2",
+                tone: "muted",
+                children: "6 of 6 products"
+              })
             ),
-          TextNative(h, look, { tone: "accent", weight: "medium", children: "Cart · $42" })
+          TextNative(h, look, {
+            tone: "accent",
+            weight: "medium",
+            children: "Cart · $42"
+          })
         ),
       FieldNative(h, look, { value: "", placeholder: "Search products" }),
-      ToggleGroupNative(h, look, { label: "Category", size: "1", items: categories, value: ["all"] }),
-      SelectNative(h, look, { label: "Sort by", value: "featured", items: sorts }),
+      ToggleGroupNative(h, look, {
+        label: "Category",
+        size: "1",
+        items: categories,
+        value: ["all"]
+      }),
+      SelectNative(h, look, {
+        label: "Sort by",
+        value: "featured",
+        items: sorts
+      }),
       ...rows.map((row) =>
-        h.view.style({ flexDirection: "row", gap: 12 }).children(...row.map((product) => Card(h, look, product)))
+        h.view
+          .style({ flexDirection: "row", gap: 12 })
+          .children(...row.map((product) => Card(h, look, product)))
       ),
       TabBar(h, look)
     )

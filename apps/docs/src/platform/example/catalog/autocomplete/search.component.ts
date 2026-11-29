@@ -6,9 +6,14 @@ import { Schema } from "effect"
 export const title = "Search with suggestions"
 export const order = 1
 
-const tags = ["effect", "schema", "stream", "layer", "fiber", "scope"].map((tag) => ({ value: tag, label: tag }))
+const tags = ["effect", "schema", "stream", "layer", "fiber", "scope"].map(
+  (tag) => ({ value: tag, label: tag })
+)
 
-const Msg = UiSchema.TaggedEnum({ ChangedOpen: { open: Schema.Boolean }, Updated: { value: Schema.String } })
+const Msg = UiSchema.TaggedEnum({
+  ChangedOpen: { open: Schema.Boolean },
+  Updated: { value: Schema.String }
+})
 
 export default Html.component({
   name: "AutocompleteSearch",

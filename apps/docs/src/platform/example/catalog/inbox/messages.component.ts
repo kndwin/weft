@@ -79,26 +79,45 @@ export default Html.component({
   }),
   message: Msg
 }).make({
-  init: () => ({ messages: initialMessages, query: "", unreadOnly: false, selected: "1", reply: "", sent: [] }),
+  init: () => ({
+    messages: initialMessages,
+    query: "",
+    unreadOnly: false,
+    selected: "1",
+    reply: "",
+    sent: []
+  }),
   update: {
     Searched: ($, { value }) => $.evolve({ query: value }),
-    Filtered: ($, { value }) => $.evolve({ unreadOnly: value.includes("unread") }),
+    Filtered: ($, { value }) =>
+      $.evolve({ unreadOnly: value.includes("unread") }),
     Opened: ($, { id }) =>
       $.evolve({
         selected: id,
         reply: "",
-        messages: (messages) => messages.map((m) => ({ ...m, unread: m.unread && m.id !== id }))
+        messages: (messages) =>
+          messages.map((m) => ({ ...m, unread: m.unread && m.id !== id }))
       }),
     ToggledRead: ($) =>
       $.evolve({
-        messages: (messages) => messages.map((m) => ({ ...m, unread: m.unread !== (m.id === $.model.selected) }))
+        messages: (messages) =>
+          messages.map((m) => ({
+            ...m,
+            unread: m.unread !== (m.id === $.model.selected)
+          }))
       }),
     Archived: ($) =>
-      $.evolve({ messages: (messages) => messages.filter((m) => m.id !== $.model.selected), selected: null }),
+      $.evolve({
+        messages: (messages) =>
+          messages.filter((m) => m.id !== $.model.selected),
+        selected: null
+      }),
     UpdatedReply: ($, { value }) => $.evolve({ reply: value }),
     Sent: ($) =>
       Match.value(String.isNonEmpty($.model.reply.trim())).pipe(
-        Match.when(true, () => $.evolve({ sent: (sent) => [...sent, $.model.reply], reply: "" })),
+        Match.when(true, () =>
+          $.evolve({ sent: (sent) => [...sent, $.model.reply], reply: "" })
+        ),
         Match.orElse(() => $.model)
       )
   },
@@ -107,19 +126,31 @@ export default Html.component({
     const shown = model.messages.filter(
       (m) =>
         (!model.unreadOnly || m.unread) &&
-        (m.from.toLowerCase().includes(query) || m.subject.toLowerCase().includes(query))
+        (m.from.toLowerCase().includes(query) ||
+          m.subject.toLowerCase().includes(query))
     )
     const unreadCount = model.messages.filter((m) => m.unread).length
-    const selected = Array.findFirst(model.messages, (m) => m.id === model.selected)
+    const selected = Array.findFirst(
+      model.messages,
+      (m) => m.id === model.selected
+    )
     return HStack(h.div, { gap: "4", align: "start", wrap: true })
       .attr("style", "width:100%")
       .children(
-        StackItem(Section(h.div, { surface: "card", pad: "3", gap: "3" }), { grow: true })
+        StackItem(Section(h.div, { surface: "card", pad: "3", gap: "3" }), {
+          grow: true
+        })
           .attr("style", "flex-basis:16rem")
           .children(
-            HStack(h.div, { justify: "between", align: "center", gap: "2" }).children(
+            HStack(h.div, {
+              justify: "between",
+              align: "center",
+              gap: "2"
+            }).children(
               Text(h.h2, { size: "4", weight: "semibold" }).children("Inbox"),
-              Text(h.span, { size: "1", tone: "muted" }).children(`${unreadCount} unread`)
+              Text(h.span, { size: "1", tone: "muted" }).children(
+                `${unreadCount} unread`
+              )
             ),
             Field(h, {
               key: "search",
@@ -140,7 +171,11 @@ export default Html.component({
               onToggle: ({ value }) => Msg.Filtered({ value })
             }),
             Match.value(shown.length).pipe(
-              Match.when(0, () => Text(h.p, { size: "2", tone: "muted" }).children("No messages match.")),
+              Match.when(0, () =>
+                Text(h.p, { size: "2", tone: "muted" }).children(
+                  "No messages match."
+                )
+              ),
               Match.orElse(() =>
                 VStack(h.div, { gap: "1" })
                   .attr("role", "list")
@@ -157,21 +192,36 @@ export default Html.component({
                             .attr("style", "width:100%;text-align:left")
                             .children(
                               Avatar(h, { name: m.from, size: "1" }),
-                              StackItem(VStack(h.span, { gap: "0" }), { grow: true })
+                              StackItem(VStack(h.span, { gap: "0" }), {
+                                grow: true
+                              })
                                 .attr("style", "min-width:0")
                                 .children(
                                   Text(h.span, {
                                     size: "2",
                                     weight: Match.value(m.unread).pipe(
-                                      Match.when(true, () => "semibold" as const),
+                                      Match.when(
+                                        true,
+                                        () => "semibold" as const
+                                      ),
                                       Match.orElse(() => "regular" as const)
                                     ),
                                     truncate: true
                                   }).children(m.from),
-                                  Text(h.span, { size: "1", tone: "muted", truncate: true }).children(m.subject)
+                                  Text(h.span, {
+                                    size: "1",
+                                    tone: "muted",
+                                    truncate: true
+                                  }).children(m.subject)
                                 ),
-                              VStack(h.span, { gap: "1", align: "end" }).children(
-                                Text(h.span, { size: "1", tone: "muted" }).children(m.time),
+                              VStack(h.span, {
+                                gap: "1",
+                                align: "end"
+                              }).children(
+                                Text(h.span, {
+                                  size: "1",
+                                  tone: "muted"
+                                }).children(m.time),
                                 Match.value(m.unread).pipe(
                                   Match.when(true, () =>
                                     Text(h.span, { size: "1", tone: "accent" })
@@ -189,18 +239,31 @@ export default Html.component({
               )
             )
           ),
-        StackItem(Section(h.article, { surface: "card", pad: "4", gap: "4" }), { grow: true })
+        StackItem(Section(h.article, { surface: "card", pad: "4", gap: "4" }), {
+          grow: true
+        })
           .attr("style", "flex-basis:20rem")
           .children(
             ...Option.match(selected, {
-              onNone: () => [Text(h.p, { tone: "muted" }).children("Pick a message to read it.")],
+              onNone: () => [
+                Text(h.p, { tone: "muted" }).children(
+                  "Pick a message to read it."
+                )
+              ],
               onSome: (m) => [
-                HStack(h.div, { justify: "between", align: "start", gap: "3", wrap: true }).children(
+                HStack(h.div, {
+                  justify: "between",
+                  align: "start",
+                  gap: "3",
+                  wrap: true
+                }).children(
                   HStack(h.div, { gap: "3", align: "center" }).children(
                     Avatar(h, { name: m.from }),
                     VStack(h.div, { gap: "0" }).children(
                       Text(h.span, { weight: "semibold" }).children(m.from),
-                      Text(h.span, { size: "1", tone: "muted" }).children(m.time)
+                      Text(h.span, { size: "1", tone: "muted" }).children(
+                        m.time
+                      )
                     )
                   ),
                   HStack(h.div, { gap: "2" }).children(
@@ -212,16 +275,25 @@ export default Html.component({
                         Match.orElse(() => "Mark unread")
                       )
                     }),
-                    Button(h, { size: "1", tone: "danger", onPress: Msg.Archived(), children: "Archive" })
+                    Button(h, {
+                      size: "1",
+                      tone: "danger",
+                      onPress: Msg.Archived(),
+                      children: "Archive"
+                    })
                   )
                 ),
-                Text(h.h3, { size: "4", weight: "semibold" }).children(m.subject),
+                Text(h.h3, { size: "4", weight: "semibold" }).children(
+                  m.subject
+                ),
                 Text(h.p, { size: "2" }).children(m.body),
                 ...model.sent.map((text, index) =>
                   Section(h.div, { surface: "muted", pad: "3", gap: "1" })
                     .key(`sent-${index}`)
                     .children(
-                      Text(h.span, { size: "1", tone: "muted" }).children("You replied"),
+                      Text(h.span, { size: "1", tone: "muted" }).children(
+                        "You replied"
+                      ),
                       Text(h.p, { size: "2" }).children(text)
                     )
                 ),

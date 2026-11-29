@@ -23,7 +23,11 @@ const Msg = UiSchema.TaggedEnum({
 
 export default Html.component({
   name: "ComboboxFruit",
-  model: Schema.Struct({ open: Schema.Boolean, value: Schema.NullOr(Schema.String), inputValue: Schema.String }),
+  model: Schema.Struct({
+    open: Schema.Boolean,
+    value: Schema.NullOr(Schema.String),
+    inputValue: Schema.String
+  }),
   message: Msg
 }).make({
   init: () => ({ open: false, value: null, inputValue: "" }),

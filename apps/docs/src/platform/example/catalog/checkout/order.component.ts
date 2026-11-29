@@ -17,14 +17,24 @@ import { Array, Match, Number, Option, Schema } from "effect"
 export const title = "Checkout with order summary"
 export const order = 1
 
-const FieldNameSchema = Schema.Literals(["email", "name", "address", "card", "expiry", "cvc"])
+const FieldNameSchema = Schema.Literals([
+  "email",
+  "name",
+  "address",
+  "card",
+  "expiry",
+  "cvc"
+])
 type FieldName = typeof FieldNameSchema.Type
 
 const Msg = UiSchema.TaggedEnum({
   Updated: { field: FieldNameSchema, value: Schema.String },
   PickedCountry: { value: Schema.NullOr(Schema.String) },
   PickedShipping: { value: Schema.String },
-  ChangedQuantity: { index: Schema.Number, value: Schema.NullOr(Schema.Number) },
+  ChangedQuantity: {
+    index: Schema.Number,
+    value: Schema.NullOr(Schema.Number)
+  },
   Paid: {}
 })
 
@@ -81,7 +91,12 @@ export default Html.component({
     Paid: ($) => $.evolve({ paid: true })
   },
   view: (h, model) => {
-    const field = (name: FieldName, label: string, type?: string, placeholder?: string) =>
+    const field = (
+      name: FieldName,
+      label: string,
+      type?: string,
+      placeholder?: string
+    ) =>
       Field(h, {
         key: name,
         label,
@@ -90,8 +105,13 @@ export default Html.component({
         placeholder,
         onUpdate: ({ value }) => Msg.Updated({ field: name, value })
       })
-    const subtotal = Number.sumAll(products.map((product, index) => product.price * (model.quantities[index] ?? 0)))
-    const delivery = shipping.find((option) => option.value === model.shipping)?.price ?? 0
+    const subtotal = Number.sumAll(
+      products.map(
+        (product, index) => product.price * (model.quantities[index] ?? 0)
+      )
+    )
+    const delivery =
+      shipping.find((option) => option.value === model.shipping)?.price ?? 0
     const total = subtotal + delivery
     const line = (label: string, amount: string, strong: boolean) =>
       HStack(h.div, { justify: "between", gap: "2" }).children(
@@ -116,7 +136,11 @@ export default Html.component({
             label: "Checkout",
             onSubmit: () => Msg.Paid(),
             children: [
-              Fieldset(h, { key: "contact", legend: "Contact", children: [field("email", "Email", "email")] }),
+              Fieldset(h, {
+                key: "contact",
+                legend: "Contact",
+                children: [field("email", "Email", "email")]
+              }),
               Fieldset(h, {
                 key: "shipping",
                 legend: "Shipping",
@@ -165,11 +189,17 @@ export default Html.component({
             ]
           })
         ),
-        StackItem(Section(h.aside, { surface: "muted", pad: "4", gap: "4" }), { grow: true }).children(
+        StackItem(Section(h.aside, { surface: "muted", pad: "4", gap: "4" }), {
+          grow: true
+        }).children(
           Text(h.h3, { weight: "semibold" }).children("Order summary"),
           ...products.map((product, index) =>
             VStack(h.div, { gap: "2" }).children(
-              line(product.name, formatPrice(product.price * (model.quantities[index] ?? 0)), false),
+              line(
+                product.name,
+                formatPrice(product.price * (model.quantities[index] ?? 0)),
+                false
+              ),
               NumberField(h, {
                 key: `quantity-${index}`,
                 label: "Quantity",

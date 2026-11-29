@@ -57,13 +57,18 @@ export default Html.component({
       )
     const emailError = shown(getEmailError(model.email))
     const passwordError = shown(getPasswordError(model.password))
-    const signedIn = model.submitted && emailError === undefined && passwordError === undefined
+    const signedIn =
+      model.submitted && emailError === undefined && passwordError === undefined
     return Section(h.div, { surface: "card", pad: "6", gap: "6" })
       .attr("style", "width:100%;max-width:20rem")
       .children(
         VStack(h.div, { gap: "1" }).children(
-          Text(h.h2, { size: "5", weight: "semibold" }).children("Sign in to Weft"),
-          Text(h.p, { size: "2", tone: "muted" }).children("Welcome back. Use your work email.")
+          Text(h.h2, { size: "5", weight: "semibold" }).children(
+            "Sign in to Weft"
+          ),
+          Text(h.p, { size: "2", tone: "muted" }).children(
+            "Welcome back. Use your work email."
+          )
         ),
         Form(h, {
           label: "Sign in",
@@ -88,14 +93,21 @@ export default Html.component({
               error: passwordError,
               onUpdate: ({ value }) => Msg.UpdatedPassword({ value })
             }),
-            HStack(h.div, { justify: "between", align: "center", gap: "2", wrap: true }).children(
+            HStack(h.div, {
+              justify: "between",
+              align: "center",
+              gap: "2",
+              wrap: true
+            }).children(
               Checkbox(h, {
                 key: "remember",
                 label: "Remember me",
                 checked: model.remember,
                 onToggle: ({ checked }) => Msg.ToggledRemember({ checked })
               }),
-              Text(h.a, { size: "2", tone: "accent" }).attr("href", "#forgot").children("Forgot password?")
+              Text(h.a, { size: "2", tone: "accent" })
+                .attr("href", "#forgot")
+                .children("Forgot password?")
             ),
             Button(h, {
               type: "submit",
@@ -119,7 +131,9 @@ export default Html.component({
         ),
         Text(h.p, { size: "2", tone: "muted" }).children(
           "No account yet? ",
-          Text(h.a, { size: "2", tone: "accent" }).attr("href", "#sign-up").children("Create one")
+          Text(h.a, { size: "2", tone: "accent" })
+            .attr("href", "#sign-up")
+            .children("Create one")
         )
       )
   }

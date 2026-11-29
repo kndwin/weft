@@ -11,26 +11,47 @@ import { Match } from "effect"
 const steps = ["Account", "Workspace", "Plan", "Review"]
 const current = 1
 
-const Step = <Msg>(h: UiNative.H<Msg>, look: Look, name: string, index: number) =>
+const Step = <Msg>(
+  h: UiNative.H<Msg>,
+  look: Look,
+  name: string,
+  index: number
+) =>
   Match.value(Math.sign(index - current)).pipe(
-    Match.when(-1, () => TextNative(h, look, { size: "1", tone: "accent", children: `✓ ${name}` })),
-    Match.when(0, () => TextNative(h, look, { size: "1", weight: "semibold", children: name })),
-    Match.orElse(() => TextNative(h, look, { size: "1", tone: "muted", children: name }))
+    Match.when(-1, () =>
+      TextNative(h, look, { size: "1", tone: "accent", children: `✓ ${name}` })
+    ),
+    Match.when(0, () =>
+      TextNative(h, look, { size: "1", weight: "semibold", children: name })
+    ),
+    Match.orElse(() =>
+      TextNative(h, look, { size: "1", tone: "muted", children: name })
+    )
   )
 
 export const WizardNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
   h.view.style({ flexDirection: "column", gap: 20 }).children(
     h.view
-      .style({ flexDirection: "row", justifyContent: "space-between", alignItems: "center" })
+      .style({
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center"
+      })
       .children(
         TextNative(h, look, { tone: "accent", children: "Cancel" }),
         TextNative(h, look, { weight: "semibold", children: "New workspace" }),
-        TextNative(h, look, { tone: "muted", children: `${current + 1} of ${steps.length}` })
+        TextNative(h, look, {
+          tone: "muted",
+          children: `${current + 1} of ${steps.length}`
+        })
       ),
     h.view
       .style({ flexDirection: "column", gap: 8 })
       .children(
-        ProgressNative(h, look, { label: steps[current] ?? "", value: ((current + 1) / steps.length) * 100 }),
+        ProgressNative(h, look, {
+          label: steps[current] ?? "",
+          value: ((current + 1) / steps.length) * 100
+        }),
         h.view
           .style({ flexDirection: "row", justifyContent: "space-between" })
           .children(...steps.map((name, index) => Step(h, look, name, index)))
@@ -69,7 +90,11 @@ export const WizardNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
     h.view
       .style({ flexDirection: "row", gap: 12 })
       .children(
-        h.view.style({ flex: 1 }).children(ButtonNative(h, look, { label: "Back" })),
-        h.view.style({ flex: 1 }).children(ButtonNative(h, look, { tone: "primary", label: "Next" }))
+        h.view
+          .style({ flex: 1 })
+          .children(ButtonNative(h, look, { label: "Back" })),
+        h.view
+          .style({ flex: 1 })
+          .children(ButtonNative(h, look, { tone: "primary", label: "Next" }))
       )
   )
