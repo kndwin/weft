@@ -6,7 +6,7 @@ import { examples } from "../../platform/example/registry.constant.ts"
 import type { Look, Vars } from "../../platform/theme/theme.schema.ts"
 import type { Platform } from "../../platform/platforms/platforms.schema.ts"
 import { PlatformsSection } from "../../platform/platforms/platforms.view.ts"
-import { platformEntries } from "../../platform/platforms/platforms.constant.ts"
+import { platformEntries, recipeAliases } from "../../platform/platforms/platforms.constant.ts"
 import { Center } from "@weft/components/layout/center"
 import { Text } from "@weft/components/text"
 import { Array, Option } from "effect"
@@ -27,7 +27,7 @@ export const ComponentDocsPage = <Msg>(
       platform,
       vars: options.vars,
       name: page.title,
-      recipe: page.id,
+      recipe: platformEntries[page.id]?.recipe ?? recipeAliases[page.id] ?? page.id,
       entry: platformEntries[page.id],
       web: () =>
         Option.match(Array.head(pageExamples), {

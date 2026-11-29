@@ -1,6 +1,9 @@
 import { Schema } from "effect"
 
-export const BorderSchema = Schema.Literals(["single", "rounded", "double", "heavy", "half"])
+export const BoxBorderSchema = Schema.Literals(["single", "rounded", "double", "heavy"])
+export type BoxBorder = typeof BoxBorderSchema.Type
+
+export const BorderSchema = Schema.Literals([...BoxBorderSchema.literals, "half"])
 export type Border = typeof BorderSchema.Type
 
 export const AttributeSchema = Schema.Literals(["bold", "dim", "italic", "underline", "inverse"])

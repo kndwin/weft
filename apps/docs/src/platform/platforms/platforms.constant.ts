@@ -24,3 +24,11 @@ export const recipeSources = import.meta.glob<string>(
   "../../../../../packages/components/src/*/*/*.component.recipe{,.web,.tui,.native}.ts",
   { eager: true, query: "?raw", import: "default" }
 )
+
+export const recipeAliases: Readonly<Record<string, string>> = {
+  autocomplete: "combobox",
+  meter: "progress",
+  "alert-dialog": "dialog",
+  "date-picker": "date-field",
+  "range-calendar": "calendar"
+}

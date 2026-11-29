@@ -111,7 +111,7 @@ const ignored = [
   "transitionDuration"
 ]
 
-const empty: Flat = { box: {}, fg: undefined, attributes: [], uppercase: false, dropped: [] }
+const empty: Flat = { box: {}, fg: undefined, attributes: [], uppercase: false, half: false, dropped: [] }
 
 const withBox = (flat: Flat, box: Flat["box"]): Flat => ({ ...flat, box: { ...flat.box, ...box } })
 
@@ -163,7 +163,12 @@ const applyProp = (flat: Flat, prop: string, value: unknown, vars: Readonly<Reco
     Match.when("borderStyle", () =>
       withBox(flat, { border: textOf(value, vars) !== "none" && flat.box.border !== false })
     ),
-    Match.when("border", () => withBox(flat, { borderStyle: value as Border })),
+    Match.when("border", () =>
+      Match.value(value as Border).pipe(
+        Match.when("half", () => ({ ...withBox(flat, { borderStyle: undefined }), half: true })),
+        Match.orElse((border) => ({ ...withBox(flat, { borderStyle: border }), half: false }))
+      )
+    ),
     Match.when("opacity", () => withAttribute(flat, "dim", Option.getOrElse(numberOf(value, vars), () => 1) < 1)),
     Match.when("fontWeight", () =>
       withAttribute(flat, "bold", Option.getOrElse(numberOf(value, vars), () => 400) >= 600)
@@ -197,6 +202,7 @@ const toSlotStyle = (flat: Flat): SlotStyle => ({
   },
   attributes: flat.attributes,
   uppercase: flat.uppercase,
+  half: flat.half,
   dropped: flat.dropped
 })
 
