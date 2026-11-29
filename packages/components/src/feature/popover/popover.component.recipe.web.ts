@@ -11,12 +11,12 @@ export const PopoverWebRecipe = Recipe.makeOverride(
 )({
   base: {
     popup: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      maxHeight: TokenLength.makeCalc`100vh - ${Tokens.Size({ value: "header" })} - ${Tokens.Spacing({ value: 6 })}`,
+      boxSizing: Web.BoxSizing.BorderBox,
+      maxHeight: TokenLength.makeCalc`100vh - ${Tokens.Size.Header} - ${Tokens.Spacing({ value: 6 })}`,
       overflowY: Style.Overflow.Auto,
-      borderRadius: Tokens.Radius({ value: "control" }),
-      boxShadow: Tokens.Shadow({ value: "overlay" }),
-      outlineStyle: Web.OutlineStyle({ value: "none" }),
+      borderRadius: Tokens.Radius.Control,
+      boxShadow: Tokens.Shadow.Overlay,
+      outlineStyle: Web.OutlineStyle.None,
       transformOrigin: Web.Var({ name: "transform-origin" }),
       transitionProperty: Web.TransitionProperty({ value: ["opacity", "transform"] }),
       states: { starting: { transform: Web.Scale({ value: 0.96 }) }, ending: { transform: Web.Scale({ value: 0.96 }) } }

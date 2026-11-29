@@ -10,27 +10,27 @@ export const SliderWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    control: { touchAction: Web.TouchAction({ value: "none" }), cursor: Web.Cursor({ value: "pointer" }) },
-    track: { borderRadius: Tokens.Radius({ value: "full" }) },
+    control: { touchAction: Web.TouchAction.None, cursor: Web.Cursor.Pointer },
+    track: { borderRadius: Tokens.Radius.Full },
     indicator: {
       left: TokenLength.makeCalc`var(--slider-indicator-start)`,
       width: TokenLength.makeCalc`var(--slider-indicator-size)`,
-      borderRadius: Tokens.Radius({ value: "full" })
+      borderRadius: Tokens.Radius.Full
     },
     thumb: {
-      top: TokenLength.makeCalc`${Tokens.Size({ value: "sliderTrack" })} / 2`,
+      top: TokenLength.makeCalc`${Tokens.Size.SliderTrack} / 2`,
       left: TokenLength.makeCalc`var(--slider-thumb-position)`,
       transform: Web.Translate({ x: Style.Length.Percent({ value: -50 }), y: Style.Length.Percent({ value: -50 }) }),
-      borderRadius: Tokens.Radius({ value: "full" }),
-      boxShadow: Tokens.Shadow({ value: "control" }),
+      borderRadius: Tokens.Radius.Full,
+      boxShadow: Tokens.Shadow.Control,
       states: {
         focus: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        dragging: { cursor: Web.Cursor({ value: "grabbing" }) }
+        dragging: { cursor: Web.Cursor.Grabbing }
       }
     }
   }

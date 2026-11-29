@@ -9,8 +9,8 @@ export const CollapsibleBaseRecipe = Recipe.make(CollapsibleParts)({
   base: {
     root: {
       width: Style.Length.Fill,
-      maxWidth: Tokens.Size({ value: "field" }),
-      fontFamily: Tokens.Font({ value: "body" })
+      maxWidth: Tokens.Size.Field,
+      fontFamily: Tokens.Font.Body
     },
     trigger: {
       display: Style.Display.Flex,
@@ -20,21 +20,21 @@ export const CollapsibleBaseRecipe = Recipe.make(CollapsibleParts)({
       width: Style.Length.Fill,
       paddingBlock: Tokens.Spacing({ value: 2 }),
       paddingInline: Style.Length.Zero,
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 12 }),
       background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero,
       states: { disabled: { opacity: Style.Opacity({ value: 0.5 }) } }
     },
-    icon: { color: Tokens.Gray({ value: 11 }), transitionDuration: Tokens.Motion({ value: "fast" }) },
+    icon: { color: Tokens.Gray({ value: 11 }), transitionDuration: Tokens.Motion.Fast },
     panel: {
       overflow: Style.Overflow.Hidden,
       fontSize: Tokens.Text({ value: 2 }),
       lineHeight: Style.LineHeight({ value: 1.6 }),
       color: Tokens.Gray({ value: 11 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: { starting: { height: Style.Length.Zero }, ending: { height: Style.Length.Zero } }
     }
   },

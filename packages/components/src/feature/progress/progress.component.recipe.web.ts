@@ -8,10 +8,10 @@ export const ProgressWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    value: { fontVariantNumeric: Web.FontVariantNumeric({ value: "tabular-nums" }) },
-    track: { borderRadius: Tokens.Radius({ value: "full" }) },
+    value: { fontVariantNumeric: Web.FontVariantNumeric.TabularNums },
+    track: { borderRadius: Tokens.Radius.Full },
     indicator: {
-      borderRadius: Tokens.Radius({ value: "full" }),
+      borderRadius: Tokens.Radius.Full,
       transitionProperty: Web.TransitionProperty({ value: ["width"] })
     }
   }

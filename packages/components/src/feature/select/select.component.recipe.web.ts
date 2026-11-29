@@ -11,33 +11,33 @@ export const SelectWebRecipe = Recipe.makeOverride(
 )({
   base: {
     trigger: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      borderRadius: Tokens.Radius({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      boxSizing: Web.BoxSizing.BorderBox,
+      borderRadius: Tokens.Radius.Control,
+      cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["border-color"] }),
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     },
     popup: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
+      boxSizing: Web.BoxSizing.BorderBox,
       minWidth: TokenLength.makeCalc`var(--anchor-width)`,
       overflowY: Style.Overflow.Auto,
-      borderRadius: Tokens.Radius({ value: "control" }),
-      boxShadow: Tokens.Shadow({ value: "control" }),
-      outlineStyle: Web.OutlineStyle({ value: "none" })
+      borderRadius: Tokens.Radius.Control,
+      boxShadow: Tokens.Shadow.Control,
+      outlineStyle: Web.OutlineStyle.None
     },
     item: {
-      borderRadius: Tokens.Radius({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
-      outlineStyle: Web.OutlineStyle({ value: "none" }),
-      states: { disabled: { cursor: Web.Cursor({ value: "not-allowed" }) } }
+      borderRadius: Tokens.Radius.Control,
+      cursor: Web.Cursor.Pointer,
+      outlineStyle: Web.OutlineStyle.None,
+      states: { disabled: { cursor: Web.Cursor.NotAllowed } }
     }
   }
 })

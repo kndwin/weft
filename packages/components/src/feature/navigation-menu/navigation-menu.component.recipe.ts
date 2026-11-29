@@ -7,7 +7,7 @@ import * as Tokens from "../../platform/token/contract.token.ts"
 
 export const NavigationMenuBaseRecipe = Recipe.make(NavigationMenuParts)({
   base: {
-    root: { fontFamily: Tokens.Font({ value: "body" }) },
+    root: { fontFamily: Tokens.Font.Body },
     list: {
       display: Style.Display.Flex,
       gap: Tokens.Spacing({ value: 1 }),
@@ -20,10 +20,10 @@ export const NavigationMenuBaseRecipe = Recipe.make(NavigationMenuParts)({
       paddingBlock: Tokens.Spacing({ value: 2 }),
       paddingInline: Tokens.Spacing({ value: 3 }),
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 11 }),
       textDecoration: Style.TextDecoration.None,
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         hover: { color: Tokens.Gray({ value: 12 }), background: Tokens.Gray({ value: 3 }) },
         active: { color: Tokens.Gray({ value: 12 }), background: Tokens.Gray({ value: 3 }) }

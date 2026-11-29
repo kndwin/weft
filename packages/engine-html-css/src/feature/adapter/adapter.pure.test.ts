@@ -19,7 +19,7 @@ describe("composeOutput", () => {
   it("turns a Recipe into one CSS recipe per slot, with states as selectors", () => {
     // Arrange
     const CardBaseRecipe = Recipe.make(Parts)({
-      base: { root: { color: Colors.accent, states: { open: { opacity: Style.Opacity({ value: 1 }) } } } }
+      base: { root: { color: Colors.Accent, states: { open: { opacity: Style.Opacity({ value: 1 }) } } } }
     })
     // Act
     const out = composeOutput({ value: CardBaseRecipe, exportName: "CardBaseRecipe" })
@@ -39,7 +39,7 @@ describe("composeOutput", () => {
         tone: Variant.make(Schema.Literals(["plain", "loud"]), { plain: {}, loud: {} }),
         raised: Variant.makeFlag({})
       },
-      compound: [{ when: { tone: "loud", raised: true }, root: { color: Colors.accent } }]
+      compound: [{ when: { tone: "loud", raised: true }, root: { color: Colors.Accent } }]
     })
     // Act
     const out = composeOutput({ value: CardBaseRecipe, exportName: "CardBaseRecipe" })
@@ -85,7 +85,7 @@ describe("composeOutput", () => {
     const CardWebRecipe = Recipe.makeOverride(
       CardBaseRecipe,
       Web.Target
-    )({ base: { root: { cursor: Web.Cursor({ value: "pointer" }) } } })
+    )({ base: { root: { cursor: Web.Cursor.Pointer } } })
     // Act
     const out = composeOutput({ value: CardWebRecipe, exportName: "CardWebRecipe" })
     // Assert

@@ -8,13 +8,13 @@ export const AvatarWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    root: { verticalAlign: Web.VerticalAlign({ value: "middle" }), userSelect: Web.UserSelect({ value: "none" }) },
-    image: { objectFit: Web.ObjectFit({ value: "cover" }) }
+    root: { verticalAlign: Web.VerticalAlign.Middle, userSelect: Web.UserSelect.None },
+    image: { objectFit: Web.ObjectFit.Cover }
   },
   variants: {
     shape: {
-      circle: { root: { borderRadius: Tokens.Radius({ value: "full" }) } },
-      square: { root: { borderRadius: Tokens.Radius({ value: "avatarSquare" }) } }
+      circle: { root: { borderRadius: Tokens.Radius.Full } },
+      square: { root: { borderRadius: Tokens.Radius.AvatarSquare } }
     }
   }
 })

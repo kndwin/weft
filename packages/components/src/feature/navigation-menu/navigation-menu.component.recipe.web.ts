@@ -8,15 +8,15 @@ export const NavigationMenuWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    list: { listStyle: Web.ListStyle({ value: "none" }) },
+    list: { listStyle: Web.ListStyle.None },
     link: {
-      borderRadius: Tokens.Radius({ value: "control" }),
+      borderRadius: Tokens.Radius.Control,
       transitionProperty: Web.TransitionProperty({ value: ["background-color", "color"] }),
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         }
       }

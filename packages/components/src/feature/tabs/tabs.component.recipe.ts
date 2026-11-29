@@ -11,19 +11,19 @@ export const TabsBaseRecipe = Recipe.make(TabsParts)({
       flexDirection: Style.FlexDirection.Column,
       gap: Tokens.Spacing({ value: 4 }),
       width: Style.Length.Fill,
-      fontFamily: Tokens.Font({ value: "body" })
+      fontFamily: Tokens.Font.Body
     },
     list: { position: Style.Position.Relative, display: Style.Display.Flex, gap: Tokens.Spacing({ value: 1 }) },
     tab: {
-      height: Tokens.Size({ value: "control2" }),
+      height: Tokens.Size.Control2,
       paddingInline: Tokens.Spacing({ value: 3 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 11 }),
       background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero,
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         hover: { color: Tokens.Gray({ value: 12 }) },
         active: { color: Tokens.Gray({ value: 12 }) },
@@ -32,9 +32,9 @@ export const TabsBaseRecipe = Recipe.make(TabsParts)({
     },
     indicator: {
       position: Style.Position.Absolute,
-      height: Tokens.Stroke({ value: "focus" }),
+      height: Tokens.Stroke.Focus,
       background: Tokens.Accent({ value: 9 }),
-      transitionDuration: Tokens.Motion({ value: "fast" })
+      transitionDuration: Tokens.Motion.Fast
     },
     panel: {
       fontSize: Tokens.Text({ value: 2 }),

@@ -9,10 +9,10 @@ export const SwatchWebRecipe = Recipe.makeOverride(
 )({
   base: {
     root: {
-      display: Web.Display({ value: "inline-block" }),
-      verticalAlign: Web.VerticalAlign({ value: "middle" }),
-      borderRadius: Tokens.Radius({ value: "avatarSquare" })
+      display: Web.Display.InlineBlock,
+      verticalAlign: Web.VerticalAlign.Middle,
+      borderRadius: Tokens.Radius.AvatarSquare
     }
   },
-  variants: { round: { true: { root: { borderRadius: Tokens.Radius({ value: "full" }) } } } }
+  variants: { round: { true: { root: { borderRadius: Tokens.Radius.Full } } } }
 })

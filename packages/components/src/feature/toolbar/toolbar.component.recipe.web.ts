@@ -7,5 +7,5 @@ export const ToolbarWebRecipe = Recipe.makeOverride(
   ToolbarBaseRecipe,
   Web.Target
 )({
-  base: { root: { borderRadius: Tokens.Radius({ value: "control" }), boxShadow: Tokens.Shadow({ value: "control" }) } }
+  base: { root: { borderRadius: Tokens.Radius.Control, boxShadow: Tokens.Shadow.Control } }
 })

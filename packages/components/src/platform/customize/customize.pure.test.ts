@@ -4,7 +4,16 @@ import { assert, describe, it } from "@effect/vitest"
 import { getControls, getCustomThemeSource, getOverrides, getThemeVars } from "./customize.pure.ts"
 const themes = [shadcn, astryx]
 
-const initialChoices = { custom: false, accent: null, radius: null, sizing: null, font: null, mono: null, scale: 100 }
+const initialChoices = {
+  custom: false,
+  accent: null,
+  gray: null,
+  radius: null,
+  sizing: null,
+  font: null,
+  mono: null,
+  scale: 100
+}
 
 describe("theme builder", () => {
   it("names options by what they are, not by the theme they come from", () => {
@@ -18,16 +27,27 @@ describe("theme builder", () => {
     assert.includeMembers(labels, ["blue", "Small", "Medium", "Compact", "Regular", "Geist", "Figtree"])
   })
 
-  it("takes the whole accent scale from the base theme's hue", () => {
+  it("takes the whole accent scale from a Radix scale", () => {
     // Arrange
     const choices = { ...initialChoices, custom: true, accent: "blue" }
     // Act
-    const vars = getOverrides({ choices, themes, theme: astryx, mode: "light" })
+    const vars = getOverrides({ choices, themes, theme: astryx, mode: "dark" })
     // Assert
-    const base = getThemeVars({ theme: astryx, mode: "light" })
     assert.deepStrictEqual(
       [vars["--accent-1"], vars["--accent-9"], vars["--accent-contrast"]],
-      [base["--blue-1"], base["--blue-9"], base["--blue-contrast"]]
+      ["#0d1520", "#0090ff", "#ffffff"]
+    )
+  })
+
+  it("generates the accent and gray scales from custom colours, as Radix does", () => {
+    // Arrange
+    const choices = { ...initialChoices, custom: true, accent: "#3d63dd", gray: "#8b8d98" }
+    // Act
+    const vars = getOverrides({ choices, themes, theme: shadcn, mode: "light" })
+    // Assert
+    assert.deepStrictEqual(
+      [vars["--accent-9"], vars["--accent-10"], vars["--gray-1"], vars["--gray-12"]],
+      ["#3d63dd", "#3657c3", "#fcfcfd", "#1e1f24"]
     )
   })
 

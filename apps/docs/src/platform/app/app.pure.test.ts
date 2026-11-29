@@ -19,38 +19,53 @@ describe("app pages", () => {
 
   it("links to a page, keeping the theme and mode", () => {
     // Arrange
-    const route = AppRoute.Tokens({ search })
+    const route = AppRoute.SystemPage({ params: { id: "values" }, search })
     // Act
     const href = AppRoute.print(getPageRoute({ id: "code-block", route }))
     // Assert
     assert.strictEqual(href, "/components/code-block?theme=astryx&mode=dark")
   })
 
-  it("links to the system pages under /system", () => {
+  it("links to the system pages under /system and engine pages under /engines", () => {
     // Arrange
     const route = AppRoute.Introduction({ search })
     // Act
-    const hrefs = ["system", "system-engine", "system-nope"].map((id) => AppRoute.print(getPageRoute({ id, route })))
+    const hrefs = ["system", "system-tokens", "engines-html-css-build", "system-nope"].map((id) =>
+      AppRoute.print(getPageRoute({ id, route }))
+    )
     // Assert
     assert.deepStrictEqual(hrefs, [
       "/system?theme=astryx&mode=dark",
-      "/system/engine?theme=astryx&mode=dark",
+      "/system/tokens?theme=astryx&mode=dark",
+      "/engines/html-css-build?theme=astryx&mode=dark",
       "/?theme=astryx&mode=dark"
     ])
   })
 
-  it("puts the design system and engine pages in System, and the rest in Components", () => {
+  it("puts templates in Templates, the design system in System, engines in Engines, and the rest in Components", () => {
     // Arrange
     const routes = [
-      AppRoute.SystemPage({ params: { id: "runtime" }, search }),
-      AppRoute.SystemPage({ params: { id: "targets" }, search }),
+      AppRoute.EnginePage({ params: { id: "html-css-runtime" }, search }),
+      AppRoute.EnginePage({ params: { id: "tui" }, search }),
+      AppRoute.Engines({ search }),
+      AppRoute.SystemPage({ params: { id: "values" }, search }),
       AppRoute.System({ search }),
+      AppRoute.Template({ params: { id: "inbox" }, search }),
       AppRoute.Component({ params: { id: "button" }, search }),
       AppRoute.NotFound({ params: { "*": "x" }, search })
     ]
     // Act
     const areas = routes.map((route) => getPageArea({ page: getPage({ route }) }))
     // Assert
-    assert.deepStrictEqual(areas, ["System", "System", "System", "Components", "Components"])
+    assert.deepStrictEqual(areas, [
+      "Engines",
+      "Engines",
+      "Engines",
+      "System",
+      "System",
+      "Templates",
+      "Components",
+      "Components"
+    ])
   })
 })

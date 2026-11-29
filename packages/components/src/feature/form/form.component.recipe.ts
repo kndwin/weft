@@ -10,8 +10,8 @@ export const FormBaseRecipe = Recipe.make(FormParts)({
       flexDirection: Style.FlexDirection.Column,
       gap: Tokens.Spacing({ value: 4 }),
       width: Style.Length.Fill,
-      maxWidth: Tokens.Size({ value: "column" }),
-      fontFamily: Tokens.Font({ value: "body" })
+      maxWidth: Tokens.Size.Column,
+      fontFamily: Tokens.Font.Body
     }
   }
 })

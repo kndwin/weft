@@ -13,7 +13,7 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       overflow: Style.Overflow.Hidden,
       background: Tokens.Gray({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 })
     },
@@ -30,9 +30,9 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       overflow: Style.Overflow.Hidden,
       textOverflow: Style.TextOverflow.Ellipsis,
       whiteSpace: Style.WhiteSpace.NoWrap,
-      fontFamily: Tokens.Font({ value: "mono" }),
+      fontFamily: Tokens.Font.Mono,
       fontSize: Tokens.Text({ value: 1 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 11 })
     },
     copy: {
@@ -40,13 +40,13 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Center,
       flexShrink: Style.FlexFactor({ value: 0 }),
-      width: Tokens.Size({ value: "control1" }),
-      height: Tokens.Size({ value: "control1" }),
+      width: Tokens.Size.Control1,
+      height: Tokens.Size.Control1,
       padding: Style.Length.Zero,
       borderWidth: Style.Length.Zero,
       background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 12 }), percent: 0 }),
       color: Tokens.Gray({ value: 11 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         hover: {
           background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 12 }), percent: 8 }),
@@ -65,7 +65,7 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       margin: Style.Length.Zero,
       overflow: Style.Overflow.Auto,
       paddingBlock: Tokens.Spacing({ value: 4 }),
-      fontFamily: Tokens.Font({ value: "mono" }),
+      fontFamily: Tokens.Font.Mono,
       lineHeight: Style.LineHeight({ value: 1.7 }),
       whiteSpace: Style.WhiteSpace.Pre,
       states: { wrap: { whiteSpace: Style.WhiteSpace.PreWrap }, collapsed: { overflow: Style.Overflow.Hidden } }
@@ -76,18 +76,18 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       display: Style.Display.Flex,
       alignItems: Style.Align.End,
       justifyContent: Style.Justify.Center,
-      height: Tokens.Size({ value: "header" }),
+      height: Tokens.Size.Header,
       paddingBottom: Tokens.Spacing({ value: 3 })
     },
     expandButton: {
-      height: Tokens.Size({ value: "control1" }),
+      height: Tokens.Size.Control1,
       paddingInline: Tokens.Spacing({ value: 3 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 2 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
       states: { hover: { borderColor: Tokens.Gray({ value: 11 }) } }
@@ -126,7 +126,7 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
           content: { fontSize: Tokens.Text({ value: 1 }), paddingBlock: Tokens.Spacing({ value: 3 }) },
           line: { paddingInline: Tokens.Spacing({ value: 3 }) }
         },
-        2: { content: { fontSize: Tokens.Text({ value: "code" }) } }
+        2: { content: { fontSize: Tokens.Text.Code } }
       },
       { default: "2" }
     ),

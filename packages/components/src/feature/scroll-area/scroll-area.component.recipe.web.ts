@@ -8,9 +8,9 @@ export const ScrollAreaWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    root: { borderRadius: Tokens.Radius({ value: "control" }) },
-    viewport: { outlineStyle: Web.OutlineStyle({ value: "none" }) },
+    root: { borderRadius: Tokens.Radius.Control },
+    viewport: { outlineStyle: Web.OutlineStyle.None },
     scrollbar: { transitionProperty: Web.TransitionProperty({ value: ["opacity"] }) },
-    thumb: { borderRadius: Tokens.Radius({ value: "full" }) }
+    thumb: { borderRadius: Tokens.Radius.Full }
   }
 })

@@ -8,17 +8,17 @@ export const MenubarWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    root: { borderRadius: Tokens.Radius({ value: "control" }) },
+    root: { borderRadius: Tokens.Radius.Control },
     trigger: {
-      borderRadius: Tokens.Radius({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      borderRadius: Tokens.Radius.Control,
+      cursor: Web.Cursor.Pointer,
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     }
   }

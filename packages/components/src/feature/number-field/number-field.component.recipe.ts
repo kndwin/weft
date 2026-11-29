@@ -11,24 +11,24 @@ export const NumberFieldBaseRecipe = Recipe.make(NumberFieldParts)({
       flexDirection: Style.FlexDirection.Column,
       gap: Tokens.Spacing({ value: 2 }),
       width: Style.Length.Fill,
-      maxWidth: Tokens.Size({ value: "field" }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      maxWidth: Tokens.Size.Field,
+      fontFamily: Tokens.Font.Body,
       states: { disabled: { opacity: Style.Opacity({ value: 0.6 }) } }
     },
     label: {
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 12 })
     },
     group: {
       display: Style.Display.Flex,
-      height: Tokens.Size({ value: "control2" }),
+      height: Tokens.Size.Control2,
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
       overflow: Style.Overflow.Hidden,
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         focused: { borderColor: Tokens.Accent({ value: 8 }) },
         invalid: { borderColor: Tokens.Danger({ value: 9 }) }
@@ -38,7 +38,7 @@ export const NumberFieldBaseRecipe = Recipe.make(NumberFieldParts)({
       flexGrow: Style.FlexFactor({ value: 1 }),
       minWidth: Style.Length.Zero,
       textAlign: Style.TextAlign.Center,
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
       background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
@@ -48,7 +48,7 @@ export const NumberFieldBaseRecipe = Recipe.make(NumberFieldParts)({
       display: Style.Display.InlineFlex,
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Center,
-      width: Tokens.Size({ value: "control2" }),
+      width: Tokens.Size.Control2,
       fontSize: Tokens.Text({ value: 3 }),
       color: Tokens.Gray({ value: 11 }),
       background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),

@@ -9,14 +9,14 @@ export const OtpFieldWebRecipe = Recipe.makeOverride(
 )({
   base: {
     slot: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      borderRadius: Tokens.Radius({ value: "control" }),
+      boxSizing: Web.BoxSizing.BorderBox,
+      borderRadius: Tokens.Radius.Control,
       transitionProperty: Web.TransitionProperty({ value: ["border-color"] }),
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         }
       }

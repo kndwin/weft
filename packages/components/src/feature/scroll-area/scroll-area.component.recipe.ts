@@ -7,9 +7,9 @@ export const ScrollAreaBaseRecipe = Recipe.make(ScrollAreaParts)({
   base: {
     root: {
       width: Style.Length.Fill,
-      height: Tokens.Size({ value: "popup" }),
+      height: Tokens.Size.Popup,
       overflow: Style.Overflow.Hidden,
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 })
     },
@@ -17,9 +17,9 @@ export const ScrollAreaBaseRecipe = Recipe.make(ScrollAreaParts)({
     content: { padding: Tokens.Spacing({ value: 4 }) },
     scrollbar: {
       width: Tokens.Spacing({ value: 2 }),
-      padding: Tokens.Stroke({ value: "border" }),
+      padding: Tokens.Stroke.Border,
       opacity: Style.Opacity({ value: 0 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         scrolling: { opacity: Style.Opacity({ value: 1 }) },
         hovering: { opacity: Style.Opacity({ value: 1 }) }

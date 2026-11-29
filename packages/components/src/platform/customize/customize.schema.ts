@@ -10,6 +10,7 @@ export type Vars = typeof VarsSchema.Type
 export const ChoicesSchema = Schema.Struct({
   custom: Schema.Boolean,
   accent: Schema.NullOr(Schema.String),
+  gray: Schema.NullOr(Schema.String),
   radius: Schema.NullOr(Schema.String),
   sizing: Schema.NullOr(Schema.String),
   font: Schema.NullOr(Schema.String),
@@ -18,7 +19,7 @@ export const ChoicesSchema = Schema.Struct({
 })
 export type Choices = typeof ChoicesSchema.Type
 
-export const ChoiceKeySchema = Schema.Literals(["accent", "radius", "sizing", "font", "mono"])
+export const ChoiceKeySchema = Schema.Literals(["accent", "gray", "radius", "sizing", "font", "mono"])
 export type ChoiceKey = typeof ChoiceKeySchema.Type
 
 export const GetThemeVarsInputSchema = Schema.Struct({ theme: ThemeDataSchema, mode: ModeSchema })
@@ -49,3 +50,6 @@ export type MapChoicesToArgumentInput = typeof MapChoicesToArgumentInputSchema.T
 
 export const MapArgumentToChoicesInputSchema = Schema.Struct({ argument: Schema.String })
 export type MapArgumentToChoicesInput = typeof MapArgumentToChoicesInputSchema.Type
+
+export const IsHexColorInputSchema = Schema.Struct({ value: Schema.NullOr(Schema.String) })
+export type IsHexColorInput = typeof IsHexColorInputSchema.Type

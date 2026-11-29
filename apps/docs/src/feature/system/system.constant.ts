@@ -3,6 +3,7 @@ import buttonTuiRecipe from "../../../../../packages/components/src/platform/but
 import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.web.ts?raw"
 import buttonTuiComponent from "../../../../../packages/components/src/platform/button/button-tui.component.ts?raw"
 import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
+import { weftBase } from "@weft/cli/templates"
 import { Schema } from "effect"
 import terminalFrame from "./engine-target.frame.json?raw"
 import {
@@ -61,8 +62,11 @@ export const Motion = TokenDuration.make("motion", ["fast"])
 export const Tokens = { Gray, Accent, Spacing, Radius, Weight, Motion }
 `
 
-export const refsExample = `Tokens.Accent({ value: 9 })
-// "var(--accent-9)", a Ref<"Color">
+export const refsExample = `Tokens.Weight.Semibold
+// "var(--weight-semibold)", a Ref<"Weight">: a named key is a PascalCase member
+
+Tokens.Accent({ value: 9 })
+// "var(--accent-9)", a Ref<"Color">: a numbered step is called with its key
 
 TokenColor.makeAlpha({ color: Tokens.Accent({ value: 9 }), percent: 12 })
 // "color-mix(in oklab, var(--accent-9) 12%, transparent)", still a Ref<"Color">
@@ -96,19 +100,19 @@ import * as Tokens from "./tokens.ts"
 export const CardWebRecipe = Recipe.makeOverride(CardBaseRecipe, Web.Target)({
   base: {
     root: {
-      borderRadius: Tokens.Radius({ value: "control" }),
+      borderRadius: Tokens.Radius.Control,
       transitionProperty: Web.TransitionProperty({ value: ["background-color"] }),
       states: {
-        selected: { outlineStyle: Web.OutlineStyle({ value: "solid" }), outlineColor: Tokens.Accent({ value: 8 }) }
+        selected: { outlineStyle: Web.OutlineStyle.Solid, outlineColor: Tokens.Accent({ value: 8 }) }
       },
       media: { narrow: { padding: Tokens.Spacing({ value: 2 }) } }
     }
   },
-  compound: [{ when: { tone: "accent", compact: true }, root: { borderRadius: Tokens.Radius({ value: "full" }) } }]
+  compound: [{ when: { tone: "accent", compact: true }, root: { borderRadius: Tokens.Radius.Full } }]
 })
 
 export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
-  base: { root: { borderRadius: Tokens.Radius({ value: "full" }) } }
+  base: { root: { borderRadius: Tokens.Radius.Full } }
 })`
 
 export const recipeFile = `import * as Recipe from "@weft/design-system/Recipe"
@@ -127,13 +131,13 @@ export const CardBaseRecipe = Recipe.make(CardParts)({
       gap: Tokens.Spacing({ value: 2 }),
       padding: Tokens.Spacing({ value: 4 }),
       background: Tokens.Gray({ value: 2 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         hover: { background: TokenColor.makeAlpha({ color: Tokens.Accent({ value: 9 }), percent: 6 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    title: { margin: Style.Length.Zero, color: Tokens.Gray({ value: 12 }), fontWeight: Tokens.Weight({ value: "semibold" }) },
+    title: { margin: Style.Length.Zero, color: Tokens.Gray({ value: 12 }), fontWeight: Tokens.Weight.Semibold },
     body: { margin: Style.Length.Zero, color: Tokens.Gray({ value: 11 }) }
   },
   variants: {
@@ -143,7 +147,7 @@ export const CardBaseRecipe = Recipe.make(CardParts)({
         plain: {},
         accent: {
           root: { background: Tokens.Accent({ value: 9 }) },
-          title: { color: Tokens.Accent({ value: "contrast" }) }
+          title: { color: Tokens.Accent.Contrast }
         }
       },
       { default: "plain" }
@@ -169,7 +173,7 @@ cursor: "pointer"                           // web only: it goes in the web over
 states: { open: { … } }                     // Badge has no "open" state
 
 // and in a web override:
-cursor: "pointer"                           // a CSS string: use Web.Cursor({ value: "pointer" })`
+cursor: "pointer"                           // a CSS string: use Web.Cursor.Pointer`
 
 export const componentFile = `import type * as Recipe from "@weft/design-system/Recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/Classes"
@@ -355,8 +359,8 @@ import * as Tokens from "./tokens.ts"
 export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
   base: {
     root: {
-      borderRadius: Tokens.Radius({ value: "full" }),
-      cursor: Web.Cursor({ value: "default" }),
+      borderRadius: Tokens.Radius.Full,
+      cursor: Web.Cursor.Default,
       media: { narrow: { paddingInline: Tokens.Spacing({ value: 2 }) } }
     }
   }
@@ -385,13 +389,13 @@ export const BadgeBaseRecipe = Recipe.make(BadgeParts)({
       Schema.Literals(["plain", "accent"]),
       {
         plain: {},
-        accent: { root: { background: Tokens.Accent({ value: 9 }), color: Tokens.Accent({ value: "contrast" }) } }
+        accent: { root: { background: Tokens.Accent({ value: 9 }), color: Tokens.Accent.Contrast } }
       },
       { default: "plain" }
     ),
     pill: Variant.makeFlag({ root: { paddingInline: Tokens.Spacing({ value: 2 }) } })
   },
-  compound: [{ when: { tone: "accent", pill: true }, root: { fontWeight: Tokens.Weight({ value: "semibold" }) } }]
+  compound: [{ when: { tone: "accent", pill: true }, root: { fontWeight: Tokens.Weight.Semibold } }]
 })`
 
 export const badgeCss = `.Badge_root__c3mjl8{display:inline-flex;padding-inline:var(--spacing-1);color:var(--gray-12);border-radius:var(--radius-full);cursor:default}
@@ -525,11 +529,14 @@ export interface SystemPageContent {
   readonly sections: ReadonlyArray<ContentSection>
 }
 
-const targetTokens = `import * as Tokens from "./tokens.ts"
+const targetTokens = `import * as Style from "@weft/design-system/Style"
+import * as Tokens from "./tokens.ts"
 
-gap: Tokens.Spacing({ value: 2 }),
+display: Style.Display.InlineFlex,          // a Style value: layout, the same in every theme
+gap: Tokens.Spacing({ value: 2 }),          // a numbered token step
 color: Tokens.Gray({ value: 12 }),
-fontSize: Tokens.Text({ value: 2 })`
+fontWeight: Tokens.Weight.Semibold,         // a named token key
+opacity: Style.Opacity({ value: 0.5 })      // a Style number, checked when it's made`
 
 const targetUse = `const look = { theme: shadcnTui, mode: "dark" }
 
@@ -538,17 +545,84 @@ h.box.children(
   ButtonTui(h, look, { tone: "neutral", label: "Cancel", focused: true })
 )`
 
+const release: string = import.meta.env["VITE_WEFT_RELEASE"]
+
+const install = (names: ReadonlyArray<string>) =>
+  `pnpm add ${names.map((name) => `${weftBase}/${name}@${release}`).join(" ")}`
+
+export const composeLayers = `tokens.ts        Tokens.Accent, Tokens.Weight.Semibold   named values, typed by kind
+Style            Style.Display.Flex, Style.Length.Zero   keywords and numbers
+x.recipe.ts      Recipe.make(XParts)({ … })              the look, for every engine
+x.recipe.web.ts  Recipe.makeOverride(X, Web.Target)      what only a browser does
+x.recipe.tui.ts  Recipe.makeOverride(X, Tui.Target)      what only a terminal does
+x.theme.ts       Theme.make(Tokens, { layer, modes })    a value for every token
+engine           engine-html-css, engine-tui             override + theme → output
+component        getRecipeClasses, getTuiStyles          props pick the result`
+
+export const composeOrder = `const classes = getRecipeClasses({ recipe: CardWebRecipe, props: { tone: "accent", compact: true } })
+
+// root, in order, later wins:
+// 1. base           display: flex, padding: var(--spacing-4), background: var(--gray-2)
+// 2. tone=accent    background: var(--accent-9)
+// 3. compact        padding: var(--spacing-2)
+// 4. compound       { tone: "accent", compact: true } → borderRadius: var(--radius-full)   (from the web override)
+// 5. states         :hover, [data-disabled], …: a state adds a selector, so it wins while it's active
+//
+// then the theme on the page sets --spacing-2, --accent-9, --radius-full, … for its mode`
+
+export const composeMerge = `// card.component.recipe.ts                       // card.component.recipe.web.ts
+base.root: {                                     base.root: {
+  padding: Tokens.Spacing({ value: 4 }),           borderRadius: Tokens.Radius.Control,
+  states: { hover: { background: … } }             states: { selected: { outlineStyle: Web.OutlineStyle.Solid } }
+}                                                }
+
+// CardWebRecipe, after Recipe.makeOverride:
+base.root: {
+  padding: var(--spacing-4),
+  borderRadius: var(--radius-control),
+  states: { hover: { background: … }, selected: { outlineStyle: solid } }
+}`
+
+export const webInstall = install(["design-system", "engine-html-css", "vite"])
+
+export const tuiInstall = `${install(["design-system", "engine-tui"])}
+pnpm add @opentui/core`
+
+export const tuiResolve = `getTuiStyles({
+  recipe: ButtonTuiRecipe,
+  theme: shadcnTui,
+  mode: "dark",
+  props: { tone: "primary" },
+  states: { focusVisible: true }
+})
+// {
+//   root: {
+//     box: { alignItems: "center", justifyContent: "center", gap: 1, height: 3, paddingLeft: 2, paddingRight: 2,
+//            border: true, borderStyle: "rounded", borderColor: "#e5e5e5", backgroundColor: "#e5e5e5", … },
+//     text: { fg: "#171717", attributes: 1 },
+//     dropped: ["fontFamily", "fontSize", "whiteSpace", "transitionDuration"]
+//   }
+// }`
+
+export const engineTargetExample = `import * as EngineTarget from "@weft/design-system/EngineTarget"
+import { Schema } from "effect"
+
+export const Target = EngineTarget.make("native", {
+  extensions: Schema.Struct({ shadowRadius: Schema.optional(Schema.Number) }),
+  states: ["disabled", "pressed", "focusVisible"]
+})`
+
 export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } = {
   targets: {
     notice: NoticeBlockSchema.make({
-      text: "Every component is written as a portable recipe with a web override. Text and Button also render in a terminal, through @weft/engine-tui; the other components have no terminal version yet."
+      text: "Every component is written as a portable recipe with a web override. Text and Button also render in a terminal, through @weft/engine-tui; the other components have no terminal version yet. The Engines tab shows each target end to end."
     }),
     sections: [
       {
         heading: "One recipe",
         blocks: [
           text(
-            "A recipe says how a component looks using only portable styles: layout, spacing, colour, weight, states. Values are typed, so an engine reads data instead of parsing CSS strings. Keywords and numbers come from @weft/design-system/Style, and tokens are called with their key."
+            "A recipe says how a component looks using only portable styles: layout, spacing, colour, weight, states. Values are typed, so an engine reads data instead of parsing CSS strings. Keywords and numbers come from @weft/design-system/Style, and tokens are named members or numbered steps: Tokens.Weight.Semibold, Tokens.Spacing({ value: 2 })."
           ),
           CodeBlockSchema.make({ code: targetTokens }),
           CodeBlockSchema.make({
@@ -580,15 +654,55 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           ),
           CodeBlockSchema.make({ code: shadcnTuiTheme, title: "shadcn-tui.theme.ts", collapsible: true })
         ]
-      },
+      }
+    ]
+  },
+  tui: {
+    notice: NoticeBlockSchema.make({
+      text: "@weft/engine-tui renders the same recipes in a terminal, through OpenTUI. It resolves a recipe at runtime, so there's no build step: a terminal override, a theme with lengths in cells, and one call per render."
+    }),
+    sections: [
       {
-        heading: "In a terminal",
+        heading: "1. Install",
         blocks: [
           text(
-            "@weft/engine-tui resolves a recipe at runtime: it picks the variants and compound rules for the props, applies the active states, reads tokens from the theme and returns OpenTUI box and text styles per slot. The component only puts them on OpenTUI elements."
+            "The design system and the terminal engine, from Weft's pkg.pr.new release, and OpenTUI. @effect/ui-opentui, the @effect/ui renderer for OpenTUI, comes from its own pkg.pr.new snapshot, which weft install already sets up."
           ),
+          CodeBlockSchema.make({ code: tuiInstall, language: "shell" })
+        ]
+      },
+      {
+        heading: "2. A terminal override",
+        blocks: [
+          text(
+            "Start from the component's portable recipe and add what only a terminal can do: a border style and text attributes, from @weft/engine-tui/Tui. Tui.Target lists the states a terminal can show, so a hover state here is a type error."
+          ),
+          CodeBlockSchema.make({ code: buttonTuiRecipe, title: "button.component.recipe.tui.ts" })
+        ]
+      },
+      {
+        heading: "3. A theme in cells",
+        blocks: [
+          text(
+            "In a terminal a length is a number of cells. A terminal theme extends a web one and replaces only the length groups, so colours and modes stay the same. Colours in oklch(), rgb() or hex become the hex a terminal takes."
+          ),
+          CodeBlockSchema.make({ code: shadcnTuiTheme, title: "shadcn-tui.theme.ts", collapsible: true })
+        ]
+      },
+      {
+        heading: "4. Resolve and render",
+        blocks: [
+          text(
+            "getTuiStyles picks the variants and compound rules for the props, applies the active states, reads tokens from the theme for the mode, and returns OpenTUI box and text styles per slot. It also lists what it dropped."
+          ),
+          CodeBlockSchema.make({ code: tuiResolve }),
           CodeBlockSchema.make({ code: buttonTuiComponent, title: "button-tui.component.ts" }),
-          CodeBlockSchema.make({ code: targetUse }),
+          CodeBlockSchema.make({ code: targetUse })
+        ]
+      },
+      {
+        heading: "5. What you get",
+        blocks: [
           text(
             "This is what Text and Button render in the shadcn terminal theme, dark. It's captured by a test that mounts them in OpenTUI's headless renderer, so CI fails if the output changes and this frame isn't updated."
           ),
@@ -597,7 +711,11 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             frame: Schema.decodeUnknownSync(TerminalFrameSchema)(JSON.parse(terminalFrame))
           })
         ]
-      },
+      }
+    ]
+  },
+  "tui-output": {
+    sections: [
       {
         heading: "What a terminal shows",
         blocks: [
@@ -610,7 +728,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
               },
               {
                 title: "Dropped",
-                text: "font size, line height, font family, overflow, text alignment and transitions. The engine lists what it dropped for each slot, so nothing is skipped silently.",
+                text: "font size, line height, font family, white space, overflow, text alignment and transitions. The engine lists what it dropped for each slot, so nothing is skipped silently.",
                 mono: false
               },
               {
@@ -621,50 +739,90 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             ]
           })
         ]
+      },
+      {
+        heading: "How a recipe resolves",
+        blocks: [
+          text(
+            "Nothing is compiled ahead of time. The terminal override reaches the engine as data: the web build inlines it as JSON, and outside a build it's just the module. On each render the engine walks the same order the web engine compiles: base, then each variant value, then matching compound rules, then states, later wins. Token references are read from the theme's values for the mode, so switching mode or theme is just another render."
+          )
+        ]
       }
     ]
   },
   overview: {
     notice: NoticeBlockSchema.make({
-      text: "The Components docs are about using Weft's components. These pages are about what's underneath: the design-system interface those components are written in, and the engine that compiles it to CSS. Read them to write your own components, change the token contract, or see exactly what ships to the browser."
+      text: "The Components docs are about using Weft's components. These pages are about what's underneath: the design-system interface those components are written in, and the engines that render it. Read them to write your own components, change the token contract, or render Weft somewhere new."
     }),
     sections: [
       {
-        heading: "Two packages",
+        heading: "Four ideas",
         blocks: [
           CardsBlockSchema.make({
             cards: [
               {
-                title: "@weft/design-system",
-                text: "The interface: token kinds, part descriptors, Recipe, typed Style values, Variant and Theme. It knows no engine. Your app imports it, and so does every component.",
-                mono: true
+                title: "Tokens",
+                text: "Named design values with a kind: Tokens.Accent({ value: 9 }) is a Color, Tokens.Radius.Full a Length. Components only ever use the names.",
+                mono: false
               },
               {
-                title: "@weft/engine-html-css",
-                text: "The web engine: evaluates recipe and theme files during the Vite build and writes static CSS. @weft/vite sets it up for you. @weft/engine-tui renders the same recipes in a terminal.",
-                mono: true
+                title: "Style",
+                text: "Typed keywords and numbers that aren't design decisions: Style.Display.Flex, Style.Length.Zero, Style.Opacity({ value: 0.5 }).",
+                mono: false
               },
               {
-                title: "No CSS framework",
-                text: "No Tailwind, StyleX or vanilla-extract underneath. Styles are typed TypeScript objects, compiled by Weft's own Effect engine.",
+                title: "Recipes",
+                text: "A component's look as data: tokens and Style values per part, with variants, compound rules and states. Portable to every engine.",
+                mono: false
+              },
+              {
+                title: "Engines",
+                text: "Read a recipe and a theme and render them: as static CSS on the web, or as OpenTUI styles in a terminal. Each adds its own styles as an override.",
                 mono: false
               }
             ]
           }),
           text(
-            "The design system doesn't know about any engine: a recipe is data, and each engine reads it. The web engine's compiler doesn't know about Weft either. It compiles whatever an adapter hands it, and Weft's adapter is @weft/engine-html-css/adapter. That split is why the interface can stay plain data, and why another engine, or another style API, can sit on top."
+            "Themes sit beside them: a theme gives every token a value, per mode, and swapping it restyles everything without touching a component. How it composes walks one component through every layer."
           )
         ]
       },
       {
-        heading: "How it fits together",
+        heading: "The packages",
+        blocks: [
+          CardsBlockSchema.make({
+            cards: [
+              {
+                title: "@weft/design-system",
+                text: "The interface: token kinds, part descriptors, Recipe, typed Style values, Variant, EngineTarget and Theme. It knows no engine.",
+                mono: true
+              },
+              {
+                title: "@weft/engine-html-css",
+                text: "The web engine: evaluates recipe and theme files during the Vite build and writes static CSS. @weft/vite sets it up for you.",
+                mono: true
+              },
+              {
+                title: "@weft/engine-tui",
+                text: "The terminal engine: resolves recipes at runtime into OpenTUI box and text styles, with a theme whose lengths are cells.",
+                mono: true
+              }
+            ]
+          }),
+          text(
+            "No Tailwind, StyleX or vanilla-extract underneath. Styles are typed TypeScript objects, and the web engine's compiler doesn't know about Weft either: it compiles whatever an adapter hands it. That split is why the interface can stay plain data, and why another engine can sit on top."
+          )
+        ]
+      },
+      {
+        heading: "How it fits together on the web",
         blocks: [
           text(
-            "A component never holds a colour or a size. It names tokens, and the theme on the page supplies their values as CSS variables, so swapping the theme restyles everything without touching a component. You write a few kinds of file, the build turns them into CSS and class names, and at render time props only pick class names."
+            "You write a few kinds of file, the build turns them into CSS and class names, and at render time props only pick class names."
           ),
           CodeBlockSchema.make({ code: systemFlow, language: "plain" }),
           text(
-            "Design system walks through each kind of file, from tokens to themes, and Reference lists every module and error. CSS engine follows the same files through the build: what runs when, the CSS that comes out, what's left at runtime, and how to write an adapter."
+            "Design system walks through each kind of file, from tokens to themes. Engines follows them through the web build, and renders the same recipes in a terminal."
           )
         ]
       }
@@ -673,14 +831,37 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
   tokens: {
     sections: [
       {
+        heading: "What a token is",
+        blocks: [
+          text(
+            "A token is a named design decision: the accent colour at step 9, the radius of a control, the semibold weight. A component never holds the value. It holds the name, and the theme on the page decides what the name means, so one component looks right in every theme and mode."
+          ),
+          text(
+            "Each token has a kind, Color, Length, Weight, Font, Shadow or Duration, and the kind is part of its type. A Length can never land where a Color is expected, and a theme can only give a Color token a colour."
+          )
+        ]
+      },
+      {
         heading: "Token groups",
         blocks: [
           text(
-            "A token group is made by its kind's module: a CSS variable prefix and a list of keys. Each key becomes a reference to a CSS variable, typed by its kind, so a Length can never land where a Color is expected. Numeric keys work too, and a dot in a key becomes an underscore in the variable name."
+            "A token group is made by its kind's module: a CSS variable prefix and a list of keys. Colours are Radix-style scales of twelve steps, numbered 1 to 12; other groups name their keys. The object of groups is the contract: recipes import it as a namespace, and themes fill it in."
           ),
           CodeBlockSchema.make({ code: tokensFile, title: "src/components/ui/tokens.ts" }),
           text(
-            "The object of groups is the contract. Recipes import it as a namespace and call a group with a key, Tokens.Spacing({ value: 3 }), and themes fill it in. Every group is also an Effect Context key, which is what a theme provides. The prefix must be unique across the contract, or the variables would collide."
+            "Every group is also an Effect Context key, which is what a theme provides. The prefix must be unique across the contract, or the variables would collide."
+          )
+        ]
+      },
+      {
+        heading: "Using a token",
+        blocks: [
+          text(
+            "A named key is a PascalCase member of its group: Tokens.Weight.Semibold, Tokens.Radius.Full, Tokens.Accent.Contrast. A numbered step is called with its key, Tokens.Spacing({ value: 3 }) or Tokens.Accent({ value: 9 }), since a member can't start with a digit. Either way you get a reference, which is just the var() string, typed by its kind."
+          ),
+          CodeBlockSchema.make({ code: refsExample }),
+          text(
+            "makeAlpha mixes a Color with transparency and keeps it a Color, so it works in a recipe. makeCalc builds a calc() from Lengths, which only the web understands, so it belongs in a web override."
           )
         ]
       },
@@ -688,7 +869,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "Kinds",
         blocks: [
           text(
-            "The kind decides which values a theme may give a token, and how they're written to CSS. A value of the wrong shape fails the build."
+            "The kind decides which values a theme may give a token, and how they're written out. A value of the wrong shape fails the build."
           ),
           CardsBlockSchema.make({
             cards: [
@@ -703,18 +884,164 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
               { title: "TokenShadow", text: "A box-shadow value, or none.", mono: true },
               { title: "TokenWeight", text: "A number from 100 to 900.", mono: true }
             ]
-          })
+          }),
+          text(
+            "Token values lists every token in Weft's contract with its value in the theme you've picked, and Theming shows the contract's source."
+          )
+        ]
+      }
+    ]
+  },
+  values: {
+    sections: []
+  },
+  composition: {
+    sections: [
+      {
+        heading: "The layers",
+        blocks: [
+          text(
+            "Each layer decides one thing and leaves the rest to the next. Tokens decide which values exist, Style the keywords that aren't design decisions, the recipe how a component uses them, an override what one engine adds, the theme what every name means, and the engine how it reaches the screen."
+          ),
+          CodeBlockSchema.make({ code: composeLayers, language: "plain" })
         ]
       },
       {
-        heading: "References",
+        heading: "Tokens and Style values",
         blocks: [
           text(
-            "Calling a group with a key, Tokens.Spacing({ value: 3 }), gives a reference, and indexing it, Tokens.Spacing[3], gives the same one. A reference is just the var() string. makeAlpha mixes a Color with transparency and keeps it a Color, so it works in a recipe. makeCalc builds a calc() from Lengths, which only the web understands, so it belongs in a web override."
+            "Every value in a recipe is either a token or a Style value. A token is a design decision a theme can change: colour, spacing, size, radius, weight, font, shadow, motion. A Style value is a fact about layout that no theme should change: flex or block, a column, zero, auto, 100%. Both are typed data, so an engine reads them without parsing CSS, and a raw number or string is a type error."
           ),
-          CodeBlockSchema.make({ code: refsExample }),
+          CodeBlockSchema.make({ code: targetTokens })
+        ]
+      },
+      {
+        heading: "Within a recipe",
+        blocks: [
           text(
-            "Weft's own contract, with every group its components use, is on Theming, and Tokens lists each token with its value in the current theme."
+            "A recipe composes in a fixed order. The base styles every part. Each variant adds the styles for its value, then compound rules add styles for combinations of values, and states apply on top while they're active. Later wins, so a variant can override the base and a compound rule can override both."
+          ),
+          CodeBlockSchema.make({ code: composeOrder }),
+          text(
+            "Props pick only variants. A component never passes a colour or a size, so every combination it can show is one the recipe describes."
+          )
+        ]
+      },
+      {
+        heading: "Recipe and override",
+        blocks: [
+          text(
+            "An override doesn't replace the recipe, it merges into it: part by part, state by state, variant value by variant value, and a compound rule with the same when joins the recipe's. The result is a whole recipe for one target, and that's what its engine reads. The base recipe stays the same for every target."
+          ),
+          CodeBlockSchema.make({ code: composeMerge })
+        ]
+      },
+      {
+        heading: "Theme and engine",
+        blocks: [
+          text(
+            "The theme is the last layer and the only one that holds values. On the web it becomes CSS variables scoped by data-theme and data-mode, so the compiled classes never change and swapping the theme is an attribute. In a terminal the engine reads the theme's values for the mode on each render. A theme can extend another and change only some groups, which is how the terminal theme keeps shadcn's colours and gives lengths in cells."
+          )
+        ]
+      }
+    ]
+  },
+  engines: {
+    sections: [
+      {
+        heading: "Engines",
+        blocks: [
+          CardsBlockSchema.make({
+            cards: [
+              {
+                title: "HTML & CSS",
+                text: "@weft/engine-html-css compiles recipes and themes to static CSS during the Vite build. At runtime, props only pick class names.",
+                mono: false
+              },
+              {
+                title: "Terminal",
+                text: "@weft/engine-tui resolves recipes at runtime into OpenTUI box and text styles, with a theme whose lengths are cells.",
+                mono: false
+              }
+            ]
+          }),
+          text(
+            "Both read the same portable recipes and the same token contract. Each engine's group starts with a Get started page that builds one component end to end."
+          )
+        ]
+      },
+      {
+        heading: "What an engine does",
+        blocks: [
+          text(
+            "An engine takes three things: a recipe, the override of it for the engine's target, and a theme. It resolves the recipe for the props, in the same order everywhere (base, variant values, compound rules, then states), reads each token's value from the theme for the mode, and turns the result into what its platform draws. It can do that ahead of time, like the web engine, or on every render, like the terminal one."
+          )
+        ]
+      },
+      {
+        heading: "Adding an engine",
+        blocks: [
+          text(
+            "An engine starts with an EngineTarget: a name, a Schema of the extra styles only it understands, and the states it can show. Recipe.makeOverride checks every override against it, so a style or state the engine can't draw is a type error."
+          ),
+          CodeBlockSchema.make({ code: engineTargetExample, title: "target.constant.ts" }),
+          text(
+            "Overrides for the target go in *.component.recipe.<target>.ts files next to the recipe. Then the engine reads them: Recipe.Definition gives the base, variants, compound rules and states as data, and the theme's vars give every token's value. Engine targets explains overrides in full, and the web engine's Adapters page shows how a build-time engine plugs into the compiler."
+          )
+        ]
+      }
+    ]
+  },
+  "html-css": {
+    notice: NoticeBlockSchema.make({
+      text: "weft install does all of this for you. This page builds the same setup by hand, to show what each piece does."
+    }),
+    sections: [
+      {
+        heading: "1. Install",
+        blocks: [
+          text(
+            "The design system, the web engine, and Weft's Vite plugin, which registers the engine with Weft's adapter."
+          ),
+          CodeBlockSchema.make({ code: webInstall, language: "shell" }),
+          CodeBlockSchema.make({ code: weftViteConfig, title: "vite.config.ts" })
+        ]
+      },
+      {
+        heading: "2. Tokens and parts",
+        blocks: [
+          text("A contract of tokens, and a descriptor naming the component's parts and states."),
+          CodeBlockSchema.make({ code: tokensFile, title: "tokens.ts", collapsible: true }),
+          CodeBlockSchema.make({ code: partsFile, title: "card.parts.constant.ts" })
+        ]
+      },
+      {
+        heading: "3. A recipe and its web override",
+        blocks: [
+          text(
+            "The recipe holds what every engine can show. The web override adds what only a browser can: radii, outlines, transitions, cursors, grid and media queries."
+          ),
+          CodeBlockSchema.make({ code: recipeFile, title: "card.component.recipe.ts", collapsible: true }),
+          CodeBlockSchema.make({ code: webRecipeFile, title: "card.component.recipe.web.ts" })
+        ]
+      },
+      {
+        heading: "4. A theme",
+        blocks: [
+          text("Theme.make gives every token a value, with modes on top. default: true puts it on :root."),
+          CodeBlockSchema.make({ code: themeFile, title: "brand.theme.ts", collapsible: true })
+        ]
+      },
+      {
+        heading: "5. A component",
+        blocks: [
+          text(
+            "getRecipeClasses picks the class names for the props. The build has already replaced the recipe file with those names and a stylesheet, so nothing is computed in the browser."
+          ),
+          CodeBlockSchema.make({ code: componentFile, title: "card.ts" }),
+          CodeBlockSchema.make({ code: usageExample }),
+          text(
+            "How it compiles follows these files through the build, and Recipes to CSS shows the CSS that comes out."
           )
         ]
       }
@@ -738,13 +1065,13 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "How states become selectors",
         blocks: [
           text(
-            "A state's selector is appended to the part's class, so active: \"[data-active]\" styles .Badge_root[data-active], and hover styles .Badge_root:hover. A state the part doesn't declare is a type error, and fails the build with UnknownStateError if it gets that far. CSS engine shows the output."
+            "A state's selector is appended to the part's class, so active: \"[data-active]\" styles .Badge_root[data-active], and hover styles .Badge_root:hover. A state the part doesn't declare is a type error, and fails the build with UnknownStateError if it gets that far. Recipes to CSS shows the output."
           )
         ]
       }
     ]
   },
-  styles: {
+  recipes: {
     sections: [
       {
         heading: "Recipe.make",
@@ -765,7 +1092,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             "What only a browser can do goes in an override of the recipe for the web target: radii, outlines, transitions, cursors, grid, calc() and media queries, where narrow applies at 860px and below. Recipe.makeOverride merges it into the recipe, state by state and variant by variant, and a compound rule with the same when joins the recipe's. The web engine compiles the result."
           ),
           CodeBlockSchema.make({ code: webRecipeFile, title: "card.component.recipe.web.ts" }),
-          text("Web and terminal shows a terminal override, and the engine that reads it.")
+          text("Engine targets explains overrides for every engine, and the Engines tab shows a terminal one.")
         ]
       },
       {
@@ -780,7 +1107,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "Declarations are typed",
         blocks: [
           text(
-            'A recipe takes only portable properties, and every value is typed. Colours take Color tokens. Spacing, sizes, borders and font size take a Length token, or Style.Length.Zero, Auto, Fill and NoLimit. Keywords are Style values, such as Style.Display.Flex and Style.Align.Center, and opacity, line height and flex factors are Style.Opacity({ value }) and the like, checked when they\'re made. Fonts, weights and durations take their own token kinds. A web override is typed the same way: every web-only value has a constructor in @weft/engine-html-css/Web, such as Web.Cursor({ value: "pointer" }), Web.OutlineStyle({ value: "solid" }) and Web.TransitionProperty({ value: ["opacity"] }), with structured ones for transforms, grid templates, var() and calc(). So a hard-coded value, a CSS string or a web-only property in a recipe is a type error, and so is a string in a web override:'
+            'A recipe takes only portable properties, and every value is typed. Colours take Color tokens. Spacing, sizes, borders and font size take a Length token, or Style.Length.Zero, Auto, Fill and NoLimit. Keywords are Style values, such as Style.Display.Flex and Style.Align.Center, and opacity, line height and flex factors are Style.Opacity({ value }) and the like, checked when they\'re made. Fonts, weights and durations take their own token kinds. A web override is typed the same way: every web-only value has a constructor in @weft/engine-html-css/Web, such as Web.Cursor.Pointer, Web.OutlineStyle.Solid and Web.TransitionProperty({ value: ["opacity"] }), with structured ones for transforms, grid templates, var() and calc(). So a hard-coded value, a CSS string or a web-only property in a recipe is a type error, and so is a string in a web override:'
           ),
           CodeBlockSchema.make({ code: typeErrors })
         ]
@@ -847,7 +1174,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "Manifest",
         blocks: [
           text(
-            "Manifest.make describes a contract and its recipes as plain data: each token group's prefix, kind and keys, and each component's slots and variants. It fails with DuplicatePrefixError if two groups share a prefix. These docs build the Tokens page and the theme panel from Weft's manifest."
+            "Manifest.make describes a contract and its recipes as plain data: each token group's prefix, kind and keys, and each component's slots and variants. It fails with DuplicatePrefixError if two groups share a prefix. These docs build the Token values page and the theme panel from Weft's manifest."
           ),
           CodeBlockSchema.make({ code: manifestExample })
         ]
@@ -893,7 +1220,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
-  engine: {
+  "html-css-build": {
     sections: [
       {
         heading: "Setup",
@@ -955,7 +1282,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
-  css: {
+  "html-css-output": {
     sections: [
       {
         heading: "The input",
@@ -1039,7 +1366,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
-  runtime: {
+  "html-css-runtime": {
     sections: [
       {
         heading: "What replaces the recipe file",
@@ -1072,7 +1399,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
-  adapters: {
+  "html-css-adapters": {
     sections: [
       {
         heading: "The contract",

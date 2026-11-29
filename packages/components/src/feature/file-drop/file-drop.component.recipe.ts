@@ -11,15 +11,15 @@ export const FileDropBaseRecipe = Recipe.make(FileDropParts)({
       alignItems: Style.Align.Center,
       gap: Tokens.Spacing({ value: 2 }),
       width: Style.Length.Fill,
-      maxWidth: Tokens.Size({ value: "column" }),
+      maxWidth: Tokens.Size.Column,
       padding: Tokens.Spacing({ value: 8 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       textAlign: Style.TextAlign.Center,
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Dashed,
       borderColor: Tokens.Gray({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         over: { borderColor: Tokens.Accent({ value: 9 }), background: Tokens.Gray({ value: 3 }) },
         disabled: { opacity: Style.Opacity({ value: 0.6 }) }
@@ -27,18 +27,18 @@ export const FileDropBaseRecipe = Recipe.make(FileDropParts)({
     },
     label: {
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 12 })
     },
     trigger: {
-      height: Tokens.Size({ value: "control1" }),
+      height: Tokens.Size.Control1,
       paddingInline: Tokens.Spacing({ value: 3 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
       states: { hover: { background: Tokens.Gray({ value: 3 }) } }

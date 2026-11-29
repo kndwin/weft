@@ -15,12 +15,13 @@ They are data files, so `+rule/pure-files/pure-files.md` applies too.
 **Recipe values are typed.** A recipe takes only portable properties, and its types reject anything
 else. Keywords and numbers come from `@weft/design-system/Style` (`Style.Display.Flex`,
 `Style.Length.Zero`, `Style.Opacity({ value: 0.5 })`), and lengths, colours, fonts, weights and
-durations are tokens called with their key (`Tokens.Spacing({ value: 3 })`, `Tokens.Accent({ value: 9 })`),
+durations are tokens: a named key is a PascalCase member (`Tokens.Weight.Semibold`, `Tokens.Radius.Full`) and a
+numbered step is called with its key (`Tokens.Spacing({ value: 3 })`, `Tokens.Accent({ value: 9 })`),
 or derived from them (`TokenColor.makeAlpha({ color, percent })`). Colours are Radix-style scales, 1 to 12.
 
 **Overrides take their target's styles, typed too.** A web override takes cursors, transitions, radii,
 shadows, grid, `calc()` and media queries, each as a constructor from `@weft/engine-html-css/Web`
-(`Web.Cursor({ value: "pointer" })`, `Web.OutlineStyle({ value: "solid" })`), never a string. Colours,
+(`Web.Cursor.Pointer`, `Web.OutlineStyle.Solid`), never a string. Colours,
 lengths, durations and shadows are still tokens. No raw `#hex`, `rgb()`, `oklch()`, `12px`, `1rem` or `150ms`, in any kind,
 and no `Style.Length.Px`: a length is a token.
 
@@ -55,7 +56,7 @@ export const ButtonWebRecipe = Recipe.makeOverride(
   ButtonBaseRecipe,
   Web.Target
 )({
-  base: { root: { cursor: Web.Cursor({ value: "pointer" }), borderRadius: Tokens.Radius({ value: "control" }) } }
+  base: { root: { cursor: Web.Cursor.Pointer, borderRadius: Tokens.Radius.Control } }
 })
 ```
 

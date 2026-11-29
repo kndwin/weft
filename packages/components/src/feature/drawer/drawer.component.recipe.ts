@@ -10,7 +10,7 @@ export const DrawerBaseRecipe = Recipe.make(DrawerParts)({
     backdrop: {
       inset: Style.Length.Zero,
       background: Tokens.BlackA({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
     viewport: { inset: Style.Length.Zero },
@@ -19,18 +19,18 @@ export const DrawerBaseRecipe = Recipe.make(DrawerParts)({
       flexDirection: Style.FlexDirection.Column,
       gap: Tokens.Spacing({ value: 4 }),
       padding: Tokens.Spacing({ value: 6 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
       borderWidth: Style.Length.Zero,
-      transitionDuration: Tokens.Motion({ value: "fast" })
+      transitionDuration: Tokens.Motion.Fast
     },
     title: {
       margin: Style.Length.Zero,
       fontSize: Tokens.Text({ value: 4 }),
-      fontWeight: Tokens.Weight({ value: "semibold" })
+      fontWeight: Tokens.Weight.Semibold
     },
     description: {
       margin: Style.Length.Zero,
@@ -46,7 +46,7 @@ export const DrawerBaseRecipe = Recipe.make(DrawerParts)({
     footer: { display: Style.Display.Flex, justifyContent: Style.Justify.End, gap: Tokens.Spacing({ value: 2 }) },
     handle: {
       alignSelf: Style.Align.Center,
-      width: Tokens.Size({ value: "control2" }),
+      width: Tokens.Size.Control2,
       height: Tokens.Spacing({ value: 1 }),
       background: Tokens.Gray({ value: 6 })
     }
@@ -60,7 +60,7 @@ export const DrawerBaseRecipe = Recipe.make(DrawerParts)({
             top: Style.Length.Zero,
             right: Style.Length.Zero,
             bottom: Style.Length.Zero,
-            width: Tokens.Size({ value: "drawer" }),
+            width: Tokens.Size.Drawer,
             maxWidth: Style.Length.Fill
           },
           handle: { display: Style.Display.None }
@@ -70,7 +70,7 @@ export const DrawerBaseRecipe = Recipe.make(DrawerParts)({
             top: Style.Length.Zero,
             left: Style.Length.Zero,
             bottom: Style.Length.Zero,
-            width: Tokens.Size({ value: "drawer" }),
+            width: Tokens.Size.Drawer,
             maxWidth: Style.Length.Fill
           },
           handle: { display: Style.Display.None }

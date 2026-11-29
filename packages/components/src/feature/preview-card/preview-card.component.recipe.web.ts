@@ -13,17 +13,17 @@ export const PreviewCardWebRecipe = Recipe.makeOverride(
       textDecorationLine: Style.TextDecoration.Underline,
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
           outlineColor: Tokens.Accent({ value: 8 })
         }
       }
     },
     popup: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      borderRadius: Tokens.Radius({ value: "container" }),
-      boxShadow: Tokens.Shadow({ value: "overlay" }),
-      outlineStyle: Web.OutlineStyle({ value: "none" }),
+      boxSizing: Web.BoxSizing.BorderBox,
+      borderRadius: Tokens.Radius.Container,
+      boxShadow: Tokens.Shadow.Overlay,
+      outlineStyle: Web.OutlineStyle.None,
       transformOrigin: Web.Var({ name: "transform-origin" }),
       transitionProperty: Web.TransitionProperty({ value: ["opacity", "transform"] }),
       states: { starting: { transform: Web.Scale({ value: 0.96 }) }, ending: { transform: Web.Scale({ value: 0.96 }) } }

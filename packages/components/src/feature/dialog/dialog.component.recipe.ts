@@ -10,7 +10,7 @@ export const DialogBaseRecipe = Recipe.make(DialogParts)({
     backdrop: {
       inset: Style.Length.Zero,
       background: Tokens.BlackA({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
     viewport: { inset: Style.Length.Zero, padding: Tokens.Spacing({ value: 4 }) },
@@ -21,13 +21,13 @@ export const DialogBaseRecipe = Recipe.make(DialogParts)({
       gap: Tokens.Spacing({ value: 4 }),
       width: Style.Length.Fill,
       padding: Tokens.Spacing({ value: 6 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
     header: {
@@ -38,7 +38,7 @@ export const DialogBaseRecipe = Recipe.make(DialogParts)({
     title: {
       margin: Style.Length.Zero,
       fontSize: Tokens.Text({ value: 4 }),
-      fontWeight: Tokens.Weight({ value: "semibold" }),
+      fontWeight: Tokens.Weight.Semibold,
       lineHeight: Style.LineHeight({ value: 1.3 })
     },
     description: {
@@ -60,11 +60,11 @@ export const DialogBaseRecipe = Recipe.make(DialogParts)({
     size: Variant.make(
       ControlSizeSchema,
       {
-        1: { popup: { maxWidth: Tokens.Size({ value: "field" }) } },
-        2: { popup: { maxWidth: Tokens.Size({ value: "dialog" }) } }
+        1: { popup: { maxWidth: Tokens.Size.Field } },
+        2: { popup: { maxWidth: Tokens.Size.Dialog } }
       },
       { default: "2" }
     ),
-    wide: Variant.makeFlag({ popup: { maxWidth: Tokens.Size({ value: "content" }) } })
+    wide: Variant.makeFlag({ popup: { maxWidth: Tokens.Size.Content } })
   }
 })

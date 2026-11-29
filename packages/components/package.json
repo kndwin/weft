@@ -22,6 +22,7 @@
     "./scales": "./src/platform/scale/scales.schema.ts",
     "./customize": "./src/platform/customize/customize.pure.ts",
     "./customize-map": "./src/platform/customize/customize.pure.map.ts",
+    "./customize-predicate": "./src/platform/customize/customize.pure.predicate.ts",
     "./CustomizeSchema": "./src/platform/customize/customize.schema.ts",
     "./manifest": "./src/platform/manifest/manifest.constant.ts",
     "./layout/stack": "./src/feature/layout/stack.component.ts",
@@ -85,6 +86,7 @@
       "./scales": "./dist/platform/scale/scales.schema.js",
       "./customize": "./dist/platform/customize/customize.pure.js",
       "./customize-map": "./dist/platform/customize/customize.pure.map.js",
+      "./customize-predicate": "./dist/platform/customize/customize.pure.predicate.js",
       "./CustomizeSchema": "./dist/platform/customize/customize.schema.js",
       "./manifest": "./dist/platform/manifest/manifest.constant.js",
       "./layout/stack": "./dist/feature/layout/stack.component.js",
@@ -145,8 +147,11 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
+    "@radix-ui/colors": "3.0.0",
     "@weft/design-system": "workspace:*",
-    "@weft/engine-html-css": "workspace:*"
+    "@weft/engine-html-css": "workspace:*",
+    "bezier-easing": "2.1.0",
+    "colorjs.io": "0.5.2"
   },
   "devDependencies": {
     "@effect/ui": "link:../../vendor/effect-ui/packages/ui",

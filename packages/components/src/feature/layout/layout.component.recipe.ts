@@ -16,7 +16,7 @@ export const LayoutBaseRecipe = Recipe.make(LayoutParts)({
     root: {
       background: Tokens.Gray({ value: 1 }),
       color: Tokens.Gray({ value: 12 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       lineHeight: Style.LineHeight({ value: 1.6 })
     }
@@ -34,7 +34,7 @@ export const LayoutHeaderBaseRecipe = Recipe.make(LayoutHeaderParts)({
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Between,
       gap: Tokens.Spacing({ value: 4 }),
-      height: Tokens.Size({ value: "header" }),
+      height: Tokens.Size.Header,
       paddingInline: Tokens.Spacing({ value: 6 }),
       background: Tokens.Gray({ value: 1 })
     }
@@ -47,7 +47,7 @@ export const LayoutPanelBaseRecipe = Recipe.make(LayoutPanelParts)({
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
       borderWidth: Style.Length.Zero,
-      top: Tokens.Size({ value: "header" }),
+      top: Tokens.Size.Header,
       padding: Tokens.Spacing({ value: 6 })
     }
   },
@@ -55,8 +55,8 @@ export const LayoutPanelBaseRecipe = Recipe.make(LayoutPanelParts)({
     side: Variant.make(
       SideSchema,
       {
-        start: { root: { width: Tokens.Size({ value: "sidebar" }) } },
-        end: { root: { width: Tokens.Size({ value: "panel" }), background: Tokens.Gray({ value: 1 }) } }
+        start: { root: { width: Tokens.Size.Sidebar } },
+        end: { root: { width: Tokens.Size.Panel, background: Tokens.Gray({ value: 1 }) } }
       },
       { default: "start" }
     )
@@ -67,7 +67,7 @@ export const LayoutContentBaseRecipe = Recipe.make(LayoutContentParts)({
   base: {
     root: {
       minWidth: Style.Length.Zero,
-      maxWidth: Tokens.Size({ value: "content" }),
+      maxWidth: Tokens.Size.Content,
       paddingInline: Tokens.Spacing({ value: 12 }),
       paddingBlock: Tokens.Spacing({ value: 8 })
     }

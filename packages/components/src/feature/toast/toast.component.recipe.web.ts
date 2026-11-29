@@ -9,13 +9,13 @@ export const ToastWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    viewport: { position: Web.Position({ value: "fixed" }) },
+    viewport: { position: Web.Position.Fixed },
     root: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
+      boxSizing: Web.BoxSizing.BorderBox,
       paddingInlineEnd: Tokens.Spacing({ value: 8 }),
       borderLeftWidth: Tokens.Spacing({ value: 1 }),
-      borderRadius: Tokens.Radius({ value: "control" }),
-      boxShadow: Tokens.Shadow({ value: "overlay" }),
+      borderRadius: Tokens.Radius.Control,
+      boxShadow: Tokens.Shadow.Overlay,
       transitionProperty: Web.TransitionProperty({ value: ["opacity", "transform"] }),
       states: {
         starting: { transform: Web.TranslateY({ value: Style.Length.Percent({ value: 25 }) }) },

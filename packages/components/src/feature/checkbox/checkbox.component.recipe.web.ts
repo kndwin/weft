@@ -8,21 +8,21 @@ export const CheckboxWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    root: { cursor: Web.Cursor({ value: "pointer" }) },
+    root: { cursor: Web.Cursor.Pointer },
     box: {
-      display: Web.Display({ value: "inline-grid" }),
-      placeItems: Web.PlaceItems({ value: "center" }),
-      borderRadius: Tokens.Radius({ value: "check" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      display: Web.Display.InlineGrid,
+      placeItems: Web.PlaceItems.Center,
+      borderRadius: Tokens.Radius.Check,
+      cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["background-color", "border-color"] }),
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     }
   }

@@ -13,14 +13,14 @@ export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Center,
       gap: Tokens.Spacing({ value: 2 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       whiteSpace: Style.WhiteSpace.NoWrap,
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       textDecoration: Style.TextDecoration.None,
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: { disabled: { opacity: Style.Opacity({ value: 0.5 }) } }
     }
   },
@@ -31,7 +31,7 @@ export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
         primary: {
           root: {
             background: Tokens.Accent({ value: 9 }),
-            color: Tokens.Accent({ value: "contrast" }),
+            color: Tokens.Accent.Contrast,
             borderColor: Tokens.Accent({ value: 9 }),
             states: {
               hover: { background: TokenColor.makeAlpha({ color: Tokens.Accent({ value: 9 }), percent: 88 }) }
@@ -59,7 +59,7 @@ export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
         danger: {
           root: {
             background: Tokens.Danger({ value: 9 }),
-            color: Tokens.Danger({ value: "contrast" }),
+            color: Tokens.Danger.Contrast,
             borderColor: Tokens.Danger({ value: 9 }),
             states: {
               hover: { background: TokenColor.makeAlpha({ color: Tokens.Danger({ value: 9 }), percent: 88 }) }
@@ -85,8 +85,8 @@ export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
     size: Variant.make(
       ControlSizeSchema,
       {
-        1: { root: { height: Tokens.Size({ value: "control1" }), paddingInline: Tokens.Spacing({ value: 3 }) } },
-        2: { root: { height: Tokens.Size({ value: "control2" }), paddingInline: Tokens.Spacing({ value: 4 }) } }
+        1: { root: { height: Tokens.Size.Control1, paddingInline: Tokens.Spacing({ value: 3 }) } },
+        2: { root: { height: Tokens.Size.Control2, paddingInline: Tokens.Spacing({ value: 4 }) } }
       },
       { default: "2" }
     )

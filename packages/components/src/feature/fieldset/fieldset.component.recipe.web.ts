@@ -8,6 +8,6 @@ export const FieldsetWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    root: { boxSizing: Web.BoxSizing({ value: "border-box" }), borderRadius: Tokens.Radius({ value: "container" }) }
+    root: { boxSizing: Web.BoxSizing.BorderBox, borderRadius: Tokens.Radius.Container }
   }
 })

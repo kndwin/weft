@@ -6,7 +6,16 @@ import {
   type MapChoicesToArgumentInput
 } from "./customize.schema.ts"
 
-const empty: Choices = { custom: true, accent: null, radius: null, sizing: null, font: null, mono: null, scale: 100 }
+const empty: Choices = {
+  custom: true,
+  accent: null,
+  gray: null,
+  radius: null,
+  sizing: null,
+  font: null,
+  mono: null,
+  scale: 100
+}
 
 export const mapChoicesToArgument = ({ choices }: MapChoicesToArgumentInput): string =>
   [

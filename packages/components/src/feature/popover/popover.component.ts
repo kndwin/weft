@@ -22,16 +22,14 @@ export const Popover = <Msg>(
     readonly description?: string | undefined
     readonly children?: ReadonlyArray<Input<Msg, unknown>> | undefined
     readonly side?: "top" | "bottom" | "left" | "right" | undefined
-    readonly key?: string | undefined
+    readonly key: string
   }
 ): Child<Msg> => {
   const classes = getRecipeClasses({ recipe: PopoverWebRecipe, props: options })
+  const triggerId = `${options.key}-trigger`
   return KitPopover(h, {
-    ...Match.value(options.key).pipe(
-      Match.when(undefined, () => ({})),
-      Match.orElse((key) => ({ key }))
-    ),
-    props: { open: options.open, side: options.side ?? "bottom", sideOffset: 8 },
+    key: options.key,
+    props: { open: options.open, triggerId, side: options.side ?? "bottom", sideOffset: 8 },
     onEmit: {
       RequestedOpen: () => options.onOpenChange({ open: true }),
       RequestedClose: () => options.onOpenChange({ open: false }),
@@ -40,7 +38,7 @@ export const Popover = <Msg>(
     view: (popover) =>
       h.span.children(
         Button(h, {
-          element: popover.trigger({ element: h.button }),
+          element: popover.trigger({ element: h.button.attr("id", triggerId) }),
           tone: options.tone,
           size: options.size,
           children: options.trigger

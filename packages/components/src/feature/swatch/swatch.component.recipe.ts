@@ -9,7 +9,7 @@ export const SwatchBaseRecipe = Recipe.make(SwatchParts)({
   base: {
     root: {
       flexShrink: Style.FlexFactor({ value: 0 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 })
     }

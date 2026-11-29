@@ -1,4 +1,5 @@
 import * as EngineTarget from "@weft/design-system/EngineTarget"
+import * as Keyword from "@weft/design-system/Keyword"
 import type { Pseudo } from "@weft/design-system/KitSchema"
 import { type PortableDecl, portableProps } from "@weft/design-system/Rule"
 import type { Length, StyleValue } from "@weft/design-system/StyleSchema"
@@ -188,26 +189,26 @@ export const Target = EngineTarget.make("web", {
   extensions: Schema.declare((u: unknown): u is Extensions => Predicate.isObject(u))
 })
 
-export const Cursor = CursorSchema.make
-export const Outline = OutlineSchema.make
-export const OutlineStyle = OutlineStyleSchema.make
-export const BoxShadow = BoxShadowSchema.make
-export const BoxSizing = BoxSizingSchema.make
-export const BorderCollapse = BorderCollapseSchema.make
-export const Display = DisplaySchema.make
-export const Position = PositionSchema.make
-export const Align = AlignSchema.make
-export const FontVariantNumeric = FontVariantNumericSchema.make
-export const ListStyle = ListStyleSchema.make
-export const ObjectFit = ObjectFitSchema.make
-export const OverflowWrap = OverflowWrapSchema.make
-export const PlaceItems = PlaceItemsSchema.make
-export const PointerEvents = PointerEventsSchema.make
-export const TouchAction = TouchActionSchema.make
-export const UserSelect = UserSelectSchema.make
-export const VerticalAlign = VerticalAlignSchema.make
+export const Cursor = Keyword.make(CursorSchema)
+export const Outline = Keyword.make(OutlineSchema)
+export const OutlineStyle = Keyword.make(OutlineStyleSchema)
+export const BoxShadow = Keyword.make(BoxShadowSchema)
+export const BoxSizing = Keyword.make(BoxSizingSchema)
+export const BorderCollapse = Keyword.make(BorderCollapseSchema)
+export const Display = Keyword.make(DisplaySchema)
+export const Position = Keyword.make(PositionSchema)
+export const Align = Keyword.make(AlignSchema)
+export const FontVariantNumeric = Keyword.make(FontVariantNumericSchema)
+export const ListStyle = Keyword.make(ListStyleSchema)
+export const ObjectFit = Keyword.make(ObjectFitSchema)
+export const OverflowWrap = Keyword.make(OverflowWrapSchema)
+export const PlaceItems = Keyword.make(PlaceItemsSchema)
+export const PointerEvents = Keyword.make(PointerEventsSchema)
+export const TouchAction = Keyword.make(TouchActionSchema)
+export const UserSelect = Keyword.make(UserSelectSchema)
+export const VerticalAlign = Keyword.make(VerticalAlignSchema)
 export const TransitionProperty = TransitionPropertySchema.make
-export const TimingFunction = TimingFunctionSchema.make
+export const TimingFunction = Keyword.make(TimingFunctionSchema)
 export const ZIndex = ZIndexSchema.make
 export const Order = OrderSchema.make
 export const TabSize = TabSizeSchema.make

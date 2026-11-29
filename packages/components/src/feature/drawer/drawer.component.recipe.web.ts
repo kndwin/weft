@@ -15,29 +15,29 @@ export const DrawerWebRecipe = Recipe.makeOverride(
 )({
   base: {
     backdrop: {
-      position: Web.Position({ value: "fixed" }),
+      position: Web.Position.Fixed,
       opacity: Web.Calc({ value: [1, "-", Web.Var({ name: "drawer-swipe-progress", fallback: 0 })] }),
       transitionProperty: Web.TransitionProperty({ value: ["opacity"] })
     },
-    viewport: { position: Web.Position({ value: "fixed" }), pointerEvents: Web.PointerEvents({ value: "none" }) },
+    viewport: { position: Web.Position.Fixed, pointerEvents: Web.PointerEvents.None },
     popup: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      position: Web.Position({ value: "fixed" }),
+      boxSizing: Web.BoxSizing.BorderBox,
+      position: Web.Position.Fixed,
       overflowY: Style.Overflow.Auto,
-      pointerEvents: Web.PointerEvents({ value: "auto" }),
-      boxShadow: Tokens.Shadow({ value: "overlay" }),
-      outlineStyle: Web.OutlineStyle({ value: "none" }),
+      pointerEvents: Web.PointerEvents.Auto,
+      boxShadow: Tokens.Shadow.Overlay,
+      outlineStyle: Web.OutlineStyle.None,
       transform: swipe,
       transitionProperty: Web.TransitionProperty({ value: ["transform"] }),
-      transitionTimingFunction: Web.TimingFunction({ value: "ease-out" })
+      transitionTimingFunction: Web.TimingFunction.EaseOut
     },
-    handle: { borderRadius: Tokens.Radius({ value: "full" }) }
+    handle: { borderRadius: Tokens.Radius.Full }
   },
   variants: {
     side: {
       right: {
         popup: {
-          borderLeftWidth: Tokens.Stroke({ value: "border" }),
+          borderLeftWidth: Tokens.Stroke.Border,
           states: {
             starting: { transform: Web.TranslateX({ value: Style.Length.Percent({ value: 100 }) }) },
             ending: { transform: Web.TranslateX({ value: Style.Length.Percent({ value: 100 }) }) }
@@ -46,7 +46,7 @@ export const DrawerWebRecipe = Recipe.makeOverride(
       },
       left: {
         popup: {
-          borderRightWidth: Tokens.Stroke({ value: "border" }),
+          borderRightWidth: Tokens.Stroke.Border,
           states: {
             starting: { transform: Web.TranslateX({ value: Style.Length.Percent({ value: -100 }) }) },
             ending: { transform: Web.TranslateX({ value: Style.Length.Percent({ value: -100 }) }) }
@@ -56,9 +56,9 @@ export const DrawerWebRecipe = Recipe.makeOverride(
       bottom: {
         popup: {
           maxHeight: Web.Vh({ value: 100 }),
-          borderTopWidth: Tokens.Stroke({ value: "border" }),
-          borderTopLeftRadius: Tokens.Radius({ value: "container" }),
-          borderTopRightRadius: Tokens.Radius({ value: "container" }),
+          borderTopWidth: Tokens.Stroke.Border,
+          borderTopLeftRadius: Tokens.Radius.Container,
+          borderTopRightRadius: Tokens.Radius.Container,
           states: {
             starting: { transform: Web.TranslateY({ value: Style.Length.Percent({ value: 100 }) }) },
             ending: { transform: Web.TranslateY({ value: Style.Length.Percent({ value: 100 }) }) }

@@ -8,16 +8,16 @@ export const SectionWebRecipe = Recipe.makeOverride(
   SectionBaseRecipe,
   Web.Target
 )({
-  base: { root: { boxSizing: Web.BoxSizing({ value: "border-box" }) } },
+  base: { root: { boxSizing: Web.BoxSizing.BorderBox } },
   variants: {
     surface: {
-      muted: { root: { borderRadius: Tokens.Radius({ value: "control" }) } },
-      card: { root: { borderRadius: Tokens.Radius({ value: "container" }) } }
+      muted: { root: { borderRadius: Tokens.Radius.Control } },
+      card: { root: { borderRadius: Tokens.Radius.Container } }
     },
     divided: {
       true: {
         root: {
-          borderBottomWidth: Tokens.Stroke({ value: "border" }),
+          borderBottomWidth: Tokens.Stroke.Border,
           borderBottomStyle: Style.BorderStyle.Solid,
           borderBottomColor: Tokens.Gray({ value: 6 })
         }

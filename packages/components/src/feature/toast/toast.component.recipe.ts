@@ -18,7 +18,7 @@ export const ToastBaseRecipe = Recipe.make(ToastParts)({
       display: Style.Display.Flex,
       flexDirection: Style.FlexDirection.ColumnReverse,
       gap: Tokens.Spacing({ value: 2 }),
-      width: Tokens.Size({ value: "column" }),
+      width: Tokens.Size.Column,
       maxWidth: Style.Length.Fill
     },
     root: {
@@ -28,21 +28,21 @@ export const ToastBaseRecipe = Recipe.make(ToastParts)({
       gap: Tokens.Spacing({ value: 1 }),
       paddingBlock: Tokens.Spacing({ value: 3 }),
       paddingInline: Tokens.Spacing({ value: 4 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         starting: { opacity: Style.Opacity({ value: 0 }) },
         ending: { opacity: Style.Opacity({ value: 0 }) },
         limited: { display: Style.Display.None }
       }
     },
-    title: { fontWeight: Tokens.Weight({ value: "semibold" }) },
+    title: { fontWeight: Tokens.Weight.Semibold },
     description: { color: Tokens.Gray({ value: 11 }), lineHeight: Style.LineHeight({ value: 1.4 }) },
     close: { position: Style.Position.Absolute, top: Tokens.Spacing({ value: 2 }), right: Tokens.Spacing({ value: 2 }) }
   }

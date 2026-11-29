@@ -10,37 +10,37 @@ export const CalendarWebRecipe = Recipe.makeOverride(
 )({
   base: {
     nav: {
-      borderRadius: Tokens.Radius({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      borderRadius: Tokens.Radius.Control,
+      cursor: Web.Cursor.Pointer,
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     },
-    grid: { borderCollapse: Web.BorderCollapse({ value: "collapse" }) },
+    grid: { borderCollapse: Web.BorderCollapse.Collapse },
     day: {
-      fontVariantNumeric: Web.FontVariantNumeric({ value: "tabular-nums" }),
-      borderRadius: Tokens.Radius({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      fontVariantNumeric: Web.FontVariantNumeric.TabularNums,
+      borderRadius: Tokens.Radius.Control,
+      cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["background-color", "color"] }),
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
         inRange: { borderRadius: Style.Length.Zero },
         unavailable: {
           textDecorationLine: Style.TextDecoration.LineThrough,
-          cursor: Web.Cursor({ value: "not-allowed" })
+          cursor: Web.Cursor.NotAllowed
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     }
   }

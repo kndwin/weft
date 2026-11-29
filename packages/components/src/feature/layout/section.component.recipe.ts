@@ -25,7 +25,7 @@ export const SectionBaseRecipe = Recipe.make(SectionParts)({
           root: {
             background: Tokens.Gray({ value: 1 }),
             color: Tokens.Gray({ value: 12 }),
-            borderWidth: Tokens.Stroke({ value: "border" }),
+            borderWidth: Tokens.Stroke.Border,
             borderStyle: Style.BorderStyle.Solid,
             borderColor: Tokens.Gray({ value: 6 }),
             overflow: Style.Overflow.Hidden

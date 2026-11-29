@@ -40,8 +40,8 @@ const ChipBaseRecipe = Recipe.make(Parts)({
     tone: Variant.make(
       Schema.Literals(["plain", "accent"]),
       {
-        plain: { root: { color: Colors.fg } },
-        accent: { root: { color: Colors.accent, fontWeight: Weight.semibold } }
+        plain: { root: { color: Colors.Fg } },
+        accent: { root: { color: Colors.Accent, fontWeight: Weight.Semibold } }
       },
       { default: "plain" }
     )

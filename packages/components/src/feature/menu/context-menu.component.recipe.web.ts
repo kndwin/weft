@@ -9,9 +9,9 @@ export const ContextMenuWebRecipe = Recipe.makeOverride(
 )({
   base: {
     area: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      borderRadius: Tokens.Radius({ value: "container" }),
-      userSelect: Web.UserSelect({ value: "none" })
+      boxSizing: Web.BoxSizing.BorderBox,
+      borderRadius: Tokens.Radius.Container,
+      userSelect: Web.UserSelect.None
     }
   }
 })

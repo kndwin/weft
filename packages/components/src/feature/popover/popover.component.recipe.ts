@@ -17,23 +17,23 @@ export const PopoverBaseRecipe = Recipe.make(PopoverParts)({
       display: Style.Display.Flex,
       flexDirection: Style.FlexDirection.Column,
       gap: Tokens.Spacing({ value: 2 }),
-      width: Tokens.Size({ value: "column" }),
+      width: Tokens.Size.Column,
       maxWidth: Style.Length.Fill,
       padding: Tokens.Spacing({ value: 4 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
     title: {
       margin: Style.Length.Zero,
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "semibold" })
+      fontWeight: Tokens.Weight.Semibold
     },
     description: {
       margin: Style.Length.Zero,
@@ -42,5 +42,5 @@ export const PopoverBaseRecipe = Recipe.make(PopoverParts)({
     },
     body: { display: Style.Display.Flex, flexDirection: Style.FlexDirection.Column, gap: Tokens.Spacing({ value: 2 }) }
   },
-  variants: { wide: Variant.makeFlag({ popup: { width: Tokens.Size({ value: "panel" }) } }) }
+  variants: { wide: Variant.makeFlag({ popup: { width: Tokens.Size.Panel } }) }
 })

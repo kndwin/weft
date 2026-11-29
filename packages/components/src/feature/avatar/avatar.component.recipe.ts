@@ -14,15 +14,15 @@ export const AvatarBaseRecipe = Recipe.make(AvatarParts)({
       flexShrink: Style.FlexFactor({ value: 0 }),
       overflow: Style.Overflow.Hidden,
       background: Tokens.Gray({ value: 3 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
       states: { loaded: { background: Tokens.Gray({ value: 1 }) } }
     },
     image: { width: Style.Length.Fill, height: Style.Length.Fill },
     fallback: {
-      fontFamily: Tokens.Font({ value: "body" }),
-      fontWeight: Tokens.Weight({ value: "semibold" }),
+      fontFamily: Tokens.Font.Body,
+      fontWeight: Tokens.Weight.Semibold,
       lineHeight: Style.LineHeight({ value: 1 })
     }
   },
@@ -31,15 +31,15 @@ export const AvatarBaseRecipe = Recipe.make(AvatarParts)({
       AvatarSizeSchema,
       {
         1: {
-          root: { width: Tokens.Size({ value: "avatar1" }), height: Tokens.Size({ value: "avatar1" }) },
+          root: { width: Tokens.Size.Avatar1, height: Tokens.Size.Avatar1 },
           fallback: { fontSize: Tokens.Text({ value: 1 }) }
         },
         2: {
-          root: { width: Tokens.Size({ value: "avatar2" }), height: Tokens.Size({ value: "avatar2" }) },
+          root: { width: Tokens.Size.Avatar2, height: Tokens.Size.Avatar2 },
           fallback: { fontSize: Tokens.Text({ value: 2 }) }
         },
         3: {
-          root: { width: Tokens.Size({ value: "avatar3" }), height: Tokens.Size({ value: "avatar3" }) },
+          root: { width: Tokens.Size.Avatar3, height: Tokens.Size.Avatar3 },
           fallback: { fontSize: Tokens.Text({ value: 3 }) }
         }
       },
@@ -47,10 +47,10 @@ export const AvatarBaseRecipe = Recipe.make(AvatarParts)({
     ),
     shape: Variant.make(ShapeSchema, { circle: {}, square: {} }, { default: "circle" }),
     hue: Variant.make(HueSchema, {
-      blue: { root: { background: Tokens.Blue({ value: 9 }), color: Tokens.Blue({ value: "contrast" }) } },
-      green: { root: { background: Tokens.Green({ value: 9 }), color: Tokens.Green({ value: "contrast" }) } },
-      amber: { root: { background: Tokens.Amber({ value: 9 }), color: Tokens.Amber({ value: "contrast" }) } },
-      rose: { root: { background: Tokens.Rose({ value: 9 }), color: Tokens.Rose({ value: "contrast" }) } }
+      blue: { root: { background: Tokens.Blue({ value: 9 }), color: Tokens.Blue.Contrast } },
+      green: { root: { background: Tokens.Green({ value: 9 }), color: Tokens.Green.Contrast } },
+      amber: { root: { background: Tokens.Amber({ value: 9 }), color: Tokens.Amber.Contrast } },
+      rose: { root: { background: Tokens.Rose({ value: 9 }), color: Tokens.Rose.Contrast } }
     })
   }
 })

@@ -1,4 +1,5 @@
-import { Context, type Schema } from "effect"
+import { Context, Match, type Schema } from "effect"
+import { mapKeywordToPascalCase, type PascalCase } from "../keyword/keyword.pure.map.ts"
 import { mapTokenKeyToCssVarName } from "./token.pure.map.ts"
 import { GroupTypeId } from "./token.constant.ts"
 import type { Key, Kind } from "./token.schema.ts"
@@ -22,7 +23,7 @@ export interface TokenService<P extends string> {
 export type Group<P extends string, K extends Kind, Keys extends Key, Encoded> = (<const X extends Keys>(input: {
   readonly value: X
 }) => Ref<K, `var(--${P}-${SafeKey<X>})`>) & {
-  readonly [X in Keys]: Ref<K, `var(--${P}-${SafeKey<X>})`>
+  readonly [X in Keys as MemberName<X>]: Ref<K, `var(--${P}-${SafeKey<X>})`>
 } & { readonly [GroupTypeId]: Meta<P, K, Keys, Encoded> } & Context.Key<
     TokenService<P>,
     { readonly [X in Keys]: Encoded }
@@ -52,10 +53,21 @@ export const composeTokenKind =
     Object.defineProperty(group, "key", { value: `@weft/token/${prefix}` })
     for (const key of keys) {
       refs[String(key)] = `var(${mapTokenKeyToCssVarName({ prefix, key })})`
-      Object.defineProperty(group, String(key), { value: refs[String(key)], enumerable: true })
+      Object.defineProperty(group, getMemberName(key), { value: refs[String(key)], enumerable: true })
     }
     Object.defineProperty(group, GroupTypeId, { value: { prefix, kind, keys, value } })
     return group
   }
+
+type MemberName<X extends Key> = X extends number ? X : X extends `${number}` ? X : PascalCase<`${X}`>
+
+const getMemberName = (key: Key) =>
+  Match.value(String(key)).pipe(
+    Match.when(
+      (name: string) => /^[0-9]/.test(name),
+      (name) => name
+    ),
+    Match.orElse((name) => mapKeywordToPascalCase({ value: name }))
+  )
 
 type SafeKey<K extends Key> = `${K}` extends `${infer A}.${infer B}` ? `${A}_${SafeKey<B>}` : `${K}`

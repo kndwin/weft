@@ -16,7 +16,7 @@ export const themingSections: ReadonlyArray<ContentSection> = [
         text: "Names and kinds only. Each module (TokenColor, TokenLength, …) makes one kind, so a Length can't land where a Color is expected. Every group is also an Effect Context key, which is what a theme provides."
       }),
       TextBlockSchema.make({
-        text: "Colours are scales in the style of Radix Colors: twelve steps, each with one job. 1 and 2 are backgrounds, 3 to 5 are component backgrounds at rest, hovered and pressed, 6 to 8 are borders and focus rings, 9 and 10 are solid fills, 11 is muted text and 12 is text. Accent, Danger and the hue scales add contrast, the text that sits on step 9. Gray is the neutral scale and BlackA is a translucent one for overlays. A theme picks the values; the theme panel swaps the whole Accent scale for a hue."
+        text: "Colours are scales in the style of Radix Colors: twelve steps, each with one job. 1 and 2 are backgrounds, 3 to 5 are component backgrounds at rest, hovered and pressed, 6 to 8 are borders and focus rings, 9 and 10 are solid fills, 11 is muted text and 12 is text. Accent, Danger and the hue scales add contrast, the text that sits on step 9. Gray is the neutral scale and BlackA is a translucent one for overlays. A theme picks the values. The theme panel swaps the whole Accent or Gray scale for any of Radix's published scales, or generates both from a colour you pick, with the same method as Radix's custom palette tool."
       }),
       CodeBlockSchema.make({
         code: sources.contract,

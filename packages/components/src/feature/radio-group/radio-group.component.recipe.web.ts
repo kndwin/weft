@@ -9,27 +9,27 @@ export const RadioGroupWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    item: { cursor: Web.Cursor({ value: "pointer" }) },
+    item: { cursor: Web.Cursor.Pointer },
     radio: {
-      display: Web.Display({ value: "inline-grid" }),
-      placeItems: Web.PlaceItems({ value: "center" }),
-      borderRadius: Tokens.Radius({ value: "full" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      display: Web.Display.InlineGrid,
+      placeItems: Web.PlaceItems.Center,
+      borderRadius: Tokens.Radius.Full,
+      cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["border-color"] }),
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     },
     indicator: {
-      width: TokenLength.makeCalc`${Tokens.Size({ value: "check" })} / 2`,
-      height: TokenLength.makeCalc`${Tokens.Size({ value: "check" })} / 2`,
-      borderRadius: Tokens.Radius({ value: "full" })
+      width: TokenLength.makeCalc`${Tokens.Size.Check} / 2`,
+      height: TokenLength.makeCalc`${Tokens.Size.Check} / 2`,
+      borderRadius: Tokens.Radius.Full
     }
   }
 })

@@ -37,6 +37,7 @@ jobs:
           pnpm exec pkg-pr-new publish --pnpm --packageManager=pnpm
           ./packages/design-system
           ./packages/engine-html-css
+          ./packages/engine-tui
           ./packages/cli
           ./packages/components
           ./packages/loom

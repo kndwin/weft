@@ -10,18 +10,18 @@ export const FieldsetBaseRecipe = Recipe.make(FieldsetParts)({
       flexDirection: Style.FlexDirection.Column,
       gap: Tokens.Spacing({ value: 4 }),
       width: Style.Length.Fill,
-      maxWidth: Tokens.Size({ value: "column" }),
+      maxWidth: Tokens.Size.Column,
       margin: Style.Length.Zero,
       padding: Tokens.Spacing({ value: 4 }),
-      fontFamily: Tokens.Font({ value: "body" }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      fontFamily: Tokens.Font.Body,
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
       states: { disabled: { opacity: Style.Opacity({ value: 0.6 }) } }
     },
     legend: {
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "semibold" }),
+      fontWeight: Tokens.Weight.Semibold,
       color: Tokens.Gray({ value: 12 })
     }
   }

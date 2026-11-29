@@ -10,13 +10,13 @@ export const FieldBaseRecipe = Recipe.make(FieldParts)({
       flexDirection: Style.FlexDirection.Column,
       gap: Tokens.Spacing({ value: 2 }),
       width: Style.Length.Fill,
-      maxWidth: Tokens.Size({ value: "field" }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      maxWidth: Tokens.Size.Field,
+      fontFamily: Tokens.Font.Body,
       states: { disabled: { opacity: Style.Opacity({ value: 0.6 }) } }
     },
     label: {
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 12 })
     },
     description: {
@@ -26,7 +26,7 @@ export const FieldBaseRecipe = Recipe.make(FieldParts)({
     },
     error: {
       fontSize: Tokens.Text({ value: 1 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Danger({ value: 9 })
     }
   }
