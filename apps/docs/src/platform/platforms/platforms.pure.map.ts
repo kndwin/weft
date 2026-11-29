@@ -43,8 +43,16 @@ const toValue = (name: string, value: unknown) =>
     Match.orElse((other) => String(other))
   )
 
+const axes: Readonly<Record<string, ReadonlyArray<string>>> = {
+  paddingVertical: ["paddingTop", "paddingBottom"],
+  paddingHorizontal: ["paddingLeft", "paddingRight"],
+  marginVertical: ["marginTop", "marginBottom"],
+  marginHorizontal: ["marginLeft", "marginRight"]
+}
+
 export const mapNativeStyleToCss = ({ style }: MapNativeStyleToCssInput): string => {
   const declarations = Object.entries(style)
+    .flatMap(([name, value]) => (axes[name] ?? [name]).map((side) => [side, value] as const))
     .filter(([name, value]) => value !== undefined && !skipped.includes(name))
     .map(([name, value]) => `${toKebab(name)}:${toValue(name, value)}`)
   const offset = style["shadowOffset"] as { readonly width: number; readonly height: number } | undefined
