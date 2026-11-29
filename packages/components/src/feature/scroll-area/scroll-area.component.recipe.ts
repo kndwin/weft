@@ -3,28 +3,28 @@ import { ScrollAreaParts } from "./scroll-area.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const ScrollAreaRecipe = Recipe.make(ScrollAreaParts)({
+export const ScrollAreaBaseRecipe = Recipe.make(ScrollAreaParts)({
   base: {
     root: {
       width: Style.Length.Fill,
-      height: Tokens.Size("popup"),
+      height: Tokens.Size({ value: "popup" }),
       overflow: Style.Overflow.Hidden,
-      borderWidth: Tokens.Stroke("border"),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border")
+      borderColor: Tokens.Colors({ value: "border" })
     },
     viewport: { height: Style.Length.Fill },
-    content: { padding: Tokens.Spacing(4) },
+    content: { padding: Tokens.Spacing({ value: 4 }) },
     scrollbar: {
-      width: Tokens.Spacing(2),
-      padding: Tokens.Stroke("border"),
+      width: Tokens.Spacing({ value: 2 }),
+      padding: Tokens.Stroke({ value: "border" }),
       opacity: Style.Opacity({ value: 0 }),
-      transitionDuration: Tokens.Motion("fast"),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
         scrolling: { opacity: Style.Opacity({ value: 1 }) },
         hovering: { opacity: Style.Opacity({ value: 1 }) }
       }
     },
-    thumb: { width: Style.Length.Fill, background: Tokens.Colors("border") }
+    thumb: { width: Style.Length.Fill, background: Tokens.Colors({ value: "border" }) }
   }
 })

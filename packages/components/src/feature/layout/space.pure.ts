@@ -9,12 +9,12 @@ export const composeSpaceVariants = ({ property }: ComposeSpaceVariantsInput) =>
   const getRoot = (value: Length) => ({ root: { [property]: value } as PortableDecl })
   return {
     "0": getRoot(Style.Length.Zero),
-    "1": getRoot(Tokens.Spacing(1)),
-    "2": getRoot(Tokens.Spacing(2)),
-    "3": getRoot(Tokens.Spacing(3)),
-    "4": getRoot(Tokens.Spacing(4)),
-    "6": getRoot(Tokens.Spacing(6)),
-    "8": getRoot(Tokens.Spacing(8)),
-    "12": getRoot(Tokens.Spacing(12))
+    "1": getRoot(Tokens.Spacing({ value: 1 })),
+    "2": getRoot(Tokens.Spacing({ value: 2 })),
+    "3": getRoot(Tokens.Spacing({ value: 3 })),
+    "4": getRoot(Tokens.Spacing({ value: 4 })),
+    "6": getRoot(Tokens.Spacing({ value: 6 })),
+    "8": getRoot(Tokens.Spacing({ value: 8 })),
+    "12": getRoot(Tokens.Spacing({ value: 12 }))
   }
 }

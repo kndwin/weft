@@ -27,11 +27,11 @@ const theme = Theme.make(
   }
 )
 const Parts = Kit.makeSingle("Chip", { disabled: "[data-disabled]" })
-const ChipRecipe = Recipe.make(Parts)({
+const ChipBaseRecipe = Recipe.make(Parts)({
   base: {
     root: {
       display: Style.Display.Flex,
-      paddingInline: Spacing(2),
+      paddingInline: Spacing({ value: 2 }),
       fontSize: Style.Length.Px({ value: 14 }),
       states: { disabled: { opacity: Style.Opacity({ value: 0.5 }) } }
     }
@@ -50,7 +50,7 @@ const ChipRecipe = Recipe.make(Parts)({
 const Terminal = EngineTarget.make("terminal", {
   extensions: Schema.Struct({ border: Schema.optionalKey(Schema.Literal("rounded")) })
 })
-const ChipTuiStyle = Recipe.makeOverride(ChipRecipe, Terminal)({ base: { root: { border: "rounded" } } })
+const ChipTuiStyle = Recipe.makeOverride(ChipBaseRecipe, Terminal)({ base: { root: { border: "rounded" } } })
 
 describe("getTuiStyles", () => {
   it("resolves the recipe's variants through the theme into box and text styles", () => {

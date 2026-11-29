@@ -5,46 +5,50 @@ import { DrawerParts } from "./drawer.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const DrawerRecipe = Recipe.make(DrawerParts)({
+export const DrawerBaseRecipe = Recipe.make(DrawerParts)({
   base: {
     backdrop: {
       inset: Style.Length.Zero,
-      background: Tokens.Colors("overlay"),
-      transitionDuration: Tokens.Motion("fast"),
+      background: Tokens.Colors({ value: "overlay" }),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
     viewport: { inset: Style.Length.Zero },
     popup: {
       display: Style.Display.Flex,
       flexDirection: Style.FlexDirection.Column,
-      gap: Tokens.Spacing(4),
-      padding: Tokens.Spacing(6),
-      fontFamily: Tokens.Font("body"),
-      color: Tokens.Colors("fg"),
-      background: Tokens.Colors("surface"),
+      gap: Tokens.Spacing({ value: 4 }),
+      padding: Tokens.Spacing({ value: 6 }),
+      fontFamily: Tokens.Font({ value: "body" }),
+      color: Tokens.Colors({ value: "fg" }),
+      background: Tokens.Colors({ value: "surface" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border"),
+      borderColor: Tokens.Colors({ value: "border" }),
       borderWidth: Style.Length.Zero,
-      transitionDuration: Tokens.Motion("fast")
+      transitionDuration: Tokens.Motion({ value: "fast" })
     },
-    title: { margin: Style.Length.Zero, fontSize: Tokens.Text(4), fontWeight: Tokens.Weight("semibold") },
+    title: {
+      margin: Style.Length.Zero,
+      fontSize: Tokens.Text({ value: 4 }),
+      fontWeight: Tokens.Weight({ value: "semibold" })
+    },
     description: {
       margin: Style.Length.Zero,
-      fontSize: Tokens.Text(2),
-      color: Tokens.Colors("fgMuted"),
+      fontSize: Tokens.Text({ value: 2 }),
+      color: Tokens.Colors({ value: "fgMuted" }),
       lineHeight: Style.LineHeight({ value: 1.5 })
     },
     content: {
       flexGrow: Style.FlexFactor({ value: 1 }),
-      fontSize: Tokens.Text(2),
+      fontSize: Tokens.Text({ value: 2 }),
       lineHeight: Style.LineHeight({ value: 1.5 })
     },
-    footer: { display: Style.Display.Flex, justifyContent: Style.Justify.End, gap: Tokens.Spacing(2) },
+    footer: { display: Style.Display.Flex, justifyContent: Style.Justify.End, gap: Tokens.Spacing({ value: 2 }) },
     handle: {
       alignSelf: Style.Align.Center,
-      width: Tokens.Size("control2"),
-      height: Tokens.Spacing(1),
-      background: Tokens.Colors("border")
+      width: Tokens.Size({ value: "control2" }),
+      height: Tokens.Spacing({ value: 1 }),
+      background: Tokens.Colors({ value: "border" })
     }
   },
   variants: {
@@ -56,7 +60,7 @@ export const DrawerRecipe = Recipe.make(DrawerParts)({
             top: Style.Length.Zero,
             right: Style.Length.Zero,
             bottom: Style.Length.Zero,
-            width: Tokens.Size("drawer"),
+            width: Tokens.Size({ value: "drawer" }),
             maxWidth: Style.Length.Fill
           },
           handle: { display: Style.Display.None }
@@ -66,7 +70,7 @@ export const DrawerRecipe = Recipe.make(DrawerParts)({
             top: Style.Length.Zero,
             left: Style.Length.Zero,
             bottom: Style.Length.Zero,
-            width: Tokens.Size("drawer"),
+            width: Tokens.Size({ value: "drawer" }),
             maxWidth: Style.Length.Fill
           },
           handle: { display: Style.Display.None }

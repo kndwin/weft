@@ -8,7 +8,7 @@ import * as Theme from "@weft/design-system/Theme"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import * as Variant from "@weft/design-system/Variant"
-import { Target as Web } from "@weft/engine-html-css/Web"
+import * as Web from "@weft/engine-html-css/Web"
 import { composeOutput, getThemeSelector } from "./adapter.pure.ts"
 
 const Colors = TokenColor.make("color", ["accent"])
@@ -18,11 +18,11 @@ const Parts = Kit.makeSingle("Card", { open: "[data-open]" })
 describe("composeOutput", () => {
   it("turns a Recipe into one CSS recipe per slot, with states as selectors", () => {
     // Arrange
-    const CardRecipe = Recipe.make(Parts)({
+    const CardBaseRecipe = Recipe.make(Parts)({
       base: { root: { color: Colors.accent, states: { open: { opacity: Style.Opacity({ value: 1 }) } } } }
     })
     // Act
-    const out = composeOutput({ value: CardRecipe, exportName: "CardRecipe" })
+    const out = composeOutput({ value: CardBaseRecipe, exportName: "CardBaseRecipe" })
     // Assert
     assert.strictEqual(out?.recipesAt, "slots")
     assert.strictEqual(out?.recipes?.root?.debugId, "Card_root")
@@ -34,7 +34,7 @@ describe("composeOutput", () => {
 
   it("keeps a compound rule on each slot it styles", () => {
     // Arrange
-    const CardRecipe = Recipe.make(Parts)({
+    const CardBaseRecipe = Recipe.make(Parts)({
       variants: {
         tone: Variant.make(Schema.Literals(["plain", "loud"]), { plain: {}, loud: {} }),
         raised: Variant.makeFlag({})
@@ -42,7 +42,7 @@ describe("composeOutput", () => {
       compound: [{ when: { tone: "loud", raised: true }, root: { color: Colors.accent } }]
     })
     // Act
-    const out = composeOutput({ value: CardRecipe, exportName: "CardRecipe" })
+    const out = composeOutput({ value: CardBaseRecipe, exportName: "CardBaseRecipe" })
     // Assert
     assert.deepStrictEqual(out?.recipes?.root?.compoundVariants, [
       { variants: { tone: "loud", raised: true }, style: { color: "var(--color-accent)" } }
@@ -70,17 +70,22 @@ describe("composeOutput", () => {
   })
   it("prints typed values as CSS", () => {
     // Arrange
-    const CardRecipe = Recipe.make(Parts)({ base: { root: { display: Style.Display.Flex, gap: Spacing(2) } } })
+    const CardBaseRecipe = Recipe.make(Parts)({
+      base: { root: { display: Style.Display.Flex, gap: Spacing({ value: 2 }) } }
+    })
     // Act
-    const out = composeOutput({ value: CardRecipe, exportName: "CardRecipe" })
+    const out = composeOutput({ value: CardBaseRecipe, exportName: "CardBaseRecipe" })
     // Assert
     assert.deepStrictEqual(out?.recipes?.root?.base, { display: "flex", gap: "var(--spacing-2)" })
   })
 
   it("compiles a web override, named after its recipe", () => {
     // Arrange
-    const CardRecipe = Recipe.make(Parts)({ base: { root: { display: Style.Display.Flex } } })
-    const CardWebRecipe = Recipe.makeOverride(CardRecipe, Web)({ base: { root: { cursor: "pointer" } } })
+    const CardBaseRecipe = Recipe.make(Parts)({ base: { root: { display: Style.Display.Flex } } })
+    const CardWebRecipe = Recipe.makeOverride(
+      CardBaseRecipe,
+      Web.Target
+    )({ base: { root: { cursor: Web.Cursor({ value: "pointer" }) } } })
     // Act
     const out = composeOutput({ value: CardWebRecipe, exportName: "CardWebRecipe" })
     // Assert
@@ -91,9 +96,9 @@ describe("composeOutput", () => {
   it("leaves another target's override out", () => {
     // Arrange
     const Terminal = EngineTarget.make("terminal", { extensions: Schema.Struct({}) })
-    const CardRecipe = Recipe.make(Parts)({ base: { root: { display: Style.Display.Flex } } })
+    const CardBaseRecipe = Recipe.make(Parts)({ base: { root: { display: Style.Display.Flex } } })
     // Act
-    const out = composeOutput({ value: Recipe.makeOverride(CardRecipe, Terminal)({}), exportName: "CardTuiRecipe" })
+    const out = composeOutput({ value: Recipe.makeOverride(CardBaseRecipe, Terminal)({}), exportName: "CardTuiRecipe" })
     // Assert
     assert.isUndefined(out)
   })

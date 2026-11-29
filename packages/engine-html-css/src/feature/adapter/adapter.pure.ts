@@ -30,7 +30,7 @@ const recipeOf = (exportName: string, def: Recipe.Definition, slot: string): Css
   const states = def.kit.parts[slot]?.states ?? {}
   return {
     kind: "recipe",
-    debugId: `${exportName.replace(/(Web)?Recipe$/, "")}_${slot}`,
+    debugId: `${exportName.replace(/(Base|Web)?Recipe$/, "")}_${slot}`,
     base: toRule(def.base[slot], states),
     variants: Record.map(def.variants, (v) =>
       Record.fromEntries(

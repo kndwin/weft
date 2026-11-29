@@ -6,7 +6,7 @@ import { composeSpaceVariants } from "./space.pure.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const SectionRecipe = Recipe.make(SectionParts)({
+export const SectionBaseRecipe = Recipe.make(SectionParts)({
   base: {
     root: { display: Style.Display.Flex, flexDirection: Style.FlexDirection.Column, minWidth: Style.Length.Zero }
   },
@@ -17,15 +17,17 @@ export const SectionRecipe = Recipe.make(SectionParts)({
       SurfaceSchema,
       {
         none: {},
-        base: { root: { background: Tokens.Colors("surface"), color: Tokens.Colors("fg") } },
-        muted: { root: { background: Tokens.Colors("surfaceMuted"), color: Tokens.Colors("fg") } },
+        base: { root: { background: Tokens.Colors({ value: "surface" }), color: Tokens.Colors({ value: "fg" }) } },
+        muted: {
+          root: { background: Tokens.Colors({ value: "surfaceMuted" }), color: Tokens.Colors({ value: "fg" }) }
+        },
         card: {
           root: {
-            background: Tokens.Colors("surface"),
-            color: Tokens.Colors("fg"),
-            borderWidth: Tokens.Stroke("border"),
+            background: Tokens.Colors({ value: "surface" }),
+            color: Tokens.Colors({ value: "fg" }),
+            borderWidth: Tokens.Stroke({ value: "border" }),
             borderStyle: Style.BorderStyle.Solid,
-            borderColor: Tokens.Colors("border"),
+            borderColor: Tokens.Colors({ value: "border" }),
             overflow: Style.Overflow.Hidden
           }
         }

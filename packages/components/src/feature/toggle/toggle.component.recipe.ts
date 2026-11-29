@@ -6,28 +6,28 @@ import { ToggleParts } from "./toggle.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const ToggleRecipe = Recipe.make(ToggleParts)({
+export const ToggleBaseRecipe = Recipe.make(ToggleParts)({
   base: {
     root: {
       display: Style.Display.InlineFlex,
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Center,
-      gap: Tokens.Spacing(2),
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
-      fontWeight: Tokens.Weight("medium"),
-      color: Tokens.Colors("fgMuted"),
-      background: TokenColor.makeAlpha(Tokens.Colors("surface"), 0),
-      borderWidth: Tokens.Stroke("border"),
+      gap: Tokens.Spacing({ value: 2 }),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
+      fontWeight: Tokens.Weight({ value: "medium" }),
+      color: Tokens.Colors({ value: "fgMuted" }),
+      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: TokenColor.makeAlpha(Tokens.Colors("border"), 0),
-      transitionDuration: Tokens.Motion("fast"),
+      borderColor: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "border" }), percent: 0 }),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { background: Tokens.Colors("surfaceMuted"), color: Tokens.Colors("fg") },
+        hover: { background: Tokens.Colors({ value: "surfaceMuted" }), color: Tokens.Colors({ value: "fg" }) },
         pressed: {
-          background: Tokens.Colors("surfaceMuted"),
-          color: Tokens.Colors("fg"),
-          borderColor: Tokens.Colors("border")
+          background: Tokens.Colors({ value: "surfaceMuted" }),
+          color: Tokens.Colors({ value: "fg" }),
+          borderColor: Tokens.Colors({ value: "border" })
         },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
@@ -38,10 +38,18 @@ export const ToggleRecipe = Recipe.make(ToggleParts)({
       ControlSizeSchema,
       {
         1: {
-          root: { minWidth: Tokens.Size("control1"), height: Tokens.Size("control1"), paddingInline: Tokens.Spacing(2) }
+          root: {
+            minWidth: Tokens.Size({ value: "control1" }),
+            height: Tokens.Size({ value: "control1" }),
+            paddingInline: Tokens.Spacing({ value: 2 })
+          }
         },
         2: {
-          root: { minWidth: Tokens.Size("control2"), height: Tokens.Size("control2"), paddingInline: Tokens.Spacing(3) }
+          root: {
+            minWidth: Tokens.Size({ value: "control2" }),
+            height: Tokens.Size({ value: "control2" }),
+            paddingInline: Tokens.Spacing({ value: 3 })
+          }
         }
       },
       { default: "2" }

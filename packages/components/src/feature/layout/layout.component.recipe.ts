@@ -11,78 +11,78 @@ import { SideSchema } from "../../platform/scale/scales.schema.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const LayoutRecipe = Recipe.make(LayoutParts)({
+export const LayoutBaseRecipe = Recipe.make(LayoutParts)({
   base: {
     root: {
-      background: Tokens.Colors("surface"),
-      color: Tokens.Colors("fg"),
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
+      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Colors({ value: "fg" }),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
       lineHeight: Style.LineHeight({ value: 1.6 })
     }
   }
 })
 
-export const LayoutHeaderRecipe = Recipe.make(LayoutHeaderParts)({
+export const LayoutHeaderBaseRecipe = Recipe.make(LayoutHeaderParts)({
   base: {
     root: {
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border"),
+      borderColor: Tokens.Colors({ value: "border" }),
       borderWidth: Style.Length.Zero,
       top: Style.Length.Zero,
       display: Style.Display.Flex,
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Between,
-      gap: Tokens.Spacing(4),
-      height: Tokens.Size("header"),
-      paddingInline: Tokens.Spacing(6),
-      background: Tokens.Colors("surface")
+      gap: Tokens.Spacing({ value: 4 }),
+      height: Tokens.Size({ value: "header" }),
+      paddingInline: Tokens.Spacing({ value: 6 }),
+      background: Tokens.Colors({ value: "surface" })
     }
   }
 })
 
-export const LayoutPanelRecipe = Recipe.make(LayoutPanelParts)({
+export const LayoutPanelBaseRecipe = Recipe.make(LayoutPanelParts)({
   base: {
     root: {
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border"),
+      borderColor: Tokens.Colors({ value: "border" }),
       borderWidth: Style.Length.Zero,
-      top: Tokens.Size("header"),
-      padding: Tokens.Spacing(6)
+      top: Tokens.Size({ value: "header" }),
+      padding: Tokens.Spacing({ value: 6 })
     }
   },
   variants: {
     side: Variant.make(
       SideSchema,
       {
-        start: { root: { width: Tokens.Size("sidebar") } },
-        end: { root: { width: Tokens.Size("panel"), background: Tokens.Colors("surface") } }
+        start: { root: { width: Tokens.Size({ value: "sidebar" }) } },
+        end: { root: { width: Tokens.Size({ value: "panel" }), background: Tokens.Colors({ value: "surface" }) } }
       },
       { default: "start" }
     )
   }
 })
 
-export const LayoutContentRecipe = Recipe.make(LayoutContentParts)({
+export const LayoutContentBaseRecipe = Recipe.make(LayoutContentParts)({
   base: {
     root: {
       minWidth: Style.Length.Zero,
-      maxWidth: Tokens.Size("content"),
-      paddingInline: Tokens.Spacing(12),
-      paddingBlock: Tokens.Spacing(8)
+      maxWidth: Tokens.Size({ value: "content" }),
+      paddingInline: Tokens.Spacing({ value: 12 }),
+      paddingBlock: Tokens.Spacing({ value: 8 })
     }
   }
 })
 
-export const LayoutFooterRecipe = Recipe.make(LayoutFooterParts)({
+export const LayoutFooterBaseRecipe = Recipe.make(LayoutFooterParts)({
   base: {
     root: {
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border"),
+      borderColor: Tokens.Colors({ value: "border" }),
       borderWidth: Style.Length.Zero,
-      paddingInline: Tokens.Spacing(6),
-      paddingBlock: Tokens.Spacing(4),
-      color: Tokens.Colors("fgMuted")
+      paddingInline: Tokens.Spacing({ value: 6 }),
+      paddingBlock: Tokens.Spacing({ value: 4 }),
+      color: Tokens.Colors({ value: "fgMuted" })
     }
   }
 })

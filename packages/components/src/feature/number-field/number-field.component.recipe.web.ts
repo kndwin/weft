@@ -1,25 +1,31 @@
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
 import * as Tokens from "../../platform/token/contract.token.ts"
-import { NumberFieldRecipe } from "./number-field.component.recipe.ts"
+import { NumberFieldBaseRecipe } from "./number-field.component.recipe.ts"
 
 export const NumberFieldWebRecipe = Recipe.makeOverride(
-  NumberFieldRecipe,
+  NumberFieldBaseRecipe,
   Web.Target
 )({
   base: {
-    label: { cursor: "ew-resize" },
-    group: { borderRadius: Tokens.Radius("control"), transitionProperty: "border-color" },
-    input: { fontVariantNumeric: "tabular-nums", outlineStyle: "none" },
+    label: { cursor: Web.Cursor({ value: "ew-resize" }) },
+    group: {
+      borderRadius: Tokens.Radius({ value: "control" }),
+      transitionProperty: Web.TransitionProperty({ value: ["border-color"] })
+    },
+    input: {
+      fontVariantNumeric: Web.FontVariantNumeric({ value: "tabular-nums" }),
+      outlineStyle: Web.OutlineStyle({ value: "none" })
+    },
     step: {
-      cursor: "pointer",
+      cursor: Web.Cursor({ value: "pointer" }),
       states: {
         focusVisible: {
-          outlineStyle: "solid",
-          outlineWidth: Tokens.Stroke("focus"),
-          outlineColor: Tokens.Colors("ring")
+          outlineStyle: Web.OutlineStyle({ value: "solid" }),
+          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineColor: Tokens.Colors({ value: "ring" })
         },
-        disabled: { cursor: "not-allowed" }
+        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
       }
     }
   }

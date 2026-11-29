@@ -5,7 +5,7 @@ import { GridParts, GridSpanParts } from "./layout.parts.constant.ts"
 import { ColumnsSchema, SpaceSchema, SpanSchema } from "../../platform/scale/scales.schema.ts"
 import { composeSpaceVariants } from "./space.pure.ts"
 
-export const GridRecipe = Recipe.make(GridParts)({
+export const GridBaseRecipe = Recipe.make(GridParts)({
   base: { root: { minWidth: Style.Length.Zero } },
   variants: {
     columns: Variant.make(ColumnsSchema, { "1": {}, "2": {}, "3": {}, "4": {}, "5": {}, auto: {} }, { default: "1" }),
@@ -14,7 +14,7 @@ export const GridRecipe = Recipe.make(GridParts)({
   }
 })
 
-export const GridSpanRecipe = Recipe.make(GridSpanParts)({
+export const GridSpanBaseRecipe = Recipe.make(GridSpanParts)({
   base: { root: { minWidth: Style.Length.Zero } },
   variants: { span: Variant.make(SpanSchema, { "1": {}, "2": {}, "3": {}, "4": {}, full: {} }) }
 })

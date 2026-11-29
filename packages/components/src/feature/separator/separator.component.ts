@@ -3,9 +3,9 @@ import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Separator as KitSeparator } from "@effect/ui-kit/Separator"
 import type { Html } from "@effect/ui/html"
 import { Match } from "effect"
-import { SeparatorRecipe } from "./separator.component.recipe.ts"
+import { SeparatorBaseRecipe } from "./separator.component.recipe.ts"
 
-export type SeparatorProps = Recipe.Props<typeof SeparatorRecipe>
+export type SeparatorProps = Recipe.Props<typeof SeparatorBaseRecipe>
 
 export const Separator = <Msg>(h: Html.H<Msg>, options: SeparatorProps & { readonly decorative?: boolean } = {}) =>
   KitSeparator(h, {
@@ -17,4 +17,4 @@ export const Separator = <Msg>(h: Html.H<Msg>, options: SeparatorProps & { reado
       )
     ),
     props: { orientation: options.orientation ?? "horizontal" }
-  }).class(getRecipeClasses({ recipe: SeparatorRecipe, props: options }).root)
+  }).class(getRecipeClasses({ recipe: SeparatorBaseRecipe, props: options }).root)

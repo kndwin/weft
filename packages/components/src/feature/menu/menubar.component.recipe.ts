@@ -4,29 +4,29 @@ import { MenubarParts } from "./menubar.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const MenubarRecipe = Recipe.make(MenubarParts)({
+export const MenubarBaseRecipe = Recipe.make(MenubarParts)({
   base: {
     root: {
       display: Style.Display.InlineFlex,
-      gap: Tokens.Spacing(1),
-      padding: Tokens.Spacing(1),
-      background: Tokens.Colors("surface"),
-      borderWidth: Tokens.Stroke("border"),
+      gap: Tokens.Spacing({ value: 1 }),
+      padding: Tokens.Spacing({ value: 1 }),
+      background: Tokens.Colors({ value: "surface" }),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border")
+      borderColor: Tokens.Colors({ value: "border" })
     },
     trigger: {
-      height: Tokens.Size("control1"),
-      paddingInline: Tokens.Spacing(3),
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
-      fontWeight: Tokens.Weight("medium"),
-      color: Tokens.Colors("fg"),
-      background: TokenColor.makeAlpha(Tokens.Colors("surface"), 0),
+      height: Tokens.Size({ value: "control1" }),
+      paddingInline: Tokens.Spacing({ value: 3 }),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
+      fontWeight: Tokens.Weight({ value: "medium" }),
+      color: Tokens.Colors({ value: "fg" }),
+      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
       borderWidth: Style.Length.Zero,
       states: {
-        hover: { background: Tokens.Colors("surfaceMuted") },
-        open: { background: Tokens.Colors("surfaceMuted") },
+        hover: { background: Tokens.Colors({ value: "surfaceMuted" }) },
+        open: { background: Tokens.Colors({ value: "surfaceMuted" }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     }

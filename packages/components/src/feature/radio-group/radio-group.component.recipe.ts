@@ -5,33 +5,33 @@ import { RadioGroupParts } from "./radio-group.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const RadioGroupRecipe = Recipe.make(RadioGroupParts)({
+export const RadioGroupBaseRecipe = Recipe.make(RadioGroupParts)({
   base: {
     root: {
       display: Style.Display.Flex,
-      gap: Tokens.Spacing(3),
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
-      color: Tokens.Colors("fg")
+      gap: Tokens.Spacing({ value: 3 }),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
+      color: Tokens.Colors({ value: "fg" })
     },
-    item: { display: Style.Display.InlineFlex, alignItems: Style.Align.Center, gap: Tokens.Spacing(2) },
+    item: { display: Style.Display.InlineFlex, alignItems: Style.Align.Center, gap: Tokens.Spacing({ value: 2 }) },
     radio: {
       flexShrink: Style.FlexFactor({ value: 0 }),
-      width: Tokens.Size("check"),
-      height: Tokens.Size("check"),
+      width: Tokens.Size({ value: "check" }),
+      height: Tokens.Size({ value: "check" }),
       padding: Style.Length.Zero,
-      background: Tokens.Colors("surface"),
-      borderWidth: Tokens.Stroke("border"),
+      background: Tokens.Colors({ value: "surface" }),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border"),
-      transitionDuration: Tokens.Motion("fast"),
+      borderColor: Tokens.Colors({ value: "border" }),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { borderColor: Tokens.Colors("fgMuted") },
-        checked: { borderColor: Tokens.Colors("accent") },
+        hover: { borderColor: Tokens.Colors({ value: "fgMuted" }) },
+        checked: { borderColor: Tokens.Colors({ value: "accent" }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    indicator: { background: Tokens.Colors("accent") }
+    indicator: { background: Tokens.Colors({ value: "accent" }) }
   },
   variants: {
     orientation: Variant.make(

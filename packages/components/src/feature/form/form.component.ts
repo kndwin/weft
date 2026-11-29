@@ -3,7 +3,7 @@ import { Form as KitForm } from "@effect/ui-kit/Form"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { FormRecipe } from "./form.component.recipe.ts"
+import { FormBaseRecipe } from "./form.component.recipe.ts"
 
 export const Form = <Msg>(
   h: Html.H<Msg>,
@@ -14,7 +14,7 @@ export const Form = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getRecipeClasses({ recipe: FormRecipe, props: {} })
+  const classes = getRecipeClasses({ recipe: FormBaseRecipe, props: {} })
   return KitForm(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

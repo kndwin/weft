@@ -60,13 +60,13 @@ export const Motion = TokenDuration.make("motion", ["fast"])
 export const Tokens = { Colors, Spacing, Radius, Weight, Motion }
 `
 
-export const refsExample = `Tokens.Colors("accent")
+export const refsExample = `Tokens.Colors({ value: "accent" })
 // "var(--color-accent)", a Ref<"Color">
 
-TokenColor.makeAlpha(Tokens.Colors("accent"), 12)
+TokenColor.makeAlpha({ color: Tokens.Colors({ value: "accent" }), percent: 12 })
 // "color-mix(in oklab, var(--color-accent) 12%, transparent)", still a Ref<"Color">
 
-TokenLength.makeCalc\`\${Tokens.Spacing(4)} * 2\`
+TokenLength.makeCalc\`\${Tokens.Spacing({ value: 4 })} * 2\`
 // "calc(var(--spacing-4) * 2)", a Ref<"Length"> for web overrides only: calc() is CSS`
 
 export const partsFile = `import * as Kit from "@weft/design-system/Kit"
@@ -89,23 +89,23 @@ export const BadgeParts = Kit.makeSingle("Badge", { active: "[data-active]" })`
 
 export const webRecipeFile = `import * as Recipe from "@weft/design-system/Recipe"
 import * as Web from "@weft/engine-html-css/Web"
-import { BadgeRecipe, CardRecipe } from "./card.component.recipe.ts"
+import { BadgeBaseRecipe, CardBaseRecipe } from "./card.component.recipe.ts"
 import * as Tokens from "./tokens.ts"
 
-export const CardWebRecipe = Recipe.makeOverride(CardRecipe, Web.Target)({
+export const CardWebRecipe = Recipe.makeOverride(CardBaseRecipe, Web.Target)({
   base: {
     root: {
-      borderRadius: Tokens.Radius("control"),
+      borderRadius: Tokens.Radius({ value: "control" }),
       transitionProperty: "background-color",
-      states: { selected: { outlineStyle: "solid", outlineColor: Tokens.Colors("accent") } },
-      media: { narrow: { padding: Tokens.Spacing(2) } }
+      states: { selected: { outlineStyle: "solid", outlineColor: Tokens.Colors({ value: "accent" }) } },
+      media: { narrow: { padding: Tokens.Spacing({ value: 2 }) } }
     }
   },
-  compound: [{ when: { tone: "accent", compact: true }, root: { borderRadius: Tokens.Radius("full") } }]
+  compound: [{ when: { tone: "accent", compact: true }, root: { borderRadius: Tokens.Radius({ value: "full" }) } }]
 })
 
-export const BadgeWebRecipe = Recipe.makeOverride(BadgeRecipe, Web.Target)({
-  base: { root: { borderRadius: Tokens.Radius("full") } }
+export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
+  base: { root: { borderRadius: Tokens.Radius({ value: "full" }) } }
 })`
 
 export const recipeFile = `import * as Recipe from "@weft/design-system/Recipe"
@@ -116,43 +116,43 @@ import { Schema } from "effect"
 import { BadgeParts, CardParts } from "./card.parts.constant.ts"
 import * as Tokens from "./tokens.ts"
 
-export const CardRecipe = Recipe.make(CardParts)({
+export const CardBaseRecipe = Recipe.make(CardParts)({
   base: {
     root: {
       display: Style.Display.Flex,
       flexDirection: Style.FlexDirection.Column,
-      gap: Tokens.Spacing(2),
-      padding: Tokens.Spacing(4),
-      background: Tokens.Colors("surface"),
-      transitionDuration: Tokens.Motion("fast"),
+      gap: Tokens.Spacing({ value: 2 }),
+      padding: Tokens.Spacing({ value: 4 }),
+      background: Tokens.Colors({ value: "surface" }),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { background: TokenColor.makeAlpha(Tokens.Colors("accent"), 6) },
+        hover: { background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "accent" }), percent: 6 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    title: { margin: Style.Length.Zero, color: Tokens.Colors("fg"), fontWeight: Tokens.Weight("semibold") },
-    body: { margin: Style.Length.Zero, color: Tokens.Colors("fgMuted") }
+    title: { margin: Style.Length.Zero, color: Tokens.Colors({ value: "fg" }), fontWeight: Tokens.Weight({ value: "semibold" }) },
+    body: { margin: Style.Length.Zero, color: Tokens.Colors({ value: "fgMuted" }) }
   },
   variants: {
     tone: Variant.make(
       Schema.Literals(["plain", "accent"]),
       {
         plain: {},
-        accent: { root: { background: Tokens.Colors("accent") }, title: { color: Tokens.Colors("accentFg") } }
+        accent: { root: { background: Tokens.Colors({ value: "accent" }) }, title: { color: Tokens.Colors({ value: "accentFg" }) } }
       },
       { default: "plain" }
     ),
-    compact: Variant.makeFlag({ root: { padding: Tokens.Spacing(2) } })
+    compact: Variant.makeFlag({ root: { padding: Tokens.Spacing({ value: 2 }) } })
   }
 })
 
-export const BadgeRecipe = Recipe.make(BadgeParts)({
-  base: { root: { paddingInline: Tokens.Spacing(1), states: { active: { color: Tokens.Colors("accent") } } } }
+export const BadgeBaseRecipe = Recipe.make(BadgeParts)({
+  base: { root: { paddingInline: Tokens.Spacing({ value: 1 }), states: { active: { color: Tokens.Colors({ value: "accent" }) } } } }
 })`
 
 export const typeErrors = `padding: 16                          // a raw length: use a Length token
 color: "#000"                        // a raw colour: use a Color token
-padding: Tokens.Colors("accent")     // a Color where a Length goes
+padding: Tokens.Colors({ value: "accent" })     // a Color where a Length goes
 display: "flex"                      // a CSS string: use Style.Display.Flex
 cursor: "pointer"                    // web only: it goes in the web override
 states: { open: { … } }              // Badge has no "open" state`
@@ -288,15 +288,15 @@ getRecipeClasses(props)        "Badge_root__c3mjl8 Badge_root_tone_accent__bgvbr
 
 export const badgeWebRecipeFile = `import * as Recipe from "@weft/design-system/Recipe"
 import * as Web from "@weft/engine-html-css/Web"
-import { BadgeRecipe } from "./badge.component.recipe.ts"
+import { BadgeBaseRecipe } from "./badge.component.recipe.ts"
 import * as Tokens from "./tokens.ts"
 
-export const BadgeWebRecipe = Recipe.makeOverride(BadgeRecipe, Web.Target)({
+export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
   base: {
     root: {
-      borderRadius: Tokens.Radius("full"),
+      borderRadius: Tokens.Radius({ value: "full" }),
       cursor: "default",
-      media: { narrow: { paddingInline: Tokens.Spacing(2) } }
+      media: { narrow: { paddingInline: Tokens.Spacing({ value: 2 }) } }
     }
   }
 })`
@@ -310,24 +310,24 @@ import * as Tokens from "./tokens.ts"
 
 const BadgeParts = Kit.makeSingle("Badge", { active: "[data-active]" })
 
-export const BadgeRecipe = Recipe.make(BadgeParts)({
+export const BadgeBaseRecipe = Recipe.make(BadgeParts)({
   base: {
     root: {
       display: Style.Display.InlineFlex,
-      paddingInline: Tokens.Spacing(1),
-      color: Tokens.Colors("fg"),
-      states: { active: { color: Tokens.Colors("accent") } }
+      paddingInline: Tokens.Spacing({ value: 1 }),
+      color: Tokens.Colors({ value: "fg" }),
+      states: { active: { color: Tokens.Colors({ value: "accent" }) } }
     }
   },
   variants: {
     tone: Variant.make(
       Schema.Literals(["plain", "accent"]),
-      { plain: {}, accent: { root: { background: Tokens.Colors("accent"), color: Tokens.Colors("accentFg") } } },
+      { plain: {}, accent: { root: { background: Tokens.Colors({ value: "accent" }), color: Tokens.Colors({ value: "accentFg" }) } } },
       { default: "plain" }
     ),
-    pill: Variant.makeFlag({ root: { paddingInline: Tokens.Spacing(2) } })
+    pill: Variant.makeFlag({ root: { paddingInline: Tokens.Spacing({ value: 2 }) } })
   },
-  compound: [{ when: { tone: "accent", pill: true }, root: { fontWeight: Tokens.Weight("semibold") } }]
+  compound: [{ when: { tone: "accent", pill: true }, root: { fontWeight: Tokens.Weight({ value: "semibold" }) } }]
 })`
 
 export const badgeCss = `.Badge_root__c3mjl8{display:inline-flex;padding-inline:var(--spacing-1);color:var(--color-fg);border-radius:var(--radius-full);cursor:default}
@@ -463,9 +463,9 @@ export interface SystemPageContent {
 
 const targetTokens = `import * as Tokens from "./tokens.ts"
 
-gap: Tokens.Spacing(2),
-color: Tokens.Colors("fg"),
-fontSize: Tokens.Text(2)`
+gap: Tokens.Spacing({ value: 2 }),
+color: Tokens.Colors({ value: "fg" }),
+fontSize: Tokens.Text({ value: 2 })`
 
 const targetUse = `const look = { theme: shadcnTui, mode: "dark" }
 
@@ -616,7 +616,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           ),
           CodeBlockSchema.make({ code: tokensFile, title: "src/components/ui/tokens.ts" }),
           text(
-            "The object of groups is the contract. Recipes import it as a namespace and call a group with a key, Tokens.Spacing(3), and themes fill it in. Every group is also an Effect Context key, which is what a theme provides. The prefix must be unique across the contract, or the variables would collide."
+            "The object of groups is the contract. Recipes import it as a namespace and call a group with a key, Tokens.Spacing({ value: 3 }), and themes fill it in. Every group is also an Effect Context key, which is what a theme provides. The prefix must be unique across the contract, or the variables would collide."
           )
         ]
       },

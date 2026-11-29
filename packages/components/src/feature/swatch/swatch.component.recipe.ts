@@ -5,21 +5,21 @@ import { ControlSizeSchema } from "../../platform/scale/scales.schema.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const SwatchRecipe = Recipe.make(SwatchParts)({
+export const SwatchBaseRecipe = Recipe.make(SwatchParts)({
   base: {
     root: {
       flexShrink: Style.FlexFactor({ value: 0 }),
-      borderWidth: Tokens.Stroke("border"),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border")
+      borderColor: Tokens.Colors({ value: "border" })
     }
   },
   variants: {
     size: Variant.make(
       ControlSizeSchema,
       {
-        1: { root: { width: Tokens.Spacing(3), height: Tokens.Spacing(3) } },
-        2: { root: { width: Tokens.Spacing(4), height: Tokens.Spacing(4) } }
+        1: { root: { width: Tokens.Spacing({ value: 3 }), height: Tokens.Spacing({ value: 3 }) } },
+        2: { root: { width: Tokens.Spacing({ value: 4 }), height: Tokens.Spacing({ value: 4 }) } }
       },
       { default: "2" }
     ),

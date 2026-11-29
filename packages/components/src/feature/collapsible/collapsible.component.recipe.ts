@@ -5,32 +5,36 @@ import { CollapsibleParts } from "./collapsible.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const CollapsibleRecipe = Recipe.make(CollapsibleParts)({
+export const CollapsibleBaseRecipe = Recipe.make(CollapsibleParts)({
   base: {
-    root: { width: Style.Length.Fill, maxWidth: Tokens.Size("field"), fontFamily: Tokens.Font("body") },
+    root: {
+      width: Style.Length.Fill,
+      maxWidth: Tokens.Size({ value: "field" }),
+      fontFamily: Tokens.Font({ value: "body" })
+    },
     trigger: {
       display: Style.Display.Flex,
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Between,
-      gap: Tokens.Spacing(2),
+      gap: Tokens.Spacing({ value: 2 }),
       width: Style.Length.Fill,
-      paddingBlock: Tokens.Spacing(2),
+      paddingBlock: Tokens.Spacing({ value: 2 }),
       paddingInline: Style.Length.Zero,
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
-      fontWeight: Tokens.Weight("medium"),
-      color: Tokens.Colors("fg"),
-      background: TokenColor.makeAlpha(Tokens.Colors("surface"), 0),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
+      fontWeight: Tokens.Weight({ value: "medium" }),
+      color: Tokens.Colors({ value: "fg" }),
+      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
       borderWidth: Style.Length.Zero,
       states: { disabled: { opacity: Style.Opacity({ value: 0.5 }) } }
     },
-    icon: { color: Tokens.Colors("fgMuted"), transitionDuration: Tokens.Motion("fast") },
+    icon: { color: Tokens.Colors({ value: "fgMuted" }), transitionDuration: Tokens.Motion({ value: "fast" }) },
     panel: {
       overflow: Style.Overflow.Hidden,
-      fontSize: Tokens.Text(2),
+      fontSize: Tokens.Text({ value: 2 }),
       lineHeight: Style.LineHeight({ value: 1.6 }),
-      color: Tokens.Colors("fgMuted"),
-      transitionDuration: Tokens.Motion("fast"),
+      color: Tokens.Colors({ value: "fgMuted" }),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: { starting: { height: Style.Length.Zero }, ending: { height: Style.Length.Zero } }
     }
   },

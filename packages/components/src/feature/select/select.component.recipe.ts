@@ -6,28 +6,28 @@ import { SelectParts } from "./select.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const SelectRecipe = Recipe.make(SelectParts)({
+export const SelectBaseRecipe = Recipe.make(SelectParts)({
   base: {
-    root: { display: Style.Display.InlineFlex, width: Style.Length.Fill, maxWidth: Tokens.Size("field") },
+    root: { display: Style.Display.InlineFlex, width: Style.Length.Fill, maxWidth: Tokens.Size({ value: "field" }) },
     trigger: {
       display: Style.Display.InlineFlex,
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Between,
-      gap: Tokens.Spacing(2),
+      gap: Tokens.Spacing({ value: 2 }),
       width: Style.Length.Fill,
-      paddingInline: Tokens.Spacing(3),
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
-      color: Tokens.Colors("fg"),
-      background: Tokens.Colors("surface"),
-      borderWidth: Tokens.Stroke("border"),
+      paddingInline: Tokens.Spacing({ value: 3 }),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
+      color: Tokens.Colors({ value: "fg" }),
+      background: Tokens.Colors({ value: "surface" }),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border"),
-      transitionDuration: Tokens.Motion("fast"),
+      borderColor: Tokens.Colors({ value: "border" }),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { borderColor: Tokens.Colors("fgMuted") },
-        open: { borderColor: Tokens.Colors("accent") },
-        placeholder: { color: Tokens.Colors("fgMuted") },
+        hover: { borderColor: Tokens.Colors({ value: "fgMuted" }) },
+        open: { borderColor: Tokens.Colors({ value: "accent" }) },
+        placeholder: { color: Tokens.Colors({ value: "fgMuted" }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
@@ -36,44 +36,47 @@ export const SelectRecipe = Recipe.make(SelectParts)({
       textOverflow: Style.TextOverflow.Ellipsis,
       whiteSpace: Style.WhiteSpace.NoWrap
     },
-    icon: { color: Tokens.Colors("fgMuted"), fontSize: Tokens.Text(1) },
+    icon: { color: Tokens.Colors({ value: "fgMuted" }), fontSize: Tokens.Text({ value: 1 }) },
     positioner: {
       margin: Style.Length.Zero,
       padding: Style.Length.Zero,
       borderWidth: Style.Length.Zero,
-      background: TokenColor.makeAlpha(Tokens.Colors("surface"), 0),
+      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
       overflow: Style.Overflow.Visible
     },
     popup: {
-      maxHeight: Tokens.Size("popup"),
-      padding: Tokens.Spacing(1),
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
-      color: Tokens.Colors("fg"),
-      background: Tokens.Colors("surface"),
-      borderWidth: Tokens.Stroke("border"),
+      maxHeight: Tokens.Size({ value: "popup" }),
+      padding: Tokens.Spacing({ value: 1 }),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
+      color: Tokens.Colors({ value: "fg" }),
+      background: Tokens.Colors({ value: "surface" }),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border")
+      borderColor: Tokens.Colors({ value: "border" })
     },
     item: {
       display: Style.Display.Flex,
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Between,
-      gap: Tokens.Spacing(2),
-      paddingBlock: Tokens.Spacing(2),
-      paddingInline: Tokens.Spacing(2),
+      gap: Tokens.Spacing({ value: 2 }),
+      paddingBlock: Tokens.Spacing({ value: 2 }),
+      paddingInline: Tokens.Spacing({ value: 2 }),
       states: {
-        highlighted: { background: Tokens.Colors("surfaceMuted") },
-        selected: { fontWeight: Tokens.Weight("semibold") },
+        highlighted: { background: Tokens.Colors({ value: "surfaceMuted" }) },
+        selected: { fontWeight: Tokens.Weight({ value: "semibold" }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    indicator: { color: Tokens.Colors("accent") }
+    indicator: { color: Tokens.Colors({ value: "accent" }) }
   },
   variants: {
     size: Variant.make(
       ControlSizeSchema,
-      { 1: { trigger: { height: Tokens.Size("control1") } }, 2: { trigger: { height: Tokens.Size("control2") } } },
+      {
+        1: { trigger: { height: Tokens.Size({ value: "control1" }) } },
+        2: { trigger: { height: Tokens.Size({ value: "control2" }) } }
+      },
       { default: "2" }
     )
   }

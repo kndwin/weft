@@ -11,7 +11,7 @@ describe("getInstallationSection", () => {
       lead: "",
       recipe: 'import * as Tokens from "../../platform/token/contract.token.ts"',
       recipeFile: "packages/components/src/feature/switch/switch.component.recipe.ts",
-      webRecipe: 'import { SwitchRecipe } from "./switch.component.recipe.ts"',
+      webRecipe: 'import { SwitchBaseRecipe } from "./switch.component.recipe.ts"',
       webRecipeFile: "packages/components/src/feature/switch/switch.component.recipe.web.ts"
     }
     // Act
@@ -23,7 +23,7 @@ describe("getInstallationSection", () => {
         ["pnpm weft add switch", undefined],
         ['import * as Tokens from "./tokens.ts"', "src/components/ui/switch.component.recipe.ts"],
         [
-          'import { SwitchRecipe } from "./switch.component.recipe.ts"',
+          'import { SwitchBaseRecipe } from "./switch.component.recipe.ts"',
           "src/components/ui/switch.component.recipe.web.ts"
         ]
       ]

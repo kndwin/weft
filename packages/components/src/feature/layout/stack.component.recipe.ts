@@ -5,7 +5,7 @@ import { AlignSchema, DirectionSchema, JustifySchema, SpaceSchema } from "../../
 import { composeSpaceVariants } from "./space.pure.ts"
 import * as Style from "@weft/design-system/Style"
 
-export const StackRecipe = Recipe.make(StackParts)({
+export const StackBaseRecipe = Recipe.make(StackParts)({
   base: { root: { display: Style.Display.Flex, minWidth: Style.Length.Zero } },
   variants: {
     direction: Variant.make(
@@ -34,7 +34,7 @@ export const StackRecipe = Recipe.make(StackParts)({
   }
 })
 
-export const StackItemRecipe = Recipe.make(StackItemParts)({
+export const StackItemBaseRecipe = Recipe.make(StackItemParts)({
   base: { root: { minWidth: Style.Length.Zero } },
   variants: {
     grow: Variant.makeFlag({ root: { flexGrow: Style.FlexFactor({ value: 1 }) } }),

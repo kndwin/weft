@@ -1,15 +1,22 @@
+import * as Style from "@weft/design-system/Style"
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
 import * as Tokens from "../../platform/token/contract.token.ts"
-import { GridRecipe, GridSpanRecipe } from "./grid.component.recipe.ts"
+import { GridBaseRecipe, GridSpanBaseRecipe } from "./grid.component.recipe.ts"
 
-const columns = (n: number) => ({ root: { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` } })
+const columns = (count: number) => ({
+  root: {
+    gridTemplateColumns: Web.GridTemplate({
+      value: [Web.Repeat({ count, value: Web.MinMax({ min: Style.Length.Zero, max: Web.Fr({ value: 1 }) }) })]
+    })
+  }
+})
 
 export const GridWebRecipe = Recipe.makeOverride(
-  GridRecipe,
+  GridBaseRecipe,
   Web.Target
 )({
-  base: { root: { display: "grid" } },
+  base: { root: { display: Web.Display({ value: "grid" }) } },
   variants: {
     columns: {
       "1": columns(1),
@@ -17,23 +24,49 @@ export const GridWebRecipe = Recipe.makeOverride(
       "3": columns(3),
       "4": columns(4),
       "5": columns(5),
-      auto: { root: { gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${Tokens.Size("column")}), 1fr))` } }
+      auto: {
+        root: {
+          gridTemplateColumns: Web.GridTemplate({
+            value: [
+              Web.Repeat({
+                count: "auto-fill",
+                value: Web.MinMax({
+                  min: Web.Min({ value: [Style.Length.Fill, Tokens.Size({ value: "column" })] }),
+                  max: Web.Fr({ value: 1 })
+                })
+              })
+            ]
+          })
+        }
+      }
     },
-    stack: { true: { root: { media: { narrow: { gridTemplateColumns: "minmax(0, 1fr)" } } } } }
+    stack: {
+      true: {
+        root: {
+          media: {
+            narrow: {
+              gridTemplateColumns: Web.GridTemplate({
+                value: [Web.MinMax({ min: Style.Length.Zero, max: Web.Fr({ value: 1 }) })]
+              })
+            }
+          }
+        }
+      }
+    }
   }
 })
 
 export const GridSpanWebRecipe = Recipe.makeOverride(
-  GridSpanRecipe,
+  GridSpanBaseRecipe,
   Web.Target
 )({
   variants: {
     span: {
-      "1": { root: { gridColumn: "span 1" } },
-      "2": { root: { gridColumn: "span 2" } },
-      "3": { root: { gridColumn: "span 3" } },
-      "4": { root: { gridColumn: "span 4" } },
-      full: { root: { gridColumn: "1 / -1" } }
+      "1": { root: { gridColumn: Web.GridSpan({ value: 1 }) } },
+      "2": { root: { gridColumn: Web.GridSpan({ value: 2 }) } },
+      "3": { root: { gridColumn: Web.GridSpan({ value: 3 }) } },
+      "4": { root: { gridColumn: Web.GridSpan({ value: 4 }) } },
+      full: { root: { gridColumn: Web.GridLine({ start: 1, end: -1 }) } }
     }
   }
 })

@@ -1,42 +1,46 @@
+import * as Style from "@weft/design-system/Style"
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
 import * as Tokens from "../../platform/token/contract.token.ts"
-import { CalendarRecipe } from "./calendar.component.recipe.ts"
+import { CalendarBaseRecipe } from "./calendar.component.recipe.ts"
 
 export const CalendarWebRecipe = Recipe.makeOverride(
-  CalendarRecipe,
+  CalendarBaseRecipe,
   Web.Target
 )({
   base: {
     nav: {
-      borderRadius: Tokens.Radius("control"),
-      cursor: "pointer",
+      borderRadius: Tokens.Radius({ value: "control" }),
+      cursor: Web.Cursor({ value: "pointer" }),
       states: {
         focusVisible: {
-          outlineStyle: "solid",
-          outlineWidth: Tokens.Stroke("focus"),
-          outlineOffset: Tokens.Stroke("focusOffset"),
-          outlineColor: Tokens.Colors("ring")
+          outlineStyle: Web.OutlineStyle({ value: "solid" }),
+          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineColor: Tokens.Colors({ value: "ring" })
         },
-        disabled: { cursor: "not-allowed" }
+        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
       }
     },
-    grid: { borderCollapse: "collapse" },
+    grid: { borderCollapse: Web.BorderCollapse({ value: "collapse" }) },
     day: {
-      fontVariantNumeric: "tabular-nums",
-      borderRadius: Tokens.Radius("control"),
-      cursor: "pointer",
-      transitionProperty: "background-color, color",
+      fontVariantNumeric: Web.FontVariantNumeric({ value: "tabular-nums" }),
+      borderRadius: Tokens.Radius({ value: "control" }),
+      cursor: Web.Cursor({ value: "pointer" }),
+      transitionProperty: Web.TransitionProperty({ value: ["background-color", "color"] }),
       states: {
         focusVisible: {
-          outlineStyle: "solid",
-          outlineWidth: Tokens.Stroke("focus"),
-          outlineOffset: Tokens.Stroke("focusOffset"),
-          outlineColor: Tokens.Colors("ring")
+          outlineStyle: Web.OutlineStyle({ value: "solid" }),
+          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineColor: Tokens.Colors({ value: "ring" })
         },
-        inRange: { borderRadius: 0 },
-        unavailable: { textDecorationLine: "line-through", cursor: "not-allowed" },
-        disabled: { cursor: "not-allowed" }
+        inRange: { borderRadius: Style.Length.Zero },
+        unavailable: {
+          textDecorationLine: Style.TextDecoration.LineThrough,
+          cursor: Web.Cursor({ value: "not-allowed" })
+        },
+        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
       }
     }
   }

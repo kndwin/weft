@@ -11,14 +11,14 @@ import { ProgressWebRecipe } from "../../feature/progress/progress.component.rec
 import { CheckboxGroupWebRecipe } from "../../feature/checkbox/checkbox-group.component.recipe.web.ts"
 import { ToggleGroupWebRecipe } from "../../feature/toggle/toggle-group.component.recipe.web.ts"
 import { FieldsetWebRecipe } from "../../feature/fieldset/fieldset.component.recipe.web.ts"
-import { FormRecipe } from "../../feature/form/form.component.recipe.ts"
+import { FormBaseRecipe } from "../../feature/form/form.component.recipe.ts"
 import { NumberFieldWebRecipe } from "../../feature/number-field/number-field.component.recipe.web.ts"
 import { OtpFieldWebRecipe } from "../../feature/otp-field/otp-field.component.recipe.web.ts"
 import { PreviewCardWebRecipe } from "../../feature/preview-card/preview-card.component.recipe.web.ts"
 import { TabsWebRecipe } from "../../feature/tabs/tabs.component.recipe.web.ts"
 import { AccordionWebRecipe } from "../../feature/accordion/accordion.component.recipe.web.ts"
 import { CollapsibleWebRecipe } from "../../feature/collapsible/collapsible.component.recipe.web.ts"
-import { SeparatorRecipe } from "../../feature/separator/separator.component.recipe.ts"
+import { SeparatorBaseRecipe } from "../../feature/separator/separator.component.recipe.ts"
 import { ScrollAreaWebRecipe } from "../../feature/scroll-area/scroll-area.component.recipe.web.ts"
 import { ToolbarWebRecipe } from "../../feature/toolbar/toolbar.component.recipe.web.ts"
 import { NavigationMenuWebRecipe } from "../../feature/navigation-menu/navigation-menu.component.recipe.web.ts"
@@ -29,7 +29,7 @@ import { TooltipWebRecipe } from "../../feature/tooltip/tooltip.component.recipe
 import { MenuWebRecipe } from "../../feature/menu/menu.component.recipe.web.ts"
 import { ToastWebRecipe } from "../../feature/toast/toast.component.recipe.web.ts"
 import { CheckboxWebRecipe } from "../../feature/checkbox/checkbox.component.recipe.web.ts"
-import { FieldRecipe } from "../../feature/field/field.component.recipe.ts"
+import { FieldBaseRecipe } from "../../feature/field/field.component.recipe.ts"
 import { InputWebRecipe } from "../../feature/field/input.component.recipe.web.ts"
 import { RadioGroupWebRecipe } from "../../feature/radio-group/radio-group.component.recipe.web.ts"
 import { SelectWebRecipe } from "../../feature/select/select.component.recipe.web.ts"
@@ -50,9 +50,9 @@ import {
   LayoutWebRecipe
 } from "../../feature/layout/layout.component.recipe.web.ts"
 import { SectionWebRecipe } from "../../feature/layout/section.component.recipe.web.ts"
-import { StackItemRecipe, StackRecipe } from "../../feature/layout/stack.component.recipe.ts"
+import { StackItemBaseRecipe, StackBaseRecipe } from "../../feature/layout/stack.component.recipe.ts"
 import { SwatchWebRecipe } from "../../feature/swatch/swatch.component.recipe.web.ts"
-import { TextRecipe } from "../../feature/text/text.component.recipe.ts"
+import { TextBaseRecipe } from "../../feature/text/text.component.recipe.ts"
 
 export const manifest = Manifest.make({
   tokens: Tokens,
@@ -61,7 +61,7 @@ export const manifest = Manifest.make({
     AvatarWebRecipe,
     CodeBlockWebRecipe,
     InputWebRecipe,
-    FieldRecipe,
+    FieldBaseRecipe,
     CheckboxWebRecipe,
     SwitchWebRecipe,
     RadioGroupWebRecipe,
@@ -77,12 +77,12 @@ export const manifest = Manifest.make({
     TabsWebRecipe,
     AccordionWebRecipe,
     CollapsibleWebRecipe,
-    SeparatorRecipe,
+    SeparatorBaseRecipe,
     ScrollAreaWebRecipe,
     ToolbarWebRecipe,
     NavigationMenuWebRecipe,
-    StackRecipe,
-    StackItemRecipe,
+    StackBaseRecipe,
+    StackItemBaseRecipe,
     GridWebRecipe,
     GridSpanWebRecipe,
     CenterWebRecipe,
@@ -92,13 +92,13 @@ export const manifest = Manifest.make({
     LayoutPanelWebRecipe,
     LayoutContentWebRecipe,
     LayoutFooterWebRecipe,
-    TextRecipe,
+    TextBaseRecipe,
     SwatchWebRecipe,
     ProgressWebRecipe,
     CheckboxGroupWebRecipe,
     ToggleGroupWebRecipe,
     FieldsetWebRecipe,
-    FormRecipe,
+    FormBaseRecipe,
     NumberFieldWebRecipe,
     OtpFieldWebRecipe,
     PreviewCardWebRecipe,

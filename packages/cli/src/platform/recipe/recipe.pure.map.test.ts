@@ -27,7 +27,7 @@ describe("mapSourceToImports", () => {
     // Arrange
     const source = [
       'import { Recipe } from "@weft/design-system/Recipe"',
-      'import { ButtonRecipe } from "./button.component.recipe.ts"',
+      'import { ButtonBaseRecipe } from "./button.component.recipe.ts"',
       'import { Colors } from "../../platform/token/contract.token.ts"'
     ].join("\n")
     // Act

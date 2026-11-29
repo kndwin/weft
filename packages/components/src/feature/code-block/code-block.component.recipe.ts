@@ -6,63 +6,66 @@ import { CodeToneSchema, ControlSizeSchema } from "../../platform/scale/scales.s
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const CodeBlockRecipe = Recipe.make(CodeBlockParts)({
+export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
   base: {
     root: {
       position: Style.Position.Relative,
       overflow: Style.Overflow.Hidden,
-      background: Tokens.Code("surface"),
-      color: Tokens.Code("fg"),
-      borderWidth: Tokens.Stroke("border"),
+      background: Tokens.Code({ value: "surface" }),
+      color: Tokens.Code({ value: "fg" }),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Code("border")
+      borderColor: Tokens.Code({ value: "border" })
     },
     header: {
       display: Style.Display.Flex,
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Between,
-      gap: Tokens.Spacing(2),
-      paddingInline: Tokens.Spacing(4),
-      paddingBlock: Tokens.Spacing(1)
+      gap: Tokens.Spacing({ value: 2 }),
+      paddingInline: Tokens.Spacing({ value: 4 }),
+      paddingBlock: Tokens.Spacing({ value: 1 })
     },
     title: {
       minWidth: Style.Length.Zero,
       overflow: Style.Overflow.Hidden,
       textOverflow: Style.TextOverflow.Ellipsis,
       whiteSpace: Style.WhiteSpace.NoWrap,
-      fontFamily: Tokens.Font("mono"),
-      fontSize: Tokens.Text(1),
-      fontWeight: Tokens.Weight("medium"),
-      color: Tokens.Code("muted")
+      fontFamily: Tokens.Font({ value: "mono" }),
+      fontSize: Tokens.Text({ value: 1 }),
+      fontWeight: Tokens.Weight({ value: "medium" }),
+      color: Tokens.Code({ value: "muted" })
     },
     copy: {
       display: Style.Display.InlineFlex,
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Center,
       flexShrink: Style.FlexFactor({ value: 0 }),
-      width: Tokens.Size("control1"),
-      height: Tokens.Size("control1"),
+      width: Tokens.Size({ value: "control1" }),
+      height: Tokens.Size({ value: "control1" }),
       padding: Style.Length.Zero,
       borderWidth: Style.Length.Zero,
-      background: TokenColor.makeAlpha(Tokens.Code("fg"), 0),
-      color: Tokens.Code("muted"),
-      transitionDuration: Tokens.Motion("fast"),
+      background: TokenColor.makeAlpha({ color: Tokens.Code({ value: "fg" }), percent: 0 }),
+      color: Tokens.Code({ value: "muted" }),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { background: TokenColor.makeAlpha(Tokens.Code("fg"), 8), color: Tokens.Code("fg") },
-        copied: { color: Tokens.Code("fg") },
+        hover: {
+          background: TokenColor.makeAlpha({ color: Tokens.Code({ value: "fg" }), percent: 8 }),
+          color: Tokens.Code({ value: "fg" })
+        },
+        copied: { color: Tokens.Code({ value: "fg" }) },
         floating: {
           position: Style.Position.Absolute,
-          top: Tokens.Spacing(2),
-          right: Tokens.Spacing(2),
-          background: Tokens.Code("surface")
+          top: Tokens.Spacing({ value: 2 }),
+          right: Tokens.Spacing({ value: 2 }),
+          background: Tokens.Code({ value: "surface" })
         }
       }
     },
     content: {
       margin: Style.Length.Zero,
       overflow: Style.Overflow.Auto,
-      paddingBlock: Tokens.Spacing(4),
-      fontFamily: Tokens.Font("mono"),
+      paddingBlock: Tokens.Spacing({ value: 4 }),
+      fontFamily: Tokens.Font({ value: "mono" }),
       lineHeight: Style.LineHeight({ value: 1.7 }),
       whiteSpace: Style.WhiteSpace.Pre,
       states: { wrap: { whiteSpace: Style.WhiteSpace.PreWrap }, collapsed: { overflow: Style.Overflow.Hidden } }
@@ -73,45 +76,45 @@ export const CodeBlockRecipe = Recipe.make(CodeBlockParts)({
       display: Style.Display.Flex,
       alignItems: Style.Align.End,
       justifyContent: Style.Justify.Center,
-      height: Tokens.Size("header"),
-      paddingBottom: Tokens.Spacing(3)
+      height: Tokens.Size({ value: "header" }),
+      paddingBottom: Tokens.Spacing({ value: 3 })
     },
     expandButton: {
-      height: Tokens.Size("control1"),
-      paddingInline: Tokens.Spacing(3),
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
-      fontWeight: Tokens.Weight("medium"),
-      color: Tokens.Code("fg"),
-      background: Tokens.Code("surface"),
-      borderWidth: Tokens.Stroke("border"),
+      height: Tokens.Size({ value: "control1" }),
+      paddingInline: Tokens.Spacing({ value: 3 }),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
+      fontWeight: Tokens.Weight({ value: "medium" }),
+      color: Tokens.Code({ value: "fg" }),
+      background: Tokens.Code({ value: "surface" }),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Code("border"),
-      states: { hover: { borderColor: Tokens.Code("muted") } }
+      borderColor: Tokens.Code({ value: "border" }),
+      states: { hover: { borderColor: Tokens.Code({ value: "muted" }) } }
     },
     line: {
       display: Style.Display.Block,
-      paddingInline: Tokens.Spacing(4),
+      paddingInline: Tokens.Spacing({ value: 4 }),
       states: {
-        highlighted: { background: Tokens.Code("lineHighlighted") },
-        added: { background: Tokens.Code("lineAdded") },
-        removed: { background: Tokens.Code("lineRemoved") }
+        highlighted: { background: Tokens.Code({ value: "lineHighlighted" }) },
+        added: { background: Tokens.Code({ value: "lineAdded" }) },
+        removed: { background: Tokens.Code({ value: "lineRemoved" }) }
       }
     },
     lineNumber: {
-      minWidth: Tokens.Spacing(6),
-      marginRight: Tokens.Spacing(4),
+      minWidth: Tokens.Spacing({ value: 6 }),
+      marginRight: Tokens.Spacing({ value: 4 }),
       textAlign: Style.TextAlign.Right,
-      color: Tokens.Code("muted")
+      color: Tokens.Code({ value: "muted" })
     },
     token: {
       states: {
-        comment: { color: Tokens.Syntax("comment"), fontStyle: Style.FontStyle.Italic },
-        string: { color: Tokens.Syntax("string") },
-        keyword: { color: Tokens.Syntax("keyword") },
-        number: { color: Tokens.Syntax("number") },
-        type: { color: Tokens.Syntax("type") },
-        call: { color: Tokens.Syntax("call") }
+        comment: { color: Tokens.Syntax({ value: "comment" }), fontStyle: Style.FontStyle.Italic },
+        string: { color: Tokens.Syntax({ value: "string" }) },
+        keyword: { color: Tokens.Syntax({ value: "keyword" }) },
+        number: { color: Tokens.Syntax({ value: "number" }) },
+        type: { color: Tokens.Syntax({ value: "type" }) },
+        call: { color: Tokens.Syntax({ value: "call" }) }
       }
     }
   },
@@ -120,10 +123,10 @@ export const CodeBlockRecipe = Recipe.make(CodeBlockParts)({
       ControlSizeSchema,
       {
         1: {
-          content: { fontSize: Tokens.Text(1), paddingBlock: Tokens.Spacing(3) },
-          line: { paddingInline: Tokens.Spacing(3) }
+          content: { fontSize: Tokens.Text({ value: 1 }), paddingBlock: Tokens.Spacing({ value: 3 }) },
+          line: { paddingInline: Tokens.Spacing({ value: 3 }) }
         },
-        2: { content: { fontSize: Tokens.Text("code") } }
+        2: { content: { fontSize: Tokens.Text({ value: "code" }) } }
       },
       { default: "2" }
     ),
@@ -131,7 +134,10 @@ export const CodeBlockRecipe = Recipe.make(CodeBlockParts)({
       CodeToneSchema,
       {
         default: {},
-        destructive: { root: { borderColor: Tokens.Colors("danger") }, title: { color: Tokens.Colors("danger") } }
+        destructive: {
+          root: { borderColor: Tokens.Colors({ value: "danger" }) },
+          title: { color: Tokens.Colors({ value: "danger" }) }
+        }
       },
       { default: "default" }
     )

@@ -3,34 +3,38 @@ import { SliderParts } from "./slider.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const SliderRecipe = Recipe.make(SliderParts)({
+export const SliderBaseRecipe = Recipe.make(SliderParts)({
   base: {
     root: {
-      width: Tokens.Size("field"),
+      width: Tokens.Size({ value: "field" }),
       maxWidth: Style.Length.Fill,
       states: { disabled: { opacity: Style.Opacity({ value: 0.5 }) } }
     },
-    control: { display: Style.Display.Flex, alignItems: Style.Align.Center, height: Tokens.Size("sliderThumb") },
+    control: {
+      display: Style.Display.Flex,
+      alignItems: Style.Align.Center,
+      height: Tokens.Size({ value: "sliderThumb" })
+    },
     track: {
       position: Style.Position.Relative,
       flexGrow: Style.FlexFactor({ value: 1 }),
-      height: Tokens.Size("sliderTrack"),
-      background: Tokens.Colors("border")
+      height: Tokens.Size({ value: "sliderTrack" }),
+      background: Tokens.Colors({ value: "border" })
     },
     indicator: {
       position: Style.Position.Absolute,
       top: Style.Length.Zero,
       bottom: Style.Length.Zero,
-      background: Tokens.Colors("accent")
+      background: Tokens.Colors({ value: "accent" })
     },
     thumb: {
       position: Style.Position.Absolute,
-      width: Tokens.Size("sliderThumb"),
-      height: Tokens.Size("sliderThumb"),
-      background: Tokens.Colors("surface"),
-      borderWidth: Tokens.Stroke("focus"),
+      width: Tokens.Size({ value: "sliderThumb" }),
+      height: Tokens.Size({ value: "sliderThumb" }),
+      background: Tokens.Colors({ value: "surface" }),
+      borderWidth: Tokens.Stroke({ value: "focus" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("accent")
+      borderColor: Tokens.Colors({ value: "accent" })
     }
   }
 })

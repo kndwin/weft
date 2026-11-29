@@ -9,8 +9,8 @@ const Terminal = EngineTarget.make("terminal", {
   extensions: Schema.Struct({ inverse: Schema.optionalKey(Schema.Boolean) }),
   states: ["disabled"]
 })
-const ChipRecipe = Recipe.make(Parts)({ base: { root: { display: Style.Display.Flex } } })
-const makeTerminal = Recipe.makeOverride(ChipRecipe, Terminal)
+const ChipBaseRecipe = Recipe.make(Parts)({ base: { root: { display: Style.Display.Flex } } })
+const makeTerminal = Recipe.makeOverride(ChipBaseRecipe, Terminal)
 
 export const withExtension = makeTerminal({
   base: { root: { inverse: true, states: { disabled: { inverse: false } } } }

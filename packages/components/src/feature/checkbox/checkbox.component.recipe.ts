@@ -3,31 +3,34 @@ import { CheckboxParts } from "./checkbox.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const CheckboxRecipe = Recipe.make(CheckboxParts)({
+export const CheckboxBaseRecipe = Recipe.make(CheckboxParts)({
   base: {
     root: {
       display: Style.Display.InlineFlex,
       alignItems: Style.Align.Center,
-      gap: Tokens.Spacing(2),
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
-      color: Tokens.Colors("fg")
+      gap: Tokens.Spacing({ value: 2 }),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
+      color: Tokens.Colors({ value: "fg" })
     },
     box: {
       flexShrink: Style.FlexFactor({ value: 0 }),
-      width: Tokens.Size("check"),
-      height: Tokens.Size("check"),
+      width: Tokens.Size({ value: "check" }),
+      height: Tokens.Size({ value: "check" }),
       padding: Style.Length.Zero,
-      color: Tokens.Colors("accentFg"),
-      background: Tokens.Colors("surface"),
-      borderWidth: Tokens.Stroke("border"),
+      color: Tokens.Colors({ value: "accentFg" }),
+      background: Tokens.Colors({ value: "surface" }),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border"),
-      transitionDuration: Tokens.Motion("fast"),
+      borderColor: Tokens.Colors({ value: "border" }),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { borderColor: Tokens.Colors("fgMuted") },
-        checked: { background: Tokens.Colors("accent"), borderColor: Tokens.Colors("accent") },
-        indeterminate: { background: Tokens.Colors("accent"), borderColor: Tokens.Colors("accent") },
+        hover: { borderColor: Tokens.Colors({ value: "fgMuted" }) },
+        checked: { background: Tokens.Colors({ value: "accent" }), borderColor: Tokens.Colors({ value: "accent" }) },
+        indeterminate: {
+          background: Tokens.Colors({ value: "accent" }),
+          borderColor: Tokens.Colors({ value: "accent" })
+        },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },

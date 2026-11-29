@@ -14,10 +14,10 @@ describe("typed errors", () => {
   it.effect("getRecipeClasses fails with UncompiledRecipeError outside the engine", () =>
     Effect.gen(function* () {
       // Arrange
-      const CardRecipe = Recipe.make(Kit.makeSingle("Card"))({ base: { root: { display: Style.Display.Flex } } })
+      const CardBaseRecipe = Recipe.make(Kit.makeSingle("Card"))({ base: { root: { display: Style.Display.Flex } } })
       // Act
       const error = yield* failure<Uncompiled.UncompiledRecipeError>(() =>
-        getRecipeClasses({ recipe: CardRecipe, props: {} })
+        getRecipeClasses({ recipe: CardBaseRecipe, props: {} })
       )
       // Assert
       assert.instanceOf(error, Uncompiled.UncompiledRecipeError)

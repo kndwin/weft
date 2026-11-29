@@ -30,9 +30,9 @@ export const Badge = (h: { span: unknown }) => h.span
 
 ```ts good
 import * as Element from "@weft/engine-html-css/Element"
-import { CenterRecipe } from "./center.component.recipe.ts"
+import { CenterBaseRecipe } from "./center.component.recipe.ts"
 
-export const Center = Element.make(CenterRecipe)
+export const Center = Element.make(CenterBaseRecipe)
 ```
 
 ## ✅ stateful component

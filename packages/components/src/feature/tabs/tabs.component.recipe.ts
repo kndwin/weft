@@ -4,38 +4,42 @@ import { TabsParts } from "./tabs.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const TabsRecipe = Recipe.make(TabsParts)({
+export const TabsBaseRecipe = Recipe.make(TabsParts)({
   base: {
     root: {
       display: Style.Display.Flex,
       flexDirection: Style.FlexDirection.Column,
-      gap: Tokens.Spacing(4),
+      gap: Tokens.Spacing({ value: 4 }),
       width: Style.Length.Fill,
-      fontFamily: Tokens.Font("body")
+      fontFamily: Tokens.Font({ value: "body" })
     },
-    list: { position: Style.Position.Relative, display: Style.Display.Flex, gap: Tokens.Spacing(1) },
+    list: { position: Style.Position.Relative, display: Style.Display.Flex, gap: Tokens.Spacing({ value: 1 }) },
     tab: {
-      height: Tokens.Size("control2"),
-      paddingInline: Tokens.Spacing(3),
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
-      fontWeight: Tokens.Weight("medium"),
-      color: Tokens.Colors("fgMuted"),
-      background: TokenColor.makeAlpha(Tokens.Colors("surface"), 0),
+      height: Tokens.Size({ value: "control2" }),
+      paddingInline: Tokens.Spacing({ value: 3 }),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
+      fontWeight: Tokens.Weight({ value: "medium" }),
+      color: Tokens.Colors({ value: "fgMuted" }),
+      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
       borderWidth: Style.Length.Zero,
-      transitionDuration: Tokens.Motion("fast"),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { color: Tokens.Colors("fg") },
-        active: { color: Tokens.Colors("fg") },
+        hover: { color: Tokens.Colors({ value: "fg" }) },
+        active: { color: Tokens.Colors({ value: "fg" }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
     indicator: {
       position: Style.Position.Absolute,
-      height: Tokens.Stroke("focus"),
-      background: Tokens.Colors("accent"),
-      transitionDuration: Tokens.Motion("fast")
+      height: Tokens.Stroke({ value: "focus" }),
+      background: Tokens.Colors({ value: "accent" }),
+      transitionDuration: Tokens.Motion({ value: "fast" })
     },
-    panel: { fontSize: Tokens.Text(2), color: Tokens.Colors("fg"), lineHeight: Style.LineHeight({ value: 1.6 }) }
+    panel: {
+      fontSize: Tokens.Text({ value: 2 }),
+      color: Tokens.Colors({ value: "fg" }),
+      lineHeight: Style.LineHeight({ value: 1.6 })
+    }
   }
 })

@@ -16,11 +16,11 @@ const Terminal = EngineTarget.make("terminal", {
   extensions: Schema.Struct({ inverse: Schema.optionalKey(Schema.Boolean) }),
   states: ["disabled"]
 })
-const ChipRecipe = Recipe.make(Parts)({
+const ChipBaseRecipe = Recipe.make(Parts)({
   base: {
     root: {
       display: Style.Display.Flex,
-      gap: Spacing(2),
+      gap: Spacing({ value: 2 }),
       states: { disabled: { opacity: Style.Opacity({ value: 0.5 }) } }
     }
   },
@@ -34,7 +34,7 @@ describe("token groups", () => {
     // Arrange
     const key = 3
     // Act
-    const ref = Spacing(key)
+    const ref = Spacing({ value: key })
     // Assert
     assert.strictEqual(ref, Spacing[3])
   })
@@ -74,7 +74,7 @@ describe("Recipe.makeOverride", () => {
     // Arrange
     const spec = { base: { root: { inverse: true, states: { disabled: { inverse: false } } } } }
     // Act
-    const chip = Recipe.makeOverride(ChipRecipe, Terminal)(spec) as unknown as Recipe.Definition
+    const chip = Recipe.makeOverride(ChipBaseRecipe, Terminal)(spec) as unknown as Recipe.Definition
     // Assert
     assert.deepStrictEqual(chip.base.root as unknown, {
       display: Style.Display.Flex,
@@ -88,7 +88,7 @@ describe("Recipe.makeOverride", () => {
     // Arrange
     const spec = { variants: { tone: { accent: { root: { inverse: true } } } } }
     // Act
-    const chip = Recipe.makeOverride(ChipRecipe, Terminal)(spec) as unknown as Recipe.Definition
+    const chip = Recipe.makeOverride(ChipBaseRecipe, Terminal)(spec) as unknown as Recipe.Definition
     // Assert
     assert.deepStrictEqual(chip.variants.tone?.styles.accent, { root: { color: Colors.accent, inverse: true } })
   })

@@ -5,23 +5,23 @@ import { InputParts } from "./input.parts.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
-export const InputRecipe = Recipe.make(InputParts)({
+export const InputBaseRecipe = Recipe.make(InputParts)({
   base: {
     root: {
       width: Style.Length.Fill,
       minWidth: Style.Length.Zero,
-      fontFamily: Tokens.Font("body"),
-      fontSize: Tokens.Text(2),
-      color: Tokens.Colors("fg"),
-      background: Tokens.Colors("surface"),
-      borderWidth: Tokens.Stroke("border"),
+      fontFamily: Tokens.Font({ value: "body" }),
+      fontSize: Tokens.Text({ value: 2 }),
+      color: Tokens.Colors({ value: "fg" }),
+      background: Tokens.Colors({ value: "surface" }),
+      borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors("border"),
-      paddingInline: Tokens.Spacing(3),
-      transitionDuration: Tokens.Motion("fast"),
+      borderColor: Tokens.Colors({ value: "border" }),
+      paddingInline: Tokens.Spacing({ value: 3 }),
+      transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { borderColor: Tokens.Colors("fgMuted") },
-        invalid: { borderColor: Tokens.Colors("danger") },
+        hover: { borderColor: Tokens.Colors({ value: "fgMuted" }) },
+        invalid: { borderColor: Tokens.Colors({ value: "danger" }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     }
@@ -29,7 +29,10 @@ export const InputRecipe = Recipe.make(InputParts)({
   variants: {
     size: Variant.make(
       ControlSizeSchema,
-      { 1: { root: { height: Tokens.Size("control1") } }, 2: { root: { height: Tokens.Size("control2") } } },
+      {
+        1: { root: { height: Tokens.Size({ value: "control1" }) } },
+        2: { root: { height: Tokens.Size({ value: "control2" }) } }
+      },
       { default: "2" }
     )
   }

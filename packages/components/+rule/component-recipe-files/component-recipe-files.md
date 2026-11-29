@@ -37,7 +37,7 @@ import * as Style from "@weft/design-system/Style"
 import { ButtonParts } from "./button.parts.constant.ts"
 import * as Tokens from "./contract.token.ts"
 
-export const ButtonRecipe = Recipe.make(ButtonParts)({
+export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
   base: { root: { display: Style.Display.InlineFlex, background: Tokens.Colors("accent") } }
 })
 ```
@@ -47,11 +47,11 @@ export const ButtonRecipe = Recipe.make(ButtonParts)({
 ```ts good
 import * as Recipe from "@weft/design-system/Recipe"
 import * as Web from "@weft/engine-html-css/Web"
-import { ButtonRecipe } from "./button.component.recipe.ts"
+import { ButtonBaseRecipe } from "./button.component.recipe.ts"
 import * as Tokens from "./contract.token.ts"
 
 export const ButtonWebRecipe = Recipe.makeOverride(
-  ButtonRecipe,
+  ButtonBaseRecipe,
   Web.Target
 )({
   base: { root: { cursor: "pointer", borderRadius: Tokens.Radius("control") } }
@@ -63,10 +63,10 @@ export const ButtonWebRecipe = Recipe.makeOverride(
 ```ts bad
 import * as Recipe from "@weft/design-system/Recipe"
 import * as Web from "@weft/engine-html-css/Web"
-import { ButtonRecipe } from "./button.component.recipe.ts"
+import { ButtonBaseRecipe } from "./button.component.recipe.ts"
 
 export const ButtonWebRecipe = Recipe.makeOverride(
-  ButtonRecipe,
+  ButtonBaseRecipe,
   Web.Target
 )({ base: { root: { boxShadow: "0 1px 2px #000" } } })
 ```
@@ -78,7 +78,7 @@ import * as Recipe from "@weft/design-system/Recipe"
 import * as Style from "@weft/design-system/Style"
 import { ButtonParts } from "./button.parts.constant.ts"
 
-export const ButtonRecipe = Recipe.make(ButtonParts)({ base: { root: { gap: Style.Length.Px({ value: 12 }) } } })
+export const ButtonBaseRecipe = Recipe.make(ButtonParts)({ base: { root: { gap: Style.Length.Px({ value: 12 }) } } })
 ```
 
 ## ❌ not a Recipe.make or Recipe.makeOverride export → component-recipe-files/exports

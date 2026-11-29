@@ -1,59 +1,66 @@
+import * as Style from "@weft/design-system/Style"
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import * as Tokens from "../../platform/token/contract.token.ts"
-import { CodeBlockRecipe } from "./code-block.component.recipe.ts"
+import { CodeBlockBaseRecipe } from "./code-block.component.recipe.ts"
 
 export const CodeBlockWebRecipe = Recipe.makeOverride(
-  CodeBlockRecipe,
+  CodeBlockBaseRecipe,
   Web.Target
 )({
   base: {
-    root: { borderRadius: Tokens.Radius("container") },
+    root: { borderRadius: Tokens.Radius({ value: "container" }) },
     header: {
-      borderBottomWidth: Tokens.Stroke("border"),
-      borderBottomStyle: "solid",
-      borderBottomColor: Tokens.Code("border")
+      borderBottomWidth: Tokens.Stroke({ value: "border" }),
+      borderBottomStyle: Style.BorderStyle.Solid,
+      borderBottomColor: Tokens.Code({ value: "border" })
     },
     copy: {
-      borderRadius: Tokens.Radius("control"),
-      cursor: "pointer",
-      transitionProperty: "background-color, color",
+      borderRadius: Tokens.Radius({ value: "control" }),
+      cursor: Web.Cursor({ value: "pointer" }),
+      transitionProperty: Web.TransitionProperty({ value: ["background-color", "color"] }),
       states: {
         focusVisible: {
-          outlineStyle: "solid",
-          outlineWidth: Tokens.Stroke("focus"),
-          outlineColor: Tokens.Colors("ring")
+          outlineStyle: Web.OutlineStyle({ value: "solid" }),
+          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineColor: Tokens.Colors({ value: "ring" })
         },
-        floating: { zIndex: 1 }
+        floating: { zIndex: Web.ZIndex({ value: 1 }) }
       }
     },
     content: {
-      tabSize: 2,
+      tabSize: Web.TabSize({ value: 2 }),
       states: {
-        wrap: { overflowWrap: "anywhere" },
-        focusVisible: { outline: "none" },
-        collapsed: { maxHeight: TokenLength.makeCalc`${Tokens.Size("header")} * 2` }
+        wrap: { overflowWrap: Web.OverflowWrap({ value: "anywhere" }) },
+        focusVisible: { outline: Web.Outline({ value: "none" }) },
+        collapsed: { maxHeight: TokenLength.makeCalc`${Tokens.Size({ value: "header" })} * 2` }
       }
     },
     expand: {
-      insetInline: 0,
-      backgroundImage: `linear-gradient(to bottom, ${TokenColor.makeAlpha(Tokens.Code("surface"), 0)}, ${Tokens.Code("surface")})`
+      insetInline: Style.Length.Zero,
+      backgroundImage: Web.LinearGradient({
+        direction: "to bottom",
+        stops: [
+          TokenColor.makeAlpha({ color: Tokens.Code({ value: "surface" }), percent: 0 }),
+          Tokens.Code({ value: "surface" })
+        ]
+      })
     },
     expandButton: {
-      borderRadius: Tokens.Radius("control"),
-      boxShadow: Tokens.Shadow("control"),
-      cursor: "pointer",
+      borderRadius: Tokens.Radius({ value: "control" }),
+      boxShadow: Tokens.Shadow({ value: "control" }),
+      cursor: Web.Cursor({ value: "pointer" }),
       states: {
         focusVisible: {
-          outlineStyle: "solid",
-          outlineWidth: Tokens.Stroke("focus"),
-          outlineOffset: Tokens.Stroke("focusOffset"),
-          outlineColor: Tokens.Colors("ring")
+          outlineStyle: Web.OutlineStyle({ value: "solid" }),
+          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineColor: Tokens.Colors({ value: "ring" })
         }
       }
     },
-    lineNumber: { display: "inline-block", userSelect: "none" }
+    lineNumber: { display: Web.Display({ value: "inline-block" }), userSelect: Web.UserSelect({ value: "none" }) }
   }
 })

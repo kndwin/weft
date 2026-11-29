@@ -6,13 +6,13 @@ import { Schema } from "effect"
 export const title = "Line numbers and highlighted lines"
 export const order = 2
 
-const code = `export const ButtonRecipe = Recipe.make(ButtonParts)({
+const code = `export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
   base: { root: { display: Style.Display.InlineFlex } },
   variants: {
     tone: Variant.make(ToneSchema, {
-      primary: { root: { background: Tokens.Colors("accent") } },
-      neutral: { root: { background: Tokens.Colors("surface") } },
-      danger: { root: { background: Tokens.Colors("danger") } }
+      primary: { root: { background: Tokens.Colors({ value: "accent" }) } },
+      neutral: { root: { background: Tokens.Colors({ value: "surface" }) } },
+      danger: { root: { background: Tokens.Colors({ value: "danger" }) } }
     })
   }
 })`
