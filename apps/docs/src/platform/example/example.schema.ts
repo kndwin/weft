@@ -1,11 +1,14 @@
 import { Schema } from "effect"
-import { ModeSchema } from "../theme/theme.schema.ts"
+import { ModeSchema, VarsSchema } from "../theme/theme.schema.ts"
+import { PlatformSchema } from "../platforms/platforms.schema.ts"
 
 export const ExamplePropsSchema = Schema.Struct({
   id: Schema.String,
   theme: Schema.String,
   mode: ModeSchema,
-  style: Schema.optional(Schema.String)
+  style: Schema.optional(Schema.String),
+  platform: Schema.optional(PlatformSchema),
+  vars: Schema.optional(VarsSchema)
 })
 export type ExampleProps = typeof ExamplePropsSchema.Type
 

@@ -80,6 +80,7 @@
     "./button-tui": "./src/platform/button/button-tui.component.ts",
     "./button-native": "./src/platform/button/button-native.component.ts",
     "./button-native-recipe": "./src/platform/button/button.component.recipe.native.ts",
+    "./button-tui-recipe": "./src/platform/button/button.component.recipe.tui.ts",
     "./text-tui": "./src/feature/text/text-tui.component.ts"
   },
   "publishConfig": {
@@ -149,6 +150,7 @@
       "./button-tui": "./dist/platform/button/button-tui.component.js",
       "./button-native": "./dist/platform/button/button-native.component.js",
       "./button-native-recipe": "./dist/platform/button/button.component.recipe.native.js",
+      "./button-tui-recipe": "./dist/platform/button/button.component.recipe.tui.js",
       "./text-tui": "./dist/feature/text/text-tui.component.js"
     }
   },

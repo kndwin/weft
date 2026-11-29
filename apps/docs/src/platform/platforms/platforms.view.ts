@@ -1,5 +1,6 @@
 import { Button } from "@weft/components/button"
 import { ButtonNativeRecipe } from "@weft/components/button-native-recipe"
+import { ButtonTuiRecipe } from "@weft/components/button-tui-recipe"
 import { CodeBlock } from "@weft/components/code-block"
 import { DeviceFrame } from "@weft/components/device-frame"
 import { Center } from "@weft/components/layout/center"
@@ -7,147 +8,197 @@ import { HStack, VStack } from "@weft/components/layout/stack"
 import { Tabs } from "@weft/components/tabs"
 import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
-import type { Input } from "@effect/ui/View"
+import { mapCssColorToHex } from "@weft/design-system/Color"
 import { getNativeStyles } from "@weft/engine-native/Styles"
-import { Schema } from "effect"
+import { getTuiStyles } from "@weft/engine-tui/Styles"
+import * as Tui from "@weft/engine-tui/Tui"
+import { Match, Option, Schema } from "effect"
 import buttonRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.ts?raw"
 import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.web.ts?raw"
 import buttonTuiRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.tui.ts?raw"
 import buttonNativeRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.native.ts?raw"
-import terminalFrame from "../content/engine-target.frame.json?raw"
-import { TerminalFrameSchema } from "../content/block.schema.ts"
 import type { Vars } from "../theme/theme.schema.ts"
-import { TerminalScreen } from "../ui/blocks.view.ts"
-import { PlatformsDef } from "./platforms.define.ts"
+import { Heading } from "../ui/ui.view.ts"
+import { platformTabs, terminalCells } from "./platforms.constant.ts"
+import { getTerminalVars } from "./platforms.pure.ts"
 import { mapNativeStyleToCss } from "./platforms.pure.map.ts"
-import { PlatformsMessageSchema } from "./platforms.schema.ts"
+import { type Platform, PlatformSchema, type Specimen } from "./platforms.schema.ts"
 
-const frame = Schema.decodeUnknownSync(TerminalFrameSchema)(JSON.parse(terminalFrame))
+const showcase: ReadonlyArray<Specimen> = [
+  { tone: "primary", label: "Save" },
+  { tone: "neutral", label: "Cancel", focused: true },
+  { tone: "danger", label: "Delete" },
+  { tone: "ghost", label: "More" },
+  { tone: "neutral", label: "Disabled", disabled: true }
+]
 
-const tones = ["primary", "neutral", "danger", "ghost"] as const
-const labelOf = (tone: string) => `${tone.charAt(0).toUpperCase()}${tone.slice(1)}`
+const recipes: Record<Platform, { readonly name: string; readonly code: string }> = {
+  web: { name: "button.component.recipe.web.ts", code: buttonWebRecipe },
+  terminal: { name: "button.component.recipe.tui.ts", code: buttonTuiRecipe },
+  ios: { name: "button.component.recipe.native.ts", code: buttonNativeRecipe },
+  android: { name: "button.component.recipe.native.ts", code: buttonNativeRecipe }
+}
+
+const hexOf = (color: string | undefined, fallback: string) =>
+  Option.getOrElse(mapCssColorToHex({ color: color ?? "" }), () => fallback)
+
+const has = (mask: number | undefined, bit: number) => ((mask ?? 0) & bit) === bit
+
+const TerminalButton = <Msg>(h: Html.H<Msg>, vars: Vars, screen: string, specimen: Specimen) => {
+  const { root } = getTuiStyles({
+    recipe: ButtonTuiRecipe,
+    theme: { vars: { base: vars, modes: {} } },
+    props: { tone: specimen.tone, size: specimen.size },
+    states: {
+      focusVisible: specimen.focused === true,
+      disabled: specimen.disabled === true,
+      pressed: specimen.pressed === true
+    }
+  })
+  const fill = root.box.backgroundColor
+  const fg = root.text.fg ?? hexOf(vars["--gray-12"], "#ffffff")
+  const color = Match.value(has(root.text.attributes, Tui.attributeBits.dim)).pipe(
+    Match.when(true, () => `color-mix(in srgb, ${fg} 50%, ${fill ?? screen})`),
+    Match.orElse(() => fg)
+  )
+  const half = (side: string) =>
+    Match.value(fill).pipe(
+      Match.when(undefined, () => ""),
+      Match.orElse((f) => `background:linear-gradient(to ${side},${f} 50%,transparent 50%)`)
+    )
+  const label = Match.value(root.uppercase).pipe(
+    Match.when(true, () => specimen.label.toUpperCase()),
+    Match.orElse(() => specimen.label)
+  )
+  return h.span.attr("style", "display:inline-flex;flex-direction:column").children(
+    h.span.attr("style", `height:1.2em;${half("top")}`),
+    h.span
+      .attr(
+        "style",
+        [
+          "height:1.2em",
+          "white-space:pre",
+          `padding:0 ${root.box.paddingRight ?? 0}ch 0 ${root.box.paddingLeft ?? 0}ch`,
+          `background:${fill ?? "transparent"}`,
+          `color:${color}`,
+          `font-weight:${Match.value(has(root.text.attributes, Tui.attributeBits.bold)).pipe(
+            Match.when(true, () => "700"),
+            Match.orElse(() => "400")
+          )}`,
+          `text-decoration:${Match.value(has(root.text.attributes, Tui.attributeBits.underline)).pipe(
+            Match.when(true, () => "underline"),
+            Match.orElse(() => "none")
+          )}`
+        ].join(";")
+      )
+      .children(label),
+    h.span.attr("style", `height:1.2em;${half("bottom")}`)
+  )
+}
+
+const TerminalScreen = <Msg>(h: Html.H<Msg>, pageVars: Vars, specimens: ReadonlyArray<Specimen>) => {
+  const vars = getTerminalVars({ vars: pageVars, cells: terminalCells })
+  const screen = hexOf(vars["--gray-1"], "#000000")
+  return Text(h.div, { mono: true, size: "1" })
+    .attr(
+      "style",
+      `background:${screen};line-height:1.2;padding:1.2em 1ch;display:flex;flex-wrap:wrap;column-gap:1ch;row-gap:1.2em`
+    )
+    .children(...specimens.map((specimen) => TerminalButton(h, vars, screen, specimen)))
+}
 
 const nativeView = "display:flex;flex-direction:column;box-sizing:border-box;position:relative;flex-shrink:0"
 
-const NativeButton = <Msg>(
-  h: Html.H<Msg>,
-  vars: Vars,
-  options: {
-    readonly tone: (typeof tones)[number]
-    readonly label: string
-    readonly active?: boolean
-    readonly disabled?: boolean
-  }
-) => {
+const NativeButton = <Msg>(h: Html.H<Msg>, vars: Vars, specimen: Specimen) => {
   const { root } = getNativeStyles({
     recipe: ButtonNativeRecipe,
     theme: { vars: { base: vars, modes: {} } },
-    props: { tone: options.tone },
-    states: { active: options.active === true, disabled: options.disabled === true }
+    props: { tone: specimen.tone, size: specimen.size },
+    states: { disabled: specimen.disabled === true, pressed: specimen.pressed === true, active: false }
   })
   return h.div
     .attr("style", `${nativeView};${mapNativeStyleToCss({ style: root.view })}`)
-    .children(h.span.attr("style", mapNativeStyleToCss({ style: root.text })).children(options.label))
+    .children(h.span.attr("style", mapNativeStyleToCss({ style: root.text })).children(specimen.label))
 }
 
-const NativeScreen = <Msg>(h: Html.H<Msg>, vars: Vars) => [
-  ...tones.map((tone) => NativeButton(h, vars, { tone, label: labelOf(tone) })),
-  NativeButton(h, vars, { tone: "primary", label: "Pressed", active: true }),
-  NativeButton(h, vars, { tone: "neutral", label: "Disabled", disabled: true })
-]
-
-const Recipe = <Msg>(h: Html.H<Msg>, key: string, override: { readonly name: string; readonly code: string }) =>
-  CodeBlock(h, {
-    key: `recipe-${key}`,
-    code: override.code,
-    files: [override, { name: "button.component.recipe.ts", code: buttonRecipe }],
-    lineNumbers: true,
-    collapsible: true
-  })
-
-export const view = PlatformsDef.view((h, platform) => {
-  const vars = h.props.vars
-  const panel = (
-    key: string,
-    preview: Input<typeof PlatformsMessageSchema.Type, unknown>,
-    override: { readonly name: string; readonly code: string }
-  ) => [VStack(h.div, { gap: "4" }).children(preview, Recipe(h, key, override))]
-  return Tabs(h, {
-    key: "platform-tabs",
-    label: "Platform",
-    value: platform,
-    onSelect: ({ value }) => PlatformsMessageSchema.Picked({ value }),
-    tabs: [
-      {
-        value: "web",
+export const PlatformPreview = <Msg>(
+  h: Html.H<Msg>,
+  options: { readonly platform: Platform; readonly vars: Vars; readonly specimens: ReadonlyArray<Specimen> }
+) =>
+  Match.value(options.platform).pipe(
+    Match.when("web", () =>
+      DeviceFrame(h, {
+        device: "browser",
         label: "Web",
-        content: panel(
-          "web",
-          DeviceFrame(h, {
-            device: "browser",
-            label: "Web",
-            caption: "@weft/engine-html-css · live, follows the theme panel",
-            children: [
-              HStack(h.div, { gap: "2", wrap: true, align: "center", justify: "center" }).children(
-                ...tones.map((tone) => Button(h, { tone, children: labelOf(tone) })),
-                Button(h, { disabled: true, children: "Disabled" })
-              )
-            ]
-          }),
-          { name: "button.component.recipe.web.ts", code: buttonWebRecipe }
-        )
-      },
-      {
-        value: "terminal",
+        children: [
+          HStack(h.div, { gap: "2", wrap: true, align: "center", justify: "center" }).children(
+            ...options.specimens.map((specimen) =>
+              Button(h, {
+                tone: specimen.tone,
+                size: specimen.size,
+                disabled: specimen.disabled,
+                children: specimen.label
+              })
+            )
+          )
+        ]
+      })
+    ),
+    Match.when("terminal", () =>
+      DeviceFrame(h, {
+        device: "terminal",
         label: "Terminal",
-        content: panel(
-          "terminal",
-          DeviceFrame(h, {
-            device: "terminal",
-            label: "Terminal",
-            caption: "@weft/engine-tui · captured from OpenTUI, shadcn terminal theme, dark",
-            children: [TerminalScreen(h, "Button in a terminal", frame)]
-          }),
-          { name: "button.component.recipe.tui.ts", code: buttonTuiRecipe }
-        )
-      },
-      {
-        value: "ios",
-        label: "iOS",
-        content: panel(
-          "ios",
-          Center(h.div).children(
-            DeviceFrame(h, {
-              device: "ios",
-              label: "iOS (mocked)",
-              caption: "@weft/engine-native · mocked in the browser from getNativeStyles",
-              children: NativeScreen(h, vars)
-            })
+        children: [TerminalScreen(h, options.vars, options.specimens)]
+      })
+    ),
+    Match.orElse((device) =>
+      Center(h.div).children(
+        DeviceFrame(h, {
+          device,
+          label: Match.value(device).pipe(
+            Match.when("ios", () => "iOS (mocked)"),
+            Match.orElse(() => "Android (mocked)")
           ),
-          { name: "button.component.recipe.native.ts", code: buttonNativeRecipe }
-        )
-      },
-      {
-        value: "android",
-        label: "Android",
-        content: panel(
-          "android",
-          Center(h.div).children(
-            DeviceFrame(h, {
-              device: "android",
-              label: "Android (mocked)",
-              caption: "@weft/engine-native · mocked in the browser from getNativeStyles",
-              children: NativeScreen(h, vars)
-            })
-          ),
-          { name: "button.component.recipe.native.ts", code: buttonNativeRecipe }
-        )
-      }
-    ]
-  })
-})
+          children: options.specimens.map((specimen) => NativeButton(h, options.vars, specimen))
+        })
+      )
+    )
+  )
 
-export const PlatformsIntro = <Msg>(h: Html.H<Msg>) =>
-  Text(h.p, { tone: "muted" }).children(
-    "One recipe, an override per engine. The phones are mocked: they draw the styles @weft/engine-native resolves for your theme, in the browser."
+export const PlatformsSection = <Msg>(
+  h: Html.H<Msg>,
+  options: {
+    readonly platform: Platform
+    readonly vars: Vars
+    readonly onSelect: (platform: Platform) => Msg
+  }
+) =>
+  VStack(h.section, { gap: "4" }).children(
+    Heading(h, "Platforms"),
+    Text(h.p, { tone: "muted" }).children(
+      "One recipe, an override per engine, drawn in your theme. Pick a platform and the examples below follow it. The terminal and phones are mocked in the browser from the styles each engine resolves."
+    ),
+    Tabs(h, {
+      key: "platform-tabs",
+      label: "Platform",
+      value: options.platform,
+      onSelect: ({ value }) =>
+        Option.getOrUndefined(Option.map(Schema.decodeUnknownOption(PlatformSchema)(value), options.onSelect)),
+      tabs: platformTabs.map(({ value, label }) => ({
+        value,
+        label,
+        content: [
+          VStack(h.div, { gap: "4" }).children(
+            PlatformPreview(h, { platform: value, vars: options.vars, specimens: showcase }),
+            CodeBlock(h, {
+              key: `recipe-${value}`,
+              code: recipes[value].code,
+              files: [recipes[value], { name: "button.component.recipe.ts", code: buttonRecipe }],
+              lineNumbers: true,
+              collapsible: true
+            })
+          )
+        ]
+      }))
+    })
   )

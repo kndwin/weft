@@ -19,6 +19,8 @@ export const update = AppDef.update({
       }).pipe(Command.asNoop)
     ),
   PickedMode: ($, { mode }) => $.run(Router.patchSearch(AppRoute, $.model.route, { mode }).pipe(Command.asNoop)),
+  PickedPlatform: ($, { platform }) =>
+    $.run(Router.patchSearch(AppRoute, $.model.route, { platform }).pipe(Command.asNoop)),
   PickedTheme: ($, { theme }) =>
     $.evolve({ choices: initialChoices }).run(
       Router.patchSearch(AppRoute, $.model.route, { theme }).pipe(Command.asNoop)

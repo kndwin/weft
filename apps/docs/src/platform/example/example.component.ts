@@ -8,4 +8,4 @@ import { view } from "./example.view.ts"
 const ExampleImpl = ExampleDef.make({ init: () => ({}), update, view })
 
 export const ExampleBlock = <Msg>(h: Html.H<Msg>, props: ExampleProps): Child<Msg> =>
-  ExampleImpl(h, { key: props.id, props })
+  ExampleImpl(h, { key: props.id, props }) as Child<Msg>

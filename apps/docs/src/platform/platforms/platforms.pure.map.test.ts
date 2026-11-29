@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { mapNativeStyleToCss } from "./platforms.pure.map.ts"
+import { mapNativeStyleToCss, mapSpecimensToSource } from "./platforms.pure.map.ts"
 
 describe("mapNativeStyleToCss", () => {
   it("writes points as px and keeps unitless numbers", () => {
@@ -26,5 +26,38 @@ describe("mapNativeStyleToCss", () => {
     const css = mapNativeStyleToCss({ style })
     // Assert
     assert.strictEqual(css, 'font-family:"Geist";box-shadow:0px 1px 2px rgba(0, 0, 0, 0.05)')
+  })
+})
+
+describe("mapSpecimensToSource", () => {
+  it("writes terminal buttons, with focus", () => {
+    // Arrange
+    const specimens = [
+      { tone: "primary" as const, label: "Save" },
+      { label: "Cancel", focused: true }
+    ]
+    // Act
+    const source = mapSpecimensToSource({ platform: "terminal", specimens })
+    // Assert
+    assert.strictEqual(
+      source,
+      [
+        'import { ButtonTui } from "@/components/ui/button-tui"',
+        "",
+        'h.box.style({ flexDirection: "row", gap: 1 }).children(',
+        '  ButtonTui(h, look, { tone: "primary", label: "Save" }),',
+        '  ButtonTui(h, look, { label: "Cancel", focused: true }),',
+        ")"
+      ].join("\n")
+    )
+  })
+
+  it("writes native buttons, and leaves out focus, which native has no prop for", () => {
+    // Arrange
+    const specimens = [{ size: "1" as const, label: "Small", focused: true, disabled: true }]
+    // Act
+    const source = mapSpecimensToSource({ platform: "ios", specimens })
+    // Assert
+    assert.include(source, '  ButtonNative(h, look, { size: "1", label: "Small", disabled: true }),')
   })
 })
