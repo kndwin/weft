@@ -1,0 +1,14 @@
+
+  ╭──────────────────────────────╮
+  │ ⠿ Design the token contract  │
+  │ ⠿ Write the shadcn theme   ↕ │
+  │ ⠿ Document every component   │
+  │ ⠿ Ship it                    │
+  ╰──────────────────────────────╯
+
+  ╭──────────────────────────────╮
+  │ ⠿ Design the token contract  │
+  │ ⠿ Write the shadcn theme     │
+  │ ⠿ Document every component   │
+  │ ⠿ Ship it                    │
+  ╰──────────────────────────────╯

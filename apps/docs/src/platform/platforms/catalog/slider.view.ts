@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "slider",
   layout: "column",
+  interact: { kind: "range" },
   showcase: [
     { label: "Volume", value: 40 },
     { label: "Brightness", value: 75, focused: true },

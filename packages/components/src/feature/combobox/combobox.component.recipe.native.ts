@@ -13,7 +13,8 @@ export const ComboboxNativeRecipe = Recipe.makeOverride(
     input: { paddingInline: Tokens.Spacing({ value: 3 }), justifyContent: Style.Justify.Center },
     popup: {
       borderRadius: Tokens.Radius.Container,
-      borderCurve: Native.BorderCurve.Continuous
+      borderCurve: Native.BorderCurve.Continuous,
+      boxShadow: Tokens.Shadow.Overlay
     },
     item: { borderRadius: Tokens.Radius.Control, borderCurve: Native.BorderCurve.Continuous }
   }

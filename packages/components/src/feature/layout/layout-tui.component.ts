@@ -2,6 +2,7 @@ import type { OpenTui } from "@effect/ui-opentui"
 import { getTuiStyles } from "@weft/engine-tui/Styles"
 import type { Look } from "@weft/engine-tui/StylesSchema"
 import { Match } from "effect"
+import { TextTui } from "../../platform/text/text-tui.component.ts"
 import {
   LayoutContentTuiRecipe,
   LayoutFooterTuiRecipe,
@@ -27,6 +28,11 @@ export const LayoutTui = <Msg>(
   const footer = getTuiStyles({ recipe: LayoutFooterTuiRecipe, ...look }).root
   const getPanel = (side: "start" | "end") =>
     getTuiStyles({ recipe: LayoutPanelTuiRecipe, ...look, props: { side } }).root
+  const withoutStrayBorder = ({ borderColor, borderStyle, ...box }: typeof root.box) =>
+    Match.value(box.border === true).pipe(
+      Match.when(true, () => ({ ...box, borderColor, borderStyle })),
+      Match.orElse(() => box)
+    )
   const region = (
     slot: string | ReadonlyArray<OpenTui.NoTextInput<Msg, unknown>> | undefined,
     box: typeof root.box,
@@ -35,7 +41,7 @@ export const LayoutTui = <Msg>(
     [slot ?? []]
       .filter((value) => value.length > 0)
       .map((value) =>
-        h.box.style(box).children(
+        h.box.style(withoutStrayBorder(box)).children(
           ...Match.value(value).pipe(
             Match.when(Match.string, (label) => [text(label)]),
             Match.orElse((children) => children)
@@ -45,16 +51,16 @@ export const LayoutTui = <Msg>(
   return h.box
     .style(root.box)
     .children(
-      ...region(options.header, header.box, (label) => h.text.style(header.text).children(label)),
+      ...region(options.header, header.box, (label) => TextTui(h, look, { weight: "semibold", children: label })),
       h.box
         .style({ flexDirection: "row" })
         .children(
           ...region(options.start, getPanel("start").box, (label) =>
-            h.text.style(getPanel("start").text).children(label)
+            TextTui(h, look, { tone: "muted", children: label })
           ),
-          ...region(options.content ?? " ", content.box, (label) => h.text.style(root.text).children(label)),
-          ...region(options.end, getPanel("end").box, (label) => h.text.style(getPanel("end").text).children(label))
+          ...region(options.content ?? " ", content.box, (label) => TextTui(h, look, { children: label })),
+          ...region(options.end, getPanel("end").box, (label) => TextTui(h, look, { tone: "muted", children: label }))
         ),
-      ...region(options.footer, footer.box, (label) => h.text.style(footer.text).children(label))
+      ...region(options.footer, footer.box, (label) => TextTui(h, look, { tone: "muted", children: label }))
     )
 }

@@ -13,6 +13,7 @@ export const DrawerNative = <Msg>(
     readonly side?: "right" | "left" | "bottom" | undefined
     readonly description?: string | undefined
     readonly body?: string | undefined
+    readonly children?: ReadonlyArray<UiNative.NoTextInput<Msg, unknown>> | undefined
     readonly actions?:
       | ReadonlyArray<{
           readonly label: string
@@ -57,6 +58,10 @@ export const DrawerNative = <Msg>(
                 .style(content.view as UiNative.ViewStyle)
                 .children(h.text.style({ ...base, ...(content.text as UiNative.TextStyle) }).children(text))
             ])
+          ),
+          ...Match.value((options.children ?? []).length).pipe(
+            Match.when(0, () => []),
+            Match.orElse(() => [h.view.style(content.view as UiNative.ViewStyle).children(...(options.children ?? []))])
           ),
           h.view
             .style({ ...(footer.view as UiNative.ViewStyle), flexDirection: "row" })

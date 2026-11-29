@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { getRecipeFiles, getTerminalVars } from "./platforms.pure.ts"
+import { getChildSpecimens, getRecipeFiles, getTerminalVars } from "./platforms.pure.ts"
 
 describe("getTerminalVars", () => {
   it("keeps the page's colours and measures lengths in cells", () => {
@@ -39,5 +39,28 @@ describe("getRecipeFiles", () => {
     const files = getRecipeFiles(input)
     // Assert
     assert.deepStrictEqual(files, [{ name: "switch.component.recipe.ts", code: "switch" }])
+  })
+})
+
+describe("getChildSpecimens", () => {
+  it("keeps the children that name a component and its props", () => {
+    // Arrange
+    const specimen = {
+      legend: "Billing",
+      children: [{ component: "field", props: { label: "Company" } }, "loose text", { label: "no component" }]
+    }
+    // Act
+    const children = getChildSpecimens({ specimen })
+    // Assert
+    assert.deepStrictEqual(children, [{ component: "field", props: { label: "Company" } }])
+  })
+
+  it("gives none when the specimen has no children", () => {
+    // Arrange
+    const specimen = { trigger: "Share" }
+    // Act
+    const children = getChildSpecimens({ specimen })
+    // Assert
+    assert.deepStrictEqual(children, [])
   })
 })

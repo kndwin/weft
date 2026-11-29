@@ -21,6 +21,8 @@ import { ThemingPage } from "../../feature/theming/theming.view.ts"
 import { LlmsPage } from "../../feature/llms/llms.view.ts"
 import { TokensPage } from "../../feature/tokens/tokens.view.ts"
 import { SystemPage } from "../../feature/system/system.view.ts"
+import { PlatformMatrix } from "../platforms/matrix.view.ts"
+import { platformEntries } from "../platforms/platforms.constant.ts"
 import { getLlmsIndex, getMarkdownPath } from "../markdown/markdown.pure.ts"
 import { pages } from "../content/content.constant.ts"
 import type { Page } from "../content/content.schema.ts"
@@ -176,6 +178,32 @@ const Pager = AppDef.fragment((h, model: AppModel, page: Page) => {
   )
 })
 
+const ReferenceBody = (h: H, model: AppModel, page: Page) =>
+  Match.value(page.id).pipe(
+    Match.when("tokens", () => {
+      const { theme, mode } = model.route.search
+      const base = getTheme({ name: theme })
+      return TokensPage(h, {
+        ...getThemeVars({ theme: base, mode }),
+        ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+      })
+    }),
+    Match.when("platforms", () => [
+      ...SystemPage(h, "platforms"),
+      PlatformMatrix(h, {
+        rows: pages
+          .filter((entry) => entry.area === "Components")
+          .map((entry) => ({
+            title: entry.title,
+            href: AppRoute.print(getPageRoute({ id: entry.id, route: model.route })),
+            terminal: platformEntries[entry.id]?.tui !== undefined,
+            native: platformEntries[entry.id]?.native !== undefined
+          }))
+      })
+    ]),
+    Match.orElse(() => SystemPage(h, page.system ?? "overview"))
+  )
+
 const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
   AppRoute.match(model.route, {
     Introduction: () => IntroductionPage(h),
@@ -214,26 +242,13 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
     },
     Template: () => TemplatePage(h, page, getLook(model)),
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),
-    System: () => SystemPage(h, "overview"),
-    Engines: () => SystemPage(h, "engines"),
-    EnginePage: ({ params }) => SystemPage(h, params.id),
-    SystemPage: ({ params }) =>
-      Match.value(params.id).pipe(
-        Match.when("values", () => {
-          const { theme, mode } = model.route.search
-          const base = getTheme({ name: theme })
-          return TokensPage(h, {
-            ...getThemeVars({ theme: base, mode }),
-            ...getOverrides({
-              choices: model.choices,
-              themes,
-              theme: base,
-              mode
-            })
-          })
-        }),
-        Match.orElse((id) => SystemPage(h, id))
-      ),
+    Tokens: () => ReferenceBody(h, model, page),
+    Platforms: () => ReferenceBody(h, model, page),
+    PlatformPage: () => ReferenceBody(h, model, page),
+    System: () => ReferenceBody(h, model, page),
+    SystemPage: () => ReferenceBody(h, model, page),
+    Engines: () => ReferenceBody(h, model, page),
+    EnginePage: () => ReferenceBody(h, model, page),
     NotFound: () => []
   })
 )

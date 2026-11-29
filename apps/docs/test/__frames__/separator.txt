@@ -1,0 +1,6 @@
+
+  weft
+  ────────────────────────────────
+  Typed styles for @effect/ui-kit.
+
+  Docs │ Themes │ GitHub

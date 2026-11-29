@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "context-menu",
   layout: "column",
+  interact: { kind: "list", focus: "none" },
   showcase: [
     {
       label: "Right-click a file",

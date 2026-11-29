@@ -12,6 +12,7 @@ export const DialogTui = <Msg>(
     readonly title: string
     readonly description?: string | undefined
     readonly body?: string | undefined
+    readonly children?: ReadonlyArray<OpenTui.NoTextInput<Msg, unknown>> | undefined
     readonly field?: { readonly label: string; readonly value: string } | undefined
     readonly actions?:
       | ReadonlyArray<{
@@ -48,6 +49,10 @@ export const DialogTui = <Msg>(
     ...Match.value(options.body).pipe(
       Match.when(undefined, () => []),
       Match.orElse((text) => [h.text.style(body.text).children(text)])
+    ),
+    ...Match.value((options.children ?? []).length).pipe(
+      Match.when(0, () => []),
+      Match.orElse(() => [h.box.style({ ...body.box, flexDirection: "column" }).children(...(options.children ?? []))])
     ),
     ...Match.value(options.field).pipe(
       Match.when(undefined, () => []),

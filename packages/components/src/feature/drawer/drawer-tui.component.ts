@@ -13,6 +13,7 @@ export const DrawerTui = <Msg>(
     readonly side?: "right" | "left" | "bottom" | undefined
     readonly description?: string | undefined
     readonly body?: string | undefined
+    readonly children?: ReadonlyArray<OpenTui.NoTextInput<Msg, unknown>> | undefined
     readonly actions?: ReadonlyArray<{ readonly label: string; readonly tone?: ButtonTuiOptions["tone"] }> | undefined
     readonly close?: string | undefined
   }
@@ -59,6 +60,12 @@ export const DrawerTui = <Msg>(
           ...Match.value(options.body).pipe(
             Match.when(undefined, () => []),
             Match.orElse((text) => [h.box.style(content.box).children(h.text.style(content.text).children(text))])
+          ),
+          ...Match.value((options.children ?? []).length).pipe(
+            Match.when(0, () => []),
+            Match.orElse(() => [
+              h.box.style({ ...content.box, flexDirection: "column" }).children(...(options.children ?? []))
+            ])
           ),
           h.box
             .style({ ...footer.box, flexDirection: "row" })

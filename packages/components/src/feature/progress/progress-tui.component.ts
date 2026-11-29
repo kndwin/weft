@@ -30,21 +30,19 @@ export const ProgressTui = <Msg>(
     Match.when(null, () => options.valueText ?? ""),
     Match.orElse(() => options.valueText ?? `${Math.round(fraction * 100)}%`)
   )
-  return h.box
-    .style({ ...root.box, flexDirection: "column", gap: 0 })
-    .children(
-      h.box
-        .style({ ...header.box, flexDirection: "row", justifyContent: "space-between", width })
-        .children(h.text.style(label.text).children(options.label), h.text.style(value.text).children(text)),
-      h.box
-        .style({ flexDirection: "row" })
-        .children(
-          h.text
-            .style({ ...indicator.text, fg: indicator.box.backgroundColor ?? "transparent" })
-            .children("█".repeat(filled)),
-          h.text
-            .style({ ...track.text, fg: track.box.backgroundColor ?? "transparent" })
-            .children("█".repeat(width - filled))
+  return h.box.style({ ...root.box, flexDirection: "column", gap: 0 }).children(
+    h.box
+      .style({ ...header.box, flexDirection: "row", justifyContent: "space-between", width })
+      .children(h.text.style(label.text).children(options.label), h.text.style(value.text).children(text)),
+    h.box.style({ flexDirection: "row" }).children(
+      ...[
+        { cells: filled, text: indicator.text, fg: indicator.box.backgroundColor },
+        { cells: width - filled, text: track.text, fg: track.box.backgroundColor }
+      ]
+        .filter((segment) => segment.cells > 0)
+        .map((segment) =>
+          h.text.style({ ...segment.text, fg: segment.fg ?? "transparent" }).children("█".repeat(segment.cells))
         )
     )
+  )
 }

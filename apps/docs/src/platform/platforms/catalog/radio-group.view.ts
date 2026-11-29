@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "radio-group",
   layout: "column",
+  interact: { kind: "pick", follow: true },
   showcase: [
     {
       label: "Delivery",

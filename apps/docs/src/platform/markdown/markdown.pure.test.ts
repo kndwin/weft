@@ -3,14 +3,21 @@ import { getLlmsIndex, getMarkdownPath, getPageMarkdown } from "./markdown.pure.
 
 const button = {
   id: "button",
-  section: "Components" as const,
+  area: "Components" as const,
+  section: "Actions",
   title: "Button",
   lead: "A native button.",
   recipe: 'import * as Tokens from "../token/contract.token.ts"',
   recipeFile: "packages/components/src/platform/button/button.component.recipe.ts"
 }
 
-const introduction = { id: "introduction", section: "Getting started" as const, title: "Introduction", lead: "Hi." }
+const introduction = {
+  id: "introduction",
+  area: "Guide" as const,
+  section: "Start",
+  title: "Introduction",
+  lead: "Hi."
+}
 
 describe("getMarkdownPath", () => {
   it("adds .md to the page's address, and calls the home page index.md", () => {
@@ -45,7 +52,7 @@ describe("getLlmsIndex", () => {
     // Act
     const index = getLlmsIndex({ pages })
     // Assert
-    assert.include(index, "## Getting started\n- [Introduction](https://weft-docs.kndwin.workers.dev/index.md): Hi.")
-    assert.include(index, "## Components\n- [Button](https://weft-docs.kndwin.workers.dev/components/button.md)")
+    assert.include(index, "## Start\n- [Introduction](https://weft-docs.kndwin.workers.dev/index.md): Hi.")
+    assert.include(index, "## Actions\n- [Button](https://weft-docs.kndwin.workers.dev/components/button.md)")
   })
 })

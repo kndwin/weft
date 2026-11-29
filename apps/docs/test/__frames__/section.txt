@@ -1,0 +1,7 @@
+
+                       ╭──────────────────╮
+    base               │                  │    muted
+    Page background    │  card            │    Quiet fill
+                       │  Bordered panel  │
+                       │                  │
+                       ╰──────────────────╯

@@ -14,6 +14,7 @@ export const PopoverNative = <Msg>(
     readonly title?: string | undefined
     readonly description?: string | undefined
     readonly body?: string | undefined
+    readonly children?: ReadonlyArray<UiNative.NoTextInput<Msg, unknown>> | undefined
     readonly wide?: boolean | undefined
     readonly onPress?: Msg | undefined
   }
@@ -45,12 +46,17 @@ export const PopoverNative = <Msg>(
             h.text.style({ ...base, ...(description.text as UiNative.TextStyle) }).children(text)
           ])
         ),
-        ...Match.value(options.body).pipe(
-          Match.when(undefined, () => []),
-          Match.orElse((text) => [
+        ...Match.value(options.body === undefined && (options.children ?? []).length === 0).pipe(
+          Match.when(true, () => []),
+          Match.orElse(() => [
             h.view
               .style(body.view as UiNative.ViewStyle)
-              .children(h.text.style({ ...base, ...(body.text as UiNative.TextStyle) }).children(text))
+              .children(
+                ...[options.body ?? []]
+                  .flat()
+                  .map((line) => h.text.style({ ...base, ...(body.text as UiNative.TextStyle) }).children(line)),
+                ...(options.children ?? [])
+              )
           ])
         )
       )

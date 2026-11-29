@@ -14,6 +14,7 @@ export const PopoverTui = <Msg>(
     readonly title?: string | undefined
     readonly description?: string | undefined
     readonly body?: string | undefined
+    readonly children?: ReadonlyArray<OpenTui.NoTextInput<Msg, unknown>> | undefined
     readonly wide?: boolean | undefined
   }
 ) => {
@@ -34,9 +35,16 @@ export const PopoverTui = <Msg>(
           Match.when(undefined, () => []),
           Match.orElse((text) => [h.text.style(description.text).children(text)])
         ),
-        ...Match.value(options.body).pipe(
-          Match.when(undefined, () => []),
-          Match.orElse((text) => [h.box.style(body.box).children(h.text.style(body.text).children(text))])
+        ...Match.value(options.body === undefined && (options.children ?? []).length === 0).pipe(
+          Match.when(true, () => []),
+          Match.orElse(() => [
+            h.box
+              .style({ ...body.box, flexDirection: "column" })
+              .children(
+                ...[options.body ?? []].flat().map((line) => h.text.style(body.text).children(line)),
+                ...(options.children ?? [])
+              )
+          ])
         )
       )
     )

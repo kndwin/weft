@@ -24,7 +24,8 @@ export const DialogNativeRecipe = Recipe.makeOverride(
     popup: {
       padding: Tokens.Spacing({ value: 4 }),
       borderRadius: Tokens.Radius.Container,
-      borderCurve: Native.BorderCurve.Continuous
+      borderCurve: Native.BorderCurve.Continuous,
+      boxShadow: Tokens.Shadow.Overlay
     },
     close: {
       position: Style.Position.Relative,

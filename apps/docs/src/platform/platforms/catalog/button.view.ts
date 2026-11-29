@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "button",
   layout: "row",
+  interact: { kind: "press" },
   showcase: [
     { tone: "primary", label: "Save" },
     { tone: "neutral", label: "Cancel", focused: true },

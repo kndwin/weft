@@ -4,10 +4,25 @@ import { Match } from "effect"
 import { mapNativeStyleToCss } from "../platforms/platforms.pure.map.ts"
 import { mapTerminalTextToRuns } from "../ui/terminal.pure.map.ts"
 import type { TerminalRun } from "../ui/terminal.schema.ts"
-import { mapTuiBoxToCss, mapTuiTextToCss } from "./mock-host.pure.map.ts"
+import { mapMockNodeToText, mapTuiBoxToCss, mapTuiTextToCss } from "./mock-host.pure.map.ts"
 import type { MockNode } from "./mock-host.schema.ts"
 
 const textTags = ["text", "span", "b", "i", "u", "a"]
+
+export type PressNode<Msg> = (texts: ReadonlyArray<string>) => Msg
+
+const pressable = <Msg, B extends { readonly on: (name: "click", handler: Msg) => B }>(
+  builder: B,
+  element: MockNode,
+  press: PressNode<Msg> | undefined,
+  chain: ReadonlyArray<string>
+) =>
+  Match.value(press).pipe(
+    Match.when(undefined, () => builder),
+    Match.orElse((found) => builder.on("click", found([mapMockNodeToText({ node: element }), ...chain])))
+  )
+
+const chainOf = (element: MockNode, chain: ReadonlyArray<string>) => [mapMockNodeToText({ node: element }), ...chain]
 
 const groupRuns = (runs: ReadonlyArray<TerminalRun>) =>
   runs.reduce<ReadonlyArray<{ readonly text: string; readonly block: string | undefined; readonly width: number }>>(
@@ -35,7 +50,9 @@ export const TuiTree = <Msg>(
   h: Html.H<Msg>,
   nodes: ReadonlyArray<MockNode | string>,
   background: string,
-  fg: string
+  fg: string,
+  press?: PressNode<Msg> | undefined,
+  chain: ReadonlyArray<string> = []
 ): ReadonlyArray<Input<Msg, never>> =>
   nodes.map((node) =>
     Match.value(node).pipe(
@@ -51,18 +68,24 @@ export const TuiTree = <Msg>(
               Match.when(Match.string, (c) => c),
               Match.orElse(() => background)
             )
-            return h.span
-              .attr("style", `display:block;${mapTuiTextToCss({ style: element.style, background })}`)
-              .children(...TuiTree(h, element.children, fill, color))
+            return pressable(
+              h.span.attr("style", `display:block;${mapTuiTextToCss({ style: element.style, background })}`),
+              element,
+              press,
+              chain
+            ).children(...TuiTree(h, element.children, fill, color, press, chainOf(element, chain)))
           }),
           Match.orElse(() => {
             const fill = Match.value(element.style["backgroundColor"]).pipe(
               Match.when(Match.string, (c) => c),
               Match.orElse(() => background)
             )
-            return h.div
-              .attr("style", mapTuiBoxToCss({ style: element.style }))
-              .children(...TuiTree(h, element.children, fill, fg))
+            return pressable(
+              h.div.attr("style", mapTuiBoxToCss({ style: element.style })),
+              element,
+              press,
+              chain
+            ).children(...TuiTree(h, element.children, fill, fg, press, chainOf(element, chain)))
           })
         )
       )
@@ -73,7 +96,9 @@ const nativeView = "display:flex;flex-direction:column;box-sizing:border-box;pos
 
 export const NativeTree = <Msg>(
   h: Html.H<Msg>,
-  nodes: ReadonlyArray<MockNode | string>
+  nodes: ReadonlyArray<MockNode | string>,
+  press?: PressNode<Msg> | undefined,
+  chain: ReadonlyArray<string> = []
 ): ReadonlyArray<Input<Msg, never>> =>
   nodes.map((node) =>
     Match.value(node).pipe(
@@ -81,20 +106,31 @@ export const NativeTree = <Msg>(
       Match.orElse((element) =>
         Match.value(element.tag).pipe(
           Match.when("text", () =>
-            h.span
-              .attr("style", mapNativeStyleToCss({ style: element.style }))
-              .children(...NativeTree(h, element.children))
+            pressable(
+              h.span.attr("style", mapNativeStyleToCss({ style: element.style })),
+              element,
+              press,
+              chain
+            ).children(...NativeTree(h, element.children, press, chainOf(element, chain)))
           ),
           Match.when("image", () =>
-            h.img
-              .attr("src", String((element.props["source"] as { readonly uri?: unknown } | undefined)?.uri ?? ""))
-              .attr("alt", "")
-              .attr("style", `object-fit:cover;${mapNativeStyleToCss({ style: element.style })}`)
+            pressable(
+              h.img
+                .attr("src", String((element.props["source"] as { readonly uri?: unknown } | undefined)?.uri ?? ""))
+                .attr("alt", "")
+                .attr("style", `object-fit:cover;${mapNativeStyleToCss({ style: element.style })}`),
+              element,
+              press,
+              chain
+            )
           ),
           Match.orElse(() =>
-            h.div
-              .attr("style", `${nativeView};${mapNativeStyleToCss({ style: element.style })}`)
-              .children(...NativeTree(h, element.children))
+            pressable(
+              h.div.attr("style", `${nativeView};${mapNativeStyleToCss({ style: element.style })}`),
+              element,
+              press,
+              chain
+            ).children(...NativeTree(h, element.children, press, chainOf(element, chain)))
           )
         )
       )

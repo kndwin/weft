@@ -9,6 +9,10 @@ export const TooltipNativeRecipe = Recipe.makeOverride(
 )({
   base: {
     positioner: { gap: Tokens.Spacing({ value: 1 }) },
-    popup: { borderRadius: Tokens.Radius.Control, borderCurve: Native.BorderCurve.Continuous }
+    popup: {
+      borderRadius: Tokens.Radius.Control,
+      borderCurve: Native.BorderCurve.Continuous,
+      boxShadow: Tokens.Shadow.Overlay
+    }
   }
 })

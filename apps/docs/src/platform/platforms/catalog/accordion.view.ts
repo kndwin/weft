@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "accordion",
   layout: "column",
+  interact: { kind: "multi", label: "title" },
   showcase: [
     {
       value: ["themes"],

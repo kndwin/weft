@@ -12,7 +12,8 @@ export const ToolbarNativeRecipe = Recipe.makeOverride(
     root: {
       gap: Style.Length.Zero,
       borderRadius: Tokens.Radius.Control,
-      borderCurve: Native.BorderCurve.Continuous
+      borderCurve: Native.BorderCurve.Continuous,
+      boxShadow: Tokens.Shadow.Control
     }
   }
 })

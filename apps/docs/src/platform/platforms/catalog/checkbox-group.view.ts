@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "checkbox-group",
   layout: "column",
+  interact: { kind: "multi", parent: "parentLabel" },
   showcase: [
     {
       label: "Notifications",

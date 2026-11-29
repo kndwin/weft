@@ -2,6 +2,8 @@ import { assert, describe, it } from "@effect/vitest"
 import * as Kit from "@weft/design-system/Kit"
 import * as Recipe from "@weft/design-system/Recipe"
 import * as Style from "@weft/design-system/Style"
+import * as TokenShadow from "@weft/design-system/TokenShadow"
+import * as Native from "@weft/engine-native/Native"
 import { getNativeStyles } from "./resolve.pure.ts"
 
 const ChipParts = Kit.makeSingle("Chip", { pressed: "[data-pressed]" })
@@ -44,6 +46,13 @@ const theme = {
     modes: { dark: { "--accent-9": "#6e56cf" } }
   }
 }
+
+const Shadow = TokenShadow.make("shadow", ["overlay"])
+
+const ChipNativeRecipe = Recipe.makeOverride(
+  ChipRecipe,
+  Native.Target
+)({ base: { root: { boxShadow: Shadow.Overlay, borderCurve: Native.BorderCurve.Continuous } } })
 
 const getRoot = (input: Record<string, unknown>) =>
   (getNativeStyles({ recipe: ChipRecipe, theme, ...input } as never) as Record<string, any>)["root"]
@@ -91,6 +100,19 @@ describe("getNativeStyles", () => {
     assert.deepStrictEqual(
       [view.shadowColor, view.shadowOffset, view.shadowOpacity, view.shadowRadius, view.elevation],
       ["#000000", { width: 0, height: 1 }, 0.05, 2, 2]
+    )
+  })
+
+  it("takes a shadow token from a native override and keeps the first layer of the shadow", () => {
+    // Arrange
+    const vars = { ...theme.vars.base, "--shadow-overlay": "0 10px 30px -8px rgb(0 0 0 / 0.25), 0 1px 2px #000" }
+    const input = { recipe: ChipNativeRecipe, theme: { vars: { base: vars, modes: {} } } }
+    // Act
+    const { view } = getRoot(input)
+    // Assert
+    assert.deepStrictEqual(
+      [view.shadowColor, view.shadowOffset, view.shadowOpacity, view.shadowRadius, view.elevation],
+      ["#000000", { width: 0, height: 10 }, 0.25, 30, 20]
     )
   })
 

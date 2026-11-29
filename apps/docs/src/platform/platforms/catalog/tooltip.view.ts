@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "tooltip",
   layout: "row",
+  interact: { kind: "flip", key: "open" },
   showcase: [{ trigger: "Share", content: "Copy a link to this page", open: true }],
   tui: {
     component: "TooltipTui",

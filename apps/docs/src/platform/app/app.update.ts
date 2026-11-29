@@ -4,11 +4,17 @@ import { initialChoices } from "../../feature/theme-builder/theme-builder.consta
 import { getPageMarkdown } from "../markdown/markdown.pure.ts"
 import { ClearCopiedPage, CopyPage } from "./app.command.ts"
 import { AppDef } from "./app.define.ts"
-import { getPage } from "./app.pure.ts"
+import { getCanonicalRoute, getPage } from "./app.pure.ts"
 import { AppRoute } from "./app.route.ts"
 
 export const update = AppDef.update({
-  ChangedRoute: ($, { route }) => $.evolve({ route }),
+  ChangedRoute: ($, { route }) =>
+    Match.value(getCanonicalRoute({ route })).pipe(
+      Match.when(undefined, () => $.evolve({ route })),
+      Match.orElse((canonical) =>
+        $.evolve({ route: canonical }).run(Router.replace(AppRoute, canonical).pipe(Command.asNoop))
+      )
+    ),
   PressedMode: ($) =>
     $.run(
       Router.patchSearch(AppRoute, $.model.route, {

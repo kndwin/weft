@@ -1,5 +1,12 @@
-import { Match, Predicate } from "effect"
-import type { MapNativeStyleToCssInput, MapSpecimensToSourceInput, MapValueToSourceInput } from "./platforms.schema.ts"
+import { Match, Predicate, Schema } from "effect"
+import {
+  type ChildSpecimen,
+  ChildSpecimenSchema,
+  type MapNativeStyleToCssInput,
+  type MapSpecimensToSourceInput,
+  type MapValueToSourceInput,
+  type RendererName
+} from "./platforms.schema.ts"
 
 const unitless = ["opacity", "flexGrow", "flexShrink", "zIndex", "fontWeight", "aspectRatio"]
 
@@ -53,19 +60,79 @@ export const mapNativeStyleToCss = ({ style }: MapNativeStyleToCssInput): string
   return [...declarations, ...shadow].join(";")
 }
 
-export const mapValueToSource = ({ value }: MapValueToSourceInput): string =>
+const isChildSpecimen = Schema.is(ChildSpecimenSchema)
+
+const isNamedChild = (value: unknown, renderers: Readonly<Record<string, RendererName>>): value is ChildSpecimen =>
+  isChildSpecimen(value) && renderers[value.component] !== undefined
+
+const hasNamedChild = (value: unknown, renderers: Readonly<Record<string, RendererName>>): boolean =>
+  Array.isArray(value) && value.some((item) => isNamedChild(item, renderers))
+
+const getChildRenderers = (
+  value: unknown,
+  renderers: Readonly<Record<string, RendererName>>
+): ReadonlyArray<RendererName> =>
+  Match.value(value).pipe(
+    Match.when(
+      (v: unknown) => isNamedChild(v, renderers),
+      (child) => [
+        renderers[(child as ChildSpecimen).component] as RendererName,
+        ...getChildRenderers((child as ChildSpecimen).props, renderers)
+      ]
+    ),
+    Match.when(
+      (v: unknown) => Array.isArray(v),
+      (items) => (items as ReadonlyArray<unknown>).flatMap((item) => getChildRenderers(item, renderers))
+    ),
+    Match.when(
+      (v: unknown) => typeof v === "object" && v !== null,
+      (object) => Object.values(object as Record<string, unknown>).flatMap((item) => getChildRenderers(item, renderers))
+    ),
+    Match.orElse(() => [])
+  )
+
+export const mapValueToSource = ({ value, renderers = {}, indent = "" }: MapValueToSourceInput): string =>
   Match.value(value).pipe(
     Match.when(Match.string, (text) => JSON.stringify(text)),
     Match.when(
+      (v: unknown) => isNamedChild(v, renderers),
+      (child) =>
+        `${renderers[(child as ChildSpecimen).component]?.component ?? ""}(h, look, ${mapValueToSource({
+          value: (child as ChildSpecimen).props,
+          renderers,
+          indent
+        })})`
+    ),
+    Match.when(
+      (v: unknown) => hasNamedChild(v, renderers),
+      (items) =>
+        `[\n${(items as ReadonlyArray<unknown>)
+          .map((item) => `${indent}  ${mapValueToSource({ value: item, renderers, indent: `${indent}  ` })}`)
+          .join(",\n")}\n${indent}]`
+    ),
+    Match.when(
       (v: unknown) => Array.isArray(v),
-      (items) => `[${(items as ReadonlyArray<unknown>).map((item) => mapValueToSource({ value: item })).join(", ")}]`
+      (items) =>
+        `[${(items as ReadonlyArray<unknown>).map((item) => mapValueToSource({ value: item, renderers, indent })).join(", ")}]`
+    ),
+    Match.when(
+      (v: unknown) =>
+        typeof v === "object" && v !== null && Object.values(v).some((entry) => hasNamedChild(entry, renderers)),
+      (object) =>
+        `{\n${Object.entries(object as Record<string, unknown>)
+          .filter(([, entry]) => entry !== undefined)
+          .map(
+            ([key, entry]) =>
+              `${indent}  ${key}: ${mapValueToSource({ value: entry, renderers, indent: `${indent}  ` })}`
+          )
+          .join(",\n")}\n${indent}}`
     ),
     Match.when(
       (v: unknown) => typeof v === "object" && v !== null,
       (object) =>
         `{ ${Object.entries(object as Record<string, unknown>)
           .filter(([, entry]) => entry !== undefined)
-          .map(([key, entry]) => `${key}: ${mapValueToSource({ value: entry })}`)
+          .map(([key, entry]) => `${key}: ${mapValueToSource({ value: entry, renderers, indent })}`)
           .join(", ")} }`
     ),
     Match.orElse((other) => String(other))
@@ -76,15 +143,20 @@ export const mapSpecimensToSource = ({
   module,
   layout,
   native,
-  specimens
+  specimens,
+  renderers = {}
 }: MapSpecimensToSourceInput): string =>
   [
-    `import { ${component} } from "@/components/ui/${module}"`,
+    ...[{ component, module }, ...getChildRenderers(specimens, renderers)]
+      .filter((renderer, index, all) => all.findIndex((other) => other.component === renderer.component) === index)
+      .map((renderer) => `import { ${renderer.component} } from "@/components/ui/${renderer.module}"`),
     "",
     Match.value(native).pipe(
       Match.when(true, () => `h.view.style({ flexDirection: "${layout}", gap: 12 }).children(`),
       Match.orElse(() => `h.box.style({ flexDirection: "${layout}", gap: 1 }).children(`)
     ),
-    ...specimens.map((specimen) => `  ${component}(h, look, ${mapValueToSource({ value: specimen })}),`),
+    ...specimens.map(
+      (specimen) => `  ${component}(h, look, ${mapValueToSource({ value: specimen, renderers, indent: "  " })}),`
+    ),
     ")"
   ].join("\n")

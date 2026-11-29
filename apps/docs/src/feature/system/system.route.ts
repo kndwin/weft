@@ -1,11 +1,18 @@
 import { Route } from "@effect/ui"
-import { EngineSlugSchema, SystemSlugSchema } from "../../platform/content/system.schema.ts"
+import { EngineSlugSchema, PlatformSlugSchema, SystemRouteSlugSchema } from "../../platform/content/system.schema.ts"
 import { ThemeSearchSchema } from "../../platform/theme/theme.schema.ts"
 
 export const SystemRoute = Route.make("/system", { search: ThemeSearchSchema.fields })
 
 export const SystemPageRoute = Route.make("/system/:id", {
-  params: { id: SystemSlugSchema },
+  params: { id: SystemRouteSlugSchema },
+  search: ThemeSearchSchema.fields
+})
+
+export const PlatformsRoute = Route.make("/platforms", { search: ThemeSearchSchema.fields })
+
+export const PlatformPageRoute = Route.make("/platforms/:id", {
+  params: { id: PlatformSlugSchema },
   search: ThemeSearchSchema.fields
 })
 

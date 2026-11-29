@@ -12,6 +12,7 @@ const fruit = [
 export const Platform: PlatformEntry = {
   recipe: "select",
   layout: "column",
+  interact: { kind: "list", key: "open" },
   showcase: [
     { label: "Fruit", value: null, placeholder: "Choose a fruit", items: fruit, focused: true },
     { label: "Fruit", value: "banana", items: fruit, open: true, highlighted: "cherry" },

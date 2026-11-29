@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "tabs",
   layout: "column",
+  interact: { kind: "pick", items: "tabs" },
   showcase: [
     {
       value: "overview",

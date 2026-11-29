@@ -4,33 +4,57 @@ import { pages } from "../content/content.constant.ts"
 import { TemplateIdSchema } from "../content/template.schema.ts"
 import type { Page } from "../content/content.schema.ts"
 import { AppRoute } from "./app.route.ts"
-import type { Area, EngineSlug, SystemSlug } from "../content/system.schema.ts"
-import {
-  EngineSectionSchema,
-  EngineSlugSchema,
-  SystemSectionSchema,
-  SystemSlugSchema
-} from "../content/system.schema.ts"
+import type { Area, EngineSlug, LegacySystemSlug, PlatformSlug, SystemSlug } from "../content/system.schema.ts"
+import { LegacySystemSlugSchema, PlatformSlugSchema, SystemSlugSchema } from "../content/system.schema.ts"
 import type { GetPageAreaInput, GetPageInput, GetPageRouteInput } from "./app.schema.ts"
 
-export const getPage = ({ route }: GetPageInput): Page | undefined =>
-  pages.find(
-    (page) =>
-      page.id ===
-      AppRoute.match(route, {
-        Introduction: () => "introduction",
-        GetStarted: () => "get-started",
-        Theming: () => "theming",
-        Llms: () => "llms",
-        Component: ({ params }) => params.id,
-        Template: ({ params }) => params.id,
-        System: () => "system",
-        SystemPage: ({ params }) => `system-${params.id}`,
-        Engines: () => "engines",
-        EnginePage: ({ params }) => `engines-${params.id}`,
-        NotFound: () => ""
-      })
+const getLegacySystemId = (slug: LegacySystemSlug) =>
+  Match.value(slug).pipe(
+    Match.when("values", () => "tokens"),
+    Match.when("composition", () => "system"),
+    Match.when("parts", () => "system-recipes"),
+    Match.orElse(() => "platforms")
   )
+
+const getEngineId = (slug: EngineSlug) =>
+  Match.value(slug).pipe(
+    Match.when("html-css", () => "platforms-web"),
+    Match.when("html-css-adapters", () => "platforms-web-adapters"),
+    Match.when(
+      (id: EngineSlug) => id.startsWith("html-css-"),
+      () => "platforms-web-build"
+    ),
+    Match.when(
+      (id: EngineSlug) => id.startsWith("tui"),
+      () => "platforms-terminal"
+    ),
+    Match.orElse(() => "platforms-native")
+  )
+
+export const getPageId = ({ route }: GetPageInput): string =>
+  AppRoute.match(route, {
+    Introduction: () => "introduction",
+    GetStarted: () => "get-started",
+    Theming: () => "theming",
+    Tokens: () => "tokens",
+    Llms: () => "llms",
+    Component: ({ params }) => params.id,
+    Template: ({ params }) => params.id,
+    Platforms: () => "platforms",
+    PlatformPage: ({ params }) => `platforms-${params.id}`,
+    System: () => "system",
+    SystemPage: ({ params }) =>
+      Match.value(params.id).pipe(
+        Match.when(Schema.is(LegacySystemSlugSchema), (slug) => getLegacySystemId(slug)),
+        Match.orElse((id) => `system-${id}`)
+      ),
+    Engines: () => "platforms",
+    EnginePage: ({ params }) => getEngineId(params.id),
+    NotFound: () => ""
+  })
+
+export const getPage = ({ route }: GetPageInput): Page | undefined =>
+  pages.find((page) => page.id === getPageId({ route }))
 
 export const getPageRoute = ({ id, route }: GetPageRouteInput): AppRoute => {
   const search = route.search
@@ -38,16 +62,18 @@ export const getPageRoute = ({ id, route }: GetPageRouteInput): AppRoute => {
     Match.when("introduction", () => AppRoute.Introduction({ search })),
     Match.when("get-started", () => AppRoute.GetStarted({ search })),
     Match.when("theming", () => AppRoute.Theming({ search })),
+    Match.when("tokens", () => AppRoute.Tokens({ search })),
     Match.when("llms", () => AppRoute.Llms({ search })),
     Match.when("system", () => AppRoute.System({ search })),
     Match.when(
       (pageId: string) => pageId.startsWith("system-") && Schema.is(SystemSlugSchema)(pageId.slice("system-".length)),
       (pageId) => AppRoute.SystemPage({ params: { id: pageId.slice("system-".length) as SystemSlug }, search })
     ),
-    Match.when("engines", () => AppRoute.Engines({ search })),
+    Match.when("platforms", () => AppRoute.Platforms({ search })),
     Match.when(
-      (pageId: string) => pageId.startsWith("engines-") && Schema.is(EngineSlugSchema)(pageId.slice("engines-".length)),
-      (pageId) => AppRoute.EnginePage({ params: { id: pageId.slice("engines-".length) as EngineSlug }, search })
+      (pageId: string) =>
+        pageId.startsWith("platforms-") && Schema.is(PlatformSlugSchema)(pageId.slice("platforms-".length)),
+      (pageId) => AppRoute.PlatformPage({ params: { id: pageId.slice("platforms-".length) as PlatformSlug }, search })
     ),
     Match.when(Schema.is(ComponentIdSchema), (componentId) =>
       AppRoute.Component({ params: { id: componentId }, search })
@@ -57,10 +83,13 @@ export const getPageRoute = ({ id, route }: GetPageRouteInput): AppRoute => {
   )
 }
 
-export const getPageArea = ({ page }: GetPageAreaInput): Area =>
-  Match.value(page?.section).pipe(
-    Match.when("Templates", () => "Templates" as const),
-    Match.when(Schema.is(SystemSectionSchema), () => "System" as const),
-    Match.when(Schema.is(EngineSectionSchema), () => "Engines" as const),
-    Match.orElse(() => "Components" as const)
+export const getCanonicalRoute = ({ route }: GetPageInput): AppRoute | undefined => {
+  const id = getPageId({ route })
+  const canonical = getPageRoute({ id, route })
+  return Match.value(pages.some((page) => page.id === id) && AppRoute.print(canonical) !== AppRoute.print(route)).pipe(
+    Match.when(true, () => canonical),
+    Match.orElse(() => undefined)
   )
+}
+
+export const getPageArea = ({ page }: GetPageAreaInput): Area => page?.area ?? "Guide"

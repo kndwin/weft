@@ -54,7 +54,7 @@ import {
 import { SectionWebRecipe } from "../../feature/layout/section.component.recipe.web.ts"
 import { StackItemBaseRecipe, StackBaseRecipe } from "../../feature/layout/stack.component.recipe.ts"
 import { SwatchWebRecipe } from "../../feature/swatch/swatch.component.recipe.web.ts"
-import { TextBaseRecipe } from "../../feature/text/text.component.recipe.ts"
+import { TextBaseRecipe } from "../text/text.component.recipe.ts"
 
 export const manifest = Manifest.make({
   tokens: Tokens,

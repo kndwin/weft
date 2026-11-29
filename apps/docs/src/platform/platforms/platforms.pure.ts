@@ -1,5 +1,14 @@
-import { Match } from "effect"
-import type { GetRecipeFilesInput, GetTerminalVarsInput, RecipeFile } from "./platforms.schema.ts"
+import { Match, Schema } from "effect"
+import {
+  type ChildSpecimen,
+  ChildSpecimenSchema,
+  type GetChildSpecimensInput,
+  type GetRecipeFilesInput,
+  type GetTerminalVarsInput,
+  type RecipeFile
+} from "./platforms.schema.ts"
+
+const isChildSpecimen = Schema.is(ChildSpecimenSchema)
 
 export const getTerminalVars = ({ vars, cells }: GetTerminalVarsInput) => ({ ...vars, ...cells })
 
@@ -18,3 +27,6 @@ export const getRecipeFiles = ({ recipe, platform, sources }: GetRecipeFilesInpu
     ...find("")
   ]
 }
+
+export const getChildSpecimens = ({ specimen }: GetChildSpecimensInput): ReadonlyArray<ChildSpecimen> =>
+  [specimen["children"] ?? []].flat().filter(isChildSpecimen)

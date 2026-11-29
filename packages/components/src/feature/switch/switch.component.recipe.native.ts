@@ -13,6 +13,6 @@ export const SwitchNativeRecipe = Recipe.makeOverride(
       borderCurve: Native.BorderCurve.Continuous,
       paddingInline: Tokens.Spacing({ value: 1 })
     },
-    thumb: { borderRadius: Tokens.Radius.Full }
+    thumb: { borderRadius: Tokens.Radius.Full, boxShadow: Tokens.Shadow.Control }
   }
 })

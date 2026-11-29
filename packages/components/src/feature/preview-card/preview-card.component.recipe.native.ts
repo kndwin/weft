@@ -14,7 +14,8 @@ export const PreviewCardNativeRecipe = Recipe.makeOverride(
     popup: {
       gap: Tokens.Spacing({ value: 1 }),
       borderRadius: Tokens.Radius.Container,
-      borderCurve: Native.BorderCurve.Continuous
+      borderCurve: Native.BorderCurve.Continuous,
+      boxShadow: Tokens.Shadow.Overlay
     }
   }
 })
