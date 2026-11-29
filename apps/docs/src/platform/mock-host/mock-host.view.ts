@@ -3,17 +3,30 @@ import type { Input } from "@effect/ui/View"
 import { Match } from "effect"
 import { mapNativeStyleToCss } from "../platforms/platforms.pure.map.ts"
 import { mapTerminalTextToRuns } from "../ui/terminal.pure.map.ts"
+import type { TerminalRun } from "../ui/terminal.schema.ts"
 import { mapTuiBoxToCss, mapTuiTextToCss } from "./mock-host.pure.map.ts"
 import type { MockNode } from "./mock-host.schema.ts"
 
 const textTags = ["text", "span", "b", "i", "u", "a"]
 
+const groupRuns = (runs: ReadonlyArray<TerminalRun>) =>
+  runs.reduce<ReadonlyArray<{ readonly text: string; readonly block: string | undefined; readonly width: number }>>(
+    (groups, run) => {
+      const last = groups[groups.length - 1]
+      return Match.value(last !== undefined && run.block !== undefined && last.block === run.block).pipe(
+        Match.when(true, () => [...groups.slice(0, -1), { ...last!, width: last!.width + 1 }]),
+        Match.orElse(() => [...groups, { text: run.text, block: run.block, width: 1 }])
+      )
+    },
+    []
+  )
+
 const TuiText = <Msg>(h: Html.H<Msg>, text: string, fg: string, background: string) =>
-  mapTerminalTextToRuns({ text, fg, bg: background }).map((run) =>
+  groupRuns(mapTerminalTextToRuns({ text, fg, bg: background })).map((run) =>
     Match.value(run.block).pipe(
       Match.when(undefined, () => run.text),
       Match.orElse((block) =>
-        h.span.attr("style", `display:inline-block;width:1ch;height:1.2em;vertical-align:top;${block}`)
+        h.span.attr("style", `display:inline-block;width:${run.width}ch;height:1.2em;vertical-align:top;${block}`)
       )
     )
   )
