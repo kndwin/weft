@@ -10,7 +10,7 @@ import { Effect, Match, Option, Schema } from "effect"
 
 const look = { theme: shadcnTui, mode: "dark" }
 const background = Option.getOrElse(
-  mapCssColorToHex({ color: shadcnTui.vars.modes.dark?.["--color-surface"] ?? "" }),
+  mapCssColorToHex({ color: shadcnTui.vars.modes.dark?.["--gray-1"] ?? "" }),
   () => "#000000"
 )
 

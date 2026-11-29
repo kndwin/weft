@@ -17,17 +17,17 @@ export const SectionBaseRecipe = Recipe.make(SectionParts)({
       SurfaceSchema,
       {
         none: {},
-        base: { root: { background: Tokens.Colors({ value: "surface" }), color: Tokens.Colors({ value: "fg" }) } },
+        base: { root: { background: Tokens.Gray({ value: 1 }), color: Tokens.Gray({ value: 12 }) } },
         muted: {
-          root: { background: Tokens.Colors({ value: "surfaceMuted" }), color: Tokens.Colors({ value: "fg" }) }
+          root: { background: Tokens.Gray({ value: 3 }), color: Tokens.Gray({ value: 12 }) }
         },
         card: {
           root: {
-            background: Tokens.Colors({ value: "surface" }),
-            color: Tokens.Colors({ value: "fg" }),
+            background: Tokens.Gray({ value: 1 }),
+            color: Tokens.Gray({ value: 12 }),
             borderWidth: Tokens.Stroke({ value: "border" }),
             borderStyle: Style.BorderStyle.Solid,
-            borderColor: Tokens.Colors({ value: "border" }),
+            borderColor: Tokens.Gray({ value: 6 }),
             overflow: Style.Overflow.Hidden
           }
         }

@@ -5,8 +5,8 @@ A recipe **declares how a component looks, as data**, in three kinds of file nex
 | file                        | holds                                                                                |
 | :-------------------------- | :----------------------------------------------------------------------------------- |
 | `x.component.recipe.ts`     | `Recipe.make(Kit)({ base, variants, compound })`: portable styles every engine reads |
-| `x.component.recipe.web.ts` | `Recipe.makeOverride(XRecipe, Web.Target)({ … })`: what only the web can do          |
-| `x.component.recipe.tui.ts` | `Recipe.makeOverride(XRecipe, Tui.Target)({ … })`: what only a terminal can do       |
+| `x.component.recipe.web.ts` | `Recipe.makeOverride(XBaseRecipe, Web.Target)({ … })`: what only the web can do      |
+| `x.component.recipe.tui.ts` | `Recipe.makeOverride(XBaseRecipe, Tui.Target)({ … })`: what only a terminal can do   |
 
 A recipe never names an engine; an override does. `@weft/engine-html-css` compiles recipes and web
 overrides to static CSS at build time, and `@weft/engine-tui` resolves terminal overrides at runtime.
@@ -15,12 +15,13 @@ They are data files, so `+rule/pure-files/pure-files.md` applies too.
 **Recipe values are typed.** A recipe takes only portable properties, and its types reject anything
 else. Keywords and numbers come from `@weft/design-system/Style` (`Style.Display.Flex`,
 `Style.Length.Zero`, `Style.Opacity({ value: 0.5 })`), and lengths, colours, fonts, weights and
-durations are tokens called with their key (`Tokens.Spacing(3)`, `Tokens.Colors("accent")`), or derived
-from them (`TokenColor.makeAlpha(…)`).
+durations are tokens called with their key (`Tokens.Spacing({ value: 3 })`, `Tokens.Accent({ value: 9 })`),
+or derived from them (`TokenColor.makeAlpha({ color, percent })`). Colours are Radix-style scales, 1 to 12.
 
-**Overrides take their target's styles.** A web override takes CSS: cursors, transitions, radii,
-shadows, grid, `calc()`, media queries. Keywords are fine there, but colours, lengths, durations and
-shadows are still tokens. No raw `#hex`, `rgb()`, `oklch()`, `12px`, `1rem` or `150ms`, in any kind,
+**Overrides take their target's styles, typed too.** A web override takes cursors, transitions, radii,
+shadows, grid, `calc()` and media queries, each as a constructor from `@weft/engine-html-css/Web`
+(`Web.Cursor({ value: "pointer" })`, `Web.OutlineStyle({ value: "solid" })`), never a string. Colours,
+lengths, durations and shadows are still tokens. No raw `#hex`, `rgb()`, `oklch()`, `12px`, `1rem` or `150ms`, in any kind,
 and no `Style.Length.Px`: a length is a token.
 
 **Need a token that doesn't exist? Stop and ask.** Don't add one to `contract.token.ts`, and
@@ -38,7 +39,7 @@ import { ButtonParts } from "./button.parts.constant.ts"
 import * as Tokens from "./contract.token.ts"
 
 export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
-  base: { root: { display: Style.Display.InlineFlex, background: Tokens.Colors("accent") } }
+  base: { root: { display: Style.Display.InlineFlex, background: Tokens.Accent({ value: 9 }) } }
 })
 ```
 
@@ -54,7 +55,7 @@ export const ButtonWebRecipe = Recipe.makeOverride(
   ButtonBaseRecipe,
   Web.Target
 )({
-  base: { root: { cursor: "pointer", borderRadius: Tokens.Radius("control") } }
+  base: { root: { cursor: Web.Cursor({ value: "pointer" }), borderRadius: Tokens.Radius({ value: "control" }) } }
 })
 ```
 

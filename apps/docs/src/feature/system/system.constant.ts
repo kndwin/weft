@@ -51,20 +51,21 @@ import * as TokenDuration from "@weft/design-system/TokenDuration"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import * as TokenWeight from "@weft/design-system/TokenWeight"
 
-export const Colors = TokenColor.make("color", ["surface", "fg", "fgMuted", "accent", "accentFg"])
+export const Gray = TokenColor.make("gray", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+export const Accent = TokenColor.make("accent", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "contrast"])
 export const Spacing = TokenLength.make("spacing", [1, 2, 4])
 export const Radius = TokenLength.make("radius", ["control", "full"])
 export const Weight = TokenWeight.make("weight", ["regular", "semibold"])
 export const Motion = TokenDuration.make("motion", ["fast"])
 
-export const Tokens = { Colors, Spacing, Radius, Weight, Motion }
+export const Tokens = { Gray, Accent, Spacing, Radius, Weight, Motion }
 `
 
-export const refsExample = `Tokens.Colors({ value: "accent" })
-// "var(--color-accent)", a Ref<"Color">
+export const refsExample = `Tokens.Accent({ value: 9 })
+// "var(--accent-9)", a Ref<"Color">
 
-TokenColor.makeAlpha({ color: Tokens.Colors({ value: "accent" }), percent: 12 })
-// "color-mix(in oklab, var(--color-accent) 12%, transparent)", still a Ref<"Color">
+TokenColor.makeAlpha({ color: Tokens.Accent({ value: 9 }), percent: 12 })
+// "color-mix(in oklab, var(--accent-9) 12%, transparent)", still a Ref<"Color">
 
 TokenLength.makeCalc\`\${Tokens.Spacing({ value: 4 })} * 2\`
 // "calc(var(--spacing-4) * 2)", a Ref<"Length"> for web overrides only: calc() is CSS`
@@ -96,8 +97,10 @@ export const CardWebRecipe = Recipe.makeOverride(CardBaseRecipe, Web.Target)({
   base: {
     root: {
       borderRadius: Tokens.Radius({ value: "control" }),
-      transitionProperty: "background-color",
-      states: { selected: { outlineStyle: "solid", outlineColor: Tokens.Colors({ value: "accent" }) } },
+      transitionProperty: Web.TransitionProperty({ value: ["background-color"] }),
+      states: {
+        selected: { outlineStyle: Web.OutlineStyle({ value: "solid" }), outlineColor: Tokens.Accent({ value: 8 }) }
+      },
       media: { narrow: { padding: Tokens.Spacing({ value: 2 }) } }
     }
   },
@@ -123,22 +126,25 @@ export const CardBaseRecipe = Recipe.make(CardParts)({
       flexDirection: Style.FlexDirection.Column,
       gap: Tokens.Spacing({ value: 2 }),
       padding: Tokens.Spacing({ value: 4 }),
-      background: Tokens.Colors({ value: "surface" }),
+      background: Tokens.Gray({ value: 2 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "accent" }), percent: 6 }) },
+        hover: { background: TokenColor.makeAlpha({ color: Tokens.Accent({ value: 9 }), percent: 6 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    title: { margin: Style.Length.Zero, color: Tokens.Colors({ value: "fg" }), fontWeight: Tokens.Weight({ value: "semibold" }) },
-    body: { margin: Style.Length.Zero, color: Tokens.Colors({ value: "fgMuted" }) }
+    title: { margin: Style.Length.Zero, color: Tokens.Gray({ value: 12 }), fontWeight: Tokens.Weight({ value: "semibold" }) },
+    body: { margin: Style.Length.Zero, color: Tokens.Gray({ value: 11 }) }
   },
   variants: {
     tone: Variant.make(
       Schema.Literals(["plain", "accent"]),
       {
         plain: {},
-        accent: { root: { background: Tokens.Colors({ value: "accent" }) }, title: { color: Tokens.Colors({ value: "accentFg" }) } }
+        accent: {
+          root: { background: Tokens.Accent({ value: 9 }) },
+          title: { color: Tokens.Accent({ value: "contrast" }) }
+        }
       },
       { default: "plain" }
     ),
@@ -147,15 +153,23 @@ export const CardBaseRecipe = Recipe.make(CardParts)({
 })
 
 export const BadgeBaseRecipe = Recipe.make(BadgeParts)({
-  base: { root: { paddingInline: Tokens.Spacing({ value: 1 }), states: { active: { color: Tokens.Colors({ value: "accent" }) } } } }
+  base: {
+    root: {
+      paddingInline: Tokens.Spacing({ value: 1 }),
+      states: { active: { color: Tokens.Accent({ value: 11 }) } }
+    }
+  }
 })`
 
-export const typeErrors = `padding: 16                          // a raw length: use a Length token
-color: "#000"                        // a raw colour: use a Color token
-padding: Tokens.Colors({ value: "accent" })     // a Color where a Length goes
-display: "flex"                      // a CSS string: use Style.Display.Flex
-cursor: "pointer"                    // web only: it goes in the web override
-states: { open: { … } }              // Badge has no "open" state`
+export const typeErrors = `padding: 16                                 // a raw length: use a Length token
+color: "#000"                               // a raw colour: use a Color token
+padding: Tokens.Accent({ value: 9 })        // a Color where a Length goes
+display: "flex"                             // a CSS string: use Style.Display.Flex
+cursor: "pointer"                           // web only: it goes in the web override
+states: { open: { … } }                     // Badge has no "open" state
+
+// and in a web override:
+cursor: "pointer"                           // a CSS string: use Web.Cursor({ value: "pointer" })`
 
 export const componentFile = `import type * as Recipe from "@weft/design-system/Recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/Classes"
@@ -187,12 +201,34 @@ export const brand = Theme.make(Tokens, {
   name: "brand",
   default: true,
   layer: Layer.mergeAll(
-    Layer.succeed(Tokens.Colors, {
-      surface: "#ffffff",
-      fg: "oklch(0.21 0 0)",
-      fgMuted: "oklch(0.55 0 0)",
-      accent: "oklch(0.49 0.22 293)",
-      accentFg: "#ffffff"
+    Layer.succeed(Tokens.Gray, {
+      1: "#fdfcfd",
+      2: "#faf9fb",
+      3: "#f2eff3",
+      4: "#eae7ec",
+      5: "#e3dfe6",
+      6: "#dbd8e0",
+      7: "#d0cdd7",
+      8: "#bcbac7",
+      9: "#8e8c99",
+      10: "#84828e",
+      11: "#65636d",
+      12: "#211f26"
+    }),
+    Layer.succeed(Tokens.Accent, {
+      1: "#fdfcfe",
+      2: "#faf8ff",
+      3: "#f4f0fe",
+      4: "#ebe4ff",
+      5: "#e1d9ff",
+      6: "#d4cafe",
+      7: "#c2b5f5",
+      8: "#aa99ec",
+      9: "#6e56cf",
+      10: "#654dc4",
+      11: "#6550b9",
+      12: "#2f265f",
+      contrast: "#ffffff"
     }),
     Layer.succeed(Tokens.Spacing, { 1: 4, 2: 8, 4: "1rem" }),
     Layer.succeed(Tokens.Radius, { control: 6, full: 9999 }),
@@ -200,19 +236,44 @@ export const brand = Theme.make(Tokens, {
     Layer.succeed(Tokens.Motion, { fast: "150 millis" })
   ),
   modes: {
-    dark: Layer.succeed(Tokens.Colors, {
-      surface: "oklch(0.18 0 0)",
-      fg: "oklch(0.97 0 0)",
-      fgMuted: "oklch(0.71 0 0)",
-      accent: "oklch(0.65 0.2 293)",
-      accentFg: "#ffffff"
-    })
+    dark: Layer.mergeAll(
+      Layer.succeed(Tokens.Gray, {
+          1: "#121113",
+          2: "#1a191b",
+          3: "#232225",
+          4: "#2b292d",
+          5: "#323035",
+          6: "#3c393f",
+          7: "#49474e",
+          8: "#625f69",
+          9: "#6f6d78",
+          10: "#7c7a85",
+          11: "#b5b2bc",
+          12: "#eeeef0"
+      }),
+      Layer.succeed(Tokens.Accent, {
+          1: "#14121f",
+          2: "#1b1525",
+          3: "#291f43",
+          4: "#33255b",
+          5: "#3c2e69",
+          6: "#473876",
+          7: "#56468b",
+          8: "#6958ad",
+          9: "#6e56cf",
+          10: "#7d66d9",
+          11: "#baa7ff",
+          12: "#e2ddfe",
+          contrast: "#ffffff"
+      })
+    )
   }
 })`
 
 export const themeCss = `:root, [data-theme="brand"] {
-  --color-surface: #ffffff;
-  --color-accent: oklch(0.49 0.22 293);
+  --gray-1: #fdfcfd;
+  --accent-9: #6e56cf;
+  --accent-contrast: #ffffff;
   --spacing-1: 4px;
   --spacing-4: 1rem;
   --radius-control: 6px;
@@ -221,14 +282,14 @@ export const themeCss = `:root, [data-theme="brand"] {
   /* …every other token */
 }
 :root[data-mode="dark"], [data-theme="brand"][data-mode="dark"] {
-  --color-surface: oklch(0.18 0 0);
-  --color-accent: oklch(0.65 0.2 293);
+  --gray-1: #121113;
+  --accent-9: #6e56cf;
   /* …only the values dark changes */
 }`
 
 export const themeError = `Theme "brand" has invalid token values:
 expected #hex, rgb(), hsl() or oklch()
-  at ["Colors"]["surface"]`
+  at ["Accent"]["9"]`
 
 export const manifestExample = `import * as Manifest from "@weft/design-system/Manifest"
 import { CardWebRecipe } from "./card.component.recipe.web.ts"
@@ -236,7 +297,7 @@ import { Tokens } from "./tokens.ts"
 
 export const manifest = Manifest.make({ tokens: Tokens, recipes: [CardWebRecipe] })
 
-manifest.tokens.Colors     // { prefix: "color", kind: "Color", keys: ["surface", …] }
+manifest.tokens.Accent     // { prefix: "accent", kind: "Color", keys: ["1", …, "12", "contrast"] }
 manifest.components[0]     // { kit: "Card", slots: ["root", "title", "body"], variants: { … } }`
 
 export const weftViteConfig = `import { makePlugin } from "@weft/vite"
@@ -295,7 +356,7 @@ export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
   base: {
     root: {
       borderRadius: Tokens.Radius({ value: "full" }),
-      cursor: "default",
+      cursor: Web.Cursor({ value: "default" }),
       media: { narrow: { paddingInline: Tokens.Spacing({ value: 2 }) } }
     }
   }
@@ -315,14 +376,17 @@ export const BadgeBaseRecipe = Recipe.make(BadgeParts)({
     root: {
       display: Style.Display.InlineFlex,
       paddingInline: Tokens.Spacing({ value: 1 }),
-      color: Tokens.Colors({ value: "fg" }),
-      states: { active: { color: Tokens.Colors({ value: "accent" }) } }
+      color: Tokens.Gray({ value: 12 }),
+      states: { active: { color: Tokens.Accent({ value: 11 }) } }
     }
   },
   variants: {
     tone: Variant.make(
       Schema.Literals(["plain", "accent"]),
-      { plain: {}, accent: { root: { background: Tokens.Colors({ value: "accent" }), color: Tokens.Colors({ value: "accentFg" }) } } },
+      {
+        plain: {},
+        accent: { root: { background: Tokens.Accent({ value: 9 }), color: Tokens.Accent({ value: "contrast" }) } }
+      },
       { default: "plain" }
     ),
     pill: Variant.makeFlag({ root: { paddingInline: Tokens.Spacing({ value: 2 }) } })
@@ -330,17 +394,17 @@ export const BadgeBaseRecipe = Recipe.make(BadgeParts)({
   compound: [{ when: { tone: "accent", pill: true }, root: { fontWeight: Tokens.Weight({ value: "semibold" }) } }]
 })`
 
-export const badgeCss = `.Badge_root__c3mjl8{display:inline-flex;padding-inline:var(--spacing-1);color:var(--color-fg);border-radius:var(--radius-full);cursor:default}
-.Badge_root__c3mjl8[data-active]{color:var(--color-accent)}
+export const badgeCss = `.Badge_root__c3mjl8{display:inline-flex;padding-inline:var(--spacing-1);color:var(--gray-12);border-radius:var(--radius-full);cursor:default}
+.Badge_root__c3mjl8[data-active]{color:var(--accent-11)}
 @media screen and (max-width: 860px){.Badge_root__c3mjl8{padding-inline:var(--spacing-2)}}
-.Badge_root_tone_accent__bgvbr1{background:var(--color-accent);color:var(--color-accentFg)}
+.Badge_root_tone_accent__bgvbr1{background:var(--accent-9);color:var(--accent-contrast)}
 .Badge_root_pill_true__1pwhmcc{padding-inline:var(--spacing-2)}
 .Badge_root_compound_0__1l4zj2a{font-weight:var(--weight-semibold)}`
 
-export const badgeCssBuild = `.ac3mjl8{display:inline-flex;padding-inline:var(--spacing-1);color:var(--color-fg);border-radius:var(--radius-full);cursor:default}
-.ac3mjl8[data-active]{color:var(--color-accent)}
+export const badgeCssBuild = `.ac3mjl8{display:inline-flex;padding-inline:var(--spacing-1);color:var(--gray-12);border-radius:var(--radius-full);cursor:default}
+.ac3mjl8[data-active]{color:var(--accent-11)}
 @media screen and (max-width: 860px){.ac3mjl8{padding-inline:var(--spacing-2)}}
-.abgvbr1{background:var(--color-accent);color:var(--color-accentFg)}
+.abgvbr1{background:var(--accent-9);color:var(--accent-contrast)}
 .a1pwhmcc{padding-inline:var(--spacing-2)}
 .a1l4zj2a{font-weight:var(--weight-semibold)}`
 
@@ -464,7 +528,7 @@ export interface SystemPageContent {
 const targetTokens = `import * as Tokens from "./tokens.ts"
 
 gap: Tokens.Spacing({ value: 2 }),
-color: Tokens.Colors({ value: "fg" }),
+color: Tokens.Gray({ value: 12 }),
 fontSize: Tokens.Text({ value: 2 })`
 
 const targetUse = `const look = { theme: shadcnTui, mode: "dark" }
@@ -646,7 +710,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "References",
         blocks: [
           text(
-            "Calling a group with a key gives a reference, and indexing it, Tokens.Spacing[3], gives the same one. A reference is just the var() string. makeAlpha mixes a Color with transparency and keeps it a Color, so it works in a recipe. makeCalc builds a calc() from Lengths, which only the web understands, so it belongs in a web override."
+            "Calling a group with a key, Tokens.Spacing({ value: 3 }), gives a reference, and indexing it, Tokens.Spacing[3], gives the same one. A reference is just the var() string. makeAlpha mixes a Color with transparency and keeps it a Color, so it works in a recipe. makeCalc builds a calc() from Lengths, which only the web understands, so it belongs in a web override."
           ),
           CodeBlockSchema.make({ code: refsExample }),
           text(
@@ -716,7 +780,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "Declarations are typed",
         blocks: [
           text(
-            "A recipe takes only portable properties, and every value is typed. Colours take Color tokens. Spacing, sizes, borders and font size take a Length token, or Style.Length.Zero, Auto, Fill and NoLimit. Keywords are Style values, such as Style.Display.Flex and Style.Align.Center, and opacity, line height and flex factors are Style.Opacity({ value }) and the like, checked when they're made. Fonts, weights and durations take their own token kinds. A web override takes CSS for everything else, with tokens where a token belongs. So a hard-coded value, a CSS string or a web-only property is a type error in a recipe:"
+            'A recipe takes only portable properties, and every value is typed. Colours take Color tokens. Spacing, sizes, borders and font size take a Length token, or Style.Length.Zero, Auto, Fill and NoLimit. Keywords are Style values, such as Style.Display.Flex and Style.Align.Center, and opacity, line height and flex factors are Style.Opacity({ value }) and the like, checked when they\'re made. Fonts, weights and durations take their own token kinds. A web override is typed the same way: every web-only value has a constructor in @weft/engine-html-css/Web, such as Web.Cursor({ value: "pointer" }), Web.OutlineStyle({ value: "solid" }) and Web.TransitionProperty({ value: ["opacity"] }), with structured ones for transforms, grid templates, var() and calc(). So a hard-coded value, a CSS string or a web-only property in a recipe is a type error, and so is a string in a web override:'
           ),
           CodeBlockSchema.make({ code: typeErrors })
         ]

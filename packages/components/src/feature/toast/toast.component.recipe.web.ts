@@ -20,8 +20,8 @@ export const ToastWebRecipe = Recipe.makeOverride(
       states: {
         starting: { transform: Web.TranslateY({ value: Style.Length.Percent({ value: 25 }) }) },
         ending: { transform: Web.TranslateX({ value: Style.Length.Percent({ value: 25 }) }) },
-        success: { borderLeftColor: Tokens.Colors({ value: "accent" }) },
-        error: { borderLeftColor: Tokens.Colors({ value: "danger" }) }
+        success: { borderLeftColor: Tokens.Accent({ value: 9 }) },
+        error: { borderLeftColor: Tokens.Danger({ value: 9 }) }
       }
     }
   }

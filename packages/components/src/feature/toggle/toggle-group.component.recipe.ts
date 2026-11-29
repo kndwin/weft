@@ -9,10 +9,10 @@ export const ToggleGroupBaseRecipe = Recipe.make(ToggleGroupParts)({
       display: Style.Display.InlineFlex,
       gap: Tokens.Spacing({ value: 1 }),
       padding: Tokens.Spacing({ value: 1 }),
-      background: Tokens.Colors({ value: "surface" }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       states: {
         vertical: { flexDirection: Style.FlexDirection.Column },
         disabled: { opacity: Style.Opacity({ value: 0.6 }) }

@@ -17,7 +17,7 @@ export const SortableListBaseRecipe = Recipe.make(SortableListParts)({
       padding: Style.Length.Zero,
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
+      color: Tokens.Gray({ value: 12 }),
       states: { disabled: { opacity: Style.Opacity({ value: 0.6 }) } }
     },
     item: {
@@ -26,12 +26,12 @@ export const SortableListBaseRecipe = Recipe.make(SortableListParts)({
       gap: Tokens.Spacing({ value: 2 }),
       paddingBlock: Tokens.Spacing({ value: 2 }),
       paddingInline: Tokens.Spacing({ value: 2 }),
-      background: Tokens.Colors({ value: "surface" }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
-      states: { moving: { opacity: Style.Opacity({ value: 0.6 }), borderColor: Tokens.Colors({ value: "ring" }) } }
+      states: { moving: { opacity: Style.Opacity({ value: 0.6 }), borderColor: Tokens.Accent({ value: 8 }) } }
     },
     label: { flexGrow: Style.FlexFactor({ value: 1 }), minWidth: Style.Length.Zero },
     handle: {
@@ -41,10 +41,10 @@ export const SortableListBaseRecipe = Recipe.make(SortableListParts)({
       width: Tokens.Size({ value: "control1" }),
       height: Tokens.Size({ value: "control1" }),
       padding: Style.Length.Zero,
-      color: Tokens.Colors({ value: "fgMuted" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 11 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero,
-      states: { hover: { background: Tokens.Colors({ value: "surfaceMuted" }), color: Tokens.Colors({ value: "fg" }) } }
+      states: { hover: { background: Tokens.Gray({ value: 3 }), color: Tokens.Gray({ value: 12 }) } }
     },
     status: { position: Style.Position.Absolute, overflow: Style.Overflow.Hidden, whiteSpace: Style.WhiteSpace.NoWrap }
   },

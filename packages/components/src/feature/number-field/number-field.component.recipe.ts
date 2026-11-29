@@ -18,20 +18,20 @@ export const NumberFieldBaseRecipe = Recipe.make(NumberFieldParts)({
     label: {
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Colors({ value: "fg" })
+      color: Tokens.Gray({ value: 12 })
     },
     group: {
       display: Style.Display.Flex,
       height: Tokens.Size({ value: "control2" }),
-      background: Tokens.Colors({ value: "surface" }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       overflow: Style.Overflow.Hidden,
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        focused: { borderColor: Tokens.Colors({ value: "ring" }) },
-        invalid: { borderColor: Tokens.Colors({ value: "danger" }) }
+        focused: { borderColor: Tokens.Accent({ value: 8 }) },
+        invalid: { borderColor: Tokens.Danger({ value: 9 }) }
       }
     },
     input: {
@@ -40,8 +40,8 @@ export const NumberFieldBaseRecipe = Recipe.make(NumberFieldParts)({
       textAlign: Style.TextAlign.Center,
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 12 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero
     },
     step: {
@@ -50,11 +50,11 @@ export const NumberFieldBaseRecipe = Recipe.make(NumberFieldParts)({
       justifyContent: Style.Justify.Center,
       width: Tokens.Size({ value: "control2" }),
       fontSize: Tokens.Text({ value: 3 }),
-      color: Tokens.Colors({ value: "fgMuted" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 11 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero,
       states: {
-        hover: { background: Tokens.Colors({ value: "surfaceMuted" }), color: Tokens.Colors({ value: "fg" }) },
+        hover: { background: Tokens.Gray({ value: 3 }), color: Tokens.Gray({ value: 12 }) },
         disabled: { opacity: Style.Opacity({ value: 0.4 }) }
       }
     }

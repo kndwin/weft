@@ -12,7 +12,7 @@ export const CalendarBaseRecipe = Recipe.make(CalendarParts)({
       gap: Tokens.Spacing({ value: 3 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
+      color: Tokens.Gray({ value: 12 }),
       states: { disabled: { opacity: Style.Opacity({ value: 0.6 }) } }
     },
     header: {
@@ -34,13 +34,13 @@ export const CalendarBaseRecipe = Recipe.make(CalendarParts)({
       height: Tokens.Size({ value: "control1" }),
       padding: Style.Length.Zero,
       fontSize: Tokens.Text({ value: 3 }),
-      color: Tokens.Colors({ value: "fgMuted" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 11 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       states: {
-        hover: { background: Tokens.Colors({ value: "surfaceMuted" }), color: Tokens.Colors({ value: "fg" }) },
+        hover: { background: Tokens.Gray({ value: 3 }), color: Tokens.Gray({ value: 12 }) },
         disabled: { opacity: Style.Opacity({ value: 0.4 }) }
       }
     },
@@ -49,7 +49,7 @@ export const CalendarBaseRecipe = Recipe.make(CalendarParts)({
       paddingBottom: Tokens.Spacing({ value: 1 }),
       fontSize: Tokens.Text({ value: 1 }),
       fontWeight: Tokens.Weight({ value: "regular" }),
-      color: Tokens.Colors({ value: "fgMuted" })
+      color: Tokens.Gray({ value: 11 })
     },
     cell: { padding: Style.Length.Zero },
     day: {
@@ -61,19 +61,19 @@ export const CalendarBaseRecipe = Recipe.make(CalendarParts)({
       padding: Style.Length.Zero,
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 12 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero,
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { background: Tokens.Colors({ value: "surfaceMuted" }) },
-        today: { fontWeight: Tokens.Weight({ value: "semibold" }), color: Tokens.Colors({ value: "accent" }) },
-        outside: { color: Tokens.Colors({ value: "fgMuted" }), opacity: Style.Opacity({ value: 0.6 }) },
-        inRange: { background: Tokens.Colors({ value: "surfaceMuted" }) },
-        selected: { background: Tokens.Colors({ value: "accent" }), color: Tokens.Colors({ value: "accentFg" }) },
-        rangeStart: { background: Tokens.Colors({ value: "accent" }), color: Tokens.Colors({ value: "accentFg" }) },
-        rangeEnd: { background: Tokens.Colors({ value: "accent" }), color: Tokens.Colors({ value: "accentFg" }) },
-        unavailable: { color: Tokens.Colors({ value: "fgMuted" }) },
+        hover: { background: Tokens.Gray({ value: 3 }) },
+        today: { fontWeight: Tokens.Weight({ value: "semibold" }), color: Tokens.Accent({ value: 9 }) },
+        outside: { color: Tokens.Gray({ value: 11 }), opacity: Style.Opacity({ value: 0.6 }) },
+        inRange: { background: Tokens.Gray({ value: 3 }) },
+        selected: { background: Tokens.Accent({ value: 9 }), color: Tokens.Accent({ value: "contrast" }) },
+        rangeStart: { background: Tokens.Accent({ value: 9 }), color: Tokens.Accent({ value: "contrast" }) },
+        rangeEnd: { background: Tokens.Accent({ value: 9 }), color: Tokens.Accent({ value: "contrast" }) },
+        unavailable: { color: Tokens.Gray({ value: 11 }) },
         disabled: { opacity: Style.Opacity({ value: 0.4 }) }
       }
     }

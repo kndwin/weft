@@ -30,51 +30,51 @@ export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
       {
         primary: {
           root: {
-            background: Tokens.Colors({ value: "accent" }),
-            color: Tokens.Colors({ value: "accentFg" }),
-            borderColor: Tokens.Colors({ value: "accent" }),
+            background: Tokens.Accent({ value: 9 }),
+            color: Tokens.Accent({ value: "contrast" }),
+            borderColor: Tokens.Accent({ value: 9 }),
             states: {
-              hover: { background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "accent" }), percent: 88 }) }
+              hover: { background: TokenColor.makeAlpha({ color: Tokens.Accent({ value: 9 }), percent: 88 }) }
             }
           }
         },
         neutral: {
           root: {
-            background: Tokens.Colors({ value: "surface" }),
-            color: Tokens.Colors({ value: "fg" }),
-            borderColor: Tokens.Colors({ value: "border" }),
+            background: Tokens.Gray({ value: 1 }),
+            color: Tokens.Gray({ value: 12 }),
+            borderColor: Tokens.Gray({ value: 6 }),
             states: {
-              hover: { background: Tokens.Colors({ value: "surfaceMuted" }) },
+              hover: { background: Tokens.Gray({ value: 3 }) },
               pressed: {
-                borderColor: Tokens.Colors({ value: "accent" }),
-                background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "accent" }), percent: 8 })
+                borderColor: Tokens.Accent({ value: 9 }),
+                background: TokenColor.makeAlpha({ color: Tokens.Accent({ value: 9 }), percent: 8 })
               },
               current: {
-                borderColor: Tokens.Colors({ value: "accent" }),
-                background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "accent" }), percent: 8 })
+                borderColor: Tokens.Accent({ value: 9 }),
+                background: TokenColor.makeAlpha({ color: Tokens.Accent({ value: 9 }), percent: 8 })
               }
             }
           }
         },
         danger: {
           root: {
-            background: Tokens.Colors({ value: "danger" }),
-            color: Tokens.Colors({ value: "dangerFg" }),
-            borderColor: Tokens.Colors({ value: "danger" }),
+            background: Tokens.Danger({ value: 9 }),
+            color: Tokens.Danger({ value: "contrast" }),
+            borderColor: Tokens.Danger({ value: 9 }),
             states: {
-              hover: { background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "danger" }), percent: 88 }) }
+              hover: { background: TokenColor.makeAlpha({ color: Tokens.Danger({ value: 9 }), percent: 88 }) }
             }
           }
         },
         ghost: {
           root: {
-            background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "fg" }), percent: 0 }),
-            color: Tokens.Colors({ value: "fgMuted" }),
-            borderColor: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "fg" }), percent: 0 }),
+            background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 12 }), percent: 0 }),
+            color: Tokens.Gray({ value: 11 }),
+            borderColor: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 12 }), percent: 0 }),
             states: {
-              hover: { background: Tokens.Colors({ value: "surfaceMuted" }), color: Tokens.Colors({ value: "fg" }) },
-              pressed: { background: Tokens.Colors({ value: "surfaceMuted" }), color: Tokens.Colors({ value: "fg" }) },
-              current: { background: Tokens.Colors({ value: "surfaceMuted" }), color: Tokens.Colors({ value: "fg" }) }
+              hover: { background: Tokens.Gray({ value: 3 }), color: Tokens.Gray({ value: 12 }) },
+              pressed: { background: Tokens.Gray({ value: 3 }), color: Tokens.Gray({ value: 12 }) },
+              current: { background: Tokens.Gray({ value: 3 }), color: Tokens.Gray({ value: 12 }) }
             }
           }
         }

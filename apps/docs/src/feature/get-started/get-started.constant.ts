@@ -43,15 +43,19 @@ export const brand = Theme.make(Tokens, {
   name: "brand",
   default: true,
   layer: Layer.mergeAll(
-    Layer.succeed(Tokens.Colors, {
-      accent: "oklch(0.49 0.22 293)",
-      accentFg: "oklch(0.99 0 0)",
-      // …every other colour
+    Layer.succeed(Tokens.Accent, {
+      1: "#fdfcfe",
+      // …2 to 8, a Radix-style scale
+      9: "#6e56cf",
+      10: "#654dc4",
+      11: "#6550b9",
+      12: "#2f265f",
+      contrast: "#ffffff"
     }),
-    // …Spacing, Size, Radius, Font and the rest of the contract
+    // …Gray, Danger and the hue scales, Spacing, Size, Radius, Font and the rest of the contract
   ),
   modes: {
-    dark: Layer.succeed(Tokens.Colors, { /* the colours in dark */ })
+    dark: Layer.succeed(Tokens.Accent, { /* the scale in dark */ })
   }
 })`
 

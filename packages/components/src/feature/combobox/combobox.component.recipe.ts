@@ -17,19 +17,19 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
     label: {
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Colors({ value: "fg" })
+      color: Tokens.Gray({ value: 12 })
     },
     group: {
       display: Style.Display.Flex,
       alignItems: Style.Align.Center,
       height: Tokens.Size({ value: "control2" }),
-      background: Tokens.Colors({ value: "surface" }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        focused: { borderColor: Tokens.Colors({ value: "ring" }) },
+        focused: { borderColor: Tokens.Accent({ value: 8 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
@@ -40,8 +40,8 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
       padding: Style.Length.Zero,
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 12 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero
     },
     button: {
@@ -53,16 +53,16 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
       height: Style.Length.Fill,
       padding: Style.Length.Zero,
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fgMuted" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 11 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero,
-      states: { hover: { color: Tokens.Colors({ value: "fg" }) } }
+      states: { hover: { color: Tokens.Gray({ value: 12 }) } }
     },
     positioner: {
       margin: Style.Length.Zero,
       padding: Style.Length.Zero,
       borderWidth: Style.Length.Zero,
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       overflow: Style.Overflow.Visible
     },
     popup: {
@@ -70,18 +70,18 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
       padding: Tokens.Spacing({ value: 1 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Gray({ value: 12 }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
     list: { display: Style.Display.Flex, flexDirection: Style.FlexDirection.Column },
     empty: {
       padding: Tokens.Spacing({ value: 2 }),
-      color: Tokens.Colors({ value: "fgMuted" }),
+      color: Tokens.Gray({ value: 11 }),
       states: { blank: { display: Style.Display.None } }
     },
     item: {
@@ -92,11 +92,11 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
       paddingBlock: Tokens.Spacing({ value: 2 }),
       paddingInline: Tokens.Spacing({ value: 2 }),
       states: {
-        highlighted: { background: Tokens.Colors({ value: "surfaceMuted" }) },
+        highlighted: { background: Tokens.Gray({ value: 3 }) },
         selected: { fontWeight: Tokens.Weight({ value: "medium" }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    indicator: { color: Tokens.Colors({ value: "accent" }) }
+    indicator: { color: Tokens.Accent({ value: 9 }) }
   }
 })

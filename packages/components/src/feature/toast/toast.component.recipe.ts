@@ -13,7 +13,7 @@ export const ToastBaseRecipe = Recipe.make(ToastParts)({
       margin: Style.Length.Zero,
       padding: Style.Length.Zero,
       borderWidth: Style.Length.Zero,
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       overflow: Style.Overflow.Visible,
       display: Style.Display.Flex,
       flexDirection: Style.FlexDirection.ColumnReverse,
@@ -30,11 +30,11 @@ export const ToastBaseRecipe = Recipe.make(ToastParts)({
       paddingInline: Tokens.Spacing({ value: 4 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Gray({ value: 12 }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
         starting: { opacity: Style.Opacity({ value: 0 }) },
@@ -43,7 +43,7 @@ export const ToastBaseRecipe = Recipe.make(ToastParts)({
       }
     },
     title: { fontWeight: Tokens.Weight({ value: "semibold" }) },
-    description: { color: Tokens.Colors({ value: "fgMuted" }), lineHeight: Style.LineHeight({ value: 1.4 }) },
+    description: { color: Tokens.Gray({ value: 11 }), lineHeight: Style.LineHeight({ value: 1.4 }) },
     close: { position: Style.Position.Absolute, top: Tokens.Spacing({ value: 2 }), right: Tokens.Spacing({ value: 2 }) }
   }
 })

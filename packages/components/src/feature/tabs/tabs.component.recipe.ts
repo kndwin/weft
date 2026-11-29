@@ -20,25 +20,25 @@ export const TabsBaseRecipe = Recipe.make(TabsParts)({
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Colors({ value: "fgMuted" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 11 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero,
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { color: Tokens.Colors({ value: "fg" }) },
-        active: { color: Tokens.Colors({ value: "fg" }) },
+        hover: { color: Tokens.Gray({ value: 12 }) },
+        active: { color: Tokens.Gray({ value: 12 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
     indicator: {
       position: Style.Position.Absolute,
       height: Tokens.Stroke({ value: "focus" }),
-      background: Tokens.Colors({ value: "accent" }),
+      background: Tokens.Accent({ value: 9 }),
       transitionDuration: Tokens.Motion({ value: "fast" })
     },
     panel: {
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
+      color: Tokens.Gray({ value: 12 }),
       lineHeight: Style.LineHeight({ value: 1.6 })
     }
   }

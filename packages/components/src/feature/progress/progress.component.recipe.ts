@@ -19,18 +19,18 @@ export const ProgressBaseRecipe = Recipe.make(ProgressParts)({
       gap: Tokens.Spacing({ value: 2 }),
       fontSize: Tokens.Text({ value: 2 })
     },
-    label: { fontWeight: Tokens.Weight({ value: "medium" }), color: Tokens.Colors({ value: "fg" }) },
-    value: { color: Tokens.Colors({ value: "fgMuted" }) },
+    label: { fontWeight: Tokens.Weight({ value: "medium" }), color: Tokens.Gray({ value: 12 }) },
+    value: { color: Tokens.Gray({ value: 11 }) },
     track: {
       position: Style.Position.Relative,
       height: Tokens.Size({ value: "sliderTrack" }),
       overflow: Style.Overflow.Hidden,
-      background: Tokens.Colors({ value: "surfaceMuted" })
+      background: Tokens.Gray({ value: 3 })
     },
     indicator: {
       position: Style.Position.Absolute,
       top: Style.Length.Zero,
-      background: Tokens.Colors({ value: "accent" }),
+      background: Tokens.Accent({ value: 9 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: { indeterminate: { width: Style.Length.Fill, opacity: Style.Opacity({ value: 0.35 }) } }
     }

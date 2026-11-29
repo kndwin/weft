@@ -16,13 +16,13 @@ export const FieldsetBaseRecipe = Recipe.make(FieldsetParts)({
       fontFamily: Tokens.Font({ value: "body" }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       states: { disabled: { opacity: Style.Opacity({ value: 0.6 }) } }
     },
     legend: {
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "semibold" }),
-      color: Tokens.Colors({ value: "fg" })
+      color: Tokens.Gray({ value: 12 })
     }
   }
 })

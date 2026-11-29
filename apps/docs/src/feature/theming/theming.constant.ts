@@ -1,10 +1,11 @@
 import { CodeBlockSchema, type ContentSection, TextBlockSchema } from "../../platform/content/block.schema.ts"
 import { sources } from "../../platform/content/content.constant.ts"
 
-const layerExample = `Layer.succeed(Tokens.Colors, {
-  surface: "oklch(1 0 0)",
-  accent: "oklch(0.49 0.22 293)",
-  // …every key of Colors
+const layerExample = `Layer.succeed(Tokens.Accent, {
+  1: "#fdfcfe",
+  9: "#6e56cf",
+  contrast: "#ffffff",
+  // …every step of the scale, 1 to 12, and contrast
 })`
 
 export const themingSections: ReadonlyArray<ContentSection> = [
@@ -13,6 +14,9 @@ export const themingSections: ReadonlyArray<ContentSection> = [
     blocks: [
       TextBlockSchema.make({
         text: "Names and kinds only. Each module (TokenColor, TokenLength, …) makes one kind, so a Length can't land where a Color is expected. Every group is also an Effect Context key, which is what a theme provides."
+      }),
+      TextBlockSchema.make({
+        text: "Colours are scales in the style of Radix Colors: twelve steps, each with one job. 1 and 2 are backgrounds, 3 to 5 are component backgrounds at rest, hovered and pressed, 6 to 8 are borders and focus rings, 9 and 10 are solid fills, 11 is muted text and 12 is text. Accent, Danger and the hue scales add contrast, the text that sits on step 9. Gray is the neutral scale and BlackA is a translucent one for overlays. A theme picks the values; the theme panel swaps the whole Accent scale for a hue."
       }),
       CodeBlockSchema.make({
         code: sources.contract,

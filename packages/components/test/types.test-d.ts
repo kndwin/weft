@@ -10,7 +10,7 @@ import type { Html } from "@effect/ui/html"
 import { Avatar } from "../src/feature/avatar/avatar.component.ts"
 import { Button } from "../src/platform/button/button.component.ts"
 import type { ButtonWebRecipe } from "../src/platform/button/button.component.recipe.web.ts"
-import { Colors, Spacing, Tokens } from "../src/platform/token/contract.token.ts"
+import { Accent, Spacing, Tokens } from "../src/platform/token/contract.token.ts"
 import { ToneSchema } from "../src/platform/scale/scales.schema.ts"
 
 const M = UiSchema.TaggedEnum({ A: {} })
@@ -41,7 +41,7 @@ Recipe.make(ButtonKit)({
 })
 
 // @ts-expect-error
-void Colors.primary
+void Accent({ value: 13 })
 
 // @ts-expect-error
 Recipe.make(ButtonKit)({ base: { root: { background: "#ff0000" } } })
@@ -54,7 +54,7 @@ Recipe.make(ButtonKit)({ base: { root: { paddingInline: "12px" } } })
 Recipe.make(ButtonKit)({ base: { root: { height: TokenColor.make("x", ["a"]).a } } })
 
 // @ts-expect-error
-Theme.make(Tokens, { name: "partial", layer: Layer.succeed(Tokens.Colors, {} as typeof Tokens.Colors.Service) })
+Theme.make(Tokens, { name: "partial", layer: Layer.succeed(Tokens.Gray, {} as typeof Tokens.Gray.Service) })
 
 // @ts-expect-error
-Layer.succeed(Tokens.Colors, { accent: "#000" })
+Layer.succeed(Tokens.Accent, { 9: "#000" })

@@ -12,16 +12,16 @@ export const InputBaseRecipe = Recipe.make(InputParts)({
       minWidth: Style.Length.Zero,
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Gray({ value: 12 }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       paddingInline: Tokens.Spacing({ value: 3 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { borderColor: Tokens.Colors({ value: "fgMuted" }) },
-        invalid: { borderColor: Tokens.Colors({ value: "danger" }) },
+        hover: { borderColor: Tokens.Gray({ value: 11 }) },
+        invalid: { borderColor: Tokens.Danger({ value: 9 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     }

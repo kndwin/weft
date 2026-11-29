@@ -15,7 +15,7 @@ export const PreviewCardWebRecipe = Recipe.makeOverride(
         focusVisible: {
           outlineStyle: Web.OutlineStyle({ value: "solid" }),
           outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineColor: Tokens.Colors({ value: "ring" })
+          outlineColor: Tokens.Accent({ value: 8 })
         }
       }
     },

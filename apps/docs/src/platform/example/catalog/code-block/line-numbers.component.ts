@@ -10,9 +10,9 @@ const code = `export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
   base: { root: { display: Style.Display.InlineFlex } },
   variants: {
     tone: Variant.make(ToneSchema, {
-      primary: { root: { background: Tokens.Colors({ value: "accent" }) } },
-      neutral: { root: { background: Tokens.Colors({ value: "surface" }) } },
-      danger: { root: { background: Tokens.Colors({ value: "danger" }) } }
+      primary: { root: { background: Tokens.Accent({ value: 9 }) } },
+      neutral: { root: { background: Tokens.Gray({ value: 1 }) } },
+      danger: { root: { background: Tokens.Danger({ value: 9 }) } }
     })
   }
 })`

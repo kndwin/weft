@@ -8,7 +8,7 @@ export const order = 5
 
 const code = `InvalidTokensError: Theme "astryx" (dark) has invalid token values:
 expected #hex, rgb(), hsl() or oklch()
-  at ["Colors"]["accent"]
+  at ["Accent"]["9"]
     at make (packages/design-system/src/theme/theme.make.ts)`
 
 export default Html.component({ name: "CodeBlockError", model: Schema.Null, message: Schema.Never }).make({

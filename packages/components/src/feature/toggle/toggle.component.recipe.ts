@@ -16,18 +16,18 @@ export const ToggleBaseRecipe = Recipe.make(ToggleParts)({
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Colors({ value: "fgMuted" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 11 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "border" }), percent: 0 }),
+      borderColor: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 6 }), percent: 0 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { background: Tokens.Colors({ value: "surfaceMuted" }), color: Tokens.Colors({ value: "fg" }) },
+        hover: { background: Tokens.Gray({ value: 3 }), color: Tokens.Gray({ value: 12 }) },
         pressed: {
-          background: Tokens.Colors({ value: "surfaceMuted" }),
-          color: Tokens.Colors({ value: "fg" }),
-          borderColor: Tokens.Colors({ value: "border" })
+          background: Tokens.Gray({ value: 3 }),
+          color: Tokens.Gray({ value: 12 }),
+          borderColor: Tokens.Gray({ value: 6 })
         },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }

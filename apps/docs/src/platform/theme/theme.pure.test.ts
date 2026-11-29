@@ -10,7 +10,7 @@ describe("theme", () => {
     const light = getThemeVars({ theme, mode: "light" })
     const dark = getThemeVars({ theme, mode: "dark" })
     // Assert
-    assert.notStrictEqual(light["--color-surface"], dark["--color-surface"])
+    assert.notStrictEqual(light["--gray-1"], dark["--gray-1"])
     assert.strictEqual(light["--radius-control"], dark["--radius-control"])
   })
 

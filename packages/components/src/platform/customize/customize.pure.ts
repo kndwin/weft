@@ -1,4 +1,5 @@
-import { Colors, Font, Hues, Radius, Size, Spacing, Text, Tokens } from "../token/contract.token.ts"
+import { Accent, Amber, Blue, Font, Green, Radius, Rose, Size, Spacing, Text, Tokens } from "../token/contract.token.ts"
+import type { KeyOf } from "@weft/design-system/Token"
 import { mapVarsToThemeSource } from "@weft/design-system/ThemeSource"
 import type { ThemeData } from "@weft/design-system/ThemeSchema"
 import { Array, Match, Order, Predicate, Record } from "effect"
@@ -29,8 +30,6 @@ export interface ControlOption {
 
 const getVarName = (ref: string) => ref.slice(4, -1)
 
-const getTokenName = (ref: string) => getVarName(ref).split("-").slice(3).join("-")
-
 const getRefs = (group: object): ReadonlyArray<string> => Array.filter(Record.values(group), Predicate.isString)
 
 const getLightVars = (theme: ThemeData) => getThemeVars({ theme, mode: "light" })
@@ -41,11 +40,15 @@ const getGroupVars = (vars: Vars, group: object): Vars =>
 const getFontLabel = (theme: ThemeData, ref: string) =>
   (getLightVars(theme)[getVarName(ref)] ?? "").split(",")[0]!.replaceAll('"', "")
 
-const composeAccentVars = (vars: Vars, accent: string, accentFg: string): Vars => ({
-  [getVarName(Colors.accent)]: vars[getVarName(accent)]!,
-  [getVarName(Colors.accentFg)]: vars[getVarName(accentFg)]!,
-  [getVarName(Colors.ring)]: vars[getVarName(accent)]!
-})
+const accentScales = { blue: Blue, green: Green, amber: Amber, rose: Rose }
+
+const composeAccentVars = (vars: Vars, scale: (input: { readonly value: KeyOf<typeof Accent> }) => string): Vars =>
+  Record.fromEntries(
+    Array.map(Accent["~weft/ds/TokenGroup"].keys, (key) => [
+      getVarName(Accent({ value: key })),
+      vars[getVarName(scale({ value: key }))] ?? ""
+    ])
+  )
 
 const sizeNames = ["Small", "Medium", "Large"]
 const densityNames = ["Compact", "Regular", "Spacious"]
@@ -67,19 +70,13 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
     {
       id: "accent" as const,
       title: "Accent",
-      options: Array.map(
-        Array.filter(getRefs(Hues), (ref) => ref !== Hues.onHue),
-        (ref): ControlOption => {
-          const hue = getTokenName(ref)
-          return {
-            id: hue,
-            label: hue,
-            source: `Hues.${hue}`,
-            getSwatch: (mode) => getThemeVars({ theme, mode })[getVarName(ref)] ?? "",
-            getVars: (mode) => composeAccentVars(getThemeVars({ theme, mode }), ref, Hues.onHue)
-          }
-        }
-      )
+      options: Array.map(Record.toEntries(accentScales), ([hue, scale]): ControlOption => ({
+        id: hue,
+        label: hue,
+        source: `${hue[0]!.toUpperCase()}${hue.slice(1)}`,
+        getSwatch: (mode) => getThemeVars({ theme, mode })[getVarName(scale({ value: 9 }))] ?? "",
+        getVars: (mode) => composeAccentVars(getThemeVars({ theme, mode }), scale)
+      }))
     },
     {
       id: "radius" as const,

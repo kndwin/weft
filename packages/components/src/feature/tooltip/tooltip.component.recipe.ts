@@ -10,7 +10,7 @@ export const TooltipBaseRecipe = Recipe.make(TooltipParts)({
       margin: Style.Length.Zero,
       padding: Style.Length.Zero,
       borderWidth: Style.Length.Zero,
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       overflow: Style.Overflow.Visible
     },
     popup: {
@@ -20,8 +20,8 @@ export const TooltipBaseRecipe = Recipe.make(TooltipParts)({
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 1 }),
       lineHeight: Style.LineHeight({ value: 1.4 }),
-      color: Tokens.Colors({ value: "surface" }),
-      background: Tokens.Colors({ value: "fg" })
+      color: Tokens.Gray({ value: 1 }),
+      background: Tokens.Gray({ value: 12 })
     }
   }
 })

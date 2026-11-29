@@ -6,7 +6,7 @@ import * as Style from "@weft/design-system/Style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
 export const SeparatorBaseRecipe = Recipe.make(SeparatorParts)({
-  base: { root: { flexShrink: Style.FlexFactor({ value: 0 }), background: Tokens.Colors({ value: "border" }) } },
+  base: { root: { flexShrink: Style.FlexFactor({ value: 0 }), background: Tokens.Gray({ value: 6 }) } },
   variants: {
     orientation: Variant.make(
       OrientationSchema,

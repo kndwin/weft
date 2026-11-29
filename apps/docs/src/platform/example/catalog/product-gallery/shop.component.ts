@@ -143,7 +143,7 @@ export default Html.component({
                         .attr("aria-label", p.name)
                         .attr(
                           "style",
-                          `aspect-ratio:4/3;border-radius:var(--radius-control);background:linear-gradient(135deg,var(--hue-${p.hue}),var(--color-surfaceMuted))`
+                          `aspect-ratio:4/3;border-radius:var(--radius-control);background:linear-gradient(135deg,var(--hue-${p.hue}),var(--gray-3))`
                         ),
                       VStack(h.div, { gap: "1" }).children(
                         Text(h.span, { weight: "medium" }).children(p.name),

@@ -11,7 +11,7 @@ export const SwitchBaseRecipe = Recipe.make(SwitchParts)({
       gap: Tokens.Spacing({ value: 2 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" })
+      color: Tokens.Gray({ value: 12 })
     },
     track: {
       display: Style.Display.InlineFlex,
@@ -20,11 +20,11 @@ export const SwitchBaseRecipe = Recipe.make(SwitchParts)({
       width: Tokens.Size({ value: "switchWidth" }),
       height: Tokens.Size({ value: "switchHeight" }),
       padding: Style.Length.Zero,
-      background: Tokens.Colors({ value: "border" }),
+      background: Tokens.Gray({ value: 6 }),
       borderWidth: Style.Length.Zero,
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        checked: { background: Tokens.Colors({ value: "accent" }) },
+        checked: { background: Tokens.Accent({ value: 9 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
@@ -32,9 +32,9 @@ export const SwitchBaseRecipe = Recipe.make(SwitchParts)({
       display: Style.Display.Block,
       width: Tokens.Size({ value: "switchThumb" }),
       height: Tokens.Size({ value: "switchThumb" }),
-      background: Tokens.Colors({ value: "surface" }),
+      background: Tokens.Gray({ value: 1 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
-      states: { checked: { background: Tokens.Colors({ value: "accentFg" }) } }
+      states: { checked: { background: Tokens.Accent({ value: "contrast" }) } }
     }
   }
 })

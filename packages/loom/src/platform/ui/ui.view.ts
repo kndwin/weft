@@ -45,6 +45,6 @@ export const Logo = <Msg>(h: Html.H<Msg>, size: number) =>
     .children(
       LogoMask(h, "weft-logo-warp", logoWarpCuts),
       LogoMask(h, "weft-logo-weft", logoWeftCuts),
-      h.path.attr("d", logoWarp).attr("stroke", "var(--color-fgMuted)").attr("mask", "url(#weft-logo-warp)"),
-      h.path.attr("d", logoWeft).attr("stroke", "var(--color-fg)").attr("mask", "url(#weft-logo-weft)")
+      h.path.attr("d", logoWarp).attr("stroke", "var(--gray-11)").attr("mask", "url(#weft-logo-warp)"),
+      h.path.attr("d", logoWeft).attr("stroke", "var(--gray-12)").attr("mask", "url(#weft-logo-weft)")
     )

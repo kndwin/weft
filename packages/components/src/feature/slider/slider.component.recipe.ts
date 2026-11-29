@@ -19,22 +19,22 @@ export const SliderBaseRecipe = Recipe.make(SliderParts)({
       position: Style.Position.Relative,
       flexGrow: Style.FlexFactor({ value: 1 }),
       height: Tokens.Size({ value: "sliderTrack" }),
-      background: Tokens.Colors({ value: "border" })
+      background: Tokens.Gray({ value: 6 })
     },
     indicator: {
       position: Style.Position.Absolute,
       top: Style.Length.Zero,
       bottom: Style.Length.Zero,
-      background: Tokens.Colors({ value: "accent" })
+      background: Tokens.Accent({ value: 9 })
     },
     thumb: {
       position: Style.Position.Absolute,
       width: Tokens.Size({ value: "sliderThumb" }),
       height: Tokens.Size({ value: "sliderThumb" }),
-      background: Tokens.Colors({ value: "surface" }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "focus" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "accent" })
+      borderColor: Tokens.Accent({ value: 9 })
     }
   }
 })

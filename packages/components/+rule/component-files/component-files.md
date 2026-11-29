@@ -4,7 +4,7 @@ A `*.component.ts` file **exports UI**, as either:
 
 - an `Html.component({...}).make({...})`, which is stateful: a Model, messages and Commands; or
 - a view function, `(h, options) => …` or `(element, options) => …`, that returns elements; or
-- `Element.make(XRecipe)`, when the component only puts its recipe's classes on an element the
+- `Element.make(XWebRecipe)`, when the component only puts its recipe's classes on an element the
   caller passes in. That is all a layout primitive does, so `center.component.ts` is one line.
 
 Conventions:

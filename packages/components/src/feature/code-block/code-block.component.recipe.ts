@@ -11,11 +11,11 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
     root: {
       position: Style.Position.Relative,
       overflow: Style.Overflow.Hidden,
-      background: Tokens.Code({ value: "surface" }),
-      color: Tokens.Code({ value: "fg" }),
+      background: Tokens.Gray({ value: 2 }),
+      color: Tokens.Gray({ value: 12 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Code({ value: "border" })
+      borderColor: Tokens.Gray({ value: 6 })
     },
     header: {
       display: Style.Display.Flex,
@@ -33,7 +33,7 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       fontFamily: Tokens.Font({ value: "mono" }),
       fontSize: Tokens.Text({ value: 1 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Code({ value: "muted" })
+      color: Tokens.Gray({ value: 11 })
     },
     copy: {
       display: Style.Display.InlineFlex,
@@ -44,20 +44,20 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       height: Tokens.Size({ value: "control1" }),
       padding: Style.Length.Zero,
       borderWidth: Style.Length.Zero,
-      background: TokenColor.makeAlpha({ color: Tokens.Code({ value: "fg" }), percent: 0 }),
-      color: Tokens.Code({ value: "muted" }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 12 }), percent: 0 }),
+      color: Tokens.Gray({ value: 11 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
         hover: {
-          background: TokenColor.makeAlpha({ color: Tokens.Code({ value: "fg" }), percent: 8 }),
-          color: Tokens.Code({ value: "fg" })
+          background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 12 }), percent: 8 }),
+          color: Tokens.Gray({ value: 12 })
         },
-        copied: { color: Tokens.Code({ value: "fg" }) },
+        copied: { color: Tokens.Gray({ value: 12 }) },
         floating: {
           position: Style.Position.Absolute,
           top: Tokens.Spacing({ value: 2 }),
           right: Tokens.Spacing({ value: 2 }),
-          background: Tokens.Code({ value: "surface" })
+          background: Tokens.Gray({ value: 2 })
         }
       }
     },
@@ -85,36 +85,36 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Code({ value: "fg" }),
-      background: Tokens.Code({ value: "surface" }),
+      color: Tokens.Gray({ value: 12 }),
+      background: Tokens.Gray({ value: 2 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Code({ value: "border" }),
-      states: { hover: { borderColor: Tokens.Code({ value: "muted" }) } }
+      borderColor: Tokens.Gray({ value: 6 }),
+      states: { hover: { borderColor: Tokens.Gray({ value: 11 }) } }
     },
     line: {
       display: Style.Display.Block,
       paddingInline: Tokens.Spacing({ value: 4 }),
       states: {
-        highlighted: { background: Tokens.Code({ value: "lineHighlighted" }) },
-        added: { background: Tokens.Code({ value: "lineAdded" }) },
-        removed: { background: Tokens.Code({ value: "lineRemoved" }) }
+        highlighted: { background: Tokens.Gray({ value: 3 }) },
+        added: { background: Tokens.Green({ value: 3 }) },
+        removed: { background: Tokens.Danger({ value: 3 }) }
       }
     },
     lineNumber: {
       minWidth: Tokens.Spacing({ value: 6 }),
       marginRight: Tokens.Spacing({ value: 4 }),
       textAlign: Style.TextAlign.Right,
-      color: Tokens.Code({ value: "muted" })
+      color: Tokens.Gray({ value: 11 })
     },
     token: {
       states: {
-        comment: { color: Tokens.Syntax({ value: "comment" }), fontStyle: Style.FontStyle.Italic },
-        string: { color: Tokens.Syntax({ value: "string" }) },
-        keyword: { color: Tokens.Syntax({ value: "keyword" }) },
-        number: { color: Tokens.Syntax({ value: "number" }) },
-        type: { color: Tokens.Syntax({ value: "type" }) },
-        call: { color: Tokens.Syntax({ value: "call" }) }
+        comment: { color: Tokens.Gray({ value: 10 }), fontStyle: Style.FontStyle.Italic },
+        string: { color: Tokens.Green({ value: 11 }) },
+        keyword: { color: Tokens.Rose({ value: 11 }) },
+        number: { color: Tokens.Blue({ value: 11 }) },
+        type: { color: Tokens.Amber({ value: 11 }) },
+        call: { color: Tokens.Accent({ value: 11 }) }
       }
     }
   },
@@ -135,8 +135,8 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       {
         default: {},
         destructive: {
-          root: { borderColor: Tokens.Colors({ value: "danger" }) },
-          title: { color: Tokens.Colors({ value: "danger" }) }
+          root: { borderColor: Tokens.Danger({ value: 9 }) },
+          title: { color: Tokens.Danger({ value: 9 }) }
         }
       },
       { default: "default" }

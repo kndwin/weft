@@ -12,7 +12,7 @@ export const RadioGroupBaseRecipe = Recipe.make(RadioGroupParts)({
       gap: Tokens.Spacing({ value: 3 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" })
+      color: Tokens.Gray({ value: 12 })
     },
     item: { display: Style.Display.InlineFlex, alignItems: Style.Align.Center, gap: Tokens.Spacing({ value: 2 }) },
     radio: {
@@ -20,18 +20,18 @@ export const RadioGroupBaseRecipe = Recipe.make(RadioGroupParts)({
       width: Tokens.Size({ value: "check" }),
       height: Tokens.Size({ value: "check" }),
       padding: Style.Length.Zero,
-      background: Tokens.Colors({ value: "surface" }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { borderColor: Tokens.Colors({ value: "fgMuted" }) },
-        checked: { borderColor: Tokens.Colors({ value: "accent" }) },
+        hover: { borderColor: Tokens.Gray({ value: 11 }) },
+        checked: { borderColor: Tokens.Accent({ value: 9 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    indicator: { background: Tokens.Colors({ value: "accent" }) }
+    indicator: { background: Tokens.Accent({ value: 9 }) }
   },
   variants: {
     orientation: Variant.make(

@@ -9,7 +9,7 @@ export const DrawerBaseRecipe = Recipe.make(DrawerParts)({
   base: {
     backdrop: {
       inset: Style.Length.Zero,
-      background: Tokens.Colors({ value: "overlay" }),
+      background: Tokens.BlackA({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
@@ -20,10 +20,10 @@ export const DrawerBaseRecipe = Recipe.make(DrawerParts)({
       gap: Tokens.Spacing({ value: 4 }),
       padding: Tokens.Spacing({ value: 6 }),
       fontFamily: Tokens.Font({ value: "body" }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Gray({ value: 12 }),
+      background: Tokens.Gray({ value: 1 }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       borderWidth: Style.Length.Zero,
       transitionDuration: Tokens.Motion({ value: "fast" })
     },
@@ -35,7 +35,7 @@ export const DrawerBaseRecipe = Recipe.make(DrawerParts)({
     description: {
       margin: Style.Length.Zero,
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fgMuted" }),
+      color: Tokens.Gray({ value: 11 }),
       lineHeight: Style.LineHeight({ value: 1.5 })
     },
     content: {
@@ -48,7 +48,7 @@ export const DrawerBaseRecipe = Recipe.make(DrawerParts)({
       alignSelf: Style.Align.Center,
       width: Tokens.Size({ value: "control2" }),
       height: Tokens.Spacing({ value: 1 }),
-      background: Tokens.Colors({ value: "border" })
+      background: Tokens.Gray({ value: 6 })
     }
   },
   variants: {

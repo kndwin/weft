@@ -17,17 +17,17 @@ export const FieldBaseRecipe = Recipe.make(FieldParts)({
     label: {
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Colors({ value: "fg" })
+      color: Tokens.Gray({ value: 12 })
     },
     description: {
       margin: Style.Length.Zero,
       fontSize: Tokens.Text({ value: 1 }),
-      color: Tokens.Colors({ value: "fgMuted" })
+      color: Tokens.Gray({ value: 11 })
     },
     error: {
       fontSize: Tokens.Text({ value: 1 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Colors({ value: "danger" })
+      color: Tokens.Danger({ value: 9 })
     }
   }
 })

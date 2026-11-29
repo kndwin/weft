@@ -23,17 +23,17 @@ export const CollapsibleBaseRecipe = Recipe.make(CollapsibleParts)({
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 12 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero,
       states: { disabled: { opacity: Style.Opacity({ value: 0.5 }) } }
     },
-    icon: { color: Tokens.Colors({ value: "fgMuted" }), transitionDuration: Tokens.Motion({ value: "fast" }) },
+    icon: { color: Tokens.Gray({ value: 11 }), transitionDuration: Tokens.Motion({ value: "fast" }) },
     panel: {
       overflow: Style.Overflow.Hidden,
       fontSize: Tokens.Text({ value: 2 }),
       lineHeight: Style.LineHeight({ value: 1.6 }),
-      color: Tokens.Colors({ value: "fgMuted" }),
+      color: Tokens.Gray({ value: 11 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: { starting: { height: Style.Length.Zero }, ending: { height: Style.Length.Zero } }
     }

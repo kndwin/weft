@@ -9,7 +9,7 @@ export const DialogBaseRecipe = Recipe.make(DialogParts)({
   base: {
     backdrop: {
       inset: Style.Length.Zero,
-      background: Tokens.Colors({ value: "overlay" }),
+      background: Tokens.BlackA({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
@@ -22,11 +22,11 @@ export const DialogBaseRecipe = Recipe.make(DialogParts)({
       width: Style.Length.Fill,
       padding: Tokens.Spacing({ value: 6 }),
       fontFamily: Tokens.Font({ value: "body" }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Gray({ value: 12 }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
@@ -44,7 +44,7 @@ export const DialogBaseRecipe = Recipe.make(DialogParts)({
     description: {
       margin: Style.Length.Zero,
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fgMuted" }),
+      color: Tokens.Gray({ value: 11 }),
       lineHeight: Style.LineHeight({ value: 1.5 })
     },
     body: { fontSize: Tokens.Text({ value: 2 }), lineHeight: Style.LineHeight({ value: 1.5 }) },

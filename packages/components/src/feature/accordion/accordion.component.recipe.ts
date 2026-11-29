@@ -24,15 +24,15 @@ export const AccordionBaseRecipe = Recipe.make(AccordionParts)({
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
       textAlign: Style.TextAlign.Left,
-      color: Tokens.Colors({ value: "fg" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 12 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero,
       states: {
         hover: { textDecoration: Style.TextDecoration.Underline },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    icon: { color: Tokens.Colors({ value: "fgMuted" }), transitionDuration: Tokens.Motion({ value: "fast" }) },
+    icon: { color: Tokens.Gray({ value: 11 }), transitionDuration: Tokens.Motion({ value: "fast" }) },
     panel: {
       overflow: Style.Overflow.Hidden,
       transitionDuration: Tokens.Motion({ value: "fast" }),
@@ -42,7 +42,7 @@ export const AccordionBaseRecipe = Recipe.make(AccordionParts)({
       paddingBottom: Tokens.Spacing({ value: 4 }),
       fontSize: Tokens.Text({ value: 2 }),
       lineHeight: Style.LineHeight({ value: 1.6 }),
-      color: Tokens.Colors({ value: "fgMuted" })
+      color: Tokens.Gray({ value: 11 })
     }
   }
 })

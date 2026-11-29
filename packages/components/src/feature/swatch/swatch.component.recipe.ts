@@ -11,7 +11,7 @@ export const SwatchBaseRecipe = Recipe.make(SwatchParts)({
       flexShrink: Style.FlexFactor({ value: 0 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" })
+      borderColor: Tokens.Gray({ value: 6 })
     }
   },
   variants: {

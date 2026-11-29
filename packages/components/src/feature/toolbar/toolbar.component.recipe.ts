@@ -10,16 +10,16 @@ export const ToolbarBaseRecipe = Recipe.make(ToolbarParts)({
       alignItems: Style.Align.Center,
       gap: Tokens.Spacing({ value: 1 }),
       padding: Tokens.Spacing({ value: 1 }),
-      background: Tokens.Colors({ value: "surface" }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" })
+      borderColor: Tokens.Gray({ value: 6 })
     },
     separator: {
       alignSelf: Style.Align.Stretch,
       width: Tokens.Stroke({ value: "border" }),
       marginInline: Tokens.Spacing({ value: 1 }),
-      background: Tokens.Colors({ value: "border" })
+      background: Tokens.Gray({ value: 6 })
     }
   }
 })

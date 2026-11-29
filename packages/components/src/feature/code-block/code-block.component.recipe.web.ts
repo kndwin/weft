@@ -15,7 +15,7 @@ export const CodeBlockWebRecipe = Recipe.makeOverride(
     header: {
       borderBottomWidth: Tokens.Stroke({ value: "border" }),
       borderBottomStyle: Style.BorderStyle.Solid,
-      borderBottomColor: Tokens.Code({ value: "border" })
+      borderBottomColor: Tokens.Gray({ value: 6 })
     },
     copy: {
       borderRadius: Tokens.Radius({ value: "control" }),
@@ -25,7 +25,7 @@ export const CodeBlockWebRecipe = Recipe.makeOverride(
         focusVisible: {
           outlineStyle: Web.OutlineStyle({ value: "solid" }),
           outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineColor: Tokens.Colors({ value: "ring" })
+          outlineColor: Tokens.Accent({ value: 8 })
         },
         floating: { zIndex: Web.ZIndex({ value: 1 }) }
       }
@@ -42,10 +42,7 @@ export const CodeBlockWebRecipe = Recipe.makeOverride(
       insetInline: Style.Length.Zero,
       backgroundImage: Web.LinearGradient({
         direction: "to bottom",
-        stops: [
-          TokenColor.makeAlpha({ color: Tokens.Code({ value: "surface" }), percent: 0 }),
-          Tokens.Code({ value: "surface" })
-        ]
+        stops: [TokenColor.makeAlpha({ color: Tokens.Gray({ value: 2 }), percent: 0 }), Tokens.Gray({ value: 2 })]
       })
     },
     expandButton: {
@@ -57,7 +54,7 @@ export const CodeBlockWebRecipe = Recipe.makeOverride(
           outlineStyle: Web.OutlineStyle({ value: "solid" }),
           outlineWidth: Tokens.Stroke({ value: "focus" }),
           outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
-          outlineColor: Tokens.Colors({ value: "ring" })
+          outlineColor: Tokens.Accent({ value: 8 })
         }
       }
     },

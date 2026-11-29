@@ -6,13 +6,13 @@ import { Schema } from "effect"
 export const title = "Diff"
 export const order = 3
 
-const code = `export const Colors = TokenColor.make("color", [
-  "surface",
-  "accent",
-- "brand",
-+ "accentFg",
-+ "ring"
-])`
+const code = `export const Tokens = {
+  Gray,
+  Accent,
+- Brand,
++ Danger,
++ BlackA
+}`
 
 export default Html.component({ name: "CodeBlockDiff", model: Schema.Null, message: Schema.Never }).make({
   init: () => null,

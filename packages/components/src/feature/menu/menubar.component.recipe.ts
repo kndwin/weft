@@ -10,10 +10,10 @@ export const MenubarBaseRecipe = Recipe.make(MenubarParts)({
       display: Style.Display.InlineFlex,
       gap: Tokens.Spacing({ value: 1 }),
       padding: Tokens.Spacing({ value: 1 }),
-      background: Tokens.Colors({ value: "surface" }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" })
+      borderColor: Tokens.Gray({ value: 6 })
     },
     trigger: {
       height: Tokens.Size({ value: "control1" }),
@@ -21,12 +21,12 @@ export const MenubarBaseRecipe = Recipe.make(MenubarParts)({
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      color: Tokens.Gray({ value: 12 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       borderWidth: Style.Length.Zero,
       states: {
-        hover: { background: Tokens.Colors({ value: "surfaceMuted" }) },
-        open: { background: Tokens.Colors({ value: "surfaceMuted" }) },
+        hover: { background: Tokens.Gray({ value: 3 }) },
+        open: { background: Tokens.Gray({ value: 3 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     }

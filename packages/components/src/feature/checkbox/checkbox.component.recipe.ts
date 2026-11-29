@@ -11,25 +11,25 @@ export const CheckboxBaseRecipe = Recipe.make(CheckboxParts)({
       gap: Tokens.Spacing({ value: 2 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" })
+      color: Tokens.Gray({ value: 12 })
     },
     box: {
       flexShrink: Style.FlexFactor({ value: 0 }),
       width: Tokens.Size({ value: "check" }),
       height: Tokens.Size({ value: "check" }),
       padding: Style.Length.Zero,
-      color: Tokens.Colors({ value: "accentFg" }),
-      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Accent({ value: "contrast" }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { borderColor: Tokens.Colors({ value: "fgMuted" }) },
-        checked: { background: Tokens.Colors({ value: "accent" }), borderColor: Tokens.Colors({ value: "accent" }) },
+        hover: { borderColor: Tokens.Gray({ value: 11 }) },
+        checked: { background: Tokens.Accent({ value: 9 }), borderColor: Tokens.Accent({ value: 9 }) },
         indeterminate: {
-          background: Tokens.Colors({ value: "accent" }),
-          borderColor: Tokens.Colors({ value: "accent" })
+          background: Tokens.Accent({ value: 9 }),
+          borderColor: Tokens.Accent({ value: 9 })
         },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }

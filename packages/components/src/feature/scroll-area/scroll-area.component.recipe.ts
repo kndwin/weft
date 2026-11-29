@@ -11,7 +11,7 @@ export const ScrollAreaBaseRecipe = Recipe.make(ScrollAreaParts)({
       overflow: Style.Overflow.Hidden,
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" })
+      borderColor: Tokens.Gray({ value: 6 })
     },
     viewport: { height: Style.Length.Fill },
     content: { padding: Tokens.Spacing({ value: 4 }) },
@@ -25,6 +25,6 @@ export const ScrollAreaBaseRecipe = Recipe.make(ScrollAreaParts)({
         hovering: { opacity: Style.Opacity({ value: 1 }) }
       }
     },
-    thumb: { width: Style.Length.Fill, background: Tokens.Colors({ value: "border" }) }
+    thumb: { width: Style.Length.Fill, background: Tokens.Gray({ value: 6 }) }
   }
 })

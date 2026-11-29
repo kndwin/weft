@@ -14,8 +14,8 @@ import * as Tokens from "../../platform/token/contract.token.ts"
 export const LayoutBaseRecipe = Recipe.make(LayoutParts)({
   base: {
     root: {
-      background: Tokens.Colors({ value: "surface" }),
-      color: Tokens.Colors({ value: "fg" }),
+      background: Tokens.Gray({ value: 1 }),
+      color: Tokens.Gray({ value: 12 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
       lineHeight: Style.LineHeight({ value: 1.6 })
@@ -27,7 +27,7 @@ export const LayoutHeaderBaseRecipe = Recipe.make(LayoutHeaderParts)({
   base: {
     root: {
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       borderWidth: Style.Length.Zero,
       top: Style.Length.Zero,
       display: Style.Display.Flex,
@@ -36,7 +36,7 @@ export const LayoutHeaderBaseRecipe = Recipe.make(LayoutHeaderParts)({
       gap: Tokens.Spacing({ value: 4 }),
       height: Tokens.Size({ value: "header" }),
       paddingInline: Tokens.Spacing({ value: 6 }),
-      background: Tokens.Colors({ value: "surface" })
+      background: Tokens.Gray({ value: 1 })
     }
   }
 })
@@ -45,7 +45,7 @@ export const LayoutPanelBaseRecipe = Recipe.make(LayoutPanelParts)({
   base: {
     root: {
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       borderWidth: Style.Length.Zero,
       top: Tokens.Size({ value: "header" }),
       padding: Tokens.Spacing({ value: 6 })
@@ -56,7 +56,7 @@ export const LayoutPanelBaseRecipe = Recipe.make(LayoutPanelParts)({
       SideSchema,
       {
         start: { root: { width: Tokens.Size({ value: "sidebar" }) } },
-        end: { root: { width: Tokens.Size({ value: "panel" }), background: Tokens.Colors({ value: "surface" }) } }
+        end: { root: { width: Tokens.Size({ value: "panel" }), background: Tokens.Gray({ value: 1 }) } }
       },
       { default: "start" }
     )
@@ -78,11 +78,11 @@ export const LayoutFooterBaseRecipe = Recipe.make(LayoutFooterParts)({
   base: {
     root: {
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       borderWidth: Style.Length.Zero,
       paddingInline: Tokens.Spacing({ value: 6 }),
       paddingBlock: Tokens.Spacing({ value: 4 }),
-      color: Tokens.Colors({ value: "fgMuted" })
+      color: Tokens.Gray({ value: 11 })
     }
   }
 })

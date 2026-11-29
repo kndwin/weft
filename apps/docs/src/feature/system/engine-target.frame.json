@@ -1,12 +1,12 @@
 {
   "cols": 72,
-  "background": "#0a0a0a",
+  "background": "#111111",
   "lines": [
     [
       {
         "text": "                                                                        ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       }
@@ -15,21 +15,21 @@
       {
         "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
         "text": "Weft, in a terminal",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": true,
         "dim": false
       },
       {
         "text": "                                                    ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       }
@@ -38,21 +38,21 @@
       {
         "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
         "text": "The same recipes as the web, resolved by @weft/engine-tui.",
-        "fg": "#a1a1a1",
-        "bg": "#0a0a0a",
+        "fg": "#b4b4b4",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
         "text": "             ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       }
@@ -61,7 +61,7 @@
       {
         "text": "                                                                        ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       }
@@ -70,7 +70,7 @@
       {
         "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
@@ -82,23 +82,51 @@
         "dim": false
       },
       {
-        "text": " ╭──────────╮ ",
+        "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
         "text": "╭──────────╮",
-        "fg": "#ff6467",
-        "bg": "#ff6467",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
-        "text": " ┌────────┐ ╭────────────╮         ",
+        "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╭──────────╮",
+        "fg": "#e5484d",
+        "bg": "#e5484d",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " ┌────────┐ ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╭────────────╮",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "         ",
+        "fg": "#ffffff",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       }
@@ -107,7 +135,7 @@
       {
         "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
@@ -147,79 +175,135 @@
         "dim": false
       },
       {
-        "text": " │  ",
+        "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
-        "bold": false,
-        "dim": false
-      },
-      {
-        "text": "Cancel",
-        "fg": "#fafafa",
-        "bg": "#0a0a0a",
-        "bold": true,
-        "dim": false
-      },
-      {
-        "text": "  │ ",
-        "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
         "text": "│",
-        "fg": "#ff6467",
-        "bg": "#ff6467",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "  ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "Cancel",
+        "fg": "#eeeeee",
+        "bg": "#111111",
+        "bold": true,
+        "dim": false
+      },
+      {
+        "text": "  ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#e5484d",
+        "bg": "#e5484d",
         "bold": false,
         "dim": false
       },
       {
         "text": "  Delete  ",
         "fg": "#ffffff",
-        "bg": "#ff6467",
+        "bg": "#e5484d",
         "bold": false,
         "dim": false
       },
       {
         "text": "│",
-        "fg": "#ff6467",
-        "bg": "#ff6467",
+        "fg": "#e5484d",
+        "bg": "#e5484d",
         "bold": false,
         "dim": false
       },
       {
         "text": " │  ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
         "text": "More",
-        "fg": "#a1a1a1",
-        "bg": "#0a0a0a",
+        "fg": "#b4b4b4",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
-        "text": "  │ │  ",
+        "text": "  │ ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "  ",
+        "fg": "#ffffff",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
         "text": "Disabled",
-        "fg": "#fafafa",
-        "bg": "#0a0a0a",
+        "fg": "#eeeeee",
+        "bg": "#111111",
         "bold": false,
         "dim": true
       },
       {
-        "text": "  │         ",
+        "text": "  ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "         ",
+        "fg": "#ffffff",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       }
@@ -228,7 +312,7 @@
       {
         "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
@@ -240,23 +324,51 @@
         "dim": false
       },
       {
-        "text": " ╰──────────╯ ",
+        "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
         "text": "╰──────────╯",
-        "fg": "#ff6467",
-        "bg": "#ff6467",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
-        "text": " └────────┘ ╰────────────╯         ",
+        "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╰──────────╯",
+        "fg": "#e5484d",
+        "bg": "#e5484d",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " └────────┘ ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╰────────────╯",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "         ",
+        "fg": "#ffffff",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       }
@@ -265,7 +377,7 @@
       {
         "text": "                                                                        ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       }
@@ -274,21 +386,21 @@
       {
         "text": " ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
         "text": "CAPS, ACCENT",
         "fg": "#e5e5e5",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       },
       {
         "text": "                                                           ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       }
@@ -297,7 +409,7 @@
       {
         "text": "                                                                        ",
         "fg": "#ffffff",
-        "bg": "#0a0a0a",
+        "bg": "#111111",
         "bold": false,
         "dim": false
       }

@@ -21,12 +21,12 @@ export const NavigationMenuBaseRecipe = Recipe.make(NavigationMenuParts)({
       paddingInline: Tokens.Spacing({ value: 3 }),
       fontSize: Tokens.Text({ value: 2 }),
       fontWeight: Tokens.Weight({ value: "medium" }),
-      color: Tokens.Colors({ value: "fgMuted" }),
+      color: Tokens.Gray({ value: 11 }),
       textDecoration: Style.TextDecoration.None,
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { color: Tokens.Colors({ value: "fg" }), background: Tokens.Colors({ value: "surfaceMuted" }) },
-        active: { color: Tokens.Colors({ value: "fg" }), background: Tokens.Colors({ value: "surfaceMuted" }) }
+        hover: { color: Tokens.Gray({ value: 12 }), background: Tokens.Gray({ value: 3 }) },
+        active: { color: Tokens.Gray({ value: 12 }), background: Tokens.Gray({ value: 3 }) }
       }
     }
   },

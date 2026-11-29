@@ -1,7 +1,7 @@
 id: component-recipe-files/exports
 language: TypeScript
 severity: error
-message: A recipe file only exports `Recipe.make(Kit)({ … })` or `Recipe.makeOverride(XRecipe, Target)({ … })`. See +rule/component-recipe-files/component-recipe-files.md.
+message: A recipe file only exports `Recipe.make(Kit)({ … })` or `Recipe.makeOverride(XBaseRecipe, Target)({ … })`. See +rule/component-recipe-files/component-recipe-files.md.
 rule:
   kind: lexical_declaration
   inside:

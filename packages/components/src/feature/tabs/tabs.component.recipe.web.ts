@@ -13,7 +13,7 @@ export const TabsWebRecipe = Recipe.makeOverride(
     list: {
       borderBottomWidth: Tokens.Stroke({ value: "border" }),
       borderBottomStyle: Style.BorderStyle.Solid,
-      borderBottomColor: Tokens.Colors({ value: "border" })
+      borderBottomColor: Tokens.Gray({ value: 6 })
     },
     tab: {
       borderRadius: Tokens.Radius({ value: "control" }),
@@ -24,7 +24,7 @@ export const TabsWebRecipe = Recipe.makeOverride(
           outlineStyle: Web.OutlineStyle({ value: "solid" }),
           outlineWidth: Tokens.Stroke({ value: "focus" }),
           outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
-          outlineColor: Tokens.Colors({ value: "ring" })
+          outlineColor: Tokens.Accent({ value: 8 })
         },
         disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
       }

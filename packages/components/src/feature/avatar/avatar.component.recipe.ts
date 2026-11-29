@@ -13,17 +13,16 @@ export const AvatarBaseRecipe = Recipe.make(AvatarParts)({
       justifyContent: Style.Justify.Center,
       flexShrink: Style.FlexFactor({ value: 0 }),
       overflow: Style.Overflow.Hidden,
-      background: Tokens.Colors({ value: "surfaceMuted" }),
+      background: Tokens.Gray({ value: 3 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
-      states: { loaded: { background: Tokens.Colors({ value: "surface" }) } }
+      borderColor: Tokens.Gray({ value: 6 }),
+      states: { loaded: { background: Tokens.Gray({ value: 1 }) } }
     },
     image: { width: Style.Length.Fill, height: Style.Length.Fill },
     fallback: {
       fontFamily: Tokens.Font({ value: "body" }),
       fontWeight: Tokens.Weight({ value: "semibold" }),
-      color: Tokens.Hues({ value: "onHue" }),
       lineHeight: Style.LineHeight({ value: 1 })
     }
   },
@@ -48,10 +47,10 @@ export const AvatarBaseRecipe = Recipe.make(AvatarParts)({
     ),
     shape: Variant.make(ShapeSchema, { circle: {}, square: {} }, { default: "circle" }),
     hue: Variant.make(HueSchema, {
-      blue: { root: { background: Tokens.Hues({ value: "blue" }) } },
-      green: { root: { background: Tokens.Hues({ value: "green" }) } },
-      amber: { root: { background: Tokens.Hues({ value: "amber" }) } },
-      rose: { root: { background: Tokens.Hues({ value: "rose" }) } }
+      blue: { root: { background: Tokens.Blue({ value: 9 }), color: Tokens.Blue({ value: "contrast" }) } },
+      green: { root: { background: Tokens.Green({ value: 9 }), color: Tokens.Green({ value: "contrast" }) } },
+      amber: { root: { background: Tokens.Amber({ value: 9 }), color: Tokens.Amber({ value: "contrast" }) } },
+      rose: { root: { background: Tokens.Rose({ value: 9 }), color: Tokens.Rose({ value: "contrast" }) } }
     })
   }
 })

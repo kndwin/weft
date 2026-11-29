@@ -19,7 +19,7 @@ export const ButtonWebRecipe = Recipe.makeOverride(
           outlineStyle: Web.OutlineStyle({ value: "solid" }),
           outlineWidth: Tokens.Stroke({ value: "focus" }),
           outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
-          outlineColor: Tokens.Colors({ value: "ring" })
+          outlineColor: Tokens.Accent({ value: 8 })
         }
       }
     }

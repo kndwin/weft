@@ -15,11 +15,11 @@ export const ContextMenuBaseRecipe = Recipe.make(ContextMenuParts)({
       padding: Tokens.Spacing({ value: 6 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fgMuted" }),
+      color: Tokens.Gray({ value: 11 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Dashed,
-      borderColor: Tokens.Colors({ value: "border" }),
-      states: { open: { borderColor: Tokens.Colors({ value: "ring" }), color: Tokens.Colors({ value: "fg" }) } }
+      borderColor: Tokens.Gray({ value: 6 }),
+      states: { open: { borderColor: Tokens.Accent({ value: 8 }), color: Tokens.Gray({ value: 12 }) } }
     }
   }
 })

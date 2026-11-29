@@ -17,10 +17,10 @@ export const TextBaseRecipe = Recipe.make(TextParts)({
       6: { root: { fontSize: Tokens.Text({ value: 6 }), lineHeight: Style.LineHeight({ value: 1.2 }) } }
     }),
     tone: Variant.make(TextToneSchema, {
-      default: { root: { color: Tokens.Colors({ value: "fg" }) } },
-      muted: { root: { color: Tokens.Colors({ value: "fgMuted" }) } },
-      accent: { root: { color: Tokens.Colors({ value: "accent" }) } },
-      danger: { root: { color: Tokens.Colors({ value: "danger" }) } }
+      default: { root: { color: Tokens.Gray({ value: 12 }) } },
+      muted: { root: { color: Tokens.Gray({ value: 11 }) } },
+      accent: { root: { color: Tokens.Accent({ value: 9 }) } },
+      danger: { root: { color: Tokens.Danger({ value: 9 }) } }
     }),
     weight: Variant.make(TextWeightSchema, {
       regular: { root: { fontWeight: Tokens.Weight({ value: "regular" }) } },

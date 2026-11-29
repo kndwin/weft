@@ -9,7 +9,7 @@ export const MenuBaseRecipe = Recipe.make(MenuParts, { extend: ["dangerItem"] })
     positioner: {
       margin: Style.Length.Zero,
       borderWidth: Style.Length.Zero,
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       overflow: Style.Overflow.Visible
     },
     popup: {
@@ -17,11 +17,11 @@ export const MenuBaseRecipe = Recipe.make(MenuParts, { extend: ["dangerItem"] })
       padding: Tokens.Spacing({ value: 1 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Gray({ value: 12 }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
@@ -31,15 +31,15 @@ export const MenuBaseRecipe = Recipe.make(MenuParts, { extend: ["dangerItem"] })
       paddingBlock: Tokens.Spacing({ value: 2 }),
       paddingInline: Tokens.Spacing({ value: 2 }),
       states: {
-        highlighted: { background: Tokens.Colors({ value: "surfaceMuted" }) },
+        highlighted: { background: Tokens.Gray({ value: 3 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    dangerItem: { color: Tokens.Colors({ value: "danger" }) },
+    dangerItem: { color: Tokens.Danger({ value: 9 }) },
     separator: {
       height: Tokens.Stroke({ value: "border" }),
       marginBlock: Tokens.Spacing({ value: 1 }),
-      background: Tokens.Colors({ value: "border" })
+      background: Tokens.Gray({ value: 6 })
     }
   }
 })

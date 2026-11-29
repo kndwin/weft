@@ -18,16 +18,16 @@ export const SelectBaseRecipe = Recipe.make(SelectParts)({
       paddingInline: Tokens.Spacing({ value: 3 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Gray({ value: 12 }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { borderColor: Tokens.Colors({ value: "fgMuted" }) },
-        open: { borderColor: Tokens.Colors({ value: "accent" }) },
-        placeholder: { color: Tokens.Colors({ value: "fgMuted" }) },
+        hover: { borderColor: Tokens.Gray({ value: 11 }) },
+        open: { borderColor: Tokens.Accent({ value: 9 }) },
+        placeholder: { color: Tokens.Gray({ value: 11 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
@@ -36,12 +36,12 @@ export const SelectBaseRecipe = Recipe.make(SelectParts)({
       textOverflow: Style.TextOverflow.Ellipsis,
       whiteSpace: Style.WhiteSpace.NoWrap
     },
-    icon: { color: Tokens.Colors({ value: "fgMuted" }), fontSize: Tokens.Text({ value: 1 }) },
+    icon: { color: Tokens.Gray({ value: 11 }), fontSize: Tokens.Text({ value: 1 }) },
     positioner: {
       margin: Style.Length.Zero,
       padding: Style.Length.Zero,
       borderWidth: Style.Length.Zero,
-      background: TokenColor.makeAlpha({ color: Tokens.Colors({ value: "surface" }), percent: 0 }),
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       overflow: Style.Overflow.Visible
     },
     popup: {
@@ -49,11 +49,11 @@ export const SelectBaseRecipe = Recipe.make(SelectParts)({
       padding: Tokens.Spacing({ value: 1 }),
       fontFamily: Tokens.Font({ value: "body" }),
       fontSize: Tokens.Text({ value: 2 }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Gray({ value: 12 }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" })
+      borderColor: Tokens.Gray({ value: 6 })
     },
     item: {
       display: Style.Display.Flex,
@@ -63,12 +63,12 @@ export const SelectBaseRecipe = Recipe.make(SelectParts)({
       paddingBlock: Tokens.Spacing({ value: 2 }),
       paddingInline: Tokens.Spacing({ value: 2 }),
       states: {
-        highlighted: { background: Tokens.Colors({ value: "surfaceMuted" }) },
+        highlighted: { background: Tokens.Gray({ value: 3 }) },
         selected: { fontWeight: Tokens.Weight({ value: "semibold" }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    indicator: { color: Tokens.Colors({ value: "accent" }) }
+    indicator: { color: Tokens.Accent({ value: 9 }) }
   },
   variants: {
     size: Variant.make(

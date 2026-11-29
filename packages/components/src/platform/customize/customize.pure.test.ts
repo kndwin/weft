@@ -18,13 +18,17 @@ describe("theme builder", () => {
     assert.includeMembers(labels, ["blue", "Small", "Medium", "Compact", "Regular", "Geist", "Figtree"])
   })
 
-  it("takes the accent hue from the base theme", () => {
+  it("takes the whole accent scale from the base theme's hue", () => {
     // Arrange
     const choices = { ...initialChoices, custom: true, accent: "blue" }
     // Act
     const vars = getOverrides({ choices, themes, theme: astryx, mode: "light" })
     // Assert
-    assert.strictEqual(vars["--color-accent"], getThemeVars({ theme: astryx, mode: "light" })["--hue-blue"])
+    const base = getThemeVars({ theme: astryx, mode: "light" })
+    assert.deepStrictEqual(
+      [vars["--accent-1"], vars["--accent-9"], vars["--accent-contrast"]],
+      [base["--blue-1"], base["--blue-9"], base["--blue-contrast"]]
+    )
   })
 
   it("scales length tokens", () => {
@@ -51,10 +55,10 @@ describe("theme builder", () => {
     // Act
     const source = getCustomThemeSource({ choices, themes, theme: shadcn, name: "custom", tokensImport: "./tokens.ts" })
     // Assert
-    const blue = getThemeVars({ theme: shadcn, mode: "light" })["--hue-blue"]
+    const blue = getThemeVars({ theme: shadcn, mode: "light" })["--blue-9"]
     assert.include(source, 'export const custom = Theme.make(Tokens, {\n  name: "custom",\n  default: true,')
-    assert.include(source, `    Layer.succeed(Tokens.Colors, {`)
-    assert.include(source, `      accent: ${JSON.stringify(blue)},`)
+    assert.include(source, `    Layer.succeed(Tokens.Accent, {`)
+    assert.include(source, `      9: ${JSON.stringify(blue)},`)
     assert.include(source, "  modes: {\n    dark: Layer.mergeAll(")
   })
 })

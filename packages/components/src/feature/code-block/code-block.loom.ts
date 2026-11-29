@@ -39,8 +39,8 @@ export const CodeBlockLoom = Loom.make({
       args: {
         collapsible: true,
         title: "tokens.ts",
-        code: ["accent", "accentFg", "fg", "fgMuted", "surface", "surfaceMuted", "border", "ring", "danger", "dangerFg"]
-          .flatMap((name, index) => [`export const ${name} = Colors.${name}`, `// ${index + 1} of 10`])
+        code: ["Gray", "Accent", "Danger", "Blue", "Green", "Amber", "Rose", "BlackA", "Spacing", "Size"]
+          .flatMap((name, index) => [`export const ${name} = Tokens.${name}`, `// ${index + 1} of 10`])
           .join("\n")
       },
       steps: [CodeBlockMessageSchema.PressedExpand()]

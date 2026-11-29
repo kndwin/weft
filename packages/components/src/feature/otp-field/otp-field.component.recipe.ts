@@ -18,16 +18,16 @@ export const OtpFieldBaseRecipe = Recipe.make(OtpFieldParts)({
       fontFamily: Tokens.Font({ value: "mono" }),
       fontSize: Tokens.Text({ value: 4 }),
       fontWeight: Tokens.Weight({ value: "semibold" }),
-      color: Tokens.Colors({ value: "fg" }),
-      background: Tokens.Colors({ value: "surface" }),
+      color: Tokens.Gray({ value: 12 }),
+      background: Tokens.Gray({ value: 1 }),
       borderWidth: Tokens.Stroke({ value: "border" }),
       borderStyle: Style.BorderStyle.Solid,
-      borderColor: Tokens.Colors({ value: "border" }),
+      borderColor: Tokens.Gray({ value: 6 }),
       transitionDuration: Tokens.Motion({ value: "fast" }),
       states: {
-        hover: { borderColor: Tokens.Colors({ value: "fgMuted" }) },
-        filled: { borderColor: Tokens.Colors({ value: "fgMuted" }) },
-        invalid: { borderColor: Tokens.Colors({ value: "danger" }) }
+        hover: { borderColor: Tokens.Gray({ value: 11 }) },
+        filled: { borderColor: Tokens.Gray({ value: 11 }) },
+        invalid: { borderColor: Tokens.Danger({ value: 9 }) }
       }
     }
   }

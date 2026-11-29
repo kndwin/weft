@@ -13,7 +13,7 @@ export const AccordionWebRecipe = Recipe.makeOverride(
     item: {
       borderBottomWidth: Tokens.Stroke({ value: "border" }),
       borderBottomStyle: Style.BorderStyle.Solid,
-      borderBottomColor: Tokens.Colors({ value: "border" })
+      borderBottomColor: Tokens.Gray({ value: 6 })
     },
     trigger: {
       cursor: Web.Cursor({ value: "pointer" }),
@@ -22,7 +22,7 @@ export const AccordionWebRecipe = Recipe.makeOverride(
           outlineStyle: Web.OutlineStyle({ value: "solid" }),
           outlineWidth: Tokens.Stroke({ value: "focus" }),
           outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
-          outlineColor: Tokens.Colors({ value: "ring" })
+          outlineColor: Tokens.Accent({ value: 8 })
         },
         disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
       }

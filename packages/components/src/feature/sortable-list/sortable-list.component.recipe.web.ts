@@ -15,11 +15,11 @@ export const SortableListWebRecipe = Recipe.makeOverride(
       transitionProperty: Web.TransitionProperty({ value: ["border-color", "opacity"] }),
       states: {
         dropBefore: {
-          borderTopColor: Tokens.Colors({ value: "accent" }),
+          borderTopColor: Tokens.Accent({ value: 9 }),
           borderTopWidth: Tokens.Stroke({ value: "focus" })
         },
         dropAfter: {
-          borderBottomColor: Tokens.Colors({ value: "accent" }),
+          borderBottomColor: Tokens.Accent({ value: 9 }),
           borderBottomWidth: Tokens.Stroke({ value: "focus" })
         }
       }
@@ -32,7 +32,7 @@ export const SortableListWebRecipe = Recipe.makeOverride(
         focusVisible: {
           outlineStyle: Web.OutlineStyle({ value: "solid" }),
           outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineColor: Tokens.Colors({ value: "ring" })
+          outlineColor: Tokens.Accent({ value: 8 })
         },
         moving: { cursor: Web.Cursor({ value: "grabbing" }) },
         disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }

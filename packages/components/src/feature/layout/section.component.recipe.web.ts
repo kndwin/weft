@@ -19,7 +19,7 @@ export const SectionWebRecipe = Recipe.makeOverride(
         root: {
           borderBottomWidth: Tokens.Stroke({ value: "border" }),
           borderBottomStyle: Style.BorderStyle.Solid,
-          borderBottomColor: Tokens.Colors({ value: "border" })
+          borderBottomColor: Tokens.Gray({ value: 6 })
         }
       }
     }
