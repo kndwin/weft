@@ -9,7 +9,7 @@ import type { Dimension, FlatStyle, GetNativeStylesInput, Shadow, SlotStyle } fr
 type Vars = Readonly<Record<string, string>>
 
 const mixPattern = /^color-mix\(in \w+, (.+) (\d+(?:\.\d+)?)%, transparent\)$/
-const alphaPattern = /\/\s*([\d.]+%?)\s*\)$/
+const alphaPattern = /(?:\/\s*([\d.]+%?)|^rgba?\(\s*[^,()]+,[^,()]+,[^,()]+,\s*([\d.]+%?))\s*\)$/
 const lengthPattern = /^(-?\d*\.?\d+)(px|rem)?$/
 const shadowPattern = /^(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?(?:\s+(-?[\d.]+)(?:px)?)?(?:\s+(-?[\d.]+)(?:px)?)?\s+(.+)$/
 
@@ -69,12 +69,13 @@ const numberOf = (value: unknown, vars: Vars): Option.Option<number> => {
 const alphaOf = (css: string): number =>
   Match.value(css.match(alphaPattern)).pipe(
     Match.when(null, () => 1),
-    Match.orElse(([, alpha]) =>
-      Match.value((alpha ?? "1").endsWith("%")).pipe(
+    Match.orElse(([, slashed, commaed]) => {
+      const alpha = slashed ?? commaed
+      return Match.value((alpha ?? "1").endsWith("%")).pipe(
         Match.when(true, () => Number.parseFloat(alpha ?? "100") / 100),
         Match.orElse(() => Number.parseFloat(alpha ?? "1"))
       )
-    )
+    })
   )
 
 const withAlpha = (hex: string, alpha: number): string =>

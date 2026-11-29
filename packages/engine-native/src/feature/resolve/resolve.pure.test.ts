@@ -103,6 +103,15 @@ describe("getNativeStyles", () => {
     assert.strictEqual(view.backgroundColor, "#6e56cfcc")
   })
 
+  it("keeps the alpha of a comma-form rgba colour", () => {
+    // Arrange
+    const input = { theme: { vars: { base: { ...theme.vars.base, "--accent-9": "rgba(0, 0, 0, 0.4)" }, modes: {} } } }
+    // Act
+    const { view } = getRoot(input)
+    // Assert
+    assert.strictEqual(view.backgroundColor, "#00000066")
+  })
+
   it("lists what a native view can't show", () => {
     // Arrange
     const input = {}

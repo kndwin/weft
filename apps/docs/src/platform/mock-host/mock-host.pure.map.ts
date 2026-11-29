@@ -143,7 +143,8 @@ export const mapTuiTextToCss = ({ style, background }: MapTuiTextToCssInput): st
     Match.orElse(() => ownBg)
   )
   return [
-    "white-space:pre",
+    "white-space:pre-wrap",
+    "overflow-wrap:anywhere",
     `min-height:${rowHeight}em`,
     `color:${Match.value(has(style["attributes"], 2)).pipe(
       Match.when(true, () => `color-mix(in srgb, ${fg} 50%, ${bg ?? background})`),
