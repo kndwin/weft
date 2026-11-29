@@ -30,7 +30,7 @@ describe("mapNativeStyleToCss", () => {
 })
 
 describe("mapSpecimensToSource", () => {
-  it("writes a terminal row of component calls", () => {
+  it("writes a terminal component with the same names as web", () => {
     // Arrange
     const specimens = [
       { tone: "primary", label: "Save" },
@@ -40,6 +40,7 @@ describe("mapSpecimensToSource", () => {
     const source = mapSpecimensToSource({
       component: "ButtonTui",
       module: "button-tui",
+      name: "ButtonTones",
       layout: "row",
       native: false,
       specimens
@@ -48,19 +49,33 @@ describe("mapSpecimensToSource", () => {
     assert.strictEqual(
       source,
       [
-        'import { ButtonTui } from "@/components/ui/button-tui"',
+        'import * as OpenTui from "@effect/ui-opentui/OpenTui"',
+        'import { Button } from "@/components/ui/button"',
+        'import { LookSchema } from "@weft/design-system/ResolveSchema"',
+        'import { Schema } from "effect"',
         "",
-        'h.box.style({ flexDirection: "row", gap: 1 }).children(',
-        '  ButtonTui(h, look, { tone: "primary", label: "Save" }),',
-        '  ButtonTui(h, look, { label: "Cancel", focused: true }),',
-        ")"
+        "export default OpenTui.component({",
+        '  name: "ButtonTones",',
+        "  props: Schema.Struct({ look: LookSchema }),",
+        "  model: Schema.Struct({}),",
+        "  message: Schema.Never",
+        "}).make({",
+        "  init: () => ({}),",
+        "  view: (h) => {",
+        "    const { look } = h.props",
+        '    return h.box.style({ flexDirection: "row", gap: 1 }).children(',
+        '      Button(h, look, { tone: "primary", label: "Save" }),',
+        '      Button(h, look, { label: "Cancel", focused: true })',
+        "    )",
+        "  }",
+        "})"
       ].join("\n")
     )
   })
 
-  it("writes a native column, with nested values", () => {
+  it("writes a native component, and breaks long calls over lines", () => {
     // Arrange
-    const specimens = [{ value: 40, items: ["a", "b"] }]
+    const specimens = [{ value: 40, label: "Uploading the quarterly report", items: ["a", "b"] }]
     // Act
     const source = mapSpecimensToSource({
       component: "ProgressNative",
@@ -70,8 +85,12 @@ describe("mapSpecimensToSource", () => {
       specimens
     })
     // Assert
+    assert.include(source, "export default Native.component({")
     assert.include(source, 'h.view.style({ flexDirection: "column", gap: 12 }).children(')
-    assert.include(source, '  ProgressNative(h, look, { value: 40, items: ["a", "b"] }),')
+    assert.include(
+      source,
+      ["      Progress(h, look, {", "        value: 40,", '        label: "Uploading the quarterly report",', '        items: ["a", "b"]', "      })"].join("\n")
+    )
   })
 
   it("writes nested children as calls to their own components, and imports them", () => {
@@ -96,20 +115,16 @@ describe("mapSpecimensToSource", () => {
       renderers
     })
     // Assert
-    assert.strictEqual(
+    assert.include(source, 'import { Popover } from "@/components/ui/popover"\nimport { Switch } from "@/components/ui/switch"')
+    assert.include(
       source,
       [
-        'import { PopoverTui } from "@/components/ui/popover-tui"',
-        'import { SwitchTui } from "@/components/ui/switch-tui"',
-        "",
-        'h.box.style({ flexDirection: "column", gap: 1 }).children(',
-        "  PopoverTui(h, look, {",
-        '    trigger: "View options",',
-        "    children: [",
-        '      SwitchTui(h, look, { label: "Compact rows", checked: false })',
-        "    ]",
-        "  }),",
-        ")"
+        "      Popover(h, look, {",
+        '        trigger: "View options",',
+        "        children: [",
+        '          Switch(h, look, { label: "Compact rows", checked: false })',
+        "        ]",
+        "      })"
       ].join("\n")
     )
   })

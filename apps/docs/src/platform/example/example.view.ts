@@ -72,6 +72,10 @@ export const view = ExampleDef.view((h) => {
                 code: mapSpecimensToSource({
                   component: found.component,
                   module: found.module,
+                  name: example.id
+                    .split("-")
+                    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+                    .join(""),
                   layout: entry?.layout ?? "row",
                   native: platform !== "terminal",
                   specimens,
