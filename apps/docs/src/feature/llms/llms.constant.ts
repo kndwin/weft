@@ -13,7 +13,7 @@ export const llmsSections: ReadonlyArray<ContentSection> = [
         language: "plain"
       }),
       TextBlockSchema.make({
-        text: "A component page's Markdown has every example's source, with imports from @/components/ui as they are after weft add, and the component's style file."
+        text: "A component page's Markdown has every example's source, with imports from @/components/ui as they are after weft add, and the component's recipe and web override."
       })
     ]
   },

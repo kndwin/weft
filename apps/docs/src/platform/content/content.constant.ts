@@ -169,7 +169,7 @@ const componentPages: {
     title: "Center",
     kit: "Center",
     source: "feature/layout/center",
-    lead: "Centres its children on both axes, with an optional max width. One line: Element.make(CenterStyle)."
+    lead: "Centres its children on both axes, with an optional max width. One line: Element.make(CenterWebRecipe)."
   },
   grid: {
     title: "Grid",

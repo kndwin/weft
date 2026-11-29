@@ -25,11 +25,12 @@ export const addCommand = "pnpm weft add button text stack layout"
 export const listCommand = "pnpm weft add"
 
 export const uiTree = `src/components/ui/
-  tokens.ts                   the token contract
-  scales.ts                   sizes and tones shared by components
-  button.ts                   import { Button } from "@/components/ui/button"
-  button.component.style.ts   compiled to CSS at build time
-  button.parts.constant.ts    ui-kit parts and states it styles
+  tokens.ts                       the token contract
+  scales.ts                       sizes and tones shared by components
+  button.ts                       import { Button } from "@/components/ui/button"
+  button.component.recipe.ts      its portable look, as typed data
+  button.component.recipe.web.ts  what only the web does, merged in
+  button.parts.constant.ts        ui-kit parts and states it styles
   text.ts  stack.ts  layout.ts  …`
 
 export const themeCommand = "pnpm weft theme shadcn --name brand"
@@ -123,7 +124,7 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
       ),
       CodeBlockSchema.make({ code: weftConfig, title: "weft.config.ts" }),
       text(
-        "vite.config.ts adds the Weft plugin. It evaluates every *.component.style.ts and *.theme.ts during the build and replaces them with class names and static CSS, so nothing is styled at runtime. In dev it also serves Loom at /__weft/loom: a playground and message scenarios for every *.loom.ts. It also points @/ at src."
+        "vite.config.ts adds the Weft plugin. It evaluates every *.component.recipe.ts, its web override and *.theme.ts during the build and replaces them with class names and static CSS, so nothing is styled at runtime. In dev it also serves Loom at /__weft/loom: a playground and message scenarios for every *.loom.ts. It also points @/ at src."
       ),
       CodeBlockSchema.make({ code: viteConfig, title: "vite.config.ts" }),
       text("tsconfig.json resolves @/ the same way, so components import as @/components/ui/button."),
@@ -174,7 +175,7 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
     heading: "Make it yours",
     blocks: [
       text(
-        'The components are your code now. Change a style file and the CSS rebuilds; add a variant, a part or a token as you need. Add data-mode="dark" to any element to switch the mode below it. Theming covers the contract in depth, and Templates show whole pages built from these components.'
+        'The components are your code now. Change a recipe and the CSS rebuilds; add a variant, a part or a token as you need. Add data-mode="dark" to any element to switch the mode below it. Theming covers the contract in depth, and Templates show whole pages built from these components.'
       )
     ]
   }

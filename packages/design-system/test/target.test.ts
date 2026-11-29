@@ -52,6 +52,24 @@ describe("Style values", () => {
 })
 
 describe("Recipe.makeOverride", () => {
+  it("merges a compound rule into the recipe's rule with the same when", () => {
+    // Arrange
+    const ChipWithCompound = Recipe.make(Parts)({
+      variants: {
+        tone: Variant.make(Schema.Literals(["plain", "accent"]), { plain: {}, accent: {} }),
+        raised: Variant.makeFlag({})
+      },
+      compound: [{ when: { tone: "accent", raised: true }, root: { color: Colors.accent } }]
+    })
+    const spec = { compound: [{ when: { tone: "accent" as const, raised: true }, root: { inverse: true } }] }
+    // Act
+    const chip = Recipe.makeOverride(ChipWithCompound, Terminal)(spec) as unknown as Recipe.Definition
+    // Assert
+    assert.deepStrictEqual(chip.compound as unknown, [
+      { when: { tone: "accent", raised: true }, root: { color: Colors.accent, inverse: true } }
+    ])
+  })
+
   it("merges a target's styles into the recipe, keeping the recipe's own", () => {
     // Arrange
     const spec = { base: { root: { inverse: true, states: { disabled: { inverse: false } } } } }
