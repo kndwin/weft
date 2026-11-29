@@ -125,13 +125,22 @@ export const mapTuiBoxToCss = ({ style }: MapTuiBoxToCssInput): string => {
 const has = (mask: unknown, bit: number) => (numberOf(mask) & bit) === bit
 
 export const mapTuiTextToCss = ({ style, background }: MapTuiTextToCssInput): string => {
-  const fg = Match.value(style["fg"]).pipe(
+  const ownFg = Match.value(style["fg"]).pipe(
     Match.when(Match.string, (c) => c),
-    Match.orElse(() => "inherit")
+    Match.orElse(() => "currentColor")
   )
-  const bg = Match.value(style["bg"] ?? style["backgroundColor"]).pipe(
+  const ownBg = Match.value(style["bg"] ?? style["backgroundColor"]).pipe(
     Match.when(Match.string, (c) => c),
     Match.orElse(() => undefined)
+  )
+  const inverse = has(style["attributes"], 32)
+  const fg = Match.value(inverse).pipe(
+    Match.when(true, () => ownBg ?? background),
+    Match.orElse(() => ownFg)
+  )
+  const bg = Match.value(inverse).pipe(
+    Match.when(true, () => ownFg),
+    Match.orElse(() => ownBg)
   )
   return [
     "white-space:pre",

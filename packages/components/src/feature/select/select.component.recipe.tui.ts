@@ -1,0 +1,22 @@
+import * as Recipe from "@weft/design-system/Recipe"
+import * as Style from "@weft/design-system/Style"
+import * as Tui from "@weft/engine-tui/Tui"
+import * as Tokens from "../../platform/token/contract.token.ts"
+import { SelectBaseRecipe } from "./select.component.recipe.ts"
+
+export const SelectTuiRecipe = Recipe.makeOverride(
+  SelectBaseRecipe,
+  Tui.Target
+)({
+  base: {
+    trigger: {
+      border: Tui.Border.Rounded,
+      states: { focusVisible: { borderColor: Tokens.Accent({ value: 9 }), attributes: [Tui.Attribute.Bold] } }
+    },
+    popup: { border: Tui.Border.Rounded },
+    item: {
+      paddingBlock: Style.Length.Zero,
+      color: Tokens.Gray({ value: 12 })
+    }
+  }
+})

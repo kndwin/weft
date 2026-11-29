@@ -37,4 +37,14 @@ describe("mapTuiTextToCss", () => {
     assert.include(css, "font-weight:700")
     assert.include(css, "text-decoration:underline")
   })
+
+  it("swaps the text and background colours for inverse", () => {
+    // Arrange
+    const style = { fg: "#ffffff", attributes: 32 }
+    // Act
+    const css = mapTuiTextToCss({ style, background: "#000000" })
+    // Assert
+    assert.include(css, "color:#000000")
+    assert.include(css, "background:#ffffff")
+  })
 })
