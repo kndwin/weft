@@ -1,5 +1,6 @@
 import { manifest } from "@weft/components/manifest"
-import { Array, Match, Record } from "effect"
+import { Array, Match, Record, Schema } from "effect"
+import { SystemSectionSchema } from "../content/system.schema.ts"
 import { getInstallationSection } from "../../feature/component-docs/component-docs.pure.ts"
 import { getStartedNotice, getStartedSteps } from "../../feature/get-started/get-started.constant.ts"
 import { systemPages } from "../../feature/system/system.constant.ts"
@@ -80,12 +81,10 @@ const getBodyMarkdown = (page: Page): ReadonlyArray<string> =>
       ].join("\n\n")
     ]),
     Match.when("llms", () => llmsSections.map((section) => getSectionMarkdown(section))),
-    Match.when("tokens", getTokensMarkdown),
+    Match.when("system-values", getTokensMarkdown),
     Match.orElse(() =>
       Match.value(page.section).pipe(
-        Match.when("Design system", () => getSystemMarkdown(page)),
-        Match.when("CSS engine", () => getSystemMarkdown(page)),
-        Match.when("Engine targets", () => getSystemMarkdown(page)),
+        Match.when(Schema.is(SystemSectionSchema), () => getSystemMarkdown(page)),
         Match.when("Components", () => [
           ["## Examples", ...getExamplesMarkdown(page)].join("\n\n"),
           getSectionMarkdown(getInstallationSection({ page }))
@@ -105,9 +104,7 @@ export const getPagePath = ({ page }: GetPageMarkdownInput): string =>
   Match.value(page.section).pipe(
     Match.when("Components", () => `/components/${page.id}`),
     Match.when("Templates", () => `/templates/${page.id}`),
-    Match.when("Design system", () => getSystemPath(page)),
-    Match.when("CSS engine", () => getSystemPath(page)),
-    Match.when("Engine targets", () => getSystemPath(page)),
+    Match.when(Schema.is(SystemSectionSchema), () => getSystemPath(page)),
     Match.orElse(() =>
       Match.value(page.id).pipe(
         Match.when("introduction", () => "/"),

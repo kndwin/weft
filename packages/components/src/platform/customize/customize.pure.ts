@@ -1,9 +1,12 @@
-import { Accent, Amber, Blue, Font, Green, Radius, Rose, Size, Spacing, Text, Tokens } from "../token/contract.token.ts"
-import type { KeyOf } from "@weft/design-system/Token"
+import { Accent, Font, Gray, Radius, Size, Spacing, Text, Tokens } from "../token/contract.token.ts"
+import { defaultBackgrounds, grayScaleNames, radixAccentNames } from "../scale-generator/scale-generator.constant.ts"
+import { getContrastColor, getGeneratedScales, getRadixScale } from "../scale-generator/scale-generator.pure.ts"
+import { isHexColor } from "./customize.pure.predicate.ts"
 import { mapVarsToThemeSource } from "@weft/design-system/ThemeSource"
 import type { ThemeData } from "@weft/design-system/ThemeSchema"
 import { Array, Match, Order, Predicate, Record } from "effect"
 import type {
+  Choices,
   GetControlsInput,
   GetCustomThemeSourceInput,
   GetOverridesInput,
@@ -40,15 +43,63 @@ const getGroupVars = (vars: Vars, group: object): Vars =>
 const getFontLabel = (theme: ThemeData, ref: string) =>
   (getLightVars(theme)[getVarName(ref)] ?? "").split(",")[0]!.replaceAll('"', "")
 
-const accentScales = { blue: Blue, green: Green, amber: Amber, rose: Rose }
+const accentStep = (step: number) => getVarName(Accent({ value: step as 1 }))
+const grayStep = (step: number) => getVarName(Gray({ value: step as 1 }))
 
-const composeAccentVars = (vars: Vars, scale: (input: { readonly value: KeyOf<typeof Accent> }) => string): Vars =>
-  Record.fromEntries(
-    Array.map(Accent["~weft/ds/TokenGroup"].keys, (key) => [
-      getVarName(Accent({ value: key })),
-      vars[getVarName(scale({ value: key }))] ?? ""
-    ])
+const composeScaleVars = (
+  getStepVar: (step: number) => string,
+  values: ReadonlyArray<string>,
+  contrast?: string
+): Vars =>
+  Record.fromEntries([
+    ...values.map((value, index) => [getStepVar(index + 1), value] as const),
+    ...Match.value(contrast).pipe(
+      Match.when(undefined, () => []),
+      Match.orElse((color) => [[getVarName(Accent({ value: "contrast" })), color] as const])
+    )
+  ])
+
+const composeRadixAccentVars = (name: string, mode: Mode): Vars => {
+  const values = getRadixScale({ name, appearance: mode })
+  return composeScaleVars(accentStep, values, getContrastColor({ color: values[8]! }))
+}
+
+const getGrayBase = (choices: Choices, vars: Vars, mode: Mode) =>
+  Match.value(choices.gray).pipe(
+    Match.when(
+      (gray: string | null) => isHexColor({ value: gray }),
+      (gray) => gray!
+    ),
+    Match.when(
+      (gray: string | null) => (grayScaleNames as ReadonlyArray<string | null>).includes(gray),
+      (gray) => getRadixScale({ name: gray!, appearance: mode })[8]!
+    ),
+    Match.orElse(() => vars[getVarName(Gray({ value: 9 }))] ?? "#8b8d98")
   )
+
+const composeGeneratedVars = (choices: Choices, vars: Vars, mode: Mode): Vars => {
+  if (!isHexColor({ value: choices.accent }) && !isHexColor({ value: choices.gray })) return {}
+  const accentHex = Match.value(isHexColor({ value: choices.accent })).pipe(
+    Match.when(true, () => choices.accent!),
+    Match.orElse(() => "#000000")
+  )
+  const scales = getGeneratedScales({
+    appearance: mode,
+    accent: accentHex,
+    gray: getGrayBase(choices, vars, mode),
+    background: defaultBackgrounds[mode]
+  })
+  return {
+    ...Match.value(isHexColor({ value: choices.accent })).pipe(
+      Match.when(true, () => composeScaleVars(accentStep, scales.accent, scales.accentContrast)),
+      Match.orElse(() => ({}))
+    ),
+    ...Match.value(isHexColor({ value: choices.gray })).pipe(
+      Match.when(true, () => composeScaleVars(grayStep, scales.gray)),
+      Match.orElse(() => ({}))
+    )
+  }
+}
 
 const sizeNames = ["Small", "Medium", "Large"]
 const densityNames = ["Compact", "Regular", "Spacious"]
@@ -65,17 +116,28 @@ const getByLength = (themes: ReadonlyArray<ThemeData>, ref: string) =>
   )
 
 export const getControls = ({ themes, theme }: GetControlsInput) => {
-  const fullRadius = getLightVars(theme)[getVarName(Radius.full)] ?? "9999px"
+  const fullRadius = getLightVars(theme)[getVarName(Radius.Full)] ?? "9999px"
   return [
     {
       id: "accent" as const,
       title: "Accent",
-      options: Array.map(Record.toEntries(accentScales), ([hue, scale]): ControlOption => ({
-        id: hue,
-        label: hue,
-        source: `${hue[0]!.toUpperCase()}${hue.slice(1)}`,
-        getSwatch: (mode) => getThemeVars({ theme, mode })[getVarName(scale({ value: 9 }))] ?? "",
-        getVars: (mode) => composeAccentVars(getThemeVars({ theme, mode }), scale)
+      options: Array.map(radixAccentNames, (name): ControlOption => ({
+        id: name,
+        label: name,
+        source: `Radix ${name}`,
+        getSwatch: (mode) => getRadixScale({ name, appearance: mode })[8]!,
+        getVars: (mode) => composeRadixAccentVars(name, mode)
+      }))
+    },
+    {
+      id: "gray" as const,
+      title: "Gray",
+      options: Array.map(grayScaleNames, (name): ControlOption => ({
+        id: name,
+        label: name,
+        source: `Radix ${name}`,
+        getSwatch: (mode) => getRadixScale({ name, appearance: mode })[8]!,
+        getVars: (mode) => composeScaleVars(grayStep, getRadixScale({ name, appearance: mode }))
       }))
     },
     {
@@ -90,16 +152,16 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
           getVars: () =>
             Record.fromEntries(
               Array.map(
-                Array.filter(getRefs(Radius), (ref) => ref !== Radius.full),
+                Array.filter(getRefs(Radius), (ref) => ref !== Radius.Full),
                 (ref) => [getVarName(ref), "0px"]
               )
             )
         },
-        ...Array.map(getByLength(themes, Radius.control), (source, index): ControlOption => ({
-          id: `radius-${getLightVars(source)[getVarName(Radius.control)]}`,
+        ...Array.map(getByLength(themes, Radius.Control), (source, index): ControlOption => ({
+          id: `radius-${getLightVars(source)[getVarName(Radius.Control)]}`,
           label: sizeNames[index] ?? `Size ${index + 1}`,
           source: "Radius.*",
-          sample: getLightVars(source)[getVarName(Radius.control)] ?? "",
+          sample: getLightVars(source)[getVarName(Radius.Control)] ?? "",
           getVars: () => getGroupVars(getLightVars(source), Radius)
         })),
         {
@@ -108,9 +170,9 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
           source: "Radius.full",
           sample: fullRadius,
           getVars: () => ({
-            [getVarName(Radius.control)]: fullRadius,
-            [getVarName(Radius.avatarSquare)]: fullRadius,
-            [getVarName(Radius.container)]: "24px"
+            [getVarName(Radius.Control)]: fullRadius,
+            [getVarName(Radius.AvatarSquare)]: fullRadius,
+            [getVarName(Radius.Container)]: "24px"
           })
         }
       ] satisfies ReadonlyArray<ControlOption>
@@ -118,11 +180,11 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
     {
       id: "sizing" as const,
       title: "Density",
-      options: Array.map(getByLength(themes, Size.control2), (source, index): ControlOption => ({
-        id: `sizing-${getLightVars(source)[getVarName(Size.control2)]}`,
+      options: Array.map(getByLength(themes, Size.Control2), (source, index): ControlOption => ({
+        id: `sizing-${getLightVars(source)[getVarName(Size.Control2)]}`,
         label: densityNames[index] ?? `Density ${index + 1}`,
         source: "Spacing + Size + Text",
-        sample: `${getLightVars(source)[getVarName(Size.control2)]} controls`,
+        sample: `${getLightVars(source)[getVarName(Size.Control2)]} controls`,
         getVars: (mode) => {
           const vars = getThemeVars({ theme: source, mode })
           return { ...getGroupVars(vars, Spacing), ...getGroupVars(vars, Size), ...getGroupVars(vars, Text) }
@@ -133,22 +195,22 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
       id: "font" as const,
       title: "Body font",
       options: Array.map(themes, (source): ControlOption => ({
-        id: `font-${getFontLabel(source, Font.body)}`,
-        label: getFontLabel(source, Font.body),
+        id: `font-${getFontLabel(source, Font.Body)}`,
+        label: getFontLabel(source, Font.Body),
         source: "Font.body",
-        sample: getLightVars(source)[getVarName(Font.body)] ?? "",
-        getVars: () => ({ [getVarName(Font.body)]: getLightVars(source)[getVarName(Font.body)]! })
+        sample: getLightVars(source)[getVarName(Font.Body)] ?? "",
+        getVars: () => ({ [getVarName(Font.Body)]: getLightVars(source)[getVarName(Font.Body)]! })
       }))
     },
     {
       id: "mono" as const,
       title: "Code font",
       options: Array.map(themes, (source): ControlOption => ({
-        id: `mono-${getFontLabel(source, Font.mono)}`,
-        label: getFontLabel(source, Font.mono),
+        id: `mono-${getFontLabel(source, Font.Mono)}`,
+        label: getFontLabel(source, Font.Mono),
         source: "Font.mono",
-        sample: getLightVars(source)[getVarName(Font.mono)] ?? "",
-        getVars: () => ({ [getVarName(Font.mono)]: getLightVars(source)[getVarName(Font.mono)]! })
+        sample: getLightVars(source)[getVarName(Font.Mono)] ?? "",
+        getVars: () => ({ [getVarName(Font.Mono)]: getLightVars(source)[getVarName(Font.Mono)]! })
       }))
     }
   ]
@@ -162,12 +224,13 @@ const getScaledLength = (value: string, factor: number) =>
 
 export const getOverrides = ({ choices, themes, theme, mode }: GetOverridesInput): Vars => {
   if (!choices.custom) return {}
-  const chosen = Array.reduce(getControls({ themes, theme }), {} as Vars, (vars, control) =>
+  const picked = Array.reduce(getControls({ themes, theme }), {} as Vars, (vars, control) =>
     Match.value(control.options.find((option: ControlOption) => option.id === choices[control.id])).pipe(
       Match.when(undefined, () => vars),
       Match.orElse((option) => ({ ...vars, ...option.getVars(mode) }))
     )
   )
+  const chosen = { ...picked, ...composeGeneratedVars(choices, getThemeVars({ theme, mode }), mode) }
   if (choices.scale === 100) return chosen
   const current = { ...getThemeVars({ theme, mode }), ...chosen }
   return {

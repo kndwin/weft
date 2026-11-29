@@ -19,7 +19,7 @@ describe("app pages", () => {
 
   it("links to a page, keeping the theme and mode", () => {
     // Arrange
-    const route = AppRoute.Tokens({ search })
+    const route = AppRoute.SystemPage({ params: { id: "values" }, search })
     // Act
     const href = AppRoute.print(getPageRoute({ id: "code-block", route }))
     // Assert
@@ -39,18 +39,20 @@ describe("app pages", () => {
     ])
   })
 
-  it("puts the design system and engine pages in System, and the rest in Components", () => {
+  it("puts templates in Templates, the design system and engine pages in System, and the rest in Components", () => {
     // Arrange
     const routes = [
       AppRoute.SystemPage({ params: { id: "runtime" }, search }),
-      AppRoute.SystemPage({ params: { id: "targets" }, search }),
+      AppRoute.SystemPage({ params: { id: "tui" }, search }),
+      AppRoute.SystemPage({ params: { id: "values" }, search }),
       AppRoute.System({ search }),
+      AppRoute.Template({ params: { id: "inbox" }, search }),
       AppRoute.Component({ params: { id: "button" }, search }),
       AppRoute.NotFound({ params: { "*": "x" }, search })
     ]
     // Act
     const areas = routes.map((route) => getPageArea({ page: getPage({ route }) }))
     // Assert
-    assert.deepStrictEqual(areas, ["System", "System", "System", "Components", "Components"])
+    assert.deepStrictEqual(areas, ["System", "System", "System", "System", "Templates", "Components", "Components"])
   })
 })

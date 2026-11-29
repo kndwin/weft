@@ -22,7 +22,7 @@ import { SystemPage } from "../../feature/system/system.view.ts"
 import { getLlmsIndex, getMarkdownPath } from "../markdown/markdown.pure.ts"
 import { pages } from "../content/content.constant.ts"
 import type { Page } from "../content/content.schema.ts"
-import type { Area } from "../content/system.schema.ts"
+import { type Area, AreaSchema } from "../content/system.schema.ts"
 import { getTheme, getThemeVars } from "../theme/theme.pure.ts"
 import { Logo } from "../ui/ui.view.ts"
 import type { Look } from "../theme/theme.schema.ts"
@@ -116,9 +116,7 @@ const AreaTabs = AppDef.fragment((h, model: AppModel) => {
   return HStack(h.nav, { gap: "1" })
     .attr("aria-label", "Docs")
     .children(
-      ...(["Components", "System"] as const).map((area) =>
-        PageLink(h, model, getAreaPages(area)[0]!, area, area === current, false)
-      )
+      ...AreaSchema.literals.map((area) => PageLink(h, model, getAreaPages(area)[0]!, area, area === current, false))
     )
 })
 
@@ -176,15 +174,18 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
     Template: () => TemplatePage(h, page, getLook(model)),
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),
     System: () => SystemPage(h, "overview"),
-    SystemPage: ({ params }) => SystemPage(h, params.id),
-    Tokens: () => {
-      const { theme, mode } = model.route.search
-      const base = getTheme({ name: theme })
-      return TokensPage(h, {
-        ...getThemeVars({ theme: base, mode }),
-        ...getOverrides({ choices: model.choices, themes, theme: base, mode })
-      })
-    },
+    SystemPage: ({ params }) =>
+      Match.value(params.id).pipe(
+        Match.when("values", () => {
+          const { theme, mode } = model.route.search
+          const base = getTheme({ name: theme })
+          return TokensPage(h, {
+            ...getThemeVars({ theme: base, mode }),
+            ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+          })
+        }),
+        Match.orElse((id) => SystemPage(h, id))
+      ),
     NotFound: () => []
   })
 )

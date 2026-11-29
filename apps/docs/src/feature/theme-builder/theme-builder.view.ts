@@ -2,17 +2,21 @@ import { Button } from "@weft/components/button"
 import { HStack, VStack } from "@weft/components/layout/stack"
 import { Swatch } from "@weft/components/swatch"
 import { Text } from "@weft/components/text"
+import { Input } from "@weft/components/input"
 import { Select } from "@weft/components/select"
 import { ToggleGroup } from "@weft/components/toggle-group"
 import { Match, Schema } from "effect"
 import { getTheme } from "../../platform/theme/theme.pure.ts"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { ModeSchema } from "../../platform/theme/theme.schema.ts"
-import { getControls } from "@weft/components/customize"
-import { scales } from "./theme-builder.constant.ts"
+import { type ControlOption, getControls } from "@weft/components/customize"
+import { customDefaults, scales } from "./theme-builder.constant.ts"
 import { ThemeBuilderDef } from "./theme-builder.define.ts"
-import type { Choices } from "@weft/components/CustomizeSchema"
+import { type Choices, ChoiceKeySchema } from "@weft/components/CustomizeSchema"
+import { isHexColor } from "@weft/components/customize-predicate"
 import { ThemeBuilderMessageSchema } from "./theme-builder.schema.ts"
+
+const isColor = (id: string) => id === "accent" || id === "gray"
 
 export const view = ThemeBuilderDef.view((h) => {
   const { theme, mode, choices } = h.props
@@ -20,6 +24,60 @@ export const view = ThemeBuilderDef.view((h) => {
     ThemeBuilderMessageSchema.PressedChoice({ choices: { ...choices, ...patch, custom: true } })
   const row = (title: string, content: ReturnType<(typeof h)["div"]["class"]>) =>
     VStack(h.section, { gap: "2" }).children(Text(h.h3, { size: "2", weight: "semibold" }).children(title), content)
+  const OptionButton = (option: ControlOption, id: (typeof ChoiceKeySchema.literals)[number]) =>
+    Button(h, {
+      size: "1",
+      pressed: choices[id] === option.id,
+      onPress: choose({ [id]: option.id }),
+      label: Match.value(isColor(id)).pipe(
+        Match.when(true, () => option.label),
+        Match.orElse(() => option.source)
+      ),
+      children: [
+        ...Match.value(option.getSwatch).pipe(
+          Match.when(undefined, () => []),
+          Match.orElse((getSwatch) => [Swatch(h.span, { color: getSwatch(mode), size: "1", round: true })])
+        ),
+        ...Match.value(isColor(id)).pipe(
+          Match.when(true, () => []),
+          Match.orElse(() => [
+            Match.value(id === "font" || id === "mono").pipe(
+              Match.when(true, () => h.span.attr("style", `font-family:${option.sample}`).children(option.label)),
+              Match.orElse(() =>
+                Match.value(id === "radius" && option.sample !== undefined).pipe(
+                  Match.when(true, () => `${option.label} · ${option.sample}`),
+                  Match.orElse(() => option.label)
+                )
+              )
+            )
+          ])
+        )
+      ]
+    })
+  const CustomColor = (id: "accent" | "gray") => {
+    const value = Match.value(isHexColor({ value: choices[id] })).pipe(
+      Match.when(true, () => choices[id]!),
+      Match.orElse(() => customDefaults[id])
+    )
+    return HStack(h.label, { gap: "2", align: "center" }).children(
+      Input(h, {
+        element: h.input.attr("type", "color"),
+        value,
+        label: `Custom ${id} colour`,
+        onUpdate: (event) =>
+          Match.value(isHexColor({ value: event.value })).pipe(
+            Match.when(true, () => choose({ [id]: event.value })),
+            Match.orElse(() => undefined)
+          )
+      }),
+      Text(h.span, { size: "1", mono: true, tone: "muted" }).children(
+        Match.value(isHexColor({ value: choices[id] })).pipe(
+          Match.when(true, () => value),
+          Match.orElse(() => "Custom")
+        )
+      )
+    )
+  }
   return VStack(h.div, { gap: "6" }).children(
     HStack(h.div, { justify: "between", align: "center", gap: "2" }).children(
       Text(h.h2, { size: "4", weight: "semibold" }).children("Theme"),
@@ -80,30 +138,11 @@ export const view = ThemeBuilderDef.view((h) => {
                 onPress: choose({ [control.id]: null }),
                 children: "Default"
               }),
-              ...control.options.map((option) =>
-                Button(h, {
-                  size: "1",
-                  pressed: choices[control.id] === option.id,
-                  onPress: choose({ [control.id]: option.id }),
-                  label: option.source,
-                  children: [
-                    ...Match.value(option.getSwatch).pipe(
-                      Match.when(undefined, () => []),
-                      Match.orElse((getSwatch) => [Swatch(h.span, { color: getSwatch(mode), size: "1", round: true })])
-                    ),
-                    Match.value(control.id === "font" || control.id === "mono").pipe(
-                      Match.when(true, () =>
-                        h.span.attr("style", `font-family:${option.sample}`).children(option.label)
-                      ),
-                      Match.orElse(() =>
-                        Match.value(control.id === "radius" && option.sample !== undefined).pipe(
-                          Match.when(true, () => `${option.label} · ${option.sample}`),
-                          Match.orElse(() => option.label)
-                        )
-                      )
-                    )
-                  ]
-                })
+              ...control.options.map((option) => OptionButton(option, control.id)),
+              ...Match.value(control.id).pipe(
+                Match.when("accent", () => [CustomColor("accent")]),
+                Match.when("gray", () => [CustomColor("gray")]),
+                Match.orElse(() => [])
               )
             )
           )

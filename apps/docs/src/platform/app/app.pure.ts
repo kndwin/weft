@@ -5,7 +5,7 @@ import { TemplateIdSchema } from "../content/template.schema.ts"
 import type { Page } from "../content/content.schema.ts"
 import { AppRoute } from "./app.route.ts"
 import type { Area, SystemSlug } from "../content/system.schema.ts"
-import { SystemSlugSchema } from "../content/system.schema.ts"
+import { SystemSectionSchema, SystemSlugSchema } from "../content/system.schema.ts"
 import type { GetPageAreaInput, GetPageInput, GetPageRouteInput } from "./app.schema.ts"
 
 export const getPage = ({ route }: GetPageInput): Page | undefined =>
@@ -21,7 +21,6 @@ export const getPage = ({ route }: GetPageInput): Page | undefined =>
         Template: ({ params }) => params.id,
         System: () => "system",
         SystemPage: ({ params }) => `system-${params.id}`,
-        Tokens: () => "tokens",
         NotFound: () => ""
       })
   )
@@ -38,7 +37,6 @@ export const getPageRoute = ({ id, route }: GetPageRouteInput): AppRoute => {
       (pageId: string) => pageId.startsWith("system-") && Schema.is(SystemSlugSchema)(pageId.slice("system-".length)),
       (pageId) => AppRoute.SystemPage({ params: { id: pageId.slice("system-".length) as SystemSlug }, search })
     ),
-    Match.when("tokens", () => AppRoute.Tokens({ search })),
     Match.when(Schema.is(ComponentIdSchema), (componentId) =>
       AppRoute.Component({ params: { id: componentId }, search })
     ),
@@ -49,8 +47,7 @@ export const getPageRoute = ({ id, route }: GetPageRouteInput): AppRoute => {
 
 export const getPageArea = ({ page }: GetPageAreaInput): Area =>
   Match.value(page?.section).pipe(
-    Match.when("Design system", () => "System" as const),
-    Match.when("CSS engine", () => "System" as const),
-    Match.when("Engine targets", () => "System" as const),
+    Match.when("Templates", () => "Templates" as const),
+    Match.when(Schema.is(SystemSectionSchema), () => "System" as const),
     Match.orElse(() => "Components" as const)
   )

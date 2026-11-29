@@ -1,7 +1,16 @@
 import { assert, describe, it } from "@effect/vitest"
 import { getCustomThemeCommand } from "./customize.pure.ts"
 
-const choices = { custom: true, accent: null, radius: null, sizing: null, font: null, mono: null, scale: 100 }
+const choices = {
+  custom: true,
+  accent: null,
+  gray: null,
+  radius: null,
+  sizing: null,
+  font: null,
+  mono: null,
+  scale: 100
+}
 
 describe("getCustomThemeCommand", () => {
   it("passes the choices to weft theme", () => {

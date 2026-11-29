@@ -7,6 +7,7 @@ describe("mapChoicesToArgument", () => {
     const choices = {
       custom: true,
       accent: "blue",
+      gray: null,
       radius: null,
       sizing: null,
       font: "font-Geist",
@@ -30,6 +31,7 @@ describe("mapArgumentToChoices", () => {
     assert.deepStrictEqual(choices, {
       custom: true,
       accent: "blue",
+      gray: null,
       radius: null,
       sizing: null,
       font: "font-Geist Mono",

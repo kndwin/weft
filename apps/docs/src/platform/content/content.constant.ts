@@ -391,38 +391,46 @@ export const pages: ReadonlyArray<Page> = [
     lead: "Preferences in a wide modal: a searchable section list beside the chosen section's switches and fields, saved or cancelled from the footer."
   },
   {
-    id: "tokens",
-    section: "Foundations",
-    title: "Tokens",
-    lead: "Every token in the contract. Components only use the names; the theme you pick applies the values."
-  },
-  {
     id: "system",
     system: "overview",
     section: "Design system",
     title: "Overview",
-    lead: "How Weft works underneath: @weft/design-system, the typed interface components are written in, and @weft/engine-html-css, which compiles it to static CSS at build time."
+    lead: "How Weft works underneath: tokens name design values, recipes describe components with them, themes fill them in, and an engine renders the result, as CSS in a browser or as OpenTUI styles in a terminal."
   },
   {
     id: "system-tokens",
     system: "tokens",
     section: "Design system",
     title: "Tokens",
-    lead: "Token groups give design values typed names. Each kind decides which values a theme may give it, and each key is a reference to a CSS variable."
+    lead: "Token groups give design values typed names. Each kind decides which values a theme may give it, and each token is a reference a recipe can use and a theme must fill in."
+  },
+  {
+    id: "system-values",
+    system: "values",
+    section: "Design system",
+    title: "Token values",
+    lead: "Every token in Weft's contract, with its value in the theme and mode you have picked. Components only use the names; the theme applies the values."
+  },
+  {
+    id: "system-recipes",
+    system: "recipes",
+    section: "Design system",
+    title: "Recipes",
+    lead: "Recipe.make describes a component with tokens and typed Style values: declarations per part, variants and compound rules. It knows no engine."
+  },
+  {
+    id: "system-composition",
+    system: "composition",
+    section: "Design system",
+    title: "How it composes",
+    lead: "From a token to a rendered component: how tokens, Style values, recipes, overrides, themes and an engine fit together, and which layer decides what."
   },
   {
     id: "system-parts",
     system: "parts",
     section: "Design system",
     title: "Parts and states",
-    lead: "A kit descriptor names a ui-kit component's parts and the selectors for their states. Styles can only target what it declares."
-  },
-  {
-    id: "system-styles",
-    system: "styles",
-    section: "Design system",
-    title: "Styles",
-    lead: "Recipe.make writes declarations per part with tokens only, plus variants and compound rules. getRecipeClasses and Element.make apply them."
+    lead: "A kit descriptor names a ui-kit component's parts and the selectors for their states. Recipes can only target what it declares."
   },
   {
     id: "system-themes",
@@ -432,46 +440,67 @@ export const pages: ReadonlyArray<Page> = [
     lead: "Theme.make fills in every token with Effect layers, one Layer.succeed per group, with modes as layers on top. Bad values fail the build."
   },
   {
+    id: "system-targets",
+    system: "targets",
+    section: "Design system",
+    title: "Engine targets",
+    lead: "An engine declares an EngineTarget: the extra styles it understands and the states it can show. A recipe gets one override per target, checked against it."
+  },
+  {
     id: "system-reference",
     system: "reference",
     section: "Design system",
     title: "Reference",
-    lead: "Every module of @weft/design-system, the manifest, and every error the design system and the engine can raise."
+    lead: "Every module of @weft/design-system and the engines, the manifest, and every error they can raise."
+  },
+  {
+    id: "system-web",
+    system: "web",
+    section: "HTML & CSS engine",
+    title: "Get started",
+    lead: "Render recipes as static CSS: add the Vite plugin, write a recipe and its web override, and pick class names from props."
   },
   {
     id: "system-engine",
     system: "engine",
-    section: "CSS engine",
+    section: "HTML & CSS engine",
     title: "How it compiles",
-    lead: "The Vite plugin evaluates each style and theme file at build time, hands every export to an adapter, writes static CSS and replaces the file with its class names."
+    lead: "The Vite plugin evaluates each recipe and theme file at build time, hands every export to an adapter, writes static CSS and replaces the file with its class names."
   },
   {
     id: "system-css",
     system: "css",
-    section: "CSS engine",
-    title: "Styles to CSS",
-    lead: "One style, followed into the stylesheet the engine writes: a class per slot, variant value and compound rule, with states, breakpoints and short names in a build."
+    section: "HTML & CSS engine",
+    title: "Recipes to CSS",
+    lead: "One recipe, followed into the stylesheet the engine writes: a class per slot, variant value and compound rule, with states, breakpoints and short names in a build."
   },
   {
     id: "system-runtime",
     system: "runtime",
-    section: "CSS engine",
+    section: "HTML & CSS engine",
     title: "At runtime",
     lead: "What's left in the browser: a module of class names and a small function that picks them from props. No styles are computed or injected at runtime."
   },
   {
     id: "system-adapters",
     system: "adapters",
-    section: "CSS engine",
+    section: "HTML & CSS engine",
     title: "Adapters",
     lead: "The engine compiles whatever an adapter returns. The adapter contract, and a minimal adapter of your own."
   },
   {
-    id: "system-targets",
-    system: "targets",
-    section: "Engine targets",
-    title: "Web and terminal",
-    lead: "A recipe is portable. Each engine declares a target, adds its own styles as an override, and renders the same component: as CSS on the web, and as OpenTUI styles in a terminal."
+    id: "system-tui",
+    system: "tui",
+    section: "Terminal engine",
+    title: "Get started",
+    lead: "Render the same recipes in a terminal with OpenTUI: a terminal override, a theme in cells, and getTuiStyles to resolve a recipe for the props."
+  },
+  {
+    id: "system-terminal",
+    system: "terminal",
+    section: "Terminal engine",
+    title: "What a terminal shows",
+    lead: "Which portable styles a terminal can show, which it drops and tells you about, and what only a terminal override can add."
   }
 ]
 
