@@ -10,13 +10,11 @@
   ╰──────────────────╯ ╰──────────────────────╯ ╰────────────────────────────╯
 
   ╭──────────────────────────────────────────────────────────────────────────╮
-  │                                                                          │
-  │                                                  ▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄▄▄▄  │
-  │  contract.token.ts                                 Open      Download    │
-  │                                                  ▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀▀▀  │
-  │  Kind      TypeScript    Modified  Today, 11:02                          │
-  │  Size      3 KB          Where     weft/packages/components              │
-  │                                                                          │
+  │                                                   ▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄▄▄▄ │
+  │ contract.token.ts                                   Open      Download   │
+  │                                                   ▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀▀▀ │
+  │ Kind      TypeScript    Modified  Today, 11:02                           │
+  │ Size      3 KB          Where     weft/packages/components               │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
   ↑↓ move   ←→ column   ⏎ open   d download   / search   q quit

@@ -103,7 +103,7 @@ export const InboxTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
             SeparatorTui(h, look),
             FieldTui(h, look, {
               label: "Reply to Grace Hopper",
-              value: "Happy to, first thing tomorrow.",
+              value: "Happy to, tomorrow at 10?",
               focused: true
             }),
             h.box

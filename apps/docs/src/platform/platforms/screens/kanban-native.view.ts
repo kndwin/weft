@@ -57,12 +57,14 @@ const Lane = <Msg>(h: UiNative.H<Msg>, look: Look, lane: (typeof lanes)[number])
   )
 
 export const KanbanNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
-  h.view.style({ flexDirection: "column", gap: 20 }).children(
-    h.view
-      .style({ flexDirection: "column", gap: 4 })
-      .children(
-        TextNative(h, look, { size: "6", weight: "semibold", children: "Project board" }),
-        TextNative(h, look, { size: "2", tone: "muted", children: "6 cards across 3 lanes" })
-      ),
-    ...lanes.map((lane) => Lane(h, look, lane))
-  )
+  h.view
+    .style({ flexDirection: "column", gap: 20 })
+    .children(
+      h.view
+        .style({ flexDirection: "column", gap: 4 })
+        .children(
+          TextNative(h, look, { size: "6", weight: "semibold", children: "Project board" }),
+          TextNative(h, look, { size: "2", tone: "muted", children: "6 cards across 3 lanes" })
+        ),
+      ...lanes.map((lane) => Lane(h, look, lane))
+    )

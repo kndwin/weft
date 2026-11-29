@@ -110,7 +110,7 @@ export const FileExplorerTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
     h.box.style({ flexDirection: "row", gap: 1 }).children(...columns.map((column) => Pane(h, look, column))),
     SectionTui(h, look, {
       surface: "card",
-      pad: "4",
+      pad: "3",
       gap: "1",
       children: [
         h.box

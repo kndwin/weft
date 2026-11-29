@@ -12,13 +12,13 @@
   │   Compiler review on Thursday    │ │                                     │
   │                                  │ │ Reply to Grace Hopper               │
   │   Alan Turing              08:15 │ │ ╭──────────────────────────────╮    │
-  │   Re: Q4 planning              ● │ │ │ Happy to. I'll go through  ▏ │    │
-  │                                  │ │ │ it tomorrow                  │    │
-  │   Katherine Johnson    Yesterday │ │ ╰──────────────────────────────╯    │
-  │   Launch window numbers          │ │                                     │
-  │                                  │ │                ▄▄▄▄▄▄▄▄▄▄▄ ▄▄▄▄▄▄▄▄ │
-  │   Margaret Hamilton          Mon │ │  Mark unread     Archive     Send   │
-  │   Release notes draft            │ │                ▀▀▀▀▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀▀ │
-  ╰──────────────────────────────────╯ ╰─────────────────────────────────────╯
+  │   Re: Q4 planning              ● │ │ │ Happy to, tomorrow at 10?▏   │    │
+  │                                  │ │ ╰──────────────────────────────╯    │
+  │   Katherine Johnson    Yesterday │ │                                     │
+  │   Launch window numbers          │ │                ▄▄▄▄▄▄▄▄▄▄▄ ▄▄▄▄▄▄▄▄ │
+  │                                  │ │  Mark unread     Archive     Send   │
+  │   Margaret Hamilton          Mon │ │                ▀▀▀▀▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀▀ │
+  │   Release notes draft            │ ╰─────────────────────────────────────╯
+  ╰──────────────────────────────────╯
 
   j/k move  ⏎ open  r reply  a archive  / search                    4 messages

@@ -96,7 +96,7 @@ export const InboxNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
         SeparatorNative(h, look),
         FieldNative(h, look, {
           label: "Reply to Grace Hopper",
-          value: "Happy to, first thing tomorrow.",
+          value: "Happy to, tomorrow at 10?",
           focused: true
         }),
         h.view

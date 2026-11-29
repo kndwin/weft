@@ -3,20 +3,13 @@ import { ButtonTui } from "@weft/components/button-tui"
 import { CheckboxTui } from "@weft/components/checkbox-tui"
 import { FieldTui } from "@weft/components/field-tui"
 import { SectionTui } from "@weft/components/section-tui"
-import { SeparatorTui } from "@weft/components/separator-tui"
 import { TextTui } from "@weft/components/text-tui"
 import type { Look } from "@weft/design-system/ResolveSchema"
 
 const hints = ["tab next field", "space toggle", "⏎ sign in", "ctrl+c quit"]
 
 const Divider = <Msg>(h: OpenTui.H<Msg>, look: Look, label: string) =>
-  h.box
-    .style({ flexDirection: "row", alignItems: "center", gap: 1 })
-    .children(
-      h.box.style({ flexGrow: 1, flexBasis: 0, height: 1, overflow: "hidden" }).children(SeparatorTui(h, look)),
-      TextTui(h, look, { tone: "muted", children: label }),
-      h.box.style({ flexGrow: 1, flexBasis: 0, height: 1, overflow: "hidden" }).children(SeparatorTui(h, look))
-    )
+  TextTui(h, look, { tone: "muted", children: `${"─".repeat(15)} ${label} ${"─".repeat(15)}` })
 
 export const LoginTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
   h.box.style({ flexDirection: "column", alignItems: "center", gap: 1, width: "100%" }).children(
@@ -24,7 +17,7 @@ export const LoginTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
       SectionTui(h, look, {
         surface: "card",
         pad: "4",
-        gap: "1",
+        gap: "2",
         children: [
           h.box
             .style({ flexDirection: "column" })
