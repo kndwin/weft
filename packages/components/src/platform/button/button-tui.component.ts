@@ -32,13 +32,17 @@ export const ButtonTui = <Msg>(h: OpenTui.H<Msg>, look: Look, options: ButtonTui
     Match.when(true, () => {
       const { border: _border, borderColor: _color, ...layout } = borderOnly
       const edge = { fg: backgroundColor ?? "transparent", wrapMode: "none" as const }
+      const align = Match.value(layout.width).pipe(
+        Match.when(Match.string, () => "stretch" as const),
+        Match.orElse(() => "center" as const)
+      )
       const width = Match.value(layout.width).pipe(
         Match.when(Match.number, (cells) => cells),
         Match.when(Match.string, () => 512),
         Match.orElse(() => options.label.length + (paddingLeft ?? 0) + (paddingRight ?? 0))
       )
       return h.box
-        .style({ ...layout, flexDirection: "column", alignItems: "stretch", gap: 0, overflow: "hidden" })
+        .style({ ...layout, flexDirection: "column", alignItems: align, gap: 0, overflow: "hidden" })
         .children(
           h.text.style(edge).children(Tui.HalfBlock.top.repeat(width)),
           fill,
