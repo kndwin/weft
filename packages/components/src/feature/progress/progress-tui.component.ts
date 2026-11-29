@@ -41,7 +41,7 @@ export const ProgressTui = <Msg>(
       ]
         .filter((segment) => segment.cells > 0)
         .map((segment) =>
-          h.text.style({ ...segment.text, fg: segment.fg ?? "transparent" }).children("█".repeat(segment.cells))
+          h.text.style({ ...segment.text, fg: segment.fg ?? "transparent", flexShrink: 0, wrapMode: "none" }).children("█".repeat(segment.cells))
         )
     )
   )
