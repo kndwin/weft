@@ -19,8 +19,16 @@ export type MapCodeToHighlightTokensInput = typeof MapCodeToHighlightTokensInput
 export const LineMarkSchema = Schema.Literals(["added", "removed", "highlighted"])
 export type LineMark = typeof LineMarkSchema.Type
 
+export const CodeFileSchema = Schema.Struct({
+  name: Schema.String,
+  code: Schema.String,
+  language: Schema.optional(LanguageSchema)
+})
+export type CodeFile = typeof CodeFileSchema.Type
+
 export const CodeBlockOptionsSchema = Schema.Struct({
   code: Schema.String,
+  files: Schema.optional(Schema.Array(CodeFileSchema)),
   title: Schema.optional(Schema.String),
   language: Schema.optional(LanguageSchema),
   lineNumbers: Schema.optional(Schema.Boolean),
@@ -39,7 +47,8 @@ export const CodeBlockMessageSchema = UiSchema.TaggedEnum({
   Copied: {},
   CopyFailed: {},
   ClearedCopied: {},
-  PressedExpand: {}
+  PressedExpand: {},
+  PressedFile: { index: Schema.Number }
 })
 export type CodeBlockMessage = typeof CodeBlockMessageSchema.Type
 
@@ -47,6 +56,8 @@ export const CodeBlockClassesSchema = Schema.Struct({
   root: Schema.String,
   header: Schema.String,
   title: Schema.String,
+  tabs: Schema.String,
+  tab: Schema.String,
   copy: Schema.String,
   content: Schema.String,
   scroll: Schema.String,
@@ -61,6 +72,7 @@ export const CodeBlockClassesSchema = Schema.Struct({
 
 export const CodeBlockPropsSchema = Schema.Struct({
   code: Schema.String,
+  files: Schema.optional(Schema.Array(CodeFileSchema)),
   title: Schema.optional(Schema.String),
   language: Schema.optional(LanguageSchema),
   lineNumbers: Schema.optional(Schema.Boolean),
@@ -73,4 +85,8 @@ export const CodeBlockPropsSchema = Schema.Struct({
   classes: CodeBlockClassesSchema
 })
 
-export const CodeBlockModelSchema = Schema.Struct({ copied: Schema.Boolean, expanded: Schema.Boolean })
+export const CodeBlockModelSchema = Schema.Struct({
+  copied: Schema.Boolean,
+  expanded: Schema.Boolean,
+  file: Schema.Number
+})

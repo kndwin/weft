@@ -11,7 +11,7 @@ import { view } from "./code-block.view.ts"
 
 export type CodeBlockProps = Recipe.Props<typeof CodeBlockWebRecipe>
 
-const CodeBlockImpl = CodeBlockDef.make({ init: () => ({ copied: false, expanded: false }), update, view })
+const CodeBlockImpl = CodeBlockDef.make({ init: () => ({ copied: false, expanded: false, file: 0 }), update, view })
 
 export const CodeBlock = <Msg>(h: Html.H<Msg>, options: CodeBlockOptions & CodeBlockProps): Child<Msg> => {
   const classes = getRecipeClasses({ recipe: CodeBlockWebRecipe, props: options })
@@ -22,6 +22,7 @@ export const CodeBlock = <Msg>(h: Html.H<Msg>, options: CodeBlockOptions & CodeB
     ),
     props: {
       code: options.code,
+      files: options.files,
       title: options.title,
       language: options.language,
       lineNumbers: options.lineNumbers,

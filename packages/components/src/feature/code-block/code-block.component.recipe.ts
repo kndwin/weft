@@ -35,6 +35,33 @@ export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({
       fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 11 })
     },
+    tabs: {
+      display: Style.Display.Flex,
+      alignItems: Style.Align.Center,
+      gap: Tokens.Spacing({ value: 1 }),
+      minWidth: Style.Length.Zero,
+      overflow: Style.Overflow.Hidden
+    },
+    tab: {
+      flexShrink: Style.FlexFactor({ value: 0 }),
+      paddingInline: Tokens.Spacing({ value: 2 }),
+      paddingBlock: Tokens.Spacing({ value: 1 }),
+      borderWidth: Style.Length.Zero,
+      background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 12 }), percent: 0 }),
+      whiteSpace: Style.WhiteSpace.NoWrap,
+      fontFamily: Tokens.Font.Mono,
+      fontSize: Tokens.Text({ value: 1 }),
+      fontWeight: Tokens.Weight.Medium,
+      color: Tokens.Gray({ value: 11 }),
+      transitionDuration: Tokens.Motion.Fast,
+      states: {
+        hover: { color: Tokens.Gray({ value: 12 }) },
+        selected: {
+          background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 12 }), percent: 8 }),
+          color: Tokens.Gray({ value: 12 })
+        }
+      }
+    },
     copy: {
       display: Style.Display.InlineFlex,
       alignItems: Style.Align.Center,

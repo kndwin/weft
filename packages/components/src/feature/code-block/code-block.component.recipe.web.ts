@@ -12,6 +12,7 @@ export const CodeBlockWebRecipe = Recipe.makeOverride(
 )({
   base: {
     root: { borderRadius: Tokens.Radius.Container },
+    tab: { borderRadius: Tokens.Radius.Control, cursor: Web.Cursor.Pointer },
     header: {
       borderBottomWidth: Tokens.Stroke.Border,
       borderBottomStyle: Style.BorderStyle.Solid,

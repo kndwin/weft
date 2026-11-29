@@ -879,10 +879,10 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "5. What you get",
         blocks: [
           text(
-            "This is what Text and Button render in the shadcn terminal theme, dark. It's captured by a test that mounts them in OpenTUI's headless renderer, so CI fails if the output changes and this frame isn't updated."
+            "This is what Button renders in the shadcn terminal theme, dark. It's captured by a test that mounts them in OpenTUI's headless renderer, so CI fails if the output changes and this frame isn't updated."
           ),
           TerminalBlockSchema.make({
-            title: "OpenTUI, 72 × 10",
+            title: "OpenTUI, 64 × 5",
             frame: Schema.decodeUnknownSync(TerminalFrameSchema)(JSON.parse(terminalFrame))
           })
         ]

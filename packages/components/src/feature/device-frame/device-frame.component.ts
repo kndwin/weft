@@ -34,7 +34,10 @@ export const DeviceFrame = <Msg>(
             h.span.class(classes.dot),
             h.span.class(classes.dot),
             h.span.class(classes.dot),
-            h.span.class(classes.address).children(options.address ?? "")
+            Match.value(options.address).pipe(
+              Match.when(undefined, () => undefined),
+              Match.orElse((address) => h.span.class(classes.address).children(address))
+            )
           ),
         h.span.class(classes.notch).attr("aria-hidden", "true"),
         h.div

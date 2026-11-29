@@ -22,5 +22,12 @@ export const ButtonTui = <Msg>(h: OpenTui.H<Msg>, look: Look, options: ButtonTui
       pressed: options.pressed === true
     }
   })
-  return h.box.style(root.box).children(h.text.style(root.text).children(options.label))
+  const { backgroundColor, paddingTop, paddingRight, paddingBottom, paddingLeft, ...borderOnly } = root.box
+  return h.box
+    .style(borderOnly)
+    .children(
+      h.box
+        .style({ backgroundColor, paddingTop, paddingRight, paddingBottom, paddingLeft, flexGrow: 1 })
+        .children(h.text.style(root.text).children(options.label))
+    )
 }
