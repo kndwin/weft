@@ -59,7 +59,7 @@ export const introductionSections: ReadonlyArray<ContentSection> = [
         ]
       }),
       TextBlockSchema.make({
-        text: "Ready to build? Get started walks through a first app. Templates has whole screens built from them. To see how Weft works underneath, System covers tokens, recipes and themes, and the two engines that render them: HTML & CSS, and Terminal."
+        text: "Ready to build? Get started walks through a first app. Templates has whole screens built from them. To see how Weft works underneath, System covers tokens, recipes and themes, and Engines covers what renders them: HTML & CSS, and Terminal."
       })
     ]
   }

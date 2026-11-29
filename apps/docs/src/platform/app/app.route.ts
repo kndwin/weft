@@ -5,7 +5,7 @@ import { IntroductionRoute } from "../../feature/introduction/introduction.route
 import { ThemingRoute } from "../../feature/theming/theming.route.ts"
 import { TemplatesRoute } from "../../feature/templates/templates.route.ts"
 import { LlmsRoute } from "../../feature/llms/llms.route.ts"
-import { SystemPageRoute, SystemRoute } from "../../feature/system/system.route.ts"
+import { EnginePageRoute, EnginesRoute, SystemPageRoute, SystemRoute } from "../../feature/system/system.route.ts"
 import { ThemeSearchSchema } from "../theme/theme.schema.ts"
 
 export const AppRoute = Route.union({
@@ -17,6 +17,8 @@ export const AppRoute = Route.union({
   Template: TemplatesRoute,
   System: SystemRoute,
   SystemPage: SystemPageRoute,
+  Engines: EnginesRoute,
+  EnginePage: EnginePageRoute,
   NotFound: Route.make("/*", { search: ThemeSearchSchema.fields })
 })
 export type AppRoute = typeof AppRoute.Type

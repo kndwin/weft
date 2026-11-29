@@ -454,50 +454,57 @@ export const pages: ReadonlyArray<Page> = [
     lead: "Every module of @weft/design-system and the engines, the manifest, and every error they can raise."
   },
   {
-    id: "system-web",
-    system: "web",
+    id: "engines",
+    system: "engines",
+    section: "Engines",
+    title: "Overview",
+    lead: "An engine reads recipes and a theme and renders them somewhere. Weft has two: HTML & CSS for the browser, and Terminal for OpenTUI. The design system knows neither."
+  },
+  {
+    id: "engines-html-css",
+    system: "html-css",
     section: "HTML & CSS engine",
     title: "Get started",
     lead: "Render recipes as static CSS: add the Vite plugin, write a recipe and its web override, and pick class names from props."
   },
   {
-    id: "system-engine",
-    system: "engine",
+    id: "engines-html-css-build",
+    system: "html-css-build",
     section: "HTML & CSS engine",
     title: "How it compiles",
     lead: "The Vite plugin evaluates each recipe and theme file at build time, hands every export to an adapter, writes static CSS and replaces the file with its class names."
   },
   {
-    id: "system-css",
-    system: "css",
+    id: "engines-html-css-output",
+    system: "html-css-output",
     section: "HTML & CSS engine",
     title: "Recipes to CSS",
     lead: "One recipe, followed into the stylesheet the engine writes: a class per slot, variant value and compound rule, with states, breakpoints and short names in a build."
   },
   {
-    id: "system-runtime",
-    system: "runtime",
+    id: "engines-html-css-runtime",
+    system: "html-css-runtime",
     section: "HTML & CSS engine",
     title: "At runtime",
     lead: "What's left in the browser: a module of class names and a small function that picks them from props. No styles are computed or injected at runtime."
   },
   {
-    id: "system-adapters",
-    system: "adapters",
+    id: "engines-html-css-adapters",
+    system: "html-css-adapters",
     section: "HTML & CSS engine",
     title: "Adapters",
     lead: "The engine compiles whatever an adapter returns. The adapter contract, and a minimal adapter of your own."
   },
   {
-    id: "system-tui",
+    id: "engines-tui",
     system: "tui",
     section: "Terminal engine",
     title: "Get started",
     lead: "Render the same recipes in a terminal with OpenTUI: a terminal override, a theme in cells, and getTuiStyles to resolve a recipe for the props."
   },
   {
-    id: "system-terminal",
-    system: "terminal",
+    id: "engines-tui-output",
+    system: "tui-output",
     section: "Terminal engine",
     title: "What a terminal shows",
     lead: "Which portable styles a terminal can show, which it drops and tells you about, and what only a terminal override can add."

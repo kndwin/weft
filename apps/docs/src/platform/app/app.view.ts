@@ -174,6 +174,8 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
     Template: () => TemplatePage(h, page, getLook(model)),
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),
     System: () => SystemPage(h, "overview"),
+    Engines: () => SystemPage(h, "engines"),
+    EnginePage: ({ params }) => SystemPage(h, params.id),
     SystemPage: ({ params }) =>
       Match.value(params.id).pipe(
         Match.when("values", () => {

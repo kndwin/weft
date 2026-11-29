@@ -604,10 +604,18 @@ export const tuiResolve = `getTuiStyles({
 //   }
 // }`
 
+export const engineTargetExample = `import * as EngineTarget from "@weft/design-system/EngineTarget"
+import { Schema } from "effect"
+
+export const Target = EngineTarget.make("native", {
+  extensions: Schema.Struct({ shadowRadius: Schema.optional(Schema.Number) }),
+  states: ["disabled", "pressed", "focusVisible"]
+})`
+
 export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } = {
   targets: {
     notice: NoticeBlockSchema.make({
-      text: "Every component is written as a portable recipe with a web override. Text and Button also render in a terminal, through @weft/engine-tui; the other components have no terminal version yet. The engine pages, HTML & CSS and Terminal, show each target end to end."
+      text: "Every component is written as a portable recipe with a web override. Text and Button also render in a terminal, through @weft/engine-tui; the other components have no terminal version yet. The Engines tab shows each target end to end."
     }),
     sections: [
       {
@@ -706,7 +714,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
-  terminal: {
+  "tui-output": {
     sections: [
       {
         heading: "What a terminal shows",
@@ -814,7 +822,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           ),
           CodeBlockSchema.make({ code: systemFlow, language: "plain" }),
           text(
-            "Design system walks through each kind of file, from tokens to themes. HTML & CSS engine follows them through the build, and Terminal engine renders the same recipes in a terminal."
+            "Design system walks through each kind of file, from tokens to themes. Engines follows them through the web build, and renders the same recipes in a terminal."
           )
         ]
       }
@@ -938,7 +946,53 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
-  web: {
+  engines: {
+    sections: [
+      {
+        heading: "Engines",
+        blocks: [
+          CardsBlockSchema.make({
+            cards: [
+              {
+                title: "HTML & CSS",
+                text: "@weft/engine-html-css compiles recipes and themes to static CSS during the Vite build. At runtime, props only pick class names.",
+                mono: false
+              },
+              {
+                title: "Terminal",
+                text: "@weft/engine-tui resolves recipes at runtime into OpenTUI box and text styles, with a theme whose lengths are cells.",
+                mono: false
+              }
+            ]
+          }),
+          text(
+            "Both read the same portable recipes and the same token contract. Each engine's group starts with a Get started page that builds one component end to end."
+          )
+        ]
+      },
+      {
+        heading: "What an engine does",
+        blocks: [
+          text(
+            "An engine takes three things: a recipe, the override of it for the engine's target, and a theme. It resolves the recipe for the props, in the same order everywhere (base, variant values, compound rules, then states), reads each token's value from the theme for the mode, and turns the result into what its platform draws. It can do that ahead of time, like the web engine, or on every render, like the terminal one."
+          )
+        ]
+      },
+      {
+        heading: "Adding an engine",
+        blocks: [
+          text(
+            "An engine starts with an EngineTarget: a name, a Schema of the extra styles only it understands, and the states it can show. Recipe.makeOverride checks every override against it, so a style or state the engine can't draw is a type error."
+          ),
+          CodeBlockSchema.make({ code: engineTargetExample, title: "target.constant.ts" }),
+          text(
+            "Overrides for the target go in *.component.recipe.<target>.ts files next to the recipe. Then the engine reads them: Recipe.Definition gives the base, variants, compound rules and states as data, and the theme's vars give every token's value. Engine targets explains overrides in full, and the web engine's Adapters page shows how a build-time engine plugs into the compiler."
+          )
+        ]
+      }
+    ]
+  },
+  "html-css": {
     notice: NoticeBlockSchema.make({
       text: "weft install does all of this for you. This page builds the same setup by hand, to show what each piece does."
     }),
@@ -1038,7 +1092,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             "What only a browser can do goes in an override of the recipe for the web target: radii, outlines, transitions, cursors, grid, calc() and media queries, where narrow applies at 860px and below. Recipe.makeOverride merges it into the recipe, state by state and variant by variant, and a compound rule with the same when joins the recipe's. The web engine compiles the result."
           ),
           CodeBlockSchema.make({ code: webRecipeFile, title: "card.component.recipe.web.ts" }),
-          text("Engine targets explains overrides for every engine, and Terminal engine shows a terminal one.")
+          text("Engine targets explains overrides for every engine, and the Engines tab shows a terminal one.")
         ]
       },
       {
@@ -1166,7 +1220,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
-  engine: {
+  "html-css-build": {
     sections: [
       {
         heading: "Setup",
@@ -1228,7 +1282,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
-  css: {
+  "html-css-output": {
     sections: [
       {
         heading: "The input",
@@ -1312,7 +1366,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
-  runtime: {
+  "html-css-runtime": {
     sections: [
       {
         heading: "What replaces the recipe file",
@@ -1345,7 +1399,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
-  adapters: {
+  "html-css-adapters": {
     sections: [
       {
         heading: "The contract",
