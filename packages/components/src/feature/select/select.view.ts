@@ -1,5 +1,6 @@
 import { Select as KitSelect } from "@effect/ui-kit/Select"
 import { Match } from "effect"
+import { PopupScroll } from "../../platform/popup-scroll/popup-scroll.component.ts"
 import { SelectDef } from "./select.define.ts"
 import { SelectMessageSchema } from "./select.schema.ts"
 
@@ -34,18 +35,24 @@ export const view = SelectDef.view((h, { open }) => {
           .children(select.value(h.span.class(classes.value)), select.icon(h.span.class(classes.icon)).children("▾")),
         select.positioner(h.div.class(classes.positioner)).children(
           select.popup(h.div.class(classes.popup)).children(
-            ...items.map(({ value, label, color }) =>
-              select.item({ element: h.div.class(classes.item), value }).children(
-                select.itemText(h.div.class(classes.itemText)).children(
-                  ...Match.value(color).pipe(
-                    Match.when(undefined, () => []),
-                    Match.orElse((swatch) => [
-                      h.span.class(classes.itemSwatch).attr("style", `background:${swatch}`).attr("aria-hidden", "true")
-                    ])
+            PopupScroll(
+              h,
+              items.map(({ value, label, color }) =>
+                select.item({ element: h.div.class(classes.item), value }).children(
+                  select.itemText(h.div.class(classes.itemText)).children(
+                    ...Match.value(color).pipe(
+                      Match.when(undefined, () => []),
+                      Match.orElse((swatch) => [
+                        h.span
+                          .class(classes.itemSwatch)
+                          .attr("style", `background:${swatch}`)
+                          .attr("aria-hidden", "true")
+                      ])
+                    ),
+                    label
                   ),
-                  label
-                ),
-                select.itemIndicator({ element: h.span.class(classes.indicator), value })?.children("✓")
+                  select.itemIndicator({ element: h.span.class(classes.indicator), value })?.children("✓")
+                )
               )
             )
           )

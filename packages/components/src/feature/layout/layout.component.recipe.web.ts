@@ -1,3 +1,4 @@
+import { themedScrollbar } from "../../platform/scrollbar/scrollbar.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
@@ -80,6 +81,7 @@ export const LayoutPanelWebRecipe = Recipe.makeOverride(
       alignSelf: Web.Align.Start,
       maxHeight: TokenLength.makeCalc`100vh - ${Tokens.Size.Header}`,
       overflowY: Style.Overflow.Auto,
+      ...themedScrollbar,
       media: {
         narrow: {
           position: Web.Position.Static,

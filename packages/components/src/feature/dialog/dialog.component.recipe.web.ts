@@ -1,3 +1,4 @@
+import { themedScrollbar } from "../../platform/scrollbar/scrollbar.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
@@ -17,7 +18,8 @@ export const DialogWebRecipe = Recipe.makeOverride(
       position: Web.Position.Fixed,
       display: Web.Display.Grid,
       placeItems: Web.PlaceItems.Center,
-      overflowY: Style.Overflow.Auto
+      overflowY: Style.Overflow.Auto,
+      ...themedScrollbar
     },
     popup: {
       boxSizing: Web.BoxSizing.BorderBox,

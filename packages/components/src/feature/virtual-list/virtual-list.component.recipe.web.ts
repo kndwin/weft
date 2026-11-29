@@ -1,3 +1,4 @@
+import { themedScrollbar } from "../../platform/scrollbar/scrollbar.constant.ts"
 import * as Style from "@weft/design-system/Style"
 import * as Web from "@weft/engine-html-css/Web"
 import * as Recipe from "@weft/design-system/Recipe"
@@ -12,6 +13,7 @@ export const VirtualListWebRecipe = Recipe.makeOverride(
     viewport: {
       boxSizing: Web.BoxSizing.BorderBox,
       overflowY: Style.Overflow.Auto,
+      ...themedScrollbar,
       borderRadius: Tokens.Radius.Container,
       states: {
         focusVisible: {

@@ -1,3 +1,4 @@
+import { PopupScroll } from "../../platform/popup-scroll/popup-scroll.component.ts"
 import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Combobox as KitCombobox } from "@effect/ui-kit/Combobox"
 import { Field as KitField } from "@effect/ui-kit/Field"
@@ -81,20 +82,22 @@ export const Combobox = <Msg>(
                     .popup(h.div.class(classes.popup))
                     .children(
                       combobox.empty(h.div.class(classes.empty)).children(options.empty ?? "No results"),
-                      combobox
-                        .list(h.div.class(classes.list))
-                        .children(
-                          ...combobox.items.map(({ label, value }) =>
-                            combobox
-                              .item({ element: h.div.class(classes.item), value })
-                              .children(
-                                label,
-                                combobox
-                                  .itemIndicator({ element: h.span.class(classes.indicator), value })
-                                  ?.children("✓")
-                              )
+                      PopupScroll(h, [
+                        combobox
+                          .list(h.div.class(classes.list))
+                          .children(
+                            ...combobox.items.map(({ label, value }) =>
+                              combobox
+                                .item({ element: h.div.class(classes.item), value })
+                                .children(
+                                  label,
+                                  combobox
+                                    .itemIndicator({ element: h.span.class(classes.indicator), value })
+                                    ?.children("✓")
+                                )
+                            )
                           )
-                        )
+                      ])
                     )
                 )
             )

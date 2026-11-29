@@ -6,7 +6,7 @@ import { HStack, VStack } from "@weft/components/layout/stack"
 import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
 import { Head } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import { type Html, HtmlHead } from "@effect/ui/html"
 import { Array, Match } from "effect"
 import { ComponentDocsPage } from "../../feature/component-docs/component-docs.view.ts"
 import { GetStartedPage } from "../../feature/get-started/get-started.view.ts"
@@ -306,6 +306,7 @@ export const view = AppDef.view((h, model) => {
 })
 
 export const head = ({ model }: { readonly model: AppModel }) => [
+  HtmlHead.meta({ name: "color-scheme", content: model.route.search.mode }),
   Head.title(
     Match.value(getPage({ route: model.route })).pipe(
       Match.when(undefined, () => "Not found · weft"),

@@ -66,7 +66,6 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
       overflow: Style.Overflow.Visible
     },
     popup: {
-      maxHeight: Tokens.Size.Popup,
       padding: Tokens.Spacing({ value: 1 }),
       fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),

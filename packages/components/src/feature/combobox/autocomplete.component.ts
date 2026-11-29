@@ -1,3 +1,4 @@
+import { PopupScroll } from "../../platform/popup-scroll/popup-scroll.component.ts"
 import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Autocomplete as KitAutocomplete } from "@effect/ui-kit/Autocomplete"
 import { Field as KitField } from "@effect/ui-kit/Field"
@@ -68,13 +69,15 @@ export const Autocomplete = <Msg>(
                     .popup(h.div.class(classes.popup))
                     .children(
                       autocomplete.empty(h.div.class(classes.empty)).children(options.empty ?? "No suggestions"),
-                      autocomplete
-                        .list(h.div.class(classes.list))
-                        .children(
-                          ...autocomplete.items.map(({ label, value }) =>
-                            autocomplete.item({ element: h.div.class(classes.item), value }).children(label)
+                      PopupScroll(h, [
+                        autocomplete
+                          .list(h.div.class(classes.list))
+                          .children(
+                            ...autocomplete.items.map(({ label, value }) =>
+                              autocomplete.item({ element: h.div.class(classes.item), value }).children(label)
+                            )
                           )
-                        )
+                      ])
                     )
                 )
             )
