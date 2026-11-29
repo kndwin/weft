@@ -16,15 +16,13 @@
   "exports": {
     "./Tui": "./src/platform/target/tui.constant.ts",
     "./Styles": "./src/feature/resolve/resolve.pure.ts",
-    "./StylesSchema": "./src/feature/resolve/resolve.schema.ts",
-    "./Color": "./src/platform/color/color.pure.map.ts"
+    "./StylesSchema": "./src/feature/resolve/resolve.schema.ts"
   },
   "publishConfig": {
     "exports": {
       "./Tui": "./dist/platform/target/tui.constant.js",
       "./Styles": "./dist/feature/resolve/resolve.pure.js",
-      "./StylesSchema": "./dist/feature/resolve/resolve.schema.js",
-      "./Color": "./dist/platform/color/color.pure.map.js"
+      "./StylesSchema": "./dist/feature/resolve/resolve.schema.js"
     }
   },
   "scripts": {

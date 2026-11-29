@@ -38,6 +38,7 @@ jobs:
           ./packages/design-system
           ./packages/engine-html-css
           ./packages/engine-tui
+          ./packages/engine-native
           ./packages/cli
           ./packages/components
           ./packages/loom

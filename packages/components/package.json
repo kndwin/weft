@@ -77,6 +77,7 @@
     "./sortable-list": "./src/feature/sortable-list/sortable-list.component.ts",
     "./virtual-list": "./src/feature/virtual-list/virtual-list.component.ts",
     "./button-tui": "./src/platform/button/button-tui.component.ts",
+    "./button-native": "./src/platform/button/button-native.component.ts",
     "./text-tui": "./src/feature/text/text-tui.component.ts"
   },
   "publishConfig": {
@@ -143,6 +144,7 @@
       "./sortable-list": "./dist/feature/sortable-list/sortable-list.component.js",
       "./virtual-list": "./dist/feature/virtual-list/virtual-list.component.js",
       "./button-tui": "./dist/platform/button/button-tui.component.js",
+      "./button-native": "./dist/platform/button/button-native.component.js",
       "./text-tui": "./dist/feature/text/text-tui.component.js"
     }
   },
@@ -160,9 +162,11 @@
   "devDependencies": {
     "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
     "@effect/ui-kit": "link:../../vendor/effect-ui/packages/ui-kit",
+    "@effect/ui-native": "link:../../vendor/effect-ui/packages/ui-native",
     "@effect/ui-opentui": "link:../../vendor/effect-ui/packages/ui-opentui",
     "@effect/vitest": "4.1.6",
     "@opentui/core": "0.9.9",
+    "@weft/engine-native": "workspace:*",
     "@weft/engine-tui": "workspace:*",
     "@weft/loom": "workspace:*",
     "effect": "4.1.6",

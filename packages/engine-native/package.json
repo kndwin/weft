@@ -1,0 +1,46 @@
+{
+  "name": "@weft/engine-native",
+  "version": "0.0.0",
+  "description": "The Weft native engine: resolves recipes to React Native styles at runtime, for @effect/ui-native.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kndwin/weft.git",
+    "directory": "packages/engine-native"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    "./Native": "./src/platform/target/native.constant.ts",
+    "./NativeSchema": "./src/platform/target/native.schema.ts",
+    "./Styles": "./src/feature/resolve/resolve.pure.ts",
+    "./StylesSchema": "./src/feature/resolve/resolve.schema.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./Native": "./dist/platform/target/native.constant.js",
+      "./NativeSchema": "./dist/platform/target/native.schema.js",
+      "./Styles": "./dist/feature/resolve/resolve.pure.js",
+      "./StylesSchema": "./dist/feature/resolve/resolve.schema.js"
+    }
+  },
+  "scripts": {
+    "test": "bun --bun x vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@weft/design-system": "workspace:*"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.1.6",
+    "@types/node": "22",
+    "effect": "4.1.6",
+    "vitest": "5.1.1"
+  },
+  "peerDependencies": {
+    "effect": "^4.1.6"
+  }
+}

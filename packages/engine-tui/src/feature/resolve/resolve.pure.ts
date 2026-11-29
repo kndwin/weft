@@ -1,26 +1,20 @@
 import type * as Recipe from "@weft/design-system/Recipe"
 import { Array, Match, Option, Predicate, Record } from "effect"
-import { mapCssColorToHex } from "../../platform/color/color.pure.map.ts"
+import { mapCssColorToHex } from "@weft/design-system/Color"
+import { getModeVars, getSlotDeclarations } from "@weft/design-system/Resolve"
+import { mapVarRefsToValues } from "@weft/design-system/ResolveMap"
 import { attributeBits } from "../../platform/target/tui.constant.ts"
 import type { Attribute, Border } from "../../platform/target/tui.schema.ts"
 import type { BoxStyle, FlatStyle, GetTuiStylesInput, SlotStyle } from "./resolve.schema.ts"
 
-type Decl = Readonly<Record<string, unknown>>
-type Rule = Decl & { readonly states?: Readonly<Record<string, Decl>> }
 type Size = NonNullable<BoxStyle["width"]>
 
 type Flat = FlatStyle
 
-const varPattern = /var\((--[\w-]+)\)/g
 const mixPattern = /^color-mix\(in \w+, (.+) (\d+(?:\.\d+)?)%, transparent\)$/
 
-const substitute = (value: string, vars: Readonly<Record<string, string>>): string => {
-  const next = value.replaceAll(varPattern, (_match, name: string) => vars[name] ?? "")
-  return Match.value(next === value).pipe(
-    Match.when(true, () => next),
-    Match.orElse(() => substitute(next, vars))
-  )
-}
+const substitute = (value: string, vars: Readonly<Record<string, string>>): string =>
+  mapVarRefsToValues({ value, vars })
 
 const isTagged = (value: unknown, tag: string): value is Readonly<Record<string, unknown>> =>
   Predicate.isObject(value) && (value as { readonly _tag?: unknown })._tag === tag
@@ -192,41 +186,6 @@ const applyProp = (flat: Flat, prop: string, value: unknown, vars: Readonly<Reco
   )
 }
 
-const applyDecl = (flat: Flat, decl: Decl, vars: Readonly<Record<string, string>>): Flat =>
-  Array.reduce(Record.toEntries(decl), flat, (acc, [prop, value]) => applyProp(acc, prop, value, vars))
-
-const applyRule = (
-  flat: Flat,
-  rule: Rule | undefined,
-  states: Readonly<Record<string, boolean>>,
-  vars: Readonly<Record<string, string>>
-): Flat => {
-  if (rule === undefined) return flat
-  const { states: stateRules, media: _media, ...decl } = rule as Rule & { readonly media?: unknown }
-  const active = Record.toEntries(stateRules ?? {}).filter(([state]) => states[state] === true)
-  return Array.reduce(active, applyDecl(flat, decl, vars), (acc, [, stateDecl]) => applyDecl(acc, stateDecl, vars))
-}
-
-const variantKey = (variant: Recipe.Definition["variants"][string], value: unknown): string =>
-  String(value ?? variant.default)
-
-const rulesFor = (def: Recipe.Definition, slot: string, props: Readonly<Record<string, unknown>>) => {
-  const variantRules = Record.toEntries(def.variants).map(
-    ([name, variant]) =>
-      (variant.styles as Readonly<Record<string, Readonly<Record<string, Rule>> | undefined>>)[
-        variantKey(variant, props[name])
-      ]?.[slot]
-  )
-  const compoundRules = def.compound
-    .filter((c) =>
-      Record.toEntries(c.when).every(
-        ([name, value]) => String(props[name] ?? def.variants[name]?.default) === String(value)
-      )
-    )
-    .map((c) => c[slot] as Rule | undefined)
-  return [def.base[slot] as Rule | undefined, ...variantRules, ...compoundRules]
-}
-
 const toSlotStyle = (flat: Flat): SlotStyle => ({
   box: Record.filter(flat.box, (v) => v !== undefined) as BoxStyle,
   text: {
@@ -250,20 +209,20 @@ export const getTuiStyles = <Slot extends string, P>({
 }: GetTuiStylesInput & { readonly recipe: Recipe.Recipe<any, Slot, P, any>; readonly props?: NoInfer<P> }): {
   readonly [S in Slot]: SlotStyle
 } => {
-  const def = recipe as unknown as Recipe.Definition
-  const vars = {
-    ...theme.vars.base,
+  const vars = getModeVars({
+    theme,
     ...Match.value(mode).pipe(
       Match.when(undefined, () => ({})),
-      Match.orElse((m) => theme.vars.modes[m] ?? {})
+      Match.orElse((m) => ({ mode: m }))
     )
-  }
-  const active = states ?? {}
-  const given = (props ?? {}) as Readonly<Record<string, unknown>>
+  })
+  const declarations = getSlotDeclarations({ recipe, props, states } as never) as Readonly<
+    Record<string, ReadonlyArray<readonly [string, unknown]>>
+  >
   return Record.fromEntries(
-    def.slots.map((slot) => [
+    Record.toEntries(declarations).map(([slot, entries]) => [
       slot,
-      toSlotStyle(Array.reduce(rulesFor(def, slot, given), empty, (flat, rule) => applyRule(flat, rule, active, vars)))
+      toSlotStyle(Array.reduce(entries, empty, (flat, [prop, value]) => applyProp(flat, prop, value, vars)))
     ])
   ) as { readonly [S in Slot]: SlotStyle }
 }

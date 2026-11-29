@@ -4,7 +4,7 @@ import { OpenTuiTest } from "@effect/ui-opentui/testing"
 import { assert, describe, expect, it } from "@effect/vitest"
 import { ButtonTui } from "@weft/components/button-tui"
 import { TextTui } from "@weft/components/text-tui"
-import { mapCssColorToHex } from "@weft/engine-tui/Color"
+import { mapCssColorToHex } from "@weft/design-system/Color"
 import { shadcnTui } from "@weft/theme-shadcn/tui"
 import { Effect, Match, Option, Schema } from "effect"
 

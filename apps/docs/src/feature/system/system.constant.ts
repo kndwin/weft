@@ -1,9 +1,12 @@
+import buttonNativeRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.native.ts?raw"
+import buttonNativeComponent from "../../../../../packages/components/src/platform/button/button-native.component.ts?raw"
+import nativeAppFixture from "../../../test/native-app.fixture.ts?raw"
 import buttonRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.ts?raw"
 import buttonTuiRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.tui.ts?raw"
 import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.web.ts?raw"
 import buttonTuiComponent from "../../../../../packages/components/src/platform/button/button-tui.component.ts?raw"
 import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
-import { weftBase } from "@weft/cli/templates"
+import { effectUiBase, effectUiCommit, weftBase } from "@weft/cli/templates"
 import { Schema } from "effect"
 import terminalFrame from "./engine-target.frame.json?raw"
 import {
@@ -605,11 +608,57 @@ export const tuiResolve = `getTuiStyles({
 //   }
 // }`
 
+export const nativeInstall = `${install(["design-system", "engine-native"])}
+pnpm add ${effectUiBase}/ui-native@${effectUiCommit}`
+
+export const nativeApp =
+  nativeAppFixture
+    .replace('from "@weft/components/button-native"', 'from "./components/ui/button-native.component.ts"')
+    .replace('from "@weft/theme-shadcn"', 'from "./themes/shadcn.theme.ts"') +
+  `
+NativeApp.register(NativeApp.mount(App, {}))`.replace("NativeApp.register", "// src/main.ts\nNativeApp.register")
+
+export const nativeResolve = `getNativeStyles({ recipe: ButtonNativeRecipe, theme: shadcn, mode: "dark", props: { tone: "primary" } })
+// {
+//   root: {
+//     view: { display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
+//             borderWidth: 1, borderStyle: "solid", borderRadius: 8, borderCurve: "continuous",
+//             backgroundColor: "#e5e5e5", borderColor: "#e5e5e5", height: 36, paddingInline: 16 },
+//     text: { fontFamily: "Geist", fontSize: 14, fontWeight: "500", textDecorationLine: "none", color: "#171717" },
+//     dropped: ["whiteSpace", "transitionDuration"]
+//   }
+// }`
+
+export const nativeLengths = `"8px"      →  8
+"0.5rem"   →  8         a rem is 16 points
+"100%"     →  "100%"
+Style.Length.Auto  →  "auto"
+Style.LineHeight({ value: 1.5 }) with fontSize 14  →  lineHeight: 21`
+
+export const nativeColors = `"oklch(0.922 0 0)"                                   →  "#e5e5e5"
+"rgb(0 0 0 / 0.5)"                                   →  "#00000080"
+"color-mix(in oklab, var(--accent-9) 8%, transparent)"  →  "#e5e5e514"`
+
+export const nativeShadows = `"0 1px 2px rgb(0 0 0 / 0.05)"
+// → shadowColor: "#000000", shadowOffset: { width: 0, height: 1 },
+//   shadowOpacity: 0.05, shadowRadius: 2, elevation: 2`
+
+export const nativeDropped = `// getNativeStyles(…).root
+dropped: ["whiteSpace", "transitionDuration"]`
+
+export const nativeOnly = `base: {
+  root: {
+    borderRadius: Tokens.Radius.Control,
+    borderCurve: Native.BorderCurve.Continuous,
+    states: { active: { opacity: Style.Opacity({ value: 0.85 }) } }
+  }
+}`
+
 export const engineTargetExample = `import * as EngineTarget from "@weft/design-system/EngineTarget"
 import { Schema } from "effect"
 
-export const Target = EngineTarget.make("native", {
-  extensions: Schema.Struct({ shadowRadius: Schema.optional(Schema.Number) }),
+export const Target = EngineTarget.make("canvas", {
+  extensions: Schema.Struct({ cornerSmoothing: Schema.optional(Schema.Number) }),
   states: ["disabled", "pressed", "focusVisible"]
 })`
 
@@ -640,6 +689,8 @@ import * as Recipe from "@weft/design-system/Recipe"
 import * as Style from "@weft/design-system/Style"
 import * as Theme from "@weft/design-system/Theme"
 import * as TokenColor from "@weft/design-system/TokenColor"`
+
+export const packageNative = `getNativeStyles({ recipe: ButtonNativeRecipe, theme: shadcn, mode: "dark", props: { tone: "primary" } })`
 
 export const packageTui = `getTuiStyles({ recipe: ButtonTuiRecipe, theme: shadcnTui, mode: "dark", props: { tone: "primary" } })`
 
@@ -739,7 +790,7 @@ Badge(h.span, { tone: "accent" }).attr("data-active", "").children("New")`
 export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } = {
   targets: {
     notice: NoticeBlockSchema.make({
-      text: "Every component is written as a portable recipe with a web override. Text and Button also render in a terminal, through @weft/engine-tui; the other components have no terminal version yet. The Engines tab shows each target end to end."
+      text: "Every component is written as a portable recipe with a web override. Text and Button also render in a terminal, through @weft/engine-tui, and Button on iOS and Android, through @weft/engine-native; the other components have no version for those engines yet. The Engines tab shows each target end to end."
     }),
     sections: [
       {
@@ -834,6 +885,111 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             title: "OpenTUI, 72 × 10",
             frame: Schema.decodeUnknownSync(TerminalFrameSchema)(JSON.parse(terminalFrame))
           })
+        ]
+      }
+    ]
+  },
+  native: {
+    notice: NoticeBlockSchema.make({
+      text: "@weft/engine-native renders the same recipes on iOS and Android through @effect/ui-native, Effect UI's Fabric host for React Native without React. Like the terminal engine it resolves a recipe at runtime, so there's no build step, and it reads your web theme as it is."
+    }),
+    sections: [
+      {
+        heading: "1. Install",
+        blocks: [
+          text(
+            "In an Expo or React Native app on the New Architecture, add the design system and the native engine from Weft's pkg.pr.new release, and @effect/ui-native from Effect UI's snapshot of the commit Weft is built against. Set the app up as the @effect/ui-native README describes: NativeApp.register in the entry module, and NativeMetro.withEffectUi in metro.config.ts."
+          ),
+          CodeBlockSchema.make({ code: nativeInstall, language: "shell" })
+        ]
+      },
+      {
+        heading: "2. A native override",
+        blocks: [
+          text(
+            "Start from the component's portable recipe and add what only a native view draws, from @weft/engine-native/Native: a corner radius, iOS's continuous corner curve, and how it looks while a finger is on it. Native.Target lists the states a native view can show. There's no hover, so a hover state here is a type error."
+          ),
+          CodeBlockSchema.make({ code: buttonNativeRecipe, title: "button.component.recipe.native.ts" })
+        ]
+      },
+      {
+        heading: "3. Your theme, as it is",
+        blocks: [
+          text(
+            "A native view measures in points, and the web theme's lengths convert cleanly: px become points and a rem is 16. Colours in oklch(), rgb(), hex or color-mix() become the hex React Native takes. So unlike the terminal, a native app needs no theme of its own: pass shadcn, astryx or yours."
+          )
+        ]
+      },
+      {
+        heading: "4. Resolve and render",
+        blocks: [
+          text(
+            "getNativeStyles picks the variants and compound rules for the props, applies the active states, reads tokens from the theme for the mode, and returns a React Native view style and text style per slot, with what it dropped. ButtonNative resolves the recipe twice, at rest and with active on, and hands the second to Pressable as its pressedStyle, so pressing restyles without a render."
+          ),
+          CodeBlockSchema.make({ code: nativeResolve }),
+          CodeBlockSchema.make({ code: buttonNativeComponent, title: "button-native.component.ts" }),
+          CodeBlockSchema.make({ code: nativeApp, title: "src/app.ts" }),
+          text(
+            "Button is the first component with a native version. The rest follow the same shape: an override next to the recipe, and a component that renders ui-native elements with the styles getNativeStyles returns."
+          )
+        ]
+      }
+    ]
+  },
+  "native-output": {
+    sections: [
+      {
+        heading: "What a native view shows",
+        blocks: [
+          EntriesBlockSchema.make({
+            entries: [
+              {
+                title: "Lengths",
+                text: "Every length becomes points or a percentage. Padding, margin and inset keep their logical names, paddingInline and marginBlock, which React Native reads directly. A line height is a multiple of the font size in a recipe, and a number of points on native, so the engine multiplies it out.",
+                mono: false,
+                code: nativeLengths,
+                language: "plain"
+              },
+              {
+                title: "Colours",
+                text: "React Native has no oklch() or color-mix(), so the engine turns every colour into hex, keeping transparency as an alpha byte.",
+                mono: false,
+                code: nativeColors,
+                language: "plain"
+              },
+              {
+                title: "Shadows",
+                text: "A box shadow token becomes iOS's shadow props and an Android elevation from its first shadow. none clears both.",
+                mono: false,
+                code: nativeShadows
+              },
+              {
+                title: "View and text",
+                text: "A native view doesn't style its text, so each slot comes back as two styles: layout, background, border and shadow for the view, and colour, font and text decoration for the text inside it.",
+                mono: false
+              },
+              {
+                title: "Dropped",
+                text: "white-space, text overflow, cursor, transitions and anything else a native view can't show. Like the terminal engine, it lists what it dropped for each slot, so nothing is skipped silently.",
+                mono: false,
+                code: nativeDropped
+              },
+              {
+                title: "Native only",
+                text: "borderRadius and its corners, borderCurve (circular or continuous), elevation, and includeFontPadding for Android text, in a native override.",
+                mono: false,
+                code: nativeOnly
+              }
+            ]
+          })
+        ]
+      },
+      {
+        heading: "How a recipe resolves",
+        blocks: [
+          text(
+            "The engine walks the same order as the web and terminal engines, base, then each variant value, then matching compound rules, then states, later wins, through getSlotDeclarations from @weft/design-system/Resolve, which all the runtime engines share. Token references are read from the theme's values for the mode, so switching mode or theme is just another render."
+          )
         ]
       }
     ]
@@ -1007,6 +1163,12 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
                 text: "The terminal engine: resolves recipes at runtime into OpenTUI box and text styles, with a theme whose lengths are cells.",
                 mono: true,
                 code: packageTui
+              },
+              {
+                title: "@weft/engine-native",
+                text: "The native engine: resolves recipes at runtime into React Native view and text styles for @effect/ui-native, from your web theme.",
+                mono: true,
+                code: packageNative
               }
             ]
           }),
@@ -1216,11 +1378,17 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
                 text: "@weft/engine-tui resolves recipes at runtime into OpenTUI box and text styles, with a theme whose lengths are cells.",
                 mono: false,
                 code: packageTui
+              },
+              {
+                title: "Native",
+                text: "@weft/engine-native resolves recipes at runtime into React Native view and text styles for @effect/ui-native, reading your web theme as it is.",
+                mono: false,
+                code: packageNative
               }
             ]
           }),
           text(
-            "Both read the same portable recipes and the same token contract. Each engine's group starts with a Get started page that builds one component end to end."
+            "All three read the same portable recipes and the same token contract. Each engine's group starts with a Get started page that builds one component end to end."
           )
         ]
       },

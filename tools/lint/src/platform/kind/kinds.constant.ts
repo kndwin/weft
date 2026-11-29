@@ -42,6 +42,7 @@ export const kinds: Readonly<Record<string, ReadonlyArray<string>>> = {
     ".component.recipe.ts",
     ".component.recipe.web.ts",
     ".component.recipe.tui.ts",
+    ".component.recipe.native.ts",
     ".token.ts",
     ".theme.ts"
   ],
@@ -51,7 +52,12 @@ export const kinds: Readonly<Record<string, ReadonlyArray<string>>> = {
   "constant-files": [".constant.ts"],
   "test-files": [".test.ts"],
   "component-files": [".component.ts"],
-  "component-recipe-files": [".component.recipe.ts", ".component.recipe.web.ts", ".component.recipe.tui.ts"],
+  "component-recipe-files": [
+    ".component.recipe.ts",
+    ".component.recipe.web.ts",
+    ".component.recipe.tui.ts",
+    ".component.recipe.native.ts"
+  ],
   "token-files": [".token.ts"],
   "theme-files": [".theme.ts"],
   "build-files": [".build.ts"]
@@ -60,6 +66,7 @@ export const kinds: Readonly<Record<string, ReadonlyArray<string>>> = {
 export const fileKinds = [
   { suffix: ".component.recipe.web.ts", doc: "component-recipe-files" },
   { suffix: ".component.recipe.tui.ts", doc: "component-recipe-files" },
+  { suffix: ".component.recipe.native.ts", doc: "component-recipe-files" },
   { suffix: ".component.recipe.ts", doc: "component-recipe-files" },
   { suffix: ".component.ts", doc: "component-files" },
   { suffix: ".define.ts", doc: "component-parts" },

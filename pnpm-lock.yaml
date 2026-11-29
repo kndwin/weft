@@ -75,6 +75,9 @@ importers:
       '@effect/ui-kit':
         specifier: link:../../vendor/effect-ui/packages/ui-kit
         version: link:../../vendor/effect-ui/packages/ui-kit
+      '@effect/ui-native':
+        specifier: link:../../vendor/effect-ui/packages/ui-native
+        version: link:../../vendor/effect-ui/packages/ui-native
       '@weft/cli':
         specifier: workspace:*
         version: link:../../packages/cli
@@ -115,6 +118,9 @@ importers:
       '@types/node':
         specifier: ^22.20.7
         version: 22.20.7
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../packages/engine-native
       '@weft/engine-tui':
         specifier: workspace:*
         version: link:../../packages/engine-tui
@@ -186,6 +192,9 @@ importers:
       '@effect/ui-kit':
         specifier: link:../../vendor/effect-ui/packages/ui-kit
         version: link:../../vendor/effect-ui/packages/ui-kit
+      '@effect/ui-native':
+        specifier: link:../../vendor/effect-ui/packages/ui-native
+        version: link:../../vendor/effect-ui/packages/ui-native
       '@effect/ui-opentui':
         specifier: link:../../vendor/effect-ui/packages/ui-opentui
         version: link:../../vendor/effect-ui/packages/ui-opentui
@@ -195,6 +204,9 @@ importers:
       '@opentui/core':
         specifier: 0.9.9
         version: 0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10)
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../engine-native
       '@weft/engine-tui':
         specifier: workspace:*
         version: link:../engine-tui
@@ -241,6 +253,25 @@ importers:
       vite:
         specifier: 8.3.8
         version: 8.3.8(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1)
+      vitest:
+        specifier: 5.1.1
+        version: 5.1.1(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))
+
+  packages/engine-native:
+    dependencies:
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../design-system
+    devDependencies:
+      '@effect/vitest':
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(vitest@5.1.1(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1)))
+      '@types/node':
+        specifier: '22'
+        version: 22.20.7
+      effect:
+        specifier: 4.1.6
+        version: 4.1.6
       vitest:
         specifier: 5.1.1
         version: 5.1.1(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))
