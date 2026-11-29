@@ -33,7 +33,6 @@ export const DeviceFrameWebRecipe = Recipe.makeOverride(
   },
   variants: {
     device: {
-      terminal: { chrome: { borderBottomColor: Tokens.BlackA({ value: 12 }) } },
       ios: {
         frame: {
           ...phoneFrame,
