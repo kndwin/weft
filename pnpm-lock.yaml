@@ -17,6 +17,9 @@ importers:
       '@effect/ui-kit':
         specifier: link:vendor/effect-ui/packages/ui-kit
         version: link:vendor/effect-ui/packages/ui-kit
+      '@effect/ui-native':
+        specifier: link:vendor/effect-ui/packages/ui-native
+        version: link:vendor/effect-ui/packages/ui-native
       '@effect/ui-opentui':
         specifier: link:vendor/effect-ui/packages/ui-opentui
         version: link:vendor/effect-ui/packages/ui-opentui

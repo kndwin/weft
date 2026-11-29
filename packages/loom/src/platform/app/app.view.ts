@@ -440,7 +440,7 @@ const ControlInput = (h: H, control: Control) =>
         .attr("aria-label", control.name)
         .attr("rows", "6")
         .attr("style", `${field};font-family:var(--font-mono);font-size:12px;resize:vertical`)
-        .children(control.value)
+        .value(control.value)
         .on("change", ({ value }) => AppMessageSchema.EditedArg({ name: control.name, kind: "text", value }))
     ),
     Match.orElse((kind) =>
