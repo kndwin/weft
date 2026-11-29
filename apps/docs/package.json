@@ -13,6 +13,7 @@
   "dependencies": {
     "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
     "@effect/ui-kit": "link:../../vendor/effect-ui/packages/ui-kit",
+    "@effect/ui-native": "link:../../vendor/effect-ui/packages/ui-native",
     "@weft/cli": "workspace:*",
     "@weft/components": "workspace:*",
     "@weft/design-system": "workspace:*",
@@ -28,6 +29,7 @@
     "@effect/vitest": "4.1.6",
     "@opentui/core": "0.9.9",
     "@types/node": "^22.20.7",
+    "@weft/engine-native": "workspace:*",
     "@weft/engine-tui": "workspace:*",
     "@weft/loom": "workspace:*",
     "alchemy": "2.0.0-beta.87",

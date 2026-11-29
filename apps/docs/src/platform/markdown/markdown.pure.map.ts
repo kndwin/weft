@@ -3,26 +3,44 @@ import type { MapBlockToMarkdownInput } from "./markdown.schema.ts"
 
 const getFence = (code: string) => "`".repeat(Math.max(3, ...[...code.matchAll(/`+/g)].map((m) => m[0].length + 1)))
 
+const getCodeMarkdown = (code: string, title: string | undefined, language: string | undefined) => {
+  const fence = getFence(code)
+  const info = [
+    Match.value(language).pipe(
+      Match.when("shell", () => "bash"),
+      Match.when("plain", () => "text"),
+      Match.orElse(() => "ts")
+    ),
+    ...Match.value(title).pipe(
+      Match.when(undefined, () => []),
+      Match.orElse((name) => [`title="${name}"`])
+    )
+  ].join(" ")
+  return `${fence}${info}\n${code.trimEnd()}\n${fence}`
+}
+
 export const mapBlockToMarkdown = ({ block }: MapBlockToMarkdownInput): string =>
   Match.value(block).pipe(
     Match.tag("Text", ({ text }) => text),
     Match.tag("Notice", ({ text }) => `> ${text}`),
-    Match.tag("Code", ({ code, title, language }) => {
-      const fence = getFence(code)
-      const info = [
-        Match.value(language).pipe(
-          Match.when("shell", () => "bash"),
-          Match.when("plain", () => "text"),
-          Match.orElse(() => "ts")
-        ),
-        ...Match.value(title).pipe(
-          Match.when(undefined, () => []),
-          Match.orElse((name) => [`title="${name}"`])
+    Match.tag("Code", ({ code, title, language }) => getCodeMarkdown(code, title, language)),
+    Match.tag("Entries", ({ entries }) =>
+      entries
+        .map((entry) =>
+          [
+            `### ${entry.title}`,
+            entry.text,
+            ...Match.value(entry.code).pipe(
+              Match.when(undefined, () => []),
+              Match.orElse((code) => [getCodeMarkdown(code, undefined, entry.language)])
+            )
+          ].join("\n\n")
         )
-      ].join(" ")
-      return `${fence}${info}\n${code.trimEnd()}\n${fence}`
-    }),
-    Match.tag("Cards", ({ cards }) => cards.map((card) => `- **${card.title}**: ${card.text}`).join("\n")),
+        .join("\n\n")
+    ),
+    Match.tag("Diagram", ({ title, idle, steps }) =>
+      [`**${title}**`, `0. ${idle}`, ...steps.map((step, index) => `${index + 1}. ${step.caption}`)].join("\n")
+    ),
     Match.tag("Terminal", ({ frame, title }) => {
       const screen = frame.lines
         .map((line) =>

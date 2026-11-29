@@ -2,14 +2,15 @@
 
 A recipe **declares how a component looks, as data**, in three kinds of file next to the component:
 
-| file                        | holds                                                                                |
-| :-------------------------- | :----------------------------------------------------------------------------------- |
-| `x.component.recipe.ts`     | `Recipe.make(Kit)({ base, variants, compound })`: portable styles every engine reads |
-| `x.component.recipe.web.ts` | `Recipe.makeOverride(XBaseRecipe, Web.Target)({ … })`: what only the web can do      |
-| `x.component.recipe.tui.ts` | `Recipe.makeOverride(XBaseRecipe, Tui.Target)({ … })`: what only a terminal can do   |
+| file                           | holds                                                                                    |
+| :----------------------------- | :--------------------------------------------------------------------------------------- |
+| `x.component.recipe.ts`        | `Recipe.make(Kit)({ base, variants, compound })`: portable styles every engine reads     |
+| `x.component.recipe.web.ts`    | `Recipe.makeOverride(XBaseRecipe, Web.Target)({ … })`: what only the web can do          |
+| `x.component.recipe.tui.ts`    | `Recipe.makeOverride(XBaseRecipe, Tui.Target)({ … })`: what only a terminal can do       |
+| `x.component.recipe.native.ts` | `Recipe.makeOverride(XBaseRecipe, Native.Target)({ … })`: what only a native view can do |
 
 A recipe never names an engine; an override does. `@weft/engine-html-css` compiles recipes and web
-overrides to static CSS at build time, and `@weft/engine-tui` resolves terminal overrides at runtime.
+overrides to static CSS at build time, `@weft/engine-tui` resolves terminal overrides at runtime, and `@weft/engine-native` resolves native overrides at runtime.
 They are data files, so `+rule/pure-files/pure-files.md` applies too.
 
 **Recipe values are typed.** A recipe takes only portable properties, and its types reject anything

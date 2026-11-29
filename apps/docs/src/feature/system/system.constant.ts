@@ -1,13 +1,17 @@
+import buttonNativeRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.native.ts?raw"
+import buttonNativeComponent from "../../../../../packages/components/src/platform/button/button-native.component.ts?raw"
+import nativeAppFixture from "../../../test/native-app.fixture.ts?raw"
 import buttonRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.ts?raw"
 import buttonTuiRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.tui.ts?raw"
 import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.web.ts?raw"
 import buttonTuiComponent from "../../../../../packages/components/src/platform/button/button-tui.component.ts?raw"
 import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
-import { weftBase } from "@weft/cli/templates"
+import { effectUiBase, effectUiCommit, weftBase } from "@weft/cli/templates"
 import { Schema } from "effect"
 import terminalFrame from "./engine-target.frame.json?raw"
 import {
-  CardsBlockSchema,
+  DiagramBlockSchema,
+  EntriesBlockSchema,
   CodeBlockSchema,
   type ContentSection,
   NoticeBlockSchema,
@@ -604,18 +608,189 @@ export const tuiResolve = `getTuiStyles({
 //   }
 // }`
 
+export const nativeInstall = `${install(["design-system", "engine-native"])}
+pnpm add ${effectUiBase}/ui-native@${effectUiCommit}`
+
+export const nativeApp =
+  nativeAppFixture
+    .replace('from "@weft/components/button-native"', 'from "./components/ui/button-native.component.ts"')
+    .replace('from "@weft/theme-shadcn"', 'from "./themes/shadcn.theme.ts"') +
+  `
+NativeApp.register(NativeApp.mount(App, {}))`.replace("NativeApp.register", "// src/main.ts\nNativeApp.register")
+
+export const nativeResolve = `getNativeStyles({ recipe: ButtonNativeRecipe, theme: shadcn, mode: "dark", props: { tone: "primary" } })
+// {
+//   root: {
+//     view: { display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
+//             borderWidth: 1, borderStyle: "solid", borderRadius: 8, borderCurve: "continuous",
+//             backgroundColor: "#e5e5e5", borderColor: "#e5e5e5", height: 36, paddingInline: 16 },
+//     text: { fontFamily: "Geist", fontSize: 14, fontWeight: "500", textDecorationLine: "none", color: "#171717" },
+//     dropped: ["whiteSpace", "transitionDuration"]
+//   }
+// }`
+
+export const nativeLengths = `"8px"      →  8
+"0.5rem"   →  8         a rem is 16 points
+"100%"     →  "100%"
+Style.Length.Auto  →  "auto"
+Style.LineHeight({ value: 1.5 }) with fontSize 14  →  lineHeight: 21`
+
+export const nativeColors = `"oklch(0.922 0 0)"                                   →  "#e5e5e5"
+"rgb(0 0 0 / 0.5)"                                   →  "#00000080"
+"color-mix(in oklab, var(--accent-9) 8%, transparent)"  →  "#e5e5e514"`
+
+export const nativeShadows = `"0 1px 2px rgb(0 0 0 / 0.05)"
+// → shadowColor: "#000000", shadowOffset: { width: 0, height: 1 },
+//   shadowOpacity: 0.05, shadowRadius: 2, elevation: 2`
+
+export const nativeDropped = `// getNativeStyles(…).root
+dropped: ["whiteSpace", "transitionDuration"]`
+
+export const nativeOnly = `base: {
+  root: {
+    borderRadius: Tokens.Radius.Control,
+    borderCurve: Native.BorderCurve.Continuous,
+    states: { active: { opacity: Style.Opacity({ value: 0.85 }) } }
+  }
+}`
+
 export const engineTargetExample = `import * as EngineTarget from "@weft/design-system/EngineTarget"
 import { Schema } from "effect"
 
-export const Target = EngineTarget.make("native", {
-  extensions: Schema.Struct({ shadowRadius: Schema.optional(Schema.Number) }),
+export const Target = EngineTarget.make("canvas", {
+  extensions: Schema.Struct({ cornerSmoothing: Schema.optional(Schema.Number) }),
   states: ["disabled", "pressed", "focusVisible"]
 })`
+
+export const ideaTokens = `Tokens.Accent({ value: 9 })   // "var(--accent-9)", a Color
+Tokens.Radius.Full            // "var(--radius-full)", a Length
+Tokens.Weight.Semibold        // "var(--weight-semibold)", a Weight`
+
+export const ideaStyle = `Style.Display.Flex
+Style.FlexDirection.Column
+Style.Length.Zero
+Style.Opacity({ value: 0.5 })`
+
+export const ideaRecipe = `Recipe.make(BadgeParts)({
+  base: { root: { paddingInline: Tokens.Spacing({ value: 1 }), color: Tokens.Gray({ value: 12 }) } },
+  variants: { pill: Variant.makeFlag({ root: { paddingInline: Tokens.Spacing({ value: 2 }) } }) }
+})`
+
+export const ideaEngines = `Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
+  base: { root: { cursor: Web.Cursor.Default } }
+})
+
+Recipe.makeOverride(BadgeBaseRecipe, Tui.Target)({
+  base: { root: { border: Tui.Border.Rounded } }
+})`
+
+export const packageDesignSystem = `import * as Kit from "@weft/design-system/Kit"
+import * as Recipe from "@weft/design-system/Recipe"
+import * as Style from "@weft/design-system/Style"
+import * as Theme from "@weft/design-system/Theme"
+import * as TokenColor from "@weft/design-system/TokenColor"`
+
+export const packageNative = `getNativeStyles({ recipe: ButtonNativeRecipe, theme: shadcn, mode: "dark", props: { tone: "primary" } })`
+
+export const packageTui = `getTuiStyles({ recipe: ButtonTuiRecipe, theme: shadcnTui, mode: "dark", props: { tone: "primary" } })`
+
+export const kindColor = `Layer.succeed(Tokens.Accent, { 9: "#6e56cf", 10: "oklch(0.52 0.2 288)", contrast: "#ffffff" /* …every step */ })`
+export const kindLength = `Layer.succeed(Tokens.Spacing, { 1: 4, 2: "8px", 4: "1rem" })`
+export const kindDuration = `Layer.succeed(Tokens.Motion, { fast: "150 millis" })`
+export const kindFont = `Layer.succeed(Tokens.Font, { body: ["Geist", "system-ui", "sans-serif"], mono: ["Geist Mono", "monospace"] })`
+export const kindShadow = `Layer.succeed(Tokens.Shadow, { control: "0 1px 2px rgb(0 0 0 / 0.05)", overlay: "none" })`
+export const kindWeight = `Layer.succeed(Tokens.Weight, { regular: 400, semibold: 600 })`
+
+export const engineWeb = `getRecipeClasses({ recipe: BadgeWebRecipe, props: { tone: "accent" } })
+// { root: "Badge_root__c3mjl8 Badge_root_tone_accent__bgvbr1 Badge_root_pill_false__1lvh0xj" }`
+
+export const tuiMapped = `fontWeight: Tokens.Weight.Semibold       →  text.attributes: bold
+opacity: Style.Opacity({ value: 0.5 })    →  text.attributes: dim
+padding: Tokens.Spacing({ value: 2 })     →  box.padding: 2
+background: Tokens.Accent({ value: 9 })   →  box.backgroundColor: "#e5e5e5"`
+
+export const tuiDropped = `// getTuiStyles(…).root
+dropped: ["fontFamily", "fontSize", "whiteSpace", "transitionDuration"]`
+
+export const tuiOnly = `base: {
+  root: {
+    border: Tui.Border.Rounded,
+    states: { focusVisible: { attributes: [Tui.Attribute.Bold] } }
+  }
+}`
+
+export const cssBase = `.Badge_root__c3mjl8{display:inline-flex;padding-inline:var(--spacing-1);color:var(--gray-12);border-radius:var(--radius-full);cursor:default}`
+export const cssStates = `.Badge_root__c3mjl8[data-active]{color:var(--accent-11)}`
+export const cssMedia = `@media screen and (max-width: 860px){.Badge_root__c3mjl8{padding-inline:var(--spacing-2)}}`
+export const cssVariants = `.Badge_root_tone_accent__bgvbr1{background:var(--accent-9);color:var(--accent-contrast)}`
+export const cssFlags = `.Badge_root_pill_true__1pwhmcc{padding-inline:var(--spacing-2)}`
+export const cssCompound = `.Badge_root_compound_0__1l4zj2a{font-weight:var(--weight-semibold)}`
+
+export const kitRecipeTokens = `import * as Kit from "@weft/design-system/Kit"
+import * as Recipe from "@weft/design-system/Recipe"
+import * as Style from "@weft/design-system/Style"
+import * as Theme from "@weft/design-system/Theme"
+import * as TokenColor from "@weft/design-system/TokenColor"
+import * as TokenLength from "@weft/design-system/TokenLength"
+import * as Variant from "@weft/design-system/Variant"
+import * as Element from "@weft/engine-html-css/Element"
+import * as Web from "@weft/engine-html-css/Web"
+import { Layer, Schema } from "effect"
+
+// tokens.ts: the names, and the kind of each. No values.
+export const Gray = TokenColor.make("gray", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+export const Accent = TokenColor.make("accent", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "contrast"])
+export const Spacing = TokenLength.make("spacing", [1, 2, 4])
+export const Radius = TokenLength.make("radius", ["control", "full"])
+export const Tokens = { Gray, Accent, Spacing, Radius }
+
+// badge.parts.constant.ts: the kit. Badge has one part, root, with an active state.
+export const BadgeParts = Kit.makeSingle("Badge", { active: "[data-active]" })
+
+// badge.component.recipe.ts: each part of the kit, styled with tokens and Style values.
+export const BadgeBaseRecipe = Recipe.make(BadgeParts)({
+  base: {
+    root: {
+      display: Style.Display.InlineFlex,
+      paddingInline: Tokens.Spacing({ value: 1 }),
+      color: Tokens.Gray({ value: 12 }),
+      states: { active: { color: Tokens.Accent({ value: 11 }) } }
+    }
+  },
+  variants: {
+    tone: Variant.make(
+      Schema.Literals(["plain", "accent"]),
+      { plain: {}, accent: { root: { background: Tokens.Accent({ value: 9 }), color: Tokens.Accent.Contrast } } },
+      { default: "plain" }
+    )
+  }
+})
+
+// badge.component.recipe.web.ts: what only the web engine can draw.
+export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
+  base: { root: { borderRadius: Tokens.Radius.Full, cursor: Web.Cursor.Default } }
+})
+
+// brand.theme.ts: a value for every token, per mode.
+export const brand = Theme.make(Tokens, {
+  name: "brand",
+  default: true,
+  layer: Layer.mergeAll(
+    Layer.succeed(Tokens.Gray, { 1: "#fdfcfd", 2: "#faf9fb" /* …to 12 */ }),
+    Layer.succeed(Tokens.Accent, { 1: "#fdfcfe", 2: "#faf8ff", contrast: "#ffffff" /* …to 12 */ }),
+    Layer.succeed(Tokens.Spacing, { 1: 4, 2: 8, 4: 16 }),
+    Layer.succeed(Tokens.Radius, { control: 6, full: 9999 })
+  )
+})
+
+// badge.component.ts: props pick a variant, the engine already wrote the CSS.
+export const Badge = Element.make(BadgeWebRecipe)
+Badge(h.span, { tone: "accent" }).attr("data-active", "").children("New")`
 
 export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } = {
   targets: {
     notice: NoticeBlockSchema.make({
-      text: "Every component is written as a portable recipe with a web override. Text and Button also render in a terminal, through @weft/engine-tui; the other components have no terminal version yet. The Engines tab shows each target end to end."
+      text: "Every component is written as a portable recipe with a web override. Text and Button also render in a terminal, through @weft/engine-tui, and Button on iOS and Android, through @weft/engine-native; the other components have no version for those engines yet. The Engines tab shows each target end to end."
     }),
     sections: [
       {
@@ -714,27 +889,136 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   },
+  native: {
+    notice: NoticeBlockSchema.make({
+      text: "@weft/engine-native renders the same recipes on iOS and Android through @effect/ui-native, Effect UI's Fabric host for React Native without React. Like the terminal engine it resolves a recipe at runtime, so there's no build step, and it reads your web theme as it is."
+    }),
+    sections: [
+      {
+        heading: "1. Install",
+        blocks: [
+          text(
+            "In an Expo or React Native app on the New Architecture, add the design system and the native engine from Weft's pkg.pr.new release, and @effect/ui-native from Effect UI's snapshot of the commit Weft is built against. Set the app up as the @effect/ui-native README describes: NativeApp.register in the entry module, and NativeMetro.withEffectUi in metro.config.ts."
+          ),
+          CodeBlockSchema.make({ code: nativeInstall, language: "shell" })
+        ]
+      },
+      {
+        heading: "2. A native override",
+        blocks: [
+          text(
+            "Start from the component's portable recipe and add what only a native view draws, from @weft/engine-native/Native: a corner radius, iOS's continuous corner curve, and how it looks while a finger is on it. Native.Target lists the states a native view can show. There's no hover, so a hover state here is a type error."
+          ),
+          CodeBlockSchema.make({ code: buttonNativeRecipe, title: "button.component.recipe.native.ts" })
+        ]
+      },
+      {
+        heading: "3. Your theme, as it is",
+        blocks: [
+          text(
+            "A native view measures in points, and the web theme's lengths convert cleanly: px become points and a rem is 16. Colours in oklch(), rgb(), hex or color-mix() become the hex React Native takes. So unlike the terminal, a native app needs no theme of its own: pass shadcn, astryx or yours."
+          )
+        ]
+      },
+      {
+        heading: "4. Resolve and render",
+        blocks: [
+          text(
+            "getNativeStyles picks the variants and compound rules for the props, applies the active states, reads tokens from the theme for the mode, and returns a React Native view style and text style per slot, with what it dropped. ButtonNative resolves the recipe twice, at rest and with active on, and hands the second to Pressable as its pressedStyle, so pressing restyles without a render."
+          ),
+          CodeBlockSchema.make({ code: nativeResolve }),
+          CodeBlockSchema.make({ code: buttonNativeComponent, title: "button-native.component.ts" }),
+          CodeBlockSchema.make({ code: nativeApp, title: "src/app.ts" }),
+          text(
+            "Button is the first component with a native version. The rest follow the same shape: an override next to the recipe, and a component that renders ui-native elements with the styles getNativeStyles returns."
+          )
+        ]
+      }
+    ]
+  },
+  "native-output": {
+    sections: [
+      {
+        heading: "What a native view shows",
+        blocks: [
+          EntriesBlockSchema.make({
+            entries: [
+              {
+                title: "Lengths",
+                text: "Every length becomes points or a percentage. Padding, margin and inset keep their logical names, paddingInline and marginBlock, which React Native reads directly. A line height is a multiple of the font size in a recipe, and a number of points on native, so the engine multiplies it out.",
+                mono: false,
+                code: nativeLengths,
+                language: "plain"
+              },
+              {
+                title: "Colours",
+                text: "React Native has no oklch() or color-mix(), so the engine turns every colour into hex, keeping transparency as an alpha byte.",
+                mono: false,
+                code: nativeColors,
+                language: "plain"
+              },
+              {
+                title: "Shadows",
+                text: "A box shadow token becomes iOS's shadow props and an Android elevation from its first shadow. none clears both.",
+                mono: false,
+                code: nativeShadows
+              },
+              {
+                title: "View and text",
+                text: "A native view doesn't style its text, so each slot comes back as two styles: layout, background, border and shadow for the view, and colour, font and text decoration for the text inside it.",
+                mono: false
+              },
+              {
+                title: "Dropped",
+                text: "white-space, text overflow, cursor, transitions and anything else a native view can't show. Like the terminal engine, it lists what it dropped for each slot, so nothing is skipped silently.",
+                mono: false,
+                code: nativeDropped
+              },
+              {
+                title: "Native only",
+                text: "borderRadius and its corners, borderCurve (circular or continuous), elevation, and includeFontPadding for Android text, in a native override.",
+                mono: false,
+                code: nativeOnly
+              }
+            ]
+          })
+        ]
+      },
+      {
+        heading: "How a recipe resolves",
+        blocks: [
+          text(
+            "The engine walks the same order as the web and terminal engines, base, then each variant value, then matching compound rules, then states, later wins, through getSlotDeclarations from @weft/design-system/Resolve, which all the runtime engines share. Token references are read from the theme's values for the mode, so switching mode or theme is just another render."
+          )
+        ]
+      }
+    ]
+  },
   "tui-output": {
     sections: [
       {
         heading: "What a terminal shows",
         blocks: [
-          CardsBlockSchema.make({
-            cards: [
+          EntriesBlockSchema.make({
+            entries: [
               {
                 title: "Mapped",
                 text: "display, flex direction, wrap and alignment, position and insets, gap, padding, margin, sizes, colour, background, border, weight (semibold and up is bold), italic, underline, uppercase, and opacity below 1 as dim.",
-                mono: false
+                mono: false,
+                code: tuiMapped,
+                language: "plain"
               },
               {
                 title: "Dropped",
                 text: "font size, line height, font family, white space, overflow, text alignment and transitions. The engine lists what it dropped for each slot, so nothing is skipped silently.",
-                mono: false
+                mono: false,
+                code: tuiDropped
               },
               {
                 title: "Terminal only",
                 text: "border (single, rounded, double, heavy) and attributes (bold, dim, italic, underline, inverse), in a terminal override.",
-                mono: false
+                mono: false,
+                code: tuiOnly
               }
             ]
           })
@@ -756,29 +1040,99 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
     }),
     sections: [
       {
+        heading: "Kit, recipe, tokens",
+        blocks: [
+          text(
+            "A component is three things that meet in a recipe. The kit names its parts and the states each part can show. The tokens name the design values. The recipe styles each part with tokens, and a theme and an engine turn those names into pixels. Step through it:"
+          ),
+          DiagramBlockSchema.make({
+            title: "How a kit, a recipe and tokens fit together",
+            idle: "Nothing has a look yet.",
+            width: 100,
+            height: 62,
+            nodes: [
+              { id: "kit", label: "Kit.make", caption: "Parts and states", x: 15, y: 8 },
+              { id: "tokens", label: "tokens.ts", caption: "Names and kinds", x: 85, y: 8 },
+              { id: "recipe", label: "Recipe.make", caption: "Parts styled with tokens", x: 50, y: 30 },
+              { id: "override", label: "makeOverride", caption: "What one engine adds", x: 15, y: 54 },
+              { id: "engine", label: "Engine", caption: "CSS or terminal styles", x: 50, y: 54 },
+              { id: "theme", label: "Theme.make", caption: "A value per token", x: 85, y: 54 }
+            ],
+            edges: [
+              { from: "kit", to: "recipe", shape: "elbow" },
+              { from: "tokens", to: "recipe", shape: "elbow" },
+              { from: "recipe", to: "override", shape: "elbow" },
+              { from: "tokens", to: "theme", dashed: true },
+              { from: "override", to: "engine" },
+              { from: "theme", to: "engine" }
+            ],
+            steps: [
+              {
+                caption: "Kit.make names a component's parts and the states each part can show.",
+                nodes: ["kit"],
+                edges: []
+              },
+              {
+                caption: "tokens.ts names the design values and gives each one a kind, but no value.",
+                nodes: ["tokens"],
+                edges: []
+              },
+              {
+                caption:
+                  "Recipe.make styles each part of the kit with tokens and Style values, with variants and states.",
+                nodes: ["kit", "tokens", "recipe"],
+                edges: ["kit->recipe", "tokens->recipe"]
+              },
+              {
+                caption: "An override adds what only one engine can draw, checked against that engine's target.",
+                nodes: ["recipe", "override"],
+                edges: ["recipe->override"]
+              },
+              {
+                caption: "A theme gives every token a value, per mode.",
+                nodes: ["tokens", "theme"],
+                edges: ["tokens->theme"]
+              },
+              {
+                caption:
+                  "The engine reads the override and the theme, and renders: static CSS on the web, OpenTUI styles in a terminal.",
+                nodes: ["override", "theme", "engine"],
+                edges: ["override->engine", "theme->engine"]
+              }
+            ]
+          }),
+          text("The same in code, as one listing. In an app each comment is its own file."),
+          CodeBlockSchema.make({ code: kitRecipeTokens, title: "kit → recipe → tokens", lineNumbers: true })
+        ]
+      },
+      {
         heading: "Four ideas",
         blocks: [
-          CardsBlockSchema.make({
-            cards: [
+          EntriesBlockSchema.make({
+            entries: [
               {
                 title: "Tokens",
                 text: "Named design values with a kind: Tokens.Accent({ value: 9 }) is a Color, Tokens.Radius.Full a Length. Components only ever use the names.",
-                mono: false
+                mono: false,
+                code: ideaTokens
               },
               {
                 title: "Style",
                 text: "Typed keywords and numbers that aren't design decisions: Style.Display.Flex, Style.Length.Zero, Style.Opacity({ value: 0.5 }).",
-                mono: false
+                mono: false,
+                code: ideaStyle
               },
               {
                 title: "Recipes",
                 text: "A component's look as data: tokens and Style values per part, with variants, compound rules and states. Portable to every engine.",
-                mono: false
+                mono: false,
+                code: ideaRecipe
               },
               {
                 title: "Engines",
                 text: "Read a recipe and a theme and render them: as static CSS on the web, or as OpenTUI styles in a terminal. Each adds its own styles as an override.",
-                mono: false
+                mono: false,
+                code: ideaEngines
               }
             ]
           }),
@@ -790,22 +1144,31 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       {
         heading: "The packages",
         blocks: [
-          CardsBlockSchema.make({
-            cards: [
+          EntriesBlockSchema.make({
+            entries: [
               {
                 title: "@weft/design-system",
                 text: "The interface: token kinds, part descriptors, Recipe, typed Style values, Variant, EngineTarget and Theme. It knows no engine.",
-                mono: true
+                mono: true,
+                code: packageDesignSystem
               },
               {
                 title: "@weft/engine-html-css",
                 text: "The web engine: evaluates recipe and theme files during the Vite build and writes static CSS. @weft/vite sets it up for you.",
-                mono: true
+                mono: true,
+                code: weftViteConfig
               },
               {
                 title: "@weft/engine-tui",
                 text: "The terminal engine: resolves recipes at runtime into OpenTUI box and text styles, with a theme whose lengths are cells.",
-                mono: true
+                mono: true,
+                code: packageTui
+              },
+              {
+                title: "@weft/engine-native",
+                text: "The native engine: resolves recipes at runtime into React Native view and text styles for @effect/ui-native, from your web theme.",
+                mono: true,
+                code: packageNative
               }
             ]
           }),
@@ -871,18 +1234,34 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           text(
             "The kind decides which values a theme may give a token, and how they're written out. A value of the wrong shape fails the build."
           ),
-          CardsBlockSchema.make({
-            cards: [
-              { title: "TokenColor", text: "#hex, rgb(), hsl() or oklch(), written as is.", mono: true },
-              { title: "TokenLength", text: 'A number of pixels, or "<n>px" or "<n>rem". 8 becomes 8px.', mono: true },
-              { title: "TokenDuration", text: 'An Effect duration such as "150 millis", written in ms.', mono: true },
+          EntriesBlockSchema.make({
+            entries: [
+              {
+                title: "TokenColor",
+                text: "#hex, rgb(), hsl() or oklch(), written as is.",
+                mono: true,
+                code: kindColor
+              },
+              {
+                title: "TokenLength",
+                text: 'A number of pixels, or "<n>px" or "<n>rem". 8 becomes 8px.',
+                mono: true,
+                code: kindLength
+              },
+              {
+                title: "TokenDuration",
+                text: 'An Effect duration such as "150 millis", written in ms.',
+                mono: true,
+                code: kindDuration
+              },
               {
                 title: "TokenFont",
                 text: "A font stack as an array. Names other than lowercase keywords are quoted.",
-                mono: true
+                mono: true,
+                code: kindFont
               },
-              { title: "TokenShadow", text: "A box-shadow value, or none.", mono: true },
-              { title: "TokenWeight", text: "A number from 100 to 900.", mono: true }
+              { title: "TokenShadow", text: "A box-shadow value, or none.", mono: true, code: kindShadow },
+              { title: "TokenWeight", text: "A number from 100 to 900.", mono: true, code: kindWeight }
             ]
           }),
           text(
@@ -921,6 +1300,41 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           text(
             "A recipe composes in a fixed order. The base styles every part. Each variant adds the styles for its value, then compound rules add styles for combinations of values, and states apply on top while they're active. Later wins, so a variant can override the base and a compound rule can override both."
           ),
+          DiagramBlockSchema.make({
+            title: 'Resolving Badge with tone: "accent", pill: true, while active',
+            idle: "Props arrive: tone accent, pill true, and the part is active.",
+            width: 100,
+            height: 30,
+            nodes: [
+              { id: "base", label: "base", caption: "Every part", x: 12, y: 15 },
+              { id: "variants", label: "variants", caption: "tone, pill", x: 37, y: 15 },
+              { id: "compound", label: "compound", caption: "accent + pill", x: 63, y: 15 },
+              { id: "states", label: "states", caption: "active", x: 88, y: 15 }
+            ],
+            edges: [
+              { from: "base", to: "variants" },
+              { from: "variants", to: "compound" },
+              { from: "compound", to: "states" }
+            ],
+            steps: [
+              { caption: "The base styles root: inline-flex, spacing 1, gray 12.", nodes: ["base"], edges: [] },
+              {
+                caption: "tone: accent sets the background and colour, and pill: true widens the padding.",
+                nodes: ["base", "variants"],
+                edges: ["base->variants"]
+              },
+              {
+                caption: "The compound rule for accent and pill together adds the semibold weight.",
+                nodes: ["variants", "compound"],
+                edges: ["variants->compound"]
+              },
+              {
+                caption: "The active state applies last, so its accent 11 colour wins over the variant's.",
+                nodes: ["compound", "states"],
+                edges: ["compound->states"]
+              }
+            ]
+          }),
           CodeBlockSchema.make({ code: composeOrder }),
           text(
             "Props pick only variants. A component never passes a colour or a size, so every combination it can show is one the recipe describes."
@@ -951,22 +1365,30 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       {
         heading: "Engines",
         blocks: [
-          CardsBlockSchema.make({
-            cards: [
+          EntriesBlockSchema.make({
+            entries: [
               {
                 title: "HTML & CSS",
                 text: "@weft/engine-html-css compiles recipes and themes to static CSS during the Vite build. At runtime, props only pick class names.",
-                mono: false
+                mono: false,
+                code: engineWeb
               },
               {
                 title: "Terminal",
                 text: "@weft/engine-tui resolves recipes at runtime into OpenTUI box and text styles, with a theme whose lengths are cells.",
-                mono: false
+                mono: false,
+                code: packageTui
+              },
+              {
+                title: "Native",
+                text: "@weft/engine-native resolves recipes at runtime into React Native view and text styles for @effect/ui-native, reading your web theme as it is.",
+                mono: false,
+                code: packageNative
               }
             ]
           }),
           text(
-            "Both read the same portable recipes and the same token contract. Each engine's group starts with a Get started page that builds one component end to end."
+            "All three read the same portable recipes and the same token contract. Each engine's group starts with a Get started page that builds one component end to end."
           )
         ]
       },
@@ -1182,8 +1604,8 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       {
         heading: "Errors",
         blocks: [
-          CardsBlockSchema.make({
-            cards: [
+          EntriesBlockSchema.make({
+            entries: [
               {
                 title: "InvalidTokensError",
                 text: "A theme value has the wrong shape. Thrown by Theme.make, so the build fails.",
@@ -1299,37 +1721,49 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         blocks: [
           text("This is the stylesheet the engine writes for it in dev, unedited:"),
           CodeBlockSchema.make({ code: badgeCss, language: "plain", title: "badge.component.recipe.web.ts.weft.css" }),
-          CardsBlockSchema.make({
-            cards: [
+          EntriesBlockSchema.make({
+            entries: [
               {
                 title: "Base",
                 text: "One class per slot, named after the export without WebRecipe and the slot: Badge_root. The override's declarations follow the recipe's in the same rule.",
-                mono: false
+                mono: false,
+                code: cssBase,
+                language: "plain"
               },
               {
                 title: "States",
                 text: "The part's selector appended to the class: [data-active], :hover, :focus-visible.",
-                mono: false
+                mono: false,
+                code: cssStates,
+                language: "plain"
               },
               {
                 title: "Media",
                 text: "The same class inside an @media rule. narrow is screen and (max-width: 860px).",
-                mono: false
+                mono: false,
+                code: cssMedia,
+                language: "plain"
               },
               {
                 title: "Variants",
                 text: "One class per value. A value with no styles, like plain, gets a class but no rule.",
-                mono: false
+                mono: false,
+                code: cssVariants,
+                language: "plain"
               },
               {
                 title: "Flags",
                 text: "Values true and false, so pill: true is the class Badge_root_pill_true.",
-                mono: false
+                mono: false,
+                code: cssFlags,
+                language: "plain"
               },
               {
                 title: "Compound",
                 text: "One class per compound rule, numbered in order: Badge_root_compound_0.",
-                mono: false
+                mono: false,
+                code: cssCompound,
+                language: "plain"
               }
             ]
           })

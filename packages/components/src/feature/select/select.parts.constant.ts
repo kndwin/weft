@@ -10,6 +10,8 @@ const SelectDescriptor = Kit.make({
     positioner: { states: {} },
     popup: { states: {} },
     item: { states: { highlighted: "[data-highlighted]", selected: "[data-selected]", disabled: "[data-disabled]" } },
+    itemText: { states: {} },
+    itemSwatch: { states: {} },
     indicator: { states: {} }
   },
   vars: {},

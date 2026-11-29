@@ -44,10 +44,10 @@ export const RangeCalendar = <Msg>(
             .class(classes.header)
             .children(
               calendar.previous(h.button.class(classes.nav).attr("aria-label", "Previous month")).children("‹"),
-              calendar.heading(h.h2.class(classes.heading)).children(calendar.title),
+              calendar.months[0].heading(h.h2.class(classes.heading)).children(calendar.months[0].title),
               calendar.next(h.button.class(classes.nav).attr("aria-label", "Next month")).children("›")
             ),
-          calendar
+          calendar.months[0]
             .grid(h.table.class(classes.grid))
             .children(
               h.thead.children(
@@ -58,13 +58,13 @@ export const RangeCalendar = <Msg>(
                 )
               ),
               h.tbody.children(
-                ...calendar.weeks.map((week) =>
+                ...calendar.months[0].weeks.map((week) =>
                   h.tr.children(
                     ...week.map((date) =>
-                      calendar
+                      calendar.months[0]
                         .cell({ element: h.td.class(classes.cell), date })
                         .children(
-                          calendar
+                          calendar.months[0]
                             .day({ element: h.button.class(classes.day), date })
                             .children(String(DateTime.getPartUtc(date, "day")))
                         )

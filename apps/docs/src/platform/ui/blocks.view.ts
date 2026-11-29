@@ -1,5 +1,6 @@
 import { CodeBlock } from "@weft/components/code-block"
-import { Grid } from "@weft/components/layout/grid"
+import { VStack } from "@weft/components/layout/stack"
+import { StepDiagram } from "@weft/components/step-diagram"
 import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
@@ -21,16 +22,23 @@ export const Blocks = <Msg>(h: Html.H<Msg>, key: string, blocks: ReadonlyArray<B
       Match.tag("Code", ({ code, title, language, lineNumbers, collapsible }) =>
         CodeBlock(h, { code, title, language, lineNumbers, collapsible, key: `${key}-${index}` })
       ),
-      Match.tag("Cards", ({ cards }) =>
-        Grid(h.div, { columns: "3", gap: "3", stack: true }).children(
-          ...cards.map((card) =>
-            Section(h.div, { surface: "card", pad: "4", gap: "2" }).children(
-              Text(h.span, { mono: card.mono, weight: "semibold", size: "2" }).children(card.title),
-              Text(h.p, { size: "2", tone: "muted" }).children(card.text)
+      Match.tag("Entries", ({ entries }) =>
+        VStack(h.div, { gap: "6" }).children(
+          ...entries.map((entry, entryIndex) =>
+            VStack(h.section, { gap: "2" }).children(
+              Text(h.h3, { mono: entry.mono, weight: "semibold", size: "3" }).children(entry.title),
+              Text(h.p).children(entry.text),
+              ...Match.value(entry.code).pipe(
+                Match.when(undefined, () => []),
+                Match.orElse((code) => [
+                  CodeBlock(h, { code, language: entry.language, key: `${key}-${index}-${entryIndex}` })
+                ])
+              )
             )
           )
         )
       ),
+      Match.tag("Diagram", (diagram) => StepDiagram(h, { ...diagram, key: `${key}-${index}` })),
       Match.tag("Terminal", ({ frame, title }) =>
         Section(h.div, { surface: "card", pad: "3", gap: "2" }).children(
           Text(h.div, { size: "1", tone: "muted", mono: true }).children(title),

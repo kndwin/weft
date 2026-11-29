@@ -28,28 +28,28 @@ export const view = SelectDef.view((h, { open }) => {
       Settled: () => undefined
     },
     view: (select) =>
-      h.div
-        .class(classes.root, h.props.extraClass)
-        .children(
-          select
-            .trigger(h.button.class(classes.trigger).attr("aria-label", h.props.label))
-            .children(select.value(h.span.class(classes.value)), select.icon(h.span.class(classes.icon)).children("▾")),
-          select
-            .positioner(h.div.class(classes.positioner))
-            .children(
-              select
-                .popup(h.div.class(classes.popup))
-                .children(
-                  ...items.map(({ value, label }) =>
-                    select
-                      .item({ element: h.div.class(classes.item), value })
-                      .children(
-                        select.itemText(h.div).children(label),
-                        select.itemIndicator({ element: h.span.class(classes.indicator), value })?.children("✓")
-                      )
-                  )
-                )
+      h.div.class(classes.root, h.props.extraClass).children(
+        select
+          .trigger(h.button.class(classes.trigger).attr("aria-label", h.props.label))
+          .children(select.value(h.span.class(classes.value)), select.icon(h.span.class(classes.icon)).children("▾")),
+        select.positioner(h.div.class(classes.positioner)).children(
+          select.popup(h.div.class(classes.popup)).children(
+            ...items.map(({ value, label, color }) =>
+              select.item({ element: h.div.class(classes.item), value }).children(
+                select.itemText(h.div.class(classes.itemText)).children(
+                  ...Match.value(color).pipe(
+                    Match.when(undefined, () => []),
+                    Match.orElse((swatch) => [
+                      h.span.class(classes.itemSwatch).attr("style", `background:${swatch}`).attr("aria-hidden", "true")
+                    ])
+                  ),
+                  label
+                ),
+                select.itemIndicator({ element: h.span.class(classes.indicator), value })?.children("✓")
+              )
             )
+          )
         )
+      )
   })
 })

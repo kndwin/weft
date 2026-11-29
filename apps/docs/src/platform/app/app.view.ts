@@ -1,7 +1,9 @@
 import { Button, ButtonLink } from "@weft/components/button"
 import { Layout, LayoutContent, LayoutHeader, LayoutPanel } from "@weft/components/layout/layout"
 import { Popover } from "@weft/components/popover"
+import { ScrollArea } from "@weft/components/scroll-area"
 import { HStack, VStack } from "@weft/components/layout/stack"
+import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
 import { Head } from "@effect/ui"
 import type { Html } from "@effect/ui/html"
@@ -36,7 +38,12 @@ type H = Html.H<typeof AppMessageSchema.Type>
 
 const getLook = (model: AppModel): Look => {
   const { theme, mode } = model.route.search
-  const vars = getOverrides({ choices: model.choices, themes, theme: getTheme({ name: theme }), mode })
+  const vars = getOverrides({
+    choices: model.choices,
+    themes,
+    theme: getTheme({ name: theme }),
+    mode
+  })
   return { theme, mode, style: mapVarsToInlineStyle({ vars }) || undefined }
 }
 
@@ -65,6 +72,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
         key: "theme-panel",
         size: "1",
         wide: true,
+        flush: true,
         tone: Match.value(model.panel).pipe(
           Match.when(true, () => "primary" as const),
           Match.orElse(() => "neutral" as const)
@@ -76,16 +84,30 @@ const Header = AppDef.fragment((h, model: AppModel) =>
           Match.orElse(() => `Theme: ${model.route.search.theme}`)
         ),
         children: [
-          ThemeBuilder(h, {
-            key: "theme-builder",
-            props: { theme: model.route.search.theme, mode: model.route.search.mode, choices: model.choices },
-            onEmit: {
-              PickedTheme: ({ theme }) => AppMessageSchema.PickedTheme({ theme }),
-              PickedMode: ({ mode }) => AppMessageSchema.PickedMode({ mode }),
-              Chose: ({ choices }) => AppMessageSchema.Chose({ choices }),
-              Reset: () => AppMessageSchema.ResetChoices(),
-              Closed: () => AppMessageSchema.ChangedPanel({ open: false })
-            }
+          ScrollArea(h, {
+            key: "theme-scroll",
+            bare: true,
+            label: "Theme",
+            maxHeight: "calc(100vh - 96px)",
+            children: [
+              Section(h.div, { pad: "4" }).children(
+                ThemeBuilder(h, {
+                  key: "theme-builder",
+                  props: {
+                    theme: model.route.search.theme,
+                    mode: model.route.search.mode,
+                    choices: model.choices
+                  },
+                  onEmit: {
+                    PickedTheme: ({ theme }) => AppMessageSchema.PickedTheme({ theme }),
+                    PickedMode: ({ mode }) => AppMessageSchema.PickedMode({ mode }),
+                    Chose: ({ choices }) => AppMessageSchema.Chose({ choices }),
+                    Reset: () => AppMessageSchema.ResetChoices(),
+                    Closed: () => AppMessageSchema.ChangedPanel({ open: false })
+                  }
+                })
+              )
+            ]
           })
         ]
       }),
@@ -122,10 +144,15 @@ const AreaTabs = AppDef.fragment((h, model: AppModel) => {
 
 const Sidebar = AppDef.fragment((h, model: AppModel, current: Page | undefined) => {
   const areaPages = getAreaPages(getPageArea({ page: current }))
-  return VStack(h.div, { gap: "6" }).children(
+  return Section(h.div, { gap: "6", pad: "6" }).children(
     ...Array.dedupe(areaPages.map((page) => page.section)).map((section) =>
       VStack(h.div, { gap: "1" }).children(
-        Text(h.div, { size: "1", weight: "semibold", tone: "muted", caps: true }).children(section),
+        Text(h.div, {
+          size: "1",
+          weight: "semibold",
+          tone: "muted",
+          caps: true
+        }).children(section),
         ...areaPages
           .filter((page) => page.section === section)
           .map((page) => PageLink(h, model, page, page.title, page.id === current?.id, true))
@@ -166,7 +193,10 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
             name: "custom",
             tokensImport: "./components/ui/tokens.ts"
           }),
-          command: getCustomThemeCommand({ theme: model.route.search.theme, choices: model.choices })
+          command: getCustomThemeCommand({
+            theme: model.route.search.theme,
+            choices: model.choices
+          })
         },
         AppMessageSchema.ChangedPanel({ open: true })
       ),
@@ -183,7 +213,12 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
           const base = getTheme({ name: theme })
           return TokensPage(h, {
             ...getThemeVars({ theme: base, mode }),
-            ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+            ...getOverrides({
+              choices: model.choices,
+              themes,
+              theme: base,
+              mode
+            })
           })
         }),
         Match.orElse((id) => SystemPage(h, id))
@@ -204,8 +239,17 @@ const Content = AppDef.fragment((h, model: AppModel) =>
     Match.orElse((page) =>
       VStack(h.div, { gap: "8" }).children(
         VStack(h.header, { gap: "2" }).children(
-          HStack(h.div, { justify: "between", align: "center", gap: "2", wrap: true }).children(
-            Text(h.div, { size: "2", tone: "muted", weight: "medium" }).children(page.section),
+          HStack(h.div, {
+            justify: "between",
+            align: "center",
+            gap: "2",
+            wrap: true
+          }).children(
+            Text(h.div, {
+              size: "2",
+              tone: "muted",
+              weight: "medium"
+            }).children(page.section),
             HStack(h.div, { gap: "2", align: "center" }).children(
               Button(h, {
                 size: "1",
@@ -240,9 +284,16 @@ export const view = AppDef.view((h, model) => {
     .attr("style", look.style)
     .children(
       Header(h, model),
-      LayoutPanel(h.nav, { side: "start" })
+      LayoutPanel(h.nav, { side: "start", flush: true })
         .attr("aria-label", "Pages")
-        .children(Sidebar(h, model, getPage(model))),
+        .children(
+          ScrollArea(h, {
+            key: "sidebar",
+            bare: true,
+            label: "Pages",
+            children: [Sidebar(h, model, getPage(model))]
+          })
+        ),
       LayoutContent(h.main).children(Content(h, model))
     )
 })

@@ -4,6 +4,7 @@ import { Schema } from "effect"
 export const SelectItemSchema = Schema.Struct({
   value: Schema.String,
   label: Schema.String,
+  color: Schema.optional(Schema.String),
   disabled: Schema.optional(Schema.Boolean)
 })
 export type SelectItem = typeof SelectItemSchema.Type
@@ -16,6 +17,8 @@ export const SelectClassesSchema = Schema.Struct({
   positioner: Schema.String,
   popup: Schema.String,
   item: Schema.String,
+  itemText: Schema.String,
+  itemSwatch: Schema.String,
   indicator: Schema.String
 })
 

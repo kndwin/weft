@@ -1,6 +1,6 @@
 import { Button } from "@weft/components/button"
 import { HStack, VStack } from "@weft/components/layout/stack"
-import { Swatch } from "@weft/components/swatch"
+import * as Tokens from "@weft/components/tokens"
 import { Text } from "@weft/components/text"
 import { Input } from "@weft/components/input"
 import { Select } from "@weft/components/select"
@@ -16,7 +16,10 @@ import { type Choices, ChoiceKeySchema } from "@weft/components/CustomizeSchema"
 import { isHexColor } from "@weft/components/customize-predicate"
 import { ThemeBuilderMessageSchema } from "./theme-builder.schema.ts"
 
-const isColor = (id: string) => id === "accent" || id === "gray"
+const ColorIdSchema = Schema.Literals(["accent", "gray"])
+type ColorId = typeof ColorIdSchema.Type
+
+const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
 
 export const view = ThemeBuilderDef.view((h) => {
   const { theme, mode, choices } = h.props
@@ -29,39 +32,33 @@ export const view = ThemeBuilderDef.view((h) => {
       size: "1",
       pressed: choices[id] === option.id,
       onPress: choose({ [id]: option.id }),
-      label: Match.value(isColor(id)).pipe(
-        Match.when(true, () => option.label),
-        Match.orElse(() => option.source)
-      ),
+      label: option.source,
       children: [
-        ...Match.value(option.getSwatch).pipe(
-          Match.when(undefined, () => []),
-          Match.orElse((getSwatch) => [Swatch(h.span, { color: getSwatch(mode), size: "1", round: true })])
+        ...Match.value(id).pipe(
+          Match.when("radius", () => [RadiusIcon(option.sample ?? "0px")]),
+          Match.orElse(() => [])
         ),
-        ...Match.value(isColor(id)).pipe(
-          Match.when(true, () => []),
-          Match.orElse(() => [
-            Match.value(id === "font" || id === "mono").pipe(
-              Match.when(true, () => h.span.attr("style", `font-family:${option.sample}`).children(option.label)),
-              Match.orElse(() =>
-                Match.value(id === "radius" && option.sample !== undefined).pipe(
-                  Match.when(true, () => `${option.label} · ${option.sample}`),
-                  Match.orElse(() => option.label)
-                )
-              )
-            )
-          ])
+        Match.value(id === "font" || id === "mono").pipe(
+          Match.when(true, () => h.span.attr("style", `font-family:${option.sample}`).children(option.label)),
+          Match.orElse(() => option.label)
         )
       ]
     })
-  const CustomColor = (id: "accent" | "gray") => {
+  const RadiusIcon = (radius: string) =>
+    h.span
+      .attr("aria-hidden", "true")
+      .attr(
+        "style",
+        `display:inline-block;width:12px;height:12px;border-top:2px solid currentColor;border-left:2px solid currentColor;border-top-left-radius:${radius}`
+      )
+  const CustomColor = (id: ColorId) => {
     const value = Match.value(isHexColor({ value: choices[id] })).pipe(
       Match.when(true, () => choices[id]!),
       Match.orElse(() => customDefaults[id])
     )
     return HStack(h.label, { gap: "2", align: "center" }).children(
       Input(h, {
-        element: h.input.attr("type", "color"),
+        element: h.input.attr("type", "color").attr("style", "width:48px;padding:2px"),
         value,
         label: `Custom ${id} colour`,
         onUpdate: (event) =>
@@ -70,14 +67,66 @@ export const view = ThemeBuilderDef.view((h) => {
             Match.orElse(() => undefined)
           )
       }),
-      Text(h.span, { size: "1", mono: true, tone: "muted" }).children(
-        Match.value(isHexColor({ value: choices[id] })).pipe(
-          Match.when(true, () => value),
-          Match.orElse(() => "Custom")
-        )
-      )
+      Text(h.span, { size: "1", mono: true, tone: "muted" }).children(value)
     )
   }
+  const ScaleStrip = (id: ColorId) =>
+    h.div
+      .attr(
+        "style",
+        `display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;width:100%;max-width:${Tokens.Size.Field}`
+      )
+      .attr("aria-label", `${id} scale, steps 1 to 12`)
+      .children(
+        ...steps.map((step) =>
+          h.span.attr("title", `${id} ${step}`).attr(
+            "style",
+            `height:24px;border-radius:3px;background:${Match.value(id).pipe(
+              Match.when("accent", () => Tokens.Accent({ value: step })),
+              Match.orElse(() => Tokens.Gray({ value: step }))
+            )}`
+          )
+        )
+      )
+  const ColorControl = (id: ColorId, title: string, options: ReadonlyArray<ControlOption>) =>
+    row(
+      title,
+      VStack(h.div, { gap: "2" }).children(
+        Select(h, {
+          key: `${id}-scale`,
+          label: title,
+          placeholder: `${theme} ${id}`,
+          value: Match.value(isHexColor({ value: choices[id] })).pipe(
+            Match.when(true, () => "custom"),
+            Match.orElse(() => choices[id])
+          ),
+          items: [
+            ...options.map((option) => ({
+              value: option.id,
+              label: option.label,
+              color: option.getSwatch?.(mode)
+            })),
+            { value: "custom", label: "Custom colour" }
+          ],
+          onPick: ({ value }) =>
+            Match.value(value).pipe(
+              Match.when(null, () => undefined),
+              Match.when("custom", () =>
+                Match.value(isHexColor({ value: choices[id] })).pipe(
+                  Match.when(true, () => undefined),
+                  Match.orElse(() => choose({ [id]: customDefaults[id] }))
+                )
+              ),
+              Match.orElse((picked) => choose({ [id]: picked }))
+            )
+        }),
+        ...Match.value(isHexColor({ value: choices[id] })).pipe(
+          Match.when(true, () => [CustomColor(id)]),
+          Match.orElse(() => [])
+        ),
+        ScaleStrip(id)
+      )
+    )
   return VStack(h.div, { gap: "6" }).children(
     HStack(h.div, { justify: "between", align: "center", gap: "2" }).children(
       Text(h.h2, { size: "4", weight: "semibold" }).children("Theme"),
@@ -129,20 +178,14 @@ export const view = ThemeBuilderDef.view((h) => {
       Match.when(false, () => []),
       Match.orElse(() => [
         ...getControls({ themes, theme: getTheme({ name: theme }) }).map((control) =>
-          row(
-            control.title,
-            HStack(h.div, { gap: "2", wrap: true }).children(
-              Button(h, {
-                size: "1",
-                pressed: choices[control.id] === null,
-                onPress: choose({ [control.id]: null }),
-                children: "Default"
-              }),
-              ...control.options.map((option) => OptionButton(option, control.id)),
-              ...Match.value(control.id).pipe(
-                Match.when("accent", () => [CustomColor("accent")]),
-                Match.when("gray", () => [CustomColor("gray")]),
-                Match.orElse(() => [])
+          Match.value(control.id).pipe(
+            Match.when(Schema.is(ColorIdSchema), (id) => ColorControl(id, control.title, control.options)),
+            Match.orElse((id) =>
+              row(
+                control.title,
+                HStack(h.div, { gap: "2", wrap: true }).children(
+                  ...control.options.map((option: ControlOption) => OptionButton(option, id))
+                )
               )
             )
           )

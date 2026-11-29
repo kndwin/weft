@@ -22,7 +22,7 @@ export const NavigationMenu = <Msg>(
       Match.when(undefined, () => ({})),
       Match.orElse((key) => ({ key }))
     ),
-    props: { orientation: options.orientation ?? "horizontal" },
+    props: { value: null, orientation: options.orientation ?? "horizontal" },
     view: (navigationMenu) =>
       navigationMenu
         .root(h.nav.class(classes.root).attr("aria-label", options.label))

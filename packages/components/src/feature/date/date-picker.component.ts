@@ -76,10 +76,10 @@ export const DatePicker = <Msg>(
                             picker
                               .previous(h.button.class(calendar.nav).attr("aria-label", "Previous month"))
                               .children("‹"),
-                            picker.heading(h.h2.class(calendar.heading)).children(picker.title),
+                            picker.months[0].heading(h.h2.class(calendar.heading)).children(picker.months[0].title),
                             picker.next(h.button.class(calendar.nav).attr("aria-label", "Next month")).children("›")
                           ),
-                        picker
+                        picker.months[0]
                           .grid(h.table.class(calendar.grid))
                           .children(
                             h.thead.children(
@@ -90,13 +90,13 @@ export const DatePicker = <Msg>(
                               )
                             ),
                             h.tbody.children(
-                              ...picker.weeks.map((week) =>
+                              ...picker.months[0].weeks.map((week) =>
                                 h.tr.children(
                                   ...week.map((date) =>
-                                    picker
+                                    picker.months[0]
                                       .cell({ element: h.td.class(calendar.cell), date })
                                       .children(
-                                        picker
+                                        picker.months[0]
                                           .day({ element: h.button.class(calendar.day), date })
                                           .children(String(DateTime.getPartUtc(date, "day")))
                                       )

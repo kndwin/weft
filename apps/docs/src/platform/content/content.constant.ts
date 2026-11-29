@@ -458,7 +458,7 @@ export const pages: ReadonlyArray<Page> = [
     system: "engines",
     section: "Engines",
     title: "Overview",
-    lead: "An engine reads recipes and a theme and renders them somewhere. Weft has two: HTML & CSS for the browser, and Terminal for OpenTUI. The design system knows neither."
+    lead: "An engine reads recipes and a theme and renders them somewhere. Weft has three: HTML & CSS for the browser, Terminal for OpenTUI, and Native for iOS and Android. The design system knows none of them."
   },
   {
     id: "engines-html-css",
@@ -508,6 +508,20 @@ export const pages: ReadonlyArray<Page> = [
     section: "Terminal engine",
     title: "What a terminal shows",
     lead: "Which portable styles a terminal can show, which it drops and tells you about, and what only a terminal override can add."
+  },
+  {
+    id: "engines-native",
+    system: "native",
+    section: "Native engine",
+    title: "Get started",
+    lead: "Render the same recipes on iOS and Android with @effect/ui-native: a native override, your web theme as it is, and getNativeStyles to resolve a recipe into React Native styles."
+  },
+  {
+    id: "engines-native-output",
+    system: "native-output",
+    section: "Native engine",
+    title: "What a native view shows",
+    lead: "How portable styles become React Native view and text styles, what the engine drops, and what only a native override can add."
   }
 ]
 
