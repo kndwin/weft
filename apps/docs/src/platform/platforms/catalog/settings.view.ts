@@ -1,19 +1,12 @@
 import type { PlatformEntry } from "../platforms.schema.ts"
-import { SettingsNative } from "../screens/settings-native.view.ts"
-import { SettingsTui } from "../screens/settings-tui.view.ts"
+import * as Screen from "../screens/screen.make.ts"
+import * as SettingsNative from "../screens/settings-native.component.ts"
+import * as SettingsTui from "../screens/settings-tui.component.ts"
 
 export const Platform: PlatformEntry = {
   recipe: "settings",
   layout: "column",
   showcase: [{}],
-  tui: {
-    component: "SettingsTui",
-    module: "settings-tui",
-    render: (h, look) => SettingsTui(h, look as never)
-  },
-  native: {
-    component: "SettingsNative",
-    module: "settings-native",
-    render: (h, look) => SettingsNative(h, look as never)
-  }
+  tui: { component: "SettingsTui", module: "settings-tui", render: Screen.make(SettingsTui) },
+  native: { component: "SettingsNative", module: "settings-native", render: Screen.make(SettingsNative) }
 }

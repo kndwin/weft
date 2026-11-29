@@ -25,4 +25,4 @@
   │                                                                          │
   ╰──────────────────────────────────────────────────────────────────────────╯
 
-  ↑↓ section  tab next control  space toggle  ⏎ save  esc close
+  ↑↓ section  tab next control  space toggle  ⏎ save

@@ -25,5 +25,5 @@
                                         ╰────────────────────────────────────╯
 
                                                              ▄▄▄▄▄▄▄▄ ▄▄▄▄▄▄▄▄
-  tab next field  ⏎ continue  esc back  q quit                 Back     Next
+  tab next field  ⏎ continue  esc back  ^c quit                Back     Next
                                                              ▀▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀▀

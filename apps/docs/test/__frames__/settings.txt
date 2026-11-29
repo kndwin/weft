@@ -25,5 +25,5 @@
   ╰──────────────────────────────────────────────────────────────────────────╯
 
                                                                       ▄▄▄▄▄▄▄▄
-  tab next field  ←→ section  ^s save  q quit                           Save
+  tab next field  ←→ section  space toggle  ^s save                     Save
                                                                       ▀▀▀▀▀▀▀▀
