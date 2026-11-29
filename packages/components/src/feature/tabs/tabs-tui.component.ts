@@ -19,7 +19,8 @@ export const TabsTui = <Msg>(
   }
 ) => {
   const { root, list, indicator, panel } = getTuiStyles({ recipe: TabsTuiRecipe, ...look })
-  const rule = { fg: list.box.borderColor ?? "" }
+  const { borderColor, ...listBox } = list.box
+  const rule = { fg: borderColor ?? "" }
   const tabs = options.tabs.map((item) => {
     const active = item.value === options.value
     const { tab } = getTuiStyles({
@@ -47,7 +48,7 @@ export const TabsTui = <Msg>(
       h.box
         .style({ flexDirection: "column" })
         .children(
-          h.box.style({ ...list.box, flexDirection: "row" }).children(...tabs.map(({ head }) => head)),
+          h.box.style({ ...listBox, flexDirection: "row" }).children(...tabs.map(({ head }) => head)),
           h.box
             .style({ flexDirection: "row" })
             .children(...tabs.map(({ line }) => line), h.text.style(rule).children("─".repeat(8)))

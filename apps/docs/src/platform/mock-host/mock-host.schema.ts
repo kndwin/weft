@@ -35,3 +35,8 @@ export const MapTuiTextToCssInputSchema = Schema.Struct({
   background: Schema.String
 })
 export type MapTuiTextToCssInput = typeof MapTuiTextToCssInputSchema.Type
+
+export const MapMockNodeToTextInputSchema = Schema.Struct({
+  node: Schema.Union([Schema.String, MockNodeSchema])
+})
+export type MapMockNodeToTextInput = typeof MapMockNodeToTextInputSchema.Type

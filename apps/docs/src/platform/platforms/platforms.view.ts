@@ -5,103 +5,44 @@ import { VStack } from "@weft/components/layout/stack"
 import { Tabs } from "@weft/components/tabs"
 import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
-import type { Input } from "@effect/ui/View"
-import { mapCssColorToHex } from "@weft/design-system/Color"
+import type { Child, Input } from "@effect/ui/View"
 import { Array, Match, Option, Schema } from "effect"
-import * as MockHost from "../mock-host/mock-host.make.ts"
-import { NativeTree, TuiTree } from "../mock-host/mock-host.view.ts"
+import { LivePreview } from "../live-preview/live-preview.component.ts"
 import type { Vars } from "../theme/theme.schema.ts"
 import { Heading } from "../ui/ui.view.ts"
-import { platformTabs, recipeSources, terminalCells } from "./platforms.constant.ts"
-import { getRecipeFiles, getTerminalVars } from "./platforms.pure.ts"
-import {
-  type Platform,
-  type PlatformEntry,
-  type PlatformRenderer,
-  PlatformSchema,
-  type Specimen
-} from "./platforms.schema.ts"
-
-const terminalH = MockHost.make([
-  "box",
-  "text",
-  "span",
-  "b",
-  "i",
-  "u",
-  "scrollbox",
-  "input",
-  "select",
-  "tabSelect",
-  "slider"
-])
-const nativeH = MockHost.make(["view", "text", "image", "scrollView", "textInput", "switch", "activityIndicator"])
-
-const hexOf = (color: string | undefined, fallback: string) =>
-  Option.getOrElse(mapCssColorToHex({ color: color ?? "" }), () => fallback)
-
-const lookOf = (vars: Vars) => ({ theme: { vars: { base: vars, modes: {} } } })
+import { platformEntries, platformTabs, recipeSources } from "./platforms.constant.ts"
+import { getRecipeFiles } from "./platforms.pure.ts"
+import { type Platform, type PlatformEntry, PlatformSchema, type Specimen } from "./platforms.schema.ts"
 
 const Placeholder = <Msg>(h: Html.H<Msg>, text: string) =>
   Center(h.div)
     .attr("style", "min-height:8em;padding:1em;text-align:center")
     .children(Text(h.p, { tone: "muted", size: "2" }).children(text))
 
-const TerminalScreen = <Msg>(
-  h: Html.H<Msg>,
-  pageVars: Vars,
-  renderer: PlatformRenderer,
-  layout: PlatformEntry["layout"],
-  specimens: ReadonlyArray<Specimen>
-) => {
-  const vars = getTerminalVars({ vars: pageVars, cells: terminalCells })
-  const screen = hexOf(vars["--gray-1"], "#000000")
-  const fg = hexOf(vars["--gray-12"], "#ffffff")
-  return Text(h.div, { mono: true, size: "1" })
-    .attr(
-      "style",
-      [
-        `background:${screen}`,
-        `color:${fg}`,
-        "line-height:1.2",
-        "padding:1.2em 2ch",
-        "display:flex",
-        `flex-direction:${layout}`,
-        "flex-wrap:wrap",
-        "align-items:flex-start",
-        "column-gap:2ch",
-        "row-gap:1.2em"
-      ].join(";")
-    )
-    .children(
-      ...specimens.flatMap((specimen) =>
-        TuiTree(h, MockHost.makeTree(renderer.render(terminalH as never, lookOf(vars), specimen)), screen, fg)
-      )
-    )
-}
+const pageOf = (entry: PlatformEntry | undefined) =>
+  Object.entries(platformEntries).find(([, found]) => found === entry)?.[0] ?? ""
 
-const NativeScreen = <Msg>(
+const Live = <Msg>(
   h: Html.H<Msg>,
-  vars: Vars,
-  renderer: PlatformRenderer,
-  layout: PlatformEntry["layout"],
-  specimens: ReadonlyArray<Specimen>
-) => {
-  const nodes = specimens.flatMap((specimen) =>
-    NativeTree(h, MockHost.makeTree(renderer.render(nativeH as never, lookOf(vars), specimen)))
-  )
-  return Match.value(layout).pipe(
-    Match.when("row", () => [
-      h.div
-        .attr(
-          "style",
-          "display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px"
-        )
-        .children(...nodes)
-    ]),
-    Match.orElse(() => nodes)
-  )
-}
+  options: {
+    readonly platform: Platform
+    readonly vars: Vars
+    readonly page: string
+    readonly key: string
+    readonly layout: PlatformEntry["layout"]
+    readonly specimens: ReadonlyArray<Specimen>
+  }
+) =>
+  LivePreview(h, {
+    key: `live-${options.key}-${options.platform}`,
+    props: {
+      page: options.page,
+      platform: options.platform,
+      vars: options.vars,
+      layout: options.layout,
+      specimens: options.specimens
+    }
+  }) as Child<Msg>
 
 export const PlatformPreview = <Msg>(
   h: Html.H<Msg>,
@@ -112,9 +53,13 @@ export const PlatformPreview = <Msg>(
     readonly entry: PlatformEntry | undefined
     readonly specimens: ReadonlyArray<Specimen>
     readonly web: () => Input<Msg, never>
+    readonly page?: string | undefined
+    readonly key?: string | undefined
   }
-) =>
-  Match.value(options.platform).pipe(
+) => {
+  const page = options.page ?? pageOf(options.entry)
+  const key = options.key ?? page
+  return Match.value(options.platform).pipe(
     Match.when("web", () => DeviceFrame(h, { device: "browser", label: "Web", children: [options.web()] })),
     Match.when("terminal", () =>
       DeviceFrame(h, {
@@ -128,8 +73,15 @@ export const PlatformPreview = <Msg>(
                 `${options.name} has no terminal version yet: it needs a terminal recipe override and component.`
               )
             ),
-            Match.orElse((renderer) =>
-              TerminalScreen(h, options.vars, renderer, options.entry?.layout ?? "row", options.specimens)
+            Match.orElse(() =>
+              Live(h, {
+                platform: options.platform,
+                vars: options.vars,
+                page,
+                key,
+                layout: options.entry?.layout ?? "row",
+                specimens: options.specimens
+              })
             )
           )
         ]
@@ -150,14 +102,22 @@ export const PlatformPreview = <Msg>(
                 `${options.name} has no native version yet: it needs a native recipe override and component.`
               )
             ]),
-            Match.orElse((renderer) =>
-              NativeScreen(h, options.vars, renderer, options.entry?.nativeLayout ?? "column", options.specimens)
-            )
+            Match.orElse(() => [
+              Live(h, {
+                platform: options.platform,
+                vars: options.vars,
+                page,
+                key,
+                layout: options.entry?.nativeLayout ?? "column",
+                specimens: options.specimens
+              })
+            ])
           )
         })
       )
     )
   )
+}
 
 export const PlatformsSection = <Msg>(
   h: Html.H<Msg>,

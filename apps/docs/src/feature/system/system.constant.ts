@@ -8,6 +8,7 @@ import buttonTuiComponent from "../../../../../packages/components/src/platform/
 import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
 import { effectUiBase, effectUiCommit, weftBase } from "@weft/cli/templates"
 import { Schema } from "effect"
+import { sources } from "../../platform/content/content.constant.ts"
 import terminalFrame from "../../platform/content/engine-target.frame.json?raw"
 import {
   DiagramBlockSchema,
@@ -787,7 +788,7 @@ export const brand = Theme.make(Tokens, {
 export const Badge = Element.make(BadgeWebRecipe)
 Badge(h.span, { tone: "accent" }).attr("data-active", "").children("New")`
 
-export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } = {
+const sourcePages = {
   targets: {
     notice: NoticeBlockSchema.make({
       text: "Every component is written as a portable recipe with a web override. Text and Button also render in a terminal, through @weft/engine-tui, and Button on iOS and Android, through @weft/engine-native; the other components have no version for those engines yet. The Engines tab shows each target end to end."
@@ -1137,7 +1138,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             ]
           }),
           text(
-            "Themes sit beside them: a theme gives every token a value, per mode, and swapping it restyles everything without touching a component. How it composes walks one component through every layer."
+            "Themes sit beside them: a theme gives every token a value, per mode, and swapping it restyles everything without touching a component."
           )
         ]
       },
@@ -1387,9 +1388,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
               }
             ]
           }),
-          text(
-            "All three read the same portable recipes and the same token contract. Each engine's group starts with a Get started page that builds one component end to end."
-          )
+          text("All three read the same recipes and the same token contract.")
         ]
       },
       {
@@ -1408,7 +1407,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           ),
           CodeBlockSchema.make({ code: engineTargetExample, title: "target.constant.ts" }),
           text(
-            "Overrides for the target go in *.component.recipe.<target>.ts files next to the recipe. Then the engine reads them: Recipe.Definition gives the base, variants, compound rules and states as data, and the theme's vars give every token's value. Engine targets explains overrides in full, and the web engine's Adapters page shows how a build-time engine plugs into the compiler."
+            "Overrides for the target go in *.component.recipe.<target>.ts files next to the recipe. Then the engine reads them: Recipe.Definition gives the base, variants, compound rules and states as data, and the theme's vars give every token's value. Adapters shows how a build-time engine plugs into the web compiler."
           )
         ]
       }
@@ -1416,7 +1415,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
   },
   "html-css": {
     notice: NoticeBlockSchema.make({
-      text: "weft install does all of this for you. This page builds the same setup by hand, to show what each piece does."
+      text: "weft install does this for you. Here it is by hand."
     }),
     sections: [
       {
@@ -1514,7 +1513,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             "What only a browser can do goes in an override of the recipe for the web target: radii, outlines, transitions, cursors, grid, calc() and media queries, where narrow applies at 860px and below. Recipe.makeOverride merges it into the recipe, state by state and variant by variant, and a compound rule with the same when joins the recipe's. The web engine compiles the result."
           ),
           CodeBlockSchema.make({ code: webRecipeFile, title: "card.component.recipe.web.ts" }),
-          text("Engine targets explains overrides for every engine, and the Engines tab shows a terminal one.")
+          text("Platforms explains overrides for every engine.")
         ]
       },
       {
@@ -1862,4 +1861,57 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
       }
     ]
   }
+} satisfies { readonly [id: string]: SystemPageContent }
+
+const without = (page: SystemPageContent, headings: ReadonlyArray<string>): ReadonlyArray<ContentSection> =>
+  page.sections.filter((section) => !headings.includes(section.heading))
+
+export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } = {
+  overview: {
+    notice: NoticeBlockSchema.make({
+      text: "For writing your own components, changing the token contract, or adding a platform."
+    }),
+    sections: [
+      ...without(sourcePages.overview, ["The packages", "How it fits together on the web"]),
+      ...without(sourcePages.composition, ["Tokens and Style values", "Within a recipe"])
+    ]
+  },
+  tokens: {
+    sections: [
+      ...sourcePages.tokens.sections,
+      {
+        heading: "The contract",
+        blocks: [
+          text("The token contract every component is written against, and every theme fills in."),
+          CodeBlockSchema.make({
+            code: sources.contract,
+            title: "packages/components/src/platform/token/contract.token.ts",
+            lineNumbers: true,
+            collapsible: true
+          })
+        ]
+      }
+    ]
+  },
+  recipes: { sections: [...sourcePages.recipes.sections, ...sourcePages.parts.sections] },
+  themes: sourcePages.themes,
+  reference: sourcePages.reference,
+  platforms: {
+    sections: [
+      ...without(sourcePages.engines, ["What an engine does", "Adding an engine"]),
+      ...sourcePages.targets.sections,
+      ...without(sourcePages.engines, ["Engines", "What an engine does"])
+    ]
+  },
+  web: sourcePages["html-css"],
+  "web-build": {
+    sections: [
+      ...sourcePages["html-css-build"].sections,
+      ...sourcePages["html-css-output"].sections,
+      ...sourcePages["html-css-runtime"].sections
+    ]
+  },
+  "web-adapters": sourcePages["html-css-adapters"],
+  terminal: { sections: [...sourcePages.tui.sections, ...sourcePages["tui-output"].sections] },
+  native: { sections: [...sourcePages.native.sections, ...sourcePages["native-output"].sections] }
 }

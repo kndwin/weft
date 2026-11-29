@@ -9,6 +9,10 @@ export const PopoverNativeRecipe = Recipe.makeOverride(
 )({
   base: {
     positioner: { gap: Tokens.Spacing({ value: 2 }) },
-    popup: { borderRadius: Tokens.Radius.Container, borderCurve: Native.BorderCurve.Continuous }
+    popup: {
+      borderRadius: Tokens.Radius.Container,
+      borderCurve: Native.BorderCurve.Continuous,
+      boxShadow: Tokens.Shadow.Overlay
+    }
   }
 })

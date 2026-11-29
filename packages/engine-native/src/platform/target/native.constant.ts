@@ -12,7 +12,9 @@ const radiusKeys = [
   "borderBottomRightRadius"
 ] as const
 
-export type Extensions = { readonly [K in (typeof radiusKeys)[number]]?: Ref<"Length"> | Length } & NativeOnly
+export type Extensions = { readonly [K in (typeof radiusKeys)[number]]?: Ref<"Length"> | Length } & {
+  readonly boxShadow?: Ref<"Shadow">
+} & NativeOnly
 
 export const Target = EngineTarget.make("native", {
   extensions: Schema.declare((u: unknown): u is Extensions => Predicate.isObject(u)),

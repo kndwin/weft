@@ -1,5 +1,5 @@
 import { Match } from "effect"
-import type { MapTuiBoxToCssInput, MapTuiTextToCssInput } from "./mock-host.schema.ts"
+import type { MapMockNodeToTextInput, MapTuiBoxToCssInput, MapTuiTextToCssInput } from "./mock-host.schema.ts"
 
 const cell = { x: "ch", y: "em" } as const
 const rowHeight = 1.2
@@ -168,3 +168,9 @@ export const mapTuiTextToCss = ({ style, background }: MapTuiTextToCssInput): st
     )
   ].join(";")
 }
+
+export const mapMockNodeToText = ({ node }: MapMockNodeToTextInput): string =>
+  Match.value(node).pipe(
+    Match.when(Match.string, (text) => text),
+    Match.orElse((element) => element.children.map((child) => mapMockNodeToText({ node: child })).join(" "))
+  )

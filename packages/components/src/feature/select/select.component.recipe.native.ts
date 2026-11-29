@@ -13,7 +13,8 @@ export const SelectNativeRecipe = Recipe.makeOverride(
     trigger: { borderRadius: Tokens.Radius.Control, borderCurve: Native.BorderCurve.Continuous },
     popup: {
       borderRadius: Tokens.Radius.Container,
-      borderCurve: Native.BorderCurve.Continuous
+      borderCurve: Native.BorderCurve.Continuous,
+      boxShadow: Tokens.Shadow.Overlay
     },
     item: { borderRadius: Tokens.Radius.Control, borderCurve: Native.BorderCurve.Continuous }
   }

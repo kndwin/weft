@@ -1,9 +1,11 @@
-import { Match } from "effect"
+import { Match, Option } from "effect"
 import { CodeBlockSchema, type ContentSection, TextBlockSchema } from "../../platform/content/block.schema.ts"
 import { mapSourceToRecipe } from "../../platform/example/example.pure.map.ts"
 import type { GetInstallationSectionInput } from "./component-docs.schema.ts"
+import { getInstallation } from "./installation.pure.ts"
+import type { GetInstallationInput } from "./installation.schema.ts"
 
-export const getInstallationSection = ({ page }: GetInstallationSectionInput): ContentSection => ({
+const getWebSection = (page: GetInstallationSectionInput["page"]): ContentSection => ({
   heading: "Installation",
   blocks: [
     TextBlockSchema.make({
@@ -40,3 +42,27 @@ export const getInstallationSection = ({ page }: GetInstallationSectionInput): C
     )
   ]
 })
+
+const getPlatformSection = (input: GetInstallationInput): ContentSection => ({
+  heading: "Installation",
+  blocks: Option.match(getInstallation(input), {
+    onNone: () => [TextBlockSchema.make({ text: "Web only. Switch to Web to install it." })],
+    onSome: (installation) => [
+      TextBlockSchema.make({
+        text: `weft add copies this version in, with its recipe and override. It needs ${installation.packages.join(", ")}.`
+      }),
+      CodeBlockSchema.make({ code: installation.command, language: "shell" }),
+      CodeBlockSchema.make({ code: installation.usage, title: "src/main.ts", lineNumbers: true })
+    ]
+  })
+})
+
+export const getInstallationSection = ({
+  page,
+  platform = "web",
+  target
+}: GetInstallationSectionInput): ContentSection =>
+  Match.value(platform).pipe(
+    Match.when("web", () => getWebSection(page)),
+    Match.orElse((other) => getPlatformSection({ id: page.id, platform: other, ...(target && { target }) }))
+  )

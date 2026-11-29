@@ -24,7 +24,7 @@ export const AccordionTui = <Msg>(
     Match.orElse(() => 48)
   )
   const rule = h.text
-    .style({ fg: root.box.borderColor })
+    .style({ fg: root.box.borderColor, wrapMode: "none" })
     .children("─".repeat(width - 2 - (root.box.paddingLeft ?? 0) - (root.box.paddingRight ?? 0)))
   return h.box.style(root.box).children(
     ...options.items.flatMap((entry, index) => {

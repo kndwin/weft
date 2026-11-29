@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "field",
   layout: "column",
+  interact: { kind: "text" },
   showcase: [
     { label: "Name", value: "Ada Lovelace", description: "Shown on your profile." },
     { label: "Username", value: "ada", focused: true },

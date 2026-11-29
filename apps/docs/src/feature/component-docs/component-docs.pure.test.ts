@@ -6,6 +6,7 @@ describe("getInstallationSection", () => {
     // Arrange
     const page = {
       id: "switch",
+      area: "Components" as const,
       section: "Components" as const,
       title: "Switch",
       lead: "",
@@ -28,5 +29,27 @@ describe("getInstallationSection", () => {
         ]
       ]
     )
+  })
+
+  it("installs the terminal version on the terminal platform", () => {
+    // Arrange
+    const page = { id: "switch", area: "Components" as const, section: "Components", title: "Switch", lead: "" }
+    const target = { component: "SwitchTui", module: "switch-tui", specimen: { checked: true } }
+    // Act
+    const section = getInstallationSection({ page, platform: "terminal", target })
+    // Assert
+    assert.deepStrictEqual(
+      section.blocks.filter((block) => "code" in block).map((block) => block.code)[0],
+      "pnpm weft add switch --platform terminal"
+    )
+  })
+
+  it("says web only when the platform has no version", () => {
+    // Arrange
+    const page = { id: "calendar", area: "Components" as const, section: "Components", title: "Calendar", lead: "" }
+    // Act
+    const section = getInstallationSection({ page, platform: "ios" })
+    // Assert
+    assert.deepStrictEqual(section.blocks, [{ _tag: "Text", text: "Web only. Switch to Web to install it." }])
   })
 })

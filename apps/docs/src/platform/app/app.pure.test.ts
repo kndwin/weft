@@ -1,6 +1,7 @@
 import { assert, describe, it } from "@effect/vitest"
 import { AppRoute } from "./app.route.ts"
-import { getPage, getPageArea, getPageRoute } from "./app.pure.ts"
+import { Match } from "effect"
+import { getCanonicalRoute, getPage, getPageArea, getPageRoute } from "./app.pure.ts"
 
 const search = { theme: "astryx", mode: "dark" } as const
 
@@ -26,46 +27,65 @@ describe("app pages", () => {
     assert.strictEqual(href, "/components/code-block?theme=astryx&mode=dark")
   })
 
-  it("links to the system pages under /system and engine pages under /engines", () => {
+  it("links to the system pages under /system and platform pages under /platforms", () => {
     // Arrange
     const route = AppRoute.Introduction({ search })
     // Act
-    const hrefs = ["system", "system-tokens", "engines-html-css-build", "system-nope"].map((id) =>
+    const hrefs = ["system", "system-tokens", "platforms", "platforms-web-build", "tokens", "system-nope"].map((id) =>
       AppRoute.print(getPageRoute({ id, route }))
     )
     // Assert
     assert.deepStrictEqual(hrefs, [
       "/system?theme=astryx&mode=dark",
       "/system/tokens?theme=astryx&mode=dark",
-      "/engines/html-css-build?theme=astryx&mode=dark",
+      "/platforms?theme=astryx&mode=dark",
+      "/platforms/web-build?theme=astryx&mode=dark",
+      "/tokens?theme=astryx&mode=dark",
       "/?theme=astryx&mode=dark"
     ])
   })
 
-  it("puts templates in Templates, the design system in System, engines in Engines, and the rest in Components", () => {
+  it("sends the old engine and system addresses to their new pages", () => {
     // Arrange
     const routes = [
       AppRoute.EnginePage({ params: { id: "html-css-runtime" }, search }),
-      AppRoute.EnginePage({ params: { id: "tui" }, search }),
+      AppRoute.EnginePage({ params: { id: "tui-output" }, search }),
       AppRoute.Engines({ search }),
       AppRoute.SystemPage({ params: { id: "values" }, search }),
+      AppRoute.SystemPage({ params: { id: "parts" }, search }),
+      AppRoute.SystemPage({ params: { id: "tokens" }, search })
+    ]
+    // Act
+    const hrefs = routes.map((route) =>
+      Match.value(getCanonicalRoute({ route })).pipe(
+        Match.when(undefined, () => undefined),
+        Match.orElse((canonical) => AppRoute.print(canonical))
+      )
+    )
+    // Assert
+    assert.deepStrictEqual(hrefs, [
+      "/platforms/web-build?theme=astryx&mode=dark",
+      "/platforms/terminal?theme=astryx&mode=dark",
+      "/platforms?theme=astryx&mode=dark",
+      "/tokens?theme=astryx&mode=dark",
+      "/system/recipes?theme=astryx&mode=dark",
+      undefined
+    ])
+  })
+
+  it("puts each page in its tab", () => {
+    // Arrange
+    const routes = [
+      AppRoute.PlatformPage({ params: { id: "terminal" }, search }),
+      AppRoute.Tokens({ search }),
       AppRoute.System({ search }),
       AppRoute.Template({ params: { id: "inbox" }, search }),
       AppRoute.Component({ params: { id: "button" }, search }),
-      AppRoute.NotFound({ params: { "*": "x" }, search })
+      AppRoute.Introduction({ search })
     ]
     // Act
     const areas = routes.map((route) => getPageArea({ page: getPage({ route }) }))
     // Assert
-    assert.deepStrictEqual(areas, [
-      "Engines",
-      "Engines",
-      "Engines",
-      "System",
-      "System",
-      "Templates",
-      "Components",
-      "Components"
-    ])
+    assert.deepStrictEqual(areas, ["Platforms", "Guide", "System", "Templates", "Components", "Guide"])
   })
 })

@@ -4,6 +4,7 @@ import shadcnTheme from "../../../../../packages/themes/shadcn/src/shadcn.theme.
 import { Array, Match, Order } from "effect"
 import { type ComponentId, ComponentIdSchema } from "./component.schema.ts"
 import type { Page } from "./content.schema.ts"
+import { type ComponentGroup, ComponentGroupSchema } from "./system.schema.ts"
 
 const recipes = import.meta.glob<string>("../../../../../packages/components/src/*/*/*.component.recipe{,.web}.ts", {
   eager: true,
@@ -23,264 +24,316 @@ const componentPages: {
     title: "Button",
     source: "platform/button/button",
     kit: "Button",
-    lead: "A native button with tones and sizes. Loading keeps it focusable and marks it busy."
+    lead: "A button with tones and sizes. Loading keeps it focusable and marks it busy."
   },
   field: {
     title: "Field & Input",
     kit: "Field",
-    lead: "A text input with its label, description and error, wired by ui-kit's Field: ids, aria-describedby and aria-invalid are handled for you. Input on its own is the bare control."
+    lead: "A text input with its label, description and error, wired for accessibility. Input is the bare control."
   },
   checkbox: {
     title: "Checkbox",
     kit: "Checkbox",
-    lead: "A button with role checkbox, including the indeterminate state. The tick is drawn from data-checked and data-indeterminate."
+    lead: "A checkbox, including the indeterminate state."
   },
   switch: {
     title: "Switch",
     kit: "Switch",
-    lead: "An on/off control with role switch. The thumb slides by the difference between the track's width and height tokens."
+    lead: "An on/off control."
   },
   "radio-group": {
     title: "Radio Group",
     kit: "RadioGroup",
-    lead: "One choice from a list, with a roving tabindex: arrow keys move and pick. Vertical or horizontal."
+    lead: "One choice from a list. Arrow keys move and pick."
   },
   select: {
     title: "Select",
     kit: "Select",
-    lead: "A listbox in the browser's top layer, positioned under its trigger. It keeps its own open state and reports only the picked value."
+    lead: "A list of options under its trigger. It reports only the picked value."
   },
   slider: {
     title: "Slider",
     kit: "Slider",
-    lead: "A range input with a draggable thumb. ui-kit places the indicator and thumb through CSS variables; the style only reads them."
+    lead: "A range input with a draggable thumb."
   },
   "number-field": {
     title: "Number Field",
     kit: "NumberField",
-    lead: "A number input with stepper buttons, arrow-key and wheel steps, and a scrubbable label. It formats with Intl and submits the raw number."
+    lead: "A number input with steppers, arrow keys, wheel and a scrubbable label."
   },
   "otp-field": {
     title: "OTP Field",
     kit: "OTPField",
-    lead: "One-time code slots. The value is Redacted, paste fills every slot, and Completed fires once the last slot is filled."
+    lead: "One-time code slots. Paste fills them all."
   },
   fieldset: {
     title: "Fieldset",
     kit: "Fieldset",
-    lead: "A native fieldset named by its legend. Disabling it disables every Field inside."
+    lead: "Groups fields under a legend. Disabling it disables every field inside."
   },
   form: {
     title: "Form",
     kit: "Form",
-    lead: "A form that hands you its entries on submit and moves focus to the first invalid field. Validation stays yours."
+    lead: "Hands you its entries on submit and focuses the first invalid field. Validation stays yours."
   },
   "checkbox-group": {
     title: "Checkbox Group",
     kit: "CheckboxGroup",
     source: "feature/checkbox/checkbox-group",
-    lead: "Checkboxes that share one value array, with an optional parent that shows mixed and ticks every member."
+    lead: "Checkboxes sharing one value list, with an optional parent that ticks them all."
   },
   "toggle-group": {
     title: "Toggle Group",
     kit: "ToggleGroup",
     source: "feature/toggle/toggle-group",
-    lead: "Toggles with one tab stop and arrow-key focus. Single or multiple selection, horizontal or vertical. Items reuse the Toggle style."
+    lead: "Toggles with one tab stop. Single or multiple selection."
   },
   progress: {
     title: "Progress",
     kit: "Progress",
-    lead: "How far a task has got. Pass null for indeterminate; the indicator width comes from the value."
+    lead: "How far a task has got. Pass null for indeterminate."
   },
   meter: {
     title: "Meter",
     kit: "Meter",
     source: "feature/progress/progress",
-    lead: "A measurement within a known range, like storage used. It shares the Progress style."
+    lead: "A measurement in a known range, like storage used."
   },
   "preview-card": {
     title: "Preview Card",
     kit: "PreviewCard",
-    lead: "A card that opens on hovering or focusing a link, after a delay. The link keeps working and no focus is trapped."
+    lead: "A card that opens on hovering or focusing a link."
   },
   combobox: {
     title: "Combobox",
     kit: "Combobox",
-    lead: "A text input that filters a list and picks one value. Typing narrows the options; the clear button and the trigger sit inside the input."
+    lead: "A text input that filters a list and picks one value."
   },
   autocomplete: {
     title: "Autocomplete",
     kit: "Autocomplete",
     source: "feature/combobox/combobox",
-    lead: "Free text with suggestions. The value is whatever is typed; picking a suggestion fills it in. It shares the Combobox style."
+    lead: "Free text with suggestions."
   },
   "date-field": {
     title: "Date Field",
     kit: "DateField",
     source: "feature/date/date-field",
-    lead: "A typed date input that reads and writes the locale's pattern, and commits a DateTime on blur or Enter."
+    lead: "A typed date input in the locale's pattern."
   },
   "date-picker": {
     title: "Date Picker",
     kit: "DatePicker",
     source: "feature/date/date-field",
-    lead: "A Date Field with a calendar popup. The input stays typeable; the popup's days reuse the Calendar style."
+    lead: "A date field with a calendar popup."
   },
   calendar: {
     title: "Calendar",
     kit: "Calendar",
     source: "feature/date/calendar",
-    lead: "A month grid for picking one day, with arrow-key movement, today marked, and localized weekday names."
+    lead: "A month grid for picking one day."
   },
   "range-calendar": {
     title: "Range Calendar",
     kit: "RangeCalendar",
     source: "feature/date/calendar",
-    lead: "Pick a start and an end. Days in between get data-in-range; the ends are filled. It shares the Calendar style."
+    lead: "Pick a start and an end day."
   },
   "file-drop": {
     title: "File Drop",
     kit: "FileDrop",
-    lead: "A drop zone with a real button for keyboard users. It filters by accept and multiple, and marks the zone while files are dragged over."
+    lead: "A drop zone for files, with a real button for keyboard users."
   },
   "context-menu": {
     title: "Context Menu",
     kit: "ContextMenu",
     source: "feature/menu/context-menu",
-    lead: "A menu that opens at the pointer on right-click or long-press. Items reuse the Menu style."
+    lead: "A menu that opens on right-click or long-press."
   },
   menubar: {
     title: "Menubar",
     kit: "Menubar",
     source: "feature/menu/menubar",
-    lead: "A row of menus. Arrow keys move between them, and once one is open, hovering another opens it instead."
+    lead: "A row of menus, like an app's menu bar."
   },
   "sortable-list": {
     title: "Sortable List",
     kit: "SortableList",
-    lead: "Reorder rows by dragging the handle or with the keyboard: Space picks up, arrows move, Space drops. Each step is announced."
+    lead: "Reorder rows by dragging the handle or with the keyboard. Each step is announced."
   },
   "virtual-list": {
     title: "Virtual List",
     kit: "VirtualList",
-    lead: "Only the rows in view are in the DOM. A thousand rows scroll like ten."
+    lead: "Only the rows in view are rendered. A thousand rows scroll like ten."
   },
   center: {
     title: "Center",
     kit: "Center",
     source: "feature/layout/center",
-    lead: "Centres its children on both axes, with an optional max width. One line: Element.make(CenterWebRecipe)."
+    lead: "Centres its children, with an optional max width."
   },
   grid: {
     title: "Grid",
     kit: "Grid",
     source: "feature/layout/grid",
-    lead: "A CSS grid with a fixed column count and token gaps. GridSpan lets a child span columns, and stack collapses to one column on narrow screens."
+    lead: "A grid with a fixed column count and token gaps. Collapses on narrow screens."
   },
   layout: {
     title: "Layout",
     kit: "Layout",
     source: "feature/layout/layout",
-    lead: "The app shell: a header, start and end panels, content and a footer. These docs are built with it."
+    lead: "The app shell: header, side panels, content and footer."
   },
   section: {
     title: "Section",
     kit: "Section",
     source: "feature/layout/section",
-    lead: "A surface with padding, gap and an optional divider: base, card or muted. Cards, frames and panels in these docs are Sections."
+    lead: "A surface with padding: base, card or muted."
   },
   stack: {
     title: "Stack",
     kit: "Stack",
     source: "feature/layout/stack",
-    lead: "A flex row or column with token gaps, alignment and wrapping. HStack and VStack are the two directions; StackItem grows or shrinks a child."
+    lead: "A row or column with token gaps, alignment and wrapping."
   },
   toggle: {
     title: "Toggle",
     kit: "Toggle",
-    lead: "A button that stays pressed, with aria-pressed and data-pressed, for toolbars and formatting controls."
+    lead: "A button that stays pressed, for toolbars and formatting."
   },
   dialog: {
     title: "Dialog",
     kit: "Dialog",
-    lead: "A modal window in the browser's top layer. It traps focus, locks scroll without shifting the page, and returns focus to its trigger when it closes."
+    lead: "A modal window. It traps focus and returns it on close."
   },
   "alert-dialog": {
     title: "Alert Dialog",
     kit: "Dialog",
     source: "feature/dialog/dialog",
-    lead: "A dialog that asks before something destructive. Clicking outside does nothing; Cancel has focus first. It shares the Dialog style."
+    lead: "Asks before something destructive. Cancel has focus first."
   },
   drawer: {
     title: "Drawer",
     kit: "Drawer",
-    lead: "A panel that slides in from an edge and swipes away. The style follows ui-kit's swipe variables, so the drawer tracks your finger."
+    lead: "A panel that slides in from an edge and swipes away."
   },
   popover: {
     title: "Popover",
     kit: "Popover",
-    lead: "Rich content anchored to a trigger, flipped and shifted to stay on screen. Not modal: the page stays usable."
+    lead: "Rich content anchored to a trigger. The page stays usable."
   },
   tooltip: {
     title: "Tooltip",
     kit: "Tooltip",
-    lead: "A short label on hover or keyboard focus, after a delay. Touch users never see it, so it never holds the only copy of anything."
+    lead: "A short label on hover or focus. Never the only copy of anything."
   },
   menu: {
     title: "Menu",
     kit: "Menu",
-    lead: "A list of actions behind a button, with arrow-key navigation and typeahead. Press, drag and release to pick in one gesture."
+    lead: "A list of actions behind a button."
   },
   toast: {
     title: "Toast",
     kit: "Toast",
-    lead: "Short notices in a corner stack. Mount one Toaster near the root, then send RequestedAdd to ui-kit's ToastProvider from any update inside it."
+    lead: "Short notices stacked in a corner. Mount one Toaster near the root."
   },
   tabs: {
     title: "Tabs",
     kit: "Tabs",
-    lead: "Panels behind a row of tabs. Arrow keys move between tabs; an underline slides to the active one using the variables ui-kit measures."
+    lead: "Panels behind a row of tabs."
   },
   accordion: {
     title: "Accordion",
     kit: "Accordion",
-    lead: "Stacked sections that open one at a time, or several with multiple. Panels animate their height from ui-kit's measured variable."
+    lead: "Stacked sections that open one at a time, or several."
   },
   collapsible: {
     title: "Collapsible",
     kit: "Collapsible",
-    lead: "One section that shows and hides, with the same height animation as Accordion."
+    lead: "One section that shows and hides."
   },
   separator: {
     title: "Separator",
     kit: "Separator",
-    lead: "A thin rule between groups, horizontal or vertical. Decorative separators are hidden from screen readers."
+    lead: "A thin rule between groups."
   },
   "scroll-area": {
     title: "Scroll Area",
     kit: "ScrollArea",
-    lead: "Native scrolling with a slim custom scrollbar that appears while you scroll or hover. The thumb is sized and placed by ui-kit."
+    lead: "Scrolling with a slim scrollbar that shows while you scroll or hover."
   },
   toolbar: {
     title: "Toolbar",
     kit: "Toolbar",
-    lead: "A row of controls with one tab stop: arrow keys move between them. Buttons can show a pressed state."
+    lead: "A row of controls with one tab stop."
   },
   "navigation-menu": {
     title: "Navigation Menu",
     kit: "NavigationMenu",
-    lead: "A labelled nav of links that marks the current page with aria-current. Arrow keys move between links."
+    lead: "Site navigation that marks the current page."
   },
   avatar: {
     title: "Avatar",
     kit: "Avatar",
-    lead: "A picture with initials until it loads. The initials and their colour come from the name; the root carries data-status so styles can follow the load."
+    lead: "A picture, with initials until it loads."
   },
   "code-block": {
     title: "Code Block",
     kit: "CodeBlock",
-    lead: "Code with a title, copy button, line numbers and line marks, after shadcn's code-block. It has no ui-kit counterpart, so the design system owns its DOM; token colours come from the Syntax tokens."
+    lead: "Code with a title, copy button, line numbers and line highlights."
   }
+}
+
+const componentGroups: { readonly [Id in ComponentId]: ComponentGroup } = {
+  button: "Actions",
+  toggle: "Actions",
+  "toggle-group": "Actions",
+  toolbar: "Actions",
+  field: "Forms",
+  fieldset: "Forms",
+  form: "Forms",
+  checkbox: "Forms",
+  "checkbox-group": "Forms",
+  "radio-group": "Forms",
+  switch: "Forms",
+  select: "Forms",
+  combobox: "Forms",
+  autocomplete: "Forms",
+  slider: "Forms",
+  "number-field": "Forms",
+  "otp-field": "Forms",
+  "file-drop": "Forms",
+  "date-field": "Dates",
+  "date-picker": "Dates",
+  calendar: "Dates",
+  "range-calendar": "Dates",
+  dialog: "Overlays",
+  "alert-dialog": "Overlays",
+  drawer: "Overlays",
+  popover: "Overlays",
+  tooltip: "Overlays",
+  "preview-card": "Overlays",
+  menu: "Overlays",
+  "context-menu": "Overlays",
+  menubar: "Overlays",
+  toast: "Overlays",
+  tabs: "Navigation",
+  accordion: "Navigation",
+  collapsible: "Navigation",
+  "navigation-menu": "Navigation",
+  avatar: "Data",
+  "code-block": "Data",
+  progress: "Data",
+  meter: "Data",
+  "sortable-list": "Data",
+  "virtual-list": "Data",
+  center: "Layout",
+  grid: "Layout",
+  layout: "Layout",
+  section: "Layout",
+  stack: "Layout",
+  separator: "Layout",
+  "scroll-area": "Layout"
 }
 
 const getComponentPage = (id: ComponentId): Page => {
@@ -290,7 +343,8 @@ const getComponentPage = (id: ComponentId): Page => {
   const webRecipe = recipes[`../../../../../${webRecipeFile}`] as string | undefined
   return {
     id,
-    section: "Components",
+    area: "Components",
+    section: componentGroups[id],
     ...componentPages[id],
     recipe: recipes[`../../../../../${recipeFile}`] ?? "",
     recipeFile,
@@ -301,227 +355,180 @@ const getComponentPage = (id: ComponentId): Page => {
   }
 }
 
+const template = (id: string, title: string, lead: string): Page => ({
+  id,
+  area: "Templates",
+  section: "Templates",
+  title,
+  lead
+})
+
 export const pages: ReadonlyArray<Page> = [
   {
     id: "introduction",
-    section: "Getting started",
+    area: "Guide",
+    section: "Start",
     title: "Introduction",
-    lead: "Typed, themeable styles for @effect/ui-kit. Components are written against a token contract; themes fill the contract in. Swap the theme, keep the components."
+    lead: "49 components you copy into your app. Each is one recipe that renders on the web, in a terminal, and on iOS and Android. Swap the theme and everything follows."
   },
   {
     id: "get-started",
-    section: "Getting started",
+    area: "Guide",
+    section: "Start",
     title: "Get started",
-    lead: "From an empty folder to a Weft app you own: install from pkg.pr.new, copy in the components you need with weft add, start your theme with weft theme, and render."
+    lead: "From an empty folder to a running app: install, add components, make a theme, render."
   },
   {
     id: "theming",
-    section: "Getting started",
+    area: "Guide",
+    section: "Start",
     title: "Theming",
-    lead: "A theme fills in every token of the contract with Effect layers: one Layer.succeed per token group, and modes as layers on top. The compiler checks that every group is provided, and bad values fail the build."
+    lead: "Pick a theme, tune it in the Theme panel, and copy the result into your app."
+  },
+  {
+    id: "tokens",
+    area: "Guide",
+    section: "Start",
+    title: "Tokens",
+    lead: "Every token, with its value in your current theme and mode."
   },
   {
     id: "llms",
-    section: "Getting started",
+    area: "Guide",
+    section: "Start",
     title: "LLMs",
-    lead: "Every page as Markdown, plus llms.txt and llms-full.txt, so coding agents can read these docs and build with Weft."
+    lead: "Every page as Markdown, plus llms.txt and llms-full.txt, for coding agents."
   },
   ...Array.sort(
     ComponentIdSchema.literals.map(getComponentPage),
-    Order.mapInput(Order.String, (page: Page) => page.title)
+    Order.combine(
+      Order.mapInput(Order.Number, (page: Page) =>
+        ComponentGroupSchema.literals.indexOf(page.section as ComponentGroup)
+      ),
+      Order.mapInput(Order.String, (page: Page) => page.title)
+    )
+  ),
+  template(
+    "checkout",
+    "Checkout",
+    "A checkout form beside a live order summary. Change a quantity or the shipping and the total follows."
+  ),
+  template("dashboard", "Dashboard", "Stat tiles, goal meters, a tabbed activity feed and a range picker."),
+  template(
+    "file-explorer",
+    "File explorer",
+    "Drill through folders column by column, climb back with breadcrumbs, and see a file's details."
+  ),
+  template("wizard", "Form wizard", "A stepper that validates each step, keeps what you typed, and ends in a review."),
+  template("inbox", "Inbox", "A searchable message list beside a reading pane: read, archive or reply."),
+  template(
+    "kanban",
+    "Kanban board",
+    "Lanes of Sortable Lists. Drag a card or use the keyboard, and move it between lanes from its menu."
+  ),
+  template("login", "Login", "A sign-in card with validation, remember me and provider buttons."),
+  template(
+    "product-gallery",
+    "Product gallery",
+    "Product cards with search, filters, sorting, a cart count and an empty state."
+  ),
+  template(
+    "settings",
+    "Settings",
+    "Account settings in tabs: profile, notifications and appearance, with a save toast."
+  ),
+  template(
+    "settings-dialog",
+    "Settings dialog",
+    "Preferences in a wide modal: a searchable section list beside the section's settings."
   ),
   {
-    id: "checkout",
-    section: "Templates",
-    title: "Checkout",
-    lead: "A sectioned checkout form beside a live order summary: Fieldsets, Field, Select, Radio Group and Number Field. Change a quantity or the shipping method and the total follows."
+    id: "platforms",
+    system: "platforms",
+    area: "Platforms",
+    section: "Platforms",
+    title: "Overview",
+    lead: "One recipe, four platforms. Each engine adds a small override for what only it can do."
   },
   {
-    id: "dashboard",
-    section: "Templates",
-    title: "Dashboard",
-    lead: "Stat tiles, goal meters, a tabbed activity feed and a range picker: the shape of most analytics overviews."
+    id: "platforms-web",
+    system: "web",
+    area: "Platforms",
+    section: "Platforms",
+    title: "Web",
+    lead: "Static CSS at build time. At runtime, props only pick class names."
   },
   {
-    id: "file-explorer",
-    section: "Templates",
-    title: "File explorer",
-    lead: "Drill through folders column by column, climb back with the breadcrumbs, and see a file's details beside the columns."
+    id: "platforms-terminal",
+    system: "terminal",
+    area: "Platforms",
+    section: "Platforms",
+    title: "Terminal",
+    lead: "The same recipes in a terminal, through OpenTUI. Use the -tui components, or resolve any recipe with getTuiStyles."
   },
   {
-    id: "wizard",
-    section: "Templates",
-    title: "Form wizard",
-    lead: "A linear stepper with a progress track: each step validates before Next, Back keeps what you typed, and a review step confirms it all."
+    id: "platforms-native",
+    system: "native",
+    area: "Platforms",
+    section: "Platforms",
+    title: "iOS & Android",
+    lead: "The same recipes on iOS and Android, through @effect/ui-native. Use the -native components. Your web theme works as it is."
   },
   {
-    id: "inbox",
-    section: "Templates",
-    title: "Inbox",
-    lead: "A searchable message list with an unread filter beside a reading pane: open a message to mark it read, archive it, or reply."
+    id: "platforms-web-build",
+    system: "web-build",
+    area: "Platforms",
+    section: "Web in depth",
+    title: "How it compiles",
+    lead: "The Vite plugin evaluates recipes at build time, writes static CSS, and leaves a small module that picks class names."
   },
   {
-    id: "kanban",
-    section: "Templates",
-    title: "Kanban board",
-    lead: "Lanes of Sortable Lists. Drag a card's handle or use the keyboard to reorder it, and its Move menu to send it to another lane."
-  },
-  {
-    id: "login",
-    section: "Templates",
-    title: "Login",
-    lead: "A centred sign-in card with validation on submit, a remember-me checkbox and provider buttons."
-  },
-  {
-    id: "product-gallery",
-    section: "Templates",
-    title: "Product gallery",
-    lead: "A grid of product cards with search, category filters and sorting, an add-to-cart count, and an empty state when nothing matches."
-  },
-  {
-    id: "settings",
-    section: "Templates",
-    title: "Settings",
-    lead: "Account settings split into tabs: a profile form, notification switches and appearance choices, with a save toast."
-  },
-  {
-    id: "settings-dialog",
-    section: "Templates",
-    title: "Settings dialog",
-    lead: "Preferences in a wide modal: a searchable section list beside the chosen section's switches and fields, saved or cancelled from the footer."
+    id: "platforms-web-adapters",
+    system: "web-adapters",
+    area: "Platforms",
+    section: "Web in depth",
+    title: "Adapters",
+    lead: "The engine compiles whatever an adapter returns. The contract, and a minimal adapter."
   },
   {
     id: "system",
     system: "overview",
+    area: "System",
     section: "Design system",
     title: "Overview",
-    lead: "How Weft works underneath: tokens name design values, recipes describe components with them, themes fill them in, and an engine renders the result, as CSS in a browser or as OpenTUI styles in a terminal."
+    lead: "Tokens name values, recipes use them, themes fill them in, engines render."
   },
   {
     id: "system-tokens",
     system: "tokens",
+    area: "System",
     section: "Design system",
     title: "Tokens",
-    lead: "Token groups give design values typed names. Each kind decides which values a theme may give it, and each token is a reference a recipe can use and a theme must fill in."
-  },
-  {
-    id: "system-values",
-    system: "values",
-    section: "Design system",
-    title: "Token values",
-    lead: "Every token in Weft's contract, with its value in the theme and mode you have picked. Components only use the names; the theme applies the values."
+    lead: "Typed names for design values. Recipes use them; themes must fill every one."
   },
   {
     id: "system-recipes",
     system: "recipes",
+    area: "System",
     section: "Design system",
     title: "Recipes",
-    lead: "Recipe.make describes a component with tokens and typed Style values: declarations per part, variants and compound rules. It knows no engine."
-  },
-  {
-    id: "system-composition",
-    system: "composition",
-    section: "Design system",
-    title: "How it composes",
-    lead: "From a token to a rendered component: how tokens, Style values, recipes, overrides, themes and an engine fit together, and which layer decides what."
-  },
-  {
-    id: "system-parts",
-    system: "parts",
-    section: "Design system",
-    title: "Parts and states",
-    lead: "A kit descriptor names a ui-kit component's parts and the selectors for their states. Recipes can only target what it declares."
+    lead: "Recipe.make describes a look as typed data: parts, variants, compound rules. No engine code."
   },
   {
     id: "system-themes",
     system: "themes",
+    area: "System",
     section: "Design system",
     title: "Themes",
-    lead: "Theme.make fills in every token with Effect layers, one Layer.succeed per group, with modes as layers on top. Bad values fail the build."
-  },
-  {
-    id: "system-targets",
-    system: "targets",
-    section: "Design system",
-    title: "Engine targets",
-    lead: "An engine declares an EngineTarget: the extra styles it understands and the states it can show. A recipe gets one override per target, checked against it."
+    lead: "The Theme.make API: groups as layers, modes on top, checked at build."
   },
   {
     id: "system-reference",
     system: "reference",
+    area: "System",
     section: "Design system",
     title: "Reference",
-    lead: "Every module of @weft/design-system and the engines, the manifest, and every error they can raise."
-  },
-  {
-    id: "engines",
-    system: "engines",
-    section: "Engines",
-    title: "Overview",
-    lead: "An engine reads recipes and a theme and renders them somewhere. Weft has three: HTML & CSS for the browser, Terminal for OpenTUI, and Native for iOS and Android. The design system knows none of them."
-  },
-  {
-    id: "engines-html-css",
-    system: "html-css",
-    section: "HTML & CSS engine",
-    title: "Get started",
-    lead: "Render recipes as static CSS: add the Vite plugin, write a recipe and its web override, and pick class names from props."
-  },
-  {
-    id: "engines-html-css-build",
-    system: "html-css-build",
-    section: "HTML & CSS engine",
-    title: "How it compiles",
-    lead: "The Vite plugin evaluates each recipe and theme file at build time, hands every export to an adapter, writes static CSS and replaces the file with its class names."
-  },
-  {
-    id: "engines-html-css-output",
-    system: "html-css-output",
-    section: "HTML & CSS engine",
-    title: "Recipes to CSS",
-    lead: "One recipe, followed into the stylesheet the engine writes: a class per slot, variant value and compound rule, with states, breakpoints and short names in a build."
-  },
-  {
-    id: "engines-html-css-runtime",
-    system: "html-css-runtime",
-    section: "HTML & CSS engine",
-    title: "At runtime",
-    lead: "What's left in the browser: a module of class names and a small function that picks them from props. No styles are computed or injected at runtime."
-  },
-  {
-    id: "engines-html-css-adapters",
-    system: "html-css-adapters",
-    section: "HTML & CSS engine",
-    title: "Adapters",
-    lead: "The engine compiles whatever an adapter returns. The adapter contract, and a minimal adapter of your own."
-  },
-  {
-    id: "engines-tui",
-    system: "tui",
-    section: "Terminal engine",
-    title: "Get started",
-    lead: "Render the same recipes in a terminal with OpenTUI: a terminal override, a theme in cells, and getTuiStyles to resolve a recipe for the props."
-  },
-  {
-    id: "engines-tui-output",
-    system: "tui-output",
-    section: "Terminal engine",
-    title: "What a terminal shows",
-    lead: "Which portable styles a terminal can show, which it drops and tells you about, and what only a terminal override can add."
-  },
-  {
-    id: "engines-native",
-    system: "native",
-    section: "Native engine",
-    title: "Get started",
-    lead: "Render the same recipes on iOS and Android with @effect/ui-native: a native override, your web theme as it is, and getNativeStyles to resolve a recipe into React Native styles."
-  },
-  {
-    id: "engines-native-output",
-    system: "native-output",
-    section: "Native engine",
-    title: "What a native view shows",
-    lead: "How portable styles become React Native view and text styles, what the engine drops, and what only a native override can add."
+    lead: "Every module of @weft/design-system and the engines, the manifest, and every error they raise."
   }
 ]
 

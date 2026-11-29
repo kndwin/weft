@@ -1,8 +1,8 @@
 import type { OpenTui } from "@effect/ui-opentui"
 import { getTuiStyles } from "@weft/engine-tui/Styles"
 import type { Look } from "@weft/engine-tui/StylesSchema"
-import * as Tui from "@weft/engine-tui/Tui"
 import { Match } from "effect"
+import { TextTui } from "../../platform/text/text-tui.component.ts"
 import { PreviewCardTuiRecipe } from "./preview-card.component.recipe.tui.ts"
 
 export const PreviewCardTui = <Msg>(
@@ -27,10 +27,10 @@ export const PreviewCardTui = <Msg>(
       ),
     h.box.style({ ...positioner.box, flexDirection: "column" }).children(
       h.box.style({ ...popup.box, flexDirection: "column" }).children(
-        h.text.style({ ...popup.text, attributes: Tui.attributeBits.bold }).children(options.title),
+        TextTui(h, look, { weight: "semibold", children: options.title }),
         ...Match.value(options.description).pipe(
           Match.when(undefined, () => []),
-          Match.orElse((text) => [h.text.style({ ...popup.text, attributes: Tui.attributeBits.dim }).children(text)])
+          Match.orElse((text) => [TextTui(h, look, { tone: "muted", children: text })])
         )
       )
     )

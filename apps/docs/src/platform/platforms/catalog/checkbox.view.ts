@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "checkbox",
   layout: "column",
+  interact: { kind: "flip", key: "checked" },
   showcase: [
     { label: "Remember me", checked: true },
     { label: "Some selected", checked: false, indeterminate: true },

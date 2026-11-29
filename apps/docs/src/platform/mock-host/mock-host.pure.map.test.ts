@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { mapTuiBoxToCss, mapTuiTextToCss } from "./mock-host.pure.map.ts"
+import { mapMockNodeToText, mapTuiBoxToCss, mapTuiTextToCss } from "./mock-host.pure.map.ts"
 
 describe("mapTuiBoxToCss", () => {
   it("measures padding and size in cells: ch across, 1.2em down", () => {
@@ -46,5 +46,17 @@ describe("mapTuiTextToCss", () => {
     // Assert
     assert.include(css, "color:#000000")
     assert.include(css, "background:#ffffff")
+  })
+})
+
+describe("mapMockNodeToText", () => {
+  it("joins the text of every node below, so a click can name what it hit", () => {
+    // Arrange
+    const leaf = (text: string) => ({ tag: "text", style: {}, props: {}, handlers: {}, children: [text] })
+    const node = { tag: "box", style: {}, props: {}, handlers: {}, children: [leaf("●"), leaf("Express")] }
+    // Act
+    const text = mapMockNodeToText({ node })
+    // Assert
+    assert.strictEqual(text, "● Express")
   })
 })

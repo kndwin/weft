@@ -22,7 +22,8 @@ export const DrawerNativeRecipe = Recipe.makeOverride(
       gap: Tokens.Spacing({ value: 2 }),
       padding: Tokens.Spacing({ value: 4 }),
       borderWidth: Tokens.Stroke.Border,
-      borderCurve: Native.BorderCurve.Continuous
+      borderCurve: Native.BorderCurve.Continuous,
+      boxShadow: Tokens.Shadow.Overlay
     },
     title: { fontSize: Tokens.Text({ value: 3 }) },
     handle: { borderRadius: Tokens.Radius.Full }

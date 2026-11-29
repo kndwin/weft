@@ -1,6 +1,5 @@
 import { manifest } from "@weft/components/manifest"
-import { Array, Match, Record, Schema } from "effect"
-import { EngineSectionSchema, SystemSectionSchema } from "../content/system.schema.ts"
+import { Array, Match, Record } from "effect"
 import { getInstallationSection } from "../../feature/component-docs/component-docs.pure.ts"
 import { getStartedNotice, getStartedSteps } from "../../feature/get-started/get-started.constant.ts"
 import { systemPages } from "../../feature/system/system.constant.ts"
@@ -81,11 +80,11 @@ const getBodyMarkdown = (page: Page): ReadonlyArray<string> =>
       ].join("\n\n")
     ]),
     Match.when("llms", () => llmsSections.map((section) => getSectionMarkdown(section))),
-    Match.when("system-values", getTokensMarkdown),
+    Match.when("tokens", getTokensMarkdown),
     Match.orElse(() =>
-      Match.value(page.section).pipe(
-        Match.when(Schema.is(SystemSectionSchema), () => getSystemMarkdown(page)),
-        Match.when(Schema.is(EngineSectionSchema), () => getSystemMarkdown(page)),
+      Match.value(page.area).pipe(
+        Match.when("System", () => getSystemMarkdown(page)),
+        Match.when("Platforms", () => getSystemMarkdown(page)),
         Match.when("Components", () => [
           ["## Examples", ...getExamplesMarkdown(page)].join("\n\n"),
           getSectionMarkdown(getInstallationSection({ page }))
@@ -101,17 +100,18 @@ const getSystemPath = (page: Page) =>
     Match.orElse((slug) => `/system/${slug}`)
   )
 
+const getPlatformPath = (page: Page) =>
+  Match.value(page.system ?? "platforms").pipe(
+    Match.when("platforms", () => "/platforms"),
+    Match.orElse((slug) => `/platforms/${slug}`)
+  )
+
 export const getPagePath = ({ page }: GetPageMarkdownInput): string =>
-  Match.value(page.section).pipe(
+  Match.value(page.area).pipe(
     Match.when("Components", () => `/components/${page.id}`),
     Match.when("Templates", () => `/templates/${page.id}`),
-    Match.when(Schema.is(SystemSectionSchema), () => getSystemPath(page)),
-    Match.when(Schema.is(EngineSectionSchema), () =>
-      Match.value(page.system ?? "engines").pipe(
-        Match.when("engines", () => "/engines"),
-        Match.orElse((slug) => `/engines/${slug}`)
-      )
-    ),
+    Match.when("System", () => getSystemPath(page)),
+    Match.when("Platforms", () => getPlatformPath(page)),
     Match.orElse(() =>
       Match.value(page.id).pipe(
         Match.when("introduction", () => "/"),
@@ -132,7 +132,7 @@ export const getPageMarkdown = ({ page }: GetPageMarkdownInput): string =>
 export const getLlmsIndex = ({ pages }: GetMarkdownFilesInput): string =>
   [
     "# Weft",
-    "> A themeable design system for @effect/ui-kit, styled at build time. Components are styled against a token contract and copied into your app with weft add; a theme fills the contract in with Effect layers.",
+    "> Recipe-based components for Effect UI that render on the web, in a terminal, and on iOS and Android. Copy them in with weft add; a theme fills the token contract with Effect layers.",
     `The whole site in one file: ${siteUrl}/llms-full.txt`,
     ...Array.dedupe(Array.map(pages, (page) => page.section)).map((section) =>
       [

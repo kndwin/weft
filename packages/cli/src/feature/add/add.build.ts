@@ -1,6 +1,6 @@
-import { Array, Console, Data, Effect, Option } from "effect"
+import { Array, Console, Data, Effect, FileSystem, Option, Path } from "effect"
 import { loadComponentsRoot, loadExports, runWriteRecipes } from "../../platform/recipe/recipe.build.ts"
-import { getComponentNames, getComponentPath } from "./add.pure.ts"
+import { getComponentNames, getComponentPath, getImportLine, getPlatformPackages } from "./add.pure.ts"
 import type { AddOptions } from "./add.schema.ts"
 
 export class UnknownComponentError extends Data.TaggedError("UnknownComponentError")<{
@@ -13,17 +13,43 @@ export class UnknownComponentError extends Data.TaggedError("UnknownComponentErr
 }
 
 export const runAdd = Effect.fn("cli/add/runAdd")(function* (options: AddOptions) {
+  const fs = yield* FileSystem.FileSystem
+  const path = yield* Path.Path
   const root = yield* loadComponentsRoot()
   const exports = yield* loadExports(root)
-  const available = getComponentNames({ exports })
   if (options.names.length === 0) {
-    yield* Console.log(`Components: ${available.join(", ")}`)
+    for (const platform of options.platforms) {
+      yield* Console.log(`Components (${platform}): ${getComponentNames({ exports, platform }).join(", ")}`)
+    }
     return []
   }
-  const found = Array.map(options.names, (name) => ({ name, path: getComponentPath({ exports, name }) }))
-  const unknown = Array.filter(found, (entry) => Option.isNone(entry.path))
+  const found = Array.flatMap(options.platforms, (platform) =>
+    Array.map(options.names, (name) => ({ name, platform, path: getComponentPath({ exports, name, platform }) }))
+  )
+  const unknown = Array.filter(options.names, (name) =>
+    Array.every(found, (entry) => entry.name !== name || Option.isNone(entry.path))
+  )
   if (unknown.length > 0) {
-    return yield* new UnknownComponentError({ names: Array.map(unknown, (entry) => entry.name), available })
+    return yield* new UnknownComponentError({
+      names: unknown,
+      available: Array.dedupe(Array.flatMap(options.platforms, (platform) => getComponentNames({ exports, platform })))
+    })
   }
-  return yield* runWriteRecipes(root, Array.getSomes(Array.map(found, (entry) => entry.path)), options)
+  const written: Array<string> = []
+  for (const platform of options.platforms) {
+    const entries = Array.filter(found, (entry) => entry.platform === platform)
+    for (const entry of entries) {
+      if (Option.isNone(entry.path)) yield* Console.log(`  skipped ${entry.name}: no ${platform} version`)
+    }
+    const paths = Array.getSomes(Array.map(entries, (entry) => entry.path))
+    if (paths.length === 0) continue
+    written.push(...(yield* runWriteRecipes(root, paths, options)))
+    for (const file of paths) {
+      const source = yield* fs.readFileString(path.join(root, file))
+      yield* Console.log(getImportLine({ dir: options.dir, path: file, source }))
+    }
+    const packages = getPlatformPackages({ platform })
+    if (packages.length > 0) yield* Console.log(`  needs   ${packages.join(" ")}`)
+  }
+  return written
 })

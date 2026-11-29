@@ -55,6 +55,8 @@ export const view = ExampleDef.view((h) => {
                 name: example.title,
                 entry,
                 specimens,
+                page: example.page,
+                key: example.id,
                 web: () => example.component(h, { key: example.id })
               })
             ),

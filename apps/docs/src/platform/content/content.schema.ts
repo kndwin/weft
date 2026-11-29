@@ -1,13 +1,10 @@
 import { Schema } from "effect"
-import { EngineSectionSchema, SystemPageIdSchema, SystemSectionSchema } from "./system.schema.ts"
+import { AreaSchema, SystemPageIdSchema } from "./system.schema.ts"
 
 export const PageSchema = Schema.Struct({
   id: Schema.String,
-  section: Schema.Union([
-    Schema.Literals(["Getting started", "Components", "Templates"]),
-    SystemSectionSchema,
-    EngineSectionSchema
-  ]),
+  area: AreaSchema,
+  section: Schema.String,
   title: Schema.String,
   lead: Schema.String,
   kit: Schema.optionalKey(Schema.String),

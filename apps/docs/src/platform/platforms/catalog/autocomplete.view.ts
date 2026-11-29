@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "combobox",
   layout: "column",
+  interact: { kind: "list", key: "open", type: "value" },
   showcase: [
     {
       label: "Tag",

@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "dialog",
   layout: "column",
+  interact: { kind: "dismiss" },
   showcase: [
     {
       title: "Invite a teammate",

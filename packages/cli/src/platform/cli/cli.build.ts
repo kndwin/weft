@@ -27,12 +27,24 @@ const add = Command.make(
       Argument.variadic()
     ),
     ui,
+    platform: Flag.Literals("platform", ["web", "terminal", "native"]).pipe(
+      Flag.withDescription("The platform to add for. Defaults to platforms in weft.config.ts, then web."),
+      Flag.optional
+    ),
     overwrite
   },
   (options) =>
     Effect.gen(function* () {
       const paths = yield* loadPaths(process.cwd(), { ui: options.ui, themes: Option.none() })
-      return yield* runAdd({ names: options.names, dir: paths.ui, overwrite: options.overwrite })
+      return yield* runAdd({
+        names: options.names,
+        dir: paths.ui,
+        overwrite: options.overwrite,
+        platforms: Option.match(options.platform, {
+          onNone: () => paths.config.platforms,
+          onSome: (platform) => [platform]
+        })
+      })
     }).pipe(Effect.catchTags({ UnknownComponentError: fail, InvalidConfigError: fail }))
 ).pipe(Command.withDescription("Copy components and everything they import into your app."))
 

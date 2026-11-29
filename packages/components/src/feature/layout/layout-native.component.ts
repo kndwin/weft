@@ -2,6 +2,7 @@ import type * as UiNative from "@effect/ui-native/Native"
 import type { Look } from "@weft/design-system/ResolveSchema"
 import { getNativeStyles } from "@weft/engine-native/Styles"
 import { Match } from "effect"
+import { TextNative } from "../../platform/text/text-native.component.ts"
 import {
   LayoutContentNativeRecipe,
   LayoutFooterNativeRecipe,
@@ -30,14 +31,14 @@ export const LayoutNative = <Msg>(
   const region = (
     slot: string | ReadonlyArray<UiNative.NoTextInput<Msg, unknown>> | undefined,
     view: UiNative.ViewStyle,
-    text: UiNative.TextStyle
+    text: (label: string) => UiNative.NoTextInput<Msg, unknown>
   ) =>
     [slot ?? []]
       .filter((value) => value.length > 0)
       .map((value) =>
         h.view.style(view).children(
           ...Match.value(value).pipe(
-            Match.when(Match.string, (label) => [h.text.style(text).children(label)]),
+            Match.when(Match.string, (label) => [text(label)]),
             Match.orElse((children) => children)
           )
         )
@@ -45,14 +46,20 @@ export const LayoutNative = <Msg>(
   return h.view
     .style(root.view as UiNative.ViewStyle)
     .children(
-      ...region(options.header, header.view as UiNative.ViewStyle, header.text as UiNative.TextStyle),
-      ...region(
-        options.start,
-        getPanel("start").view as UiNative.ViewStyle,
-        getPanel("start").text as UiNative.TextStyle
+      ...region(options.header, header.view as UiNative.ViewStyle, (label) =>
+        TextNative(h, look, { weight: "semibold", children: label })
       ),
-      ...region(options.content ?? " ", content.view as UiNative.ViewStyle, root.text as UiNative.TextStyle),
-      ...region(options.end, getPanel("end").view as UiNative.ViewStyle, getPanel("end").text as UiNative.TextStyle),
-      ...region(options.footer, footer.view as UiNative.ViewStyle, footer.text as UiNative.TextStyle)
+      ...region(options.start, getPanel("start").view as UiNative.ViewStyle, (label) =>
+        TextNative(h, look, { tone: "muted", children: label })
+      ),
+      ...region(options.content ?? " ", content.view as UiNative.ViewStyle, (label) =>
+        TextNative(h, look, { children: label })
+      ),
+      ...region(options.end, getPanel("end").view as UiNative.ViewStyle, (label) =>
+        TextNative(h, look, { tone: "muted", children: label })
+      ),
+      ...region(options.footer, footer.view as UiNative.ViewStyle, (label) =>
+        TextNative(h, look, { size: "1", tone: "muted", children: label })
+      )
     )
 }

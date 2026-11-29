@@ -1,4 +1,4 @@
-import { tsconfig, viteConfig, weftBase, weftConfig } from "@weft/cli/templates"
+import { effectUiBase, effectUiCommit, tsconfig, viteConfig, weftBase, weftConfig } from "@weft/cli/templates"
 import {
   CodeBlockSchema,
   type ContentSection,
@@ -32,6 +32,14 @@ export const uiTree = `src/components/ui/
   button.component.recipe.web.ts  what only the web does, merged in
   button.parts.constant.ts        ui-kit parts and states it styles
   text.ts  stack.ts  layout.ts  …`
+
+export const terminalCommand = `pnpm add @opentui/core ${effectUiBase}/ui-opentui@${effectUiCommit} ${weftBase}/engine-tui@${release}
+pnpm weft add switch --platform terminal`
+
+export const nativeCommand = `pnpm add react-native ${effectUiBase}/ui-native@${effectUiCommit} ${weftBase}/engine-native@${release}
+pnpm weft add switch --platform native`
+
+export const platformsConfig = `platforms: ["web", "terminal", "native"]`
 
 export const themeCommand = "pnpm weft theme shadcn --name brand"
 
@@ -104,7 +112,7 @@ export const devCommand = "pnpm dev"
 const text = (value: string) => TextBlockSchema.make({ text: value })
 
 export const getStartedNotice = NoticeBlockSchema.make({
-  text: "Weft components are recipes. You copy their source into your app and own it, like shadcn. Your app depends on @weft/design-system only for token kinds, Theme, Style and the build step. Weft isn't on npm yet: every release is published to pkg.pr.new, and @effect/ui comes from its own pkg.pr.new snapshots. weft install sorts out both."
+  text: "Weft isn't on npm yet. Releases come from pkg.pr.new, and weft install sets that up."
 })
 
 export const getStartedSteps: ReadonlyArray<ContentSection> = [
@@ -114,24 +122,14 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
       text("Start from an empty folder with this package.json."),
       CodeBlockSchema.make({ code: appPackage, title: "package.json", language: "plain" }),
       text(
-        "Add the Weft CLI from the latest release, then let it install the rest: Effect, @effect/ui and @effect/ui-kit, @weft/design-system, the Weft Vite plugin, Vite and TypeScript, all pinned to the same release. It uses the package manager your lockfile names, or the one you pass with --package-manager."
+        "Add the CLI and let it install Effect, @effect/ui, the design system, the Vite plugin and TypeScript, pinned to one release. Add --dry-run to preview."
       ),
       CodeBlockSchema.make({ code: cliCommand, language: "shell" }),
-      text("To see the commands first without running them, pass --dry-run.")
-    ]
-  },
-  {
-    heading: "What weft install sets up",
-    blocks: [
       text(
-        "It also writes three files when they're missing, and keeps yours if they exist. weft.config.ts tells the CLI where things go: paths.ui is where weft add copies components, and paths.themes is where weft theme writes themes. Once you have a theme, list it in themes, and Loom uses it."
+        "It also writes weft.config.ts, vite.config.ts and tsconfig.json if they're missing. Existing files are kept."
       ),
-      CodeBlockSchema.make({ code: weftConfig, title: "weft.config.ts" }),
-      text(
-        "vite.config.ts adds the Weft plugin. It evaluates every *.component.recipe.ts, its web override and *.theme.ts during the build and replaces them with class names and static CSS, so nothing is styled at runtime. In dev it also serves Loom at /__weft/loom: a playground and message scenarios for every *.loom.ts. It also points @/ at src."
-      ),
-      CodeBlockSchema.make({ code: viteConfig, title: "vite.config.ts" }),
-      text("tsconfig.json resolves @/ the same way, so components import as @/components/ui/button."),
+      CodeBlockSchema.make({ code: weftConfig, title: "weft.config.ts", collapsible: true }),
+      CodeBlockSchema.make({ code: viteConfig, title: "vite.config.ts", collapsible: true }),
       CodeBlockSchema.make({ code: tsconfig, title: "tsconfig.json", language: "plain", collapsible: true })
     ]
   },
@@ -139,30 +137,32 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
     heading: "Add components",
     blocks: [
       text(
-        "weft add copies each component into src/components/ui, along with everything it imports: the token contract, shared scales, ui-kit parts and any other component it uses. Imports are rewritten to point at your copies."
+        "weft add copies each component and everything it imports into src/components/ui, with imports pointed at your copies. Run it with no names to list them all. Existing files are kept unless you pass --overwrite."
       ),
       CodeBlockSchema.make({ code: addCommand, language: "shell" }),
       CodeBlockSchema.make({ code: uiTree, language: "plain" }),
-      text(
-        "Run it with no names to list every component. A file you already have is kept, so your edits are safe; pass --overwrite to take the latest version instead."
-      ),
       CodeBlockSchema.make({ code: listCommand, language: "shell" })
+    ]
+  },
+  {
+    heading: "Add other platforms",
+    blocks: [
+      text("Web is the default. For a terminal, add OpenTUI and the terminal engine, then pass --platform terminal."),
+      CodeBlockSchema.make({ code: terminalCommand, language: "shell" }),
+      text("For iOS and Android, add React Native and the native engine, then pass --platform native."),
+      CodeBlockSchema.make({ code: nativeCommand, language: "shell" }),
+      text("Or list them in weft.config.ts, and weft add copies every version."),
+      CodeBlockSchema.make({ code: platformsConfig, title: "weft.config.ts" })
     ]
   },
   {
     heading: "Create your theme",
     blocks: [
       text(
-        "A theme fills in every token of your contract, and modes override part of it. weft theme starts yours from a copy of a shipped one (shadcn or astryx), named and wired to your contract."
+        "weft theme copies shadcn or astryx into your app under your name. Or design one in the Theme panel and copy its command from Theming. A missing token or bad value fails the build."
       ),
       CodeBlockSchema.make({ code: themeCommand, language: "shell" }),
-      text(
-        "Or design it in the theme panel first: pick custom, choose an accent, radius, density and fonts, and Theming gives you the weft theme command that writes that exact theme."
-      ),
-      text(
-        "Each token group is provided with Layer.succeed, and dark mode is a layer of the groups it changes. Change the values to make it yours, or build one in the theme panel and copy it from Theming. The compiler and the build both fail on a missing token or a bad value."
-      ),
-      CodeBlockSchema.make({ code: themeFile, title: "src/brand.theme.ts" })
+      CodeBlockSchema.make({ code: themeFile, title: "src/brand.theme.ts", collapsible: true })
     ]
   },
   {
@@ -178,9 +178,7 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
   {
     heading: "Make it yours",
     blocks: [
-      text(
-        'The components are your code now. Change a recipe and the CSS rebuilds; add a variant, a part or a token as you need. Add data-mode="dark" to any element to switch the mode below it. Theming covers the contract in depth, and Templates show whole pages built from these components.'
-      )
+      text('Edit any recipe and the CSS rebuilds. Set data-mode="dark" on an element to switch everything inside it.')
     ]
   }
 ]

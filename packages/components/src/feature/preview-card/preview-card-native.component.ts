@@ -3,6 +3,7 @@ import type * as UiNative from "@effect/ui-native/Native"
 import type { Look } from "@weft/design-system/ResolveSchema"
 import { getNativeStyles } from "@weft/engine-native/Styles"
 import { Match } from "effect"
+import { TextNative } from "../../platform/text/text-native.component.ts"
 import { PreviewCardNativeRecipe } from "./preview-card.component.recipe.native.ts"
 
 export const PreviewCardNative = <Msg>(
@@ -35,10 +36,10 @@ export const PreviewCardNative = <Msg>(
       .attr("role", "dialog")
       .style(popup.view as UiNative.ViewStyle)
       .children(
-        h.text.style({ ...base, fontWeight: "600" }).children(options.title),
+        TextNative(h, look, { weight: "semibold", children: options.title }),
         ...Match.value(options.description).pipe(
           Match.when(undefined, () => []),
-          Match.orElse((text) => [h.text.style({ ...base, opacity: 0.7 }).children(text)])
+          Match.orElse((text) => [TextNative(h, look, { tone: "muted", children: text })])
         )
       )
   )

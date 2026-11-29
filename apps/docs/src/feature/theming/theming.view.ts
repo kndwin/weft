@@ -8,15 +8,15 @@ import type { ThemeTabsProps } from "./theme-tabs.schema.ts"
 import { themesIntro, themingSections } from "./theming.constant.ts"
 
 export const ThemingPage = <Msg>(h: Html.H<Msg>, props: ThemeTabsProps, onCustomize: Msg) => [
+  VStack(h.section, { gap: "3" }).children(
+    Heading(h, "Themes"),
+    Text(h.p).children(themesIntro),
+    ThemeTabs(h, { key: "theme-tabs", props, onEmit: { OpenedPanel: () => onCustomize } })
+  ),
   ...themingSections.map((section, index) =>
     VStack(h.section, { gap: "3" }).children(
       Heading(h, section.heading),
       ...Blocks(h, `theming-${index}`, section.blocks, false)
     )
-  ),
-  VStack(h.section, { gap: "3" }).children(
-    Heading(h, "Themes"),
-    Text(h.p).children(themesIntro),
-    ThemeTabs(h, { key: "theme-tabs", props, onEmit: { OpenedPanel: () => onCustomize } })
   )
 ]

@@ -29,6 +29,19 @@ describe("loadPaths", () => {
       const paths = yield* loadPaths(cwd, { ui: Option.none(), themes: Option.none() })
       // Assert
       assert.deepStrictEqual([paths.ui, paths.themes], ["src/components/ui", "src"])
+      assert.deepStrictEqual(paths.config.platforms, ["web"])
+    }).pipe(Effect.provide(NodeServices.layer))
+  )
+
+  it.effect("reads the platforms weft.config.ts lists", () =>
+    Effect.gen(function* () {
+      // Arrange
+      const cwd = mkdtempSync(join(tmpdir(), "weft-config-"))
+      writeFileSync(join(cwd, "weft.config.ts"), 'export default { platforms: ["web", "terminal"] }\n')
+      // Act
+      const paths = yield* loadPaths(cwd, { ui: Option.none(), themes: Option.none() })
+      // Assert
+      assert.deepStrictEqual(paths.config.platforms, ["web", "terminal"])
     }).pipe(Effect.provide(NodeServices.layer))
   )
 

@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "switch",
   layout: "column",
+  interact: { kind: "flip", key: "checked" },
   showcase: [
     { label: "Wi-Fi", checked: true },
     { label: "Bluetooth", checked: false, focused: true },

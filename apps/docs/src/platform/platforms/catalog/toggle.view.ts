@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "toggle",
   layout: "row",
+  interact: { kind: "flip", key: "pressed" },
   nativeLayout: "row",
   showcase: [
     { label: "Bold", pressed: true },

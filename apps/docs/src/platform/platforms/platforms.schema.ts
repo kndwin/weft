@@ -11,6 +11,15 @@ export type Platform = typeof PlatformSchema.Type
 export const SpecimenSchema = Schema.Record(Schema.String, Schema.Unknown)
 export type Specimen = typeof SpecimenSchema.Type
 
+export const ChildSpecimenSchema = Schema.Struct({ component: Schema.String, props: SpecimenSchema })
+export type ChildSpecimen = typeof ChildSpecimenSchema.Type
+
+export const GetChildSpecimensInputSchema = Schema.Struct({ specimen: SpecimenSchema })
+export type GetChildSpecimensInput = typeof GetChildSpecimensInputSchema.Type
+
+export const RendererNameSchema = Schema.Struct({ component: Schema.String, module: Schema.String })
+export type RendererName = typeof RendererNameSchema.Type
+
 export const LayoutSchema = Schema.Literals(["row", "column"])
 export type Layout = typeof LayoutSchema.Type
 
@@ -19,12 +28,30 @@ export const MapSpecimensToSourceInputSchema = Schema.Struct({
   module: Schema.String,
   layout: LayoutSchema,
   native: Schema.Boolean,
-  specimens: Schema.Array(SpecimenSchema)
+  specimens: Schema.Array(SpecimenSchema),
+  renderers: Schema.optional(Schema.Record(Schema.String, RendererNameSchema))
 })
 export type MapSpecimensToSourceInput = typeof MapSpecimensToSourceInputSchema.Type
 
-export const MapValueToSourceInputSchema = Schema.Struct({ value: Schema.Unknown })
+export const MapValueToSourceInputSchema = Schema.Struct({
+  value: Schema.Unknown,
+  renderers: Schema.optional(Schema.Record(Schema.String, RendererNameSchema)),
+  indent: Schema.optional(Schema.String)
+})
 export type MapValueToSourceInput = typeof MapValueToSourceInputSchema.Type
+
+export const InteractionSchema = Schema.Struct({
+  kind: Schema.Literals(["flip", "press", "pick", "multi", "list", "range", "dismiss", "text"]),
+  key: Schema.optional(Schema.String),
+  items: Schema.optional(Schema.String),
+  label: Schema.optional(Schema.String),
+  focus: Schema.optional(Schema.Literals(["self", "item", "none"])),
+  follow: Schema.optional(Schema.Boolean),
+  parent: Schema.optional(Schema.String),
+  type: Schema.optional(Schema.String),
+  step: Schema.optional(Schema.Number)
+})
+export type Interaction = typeof InteractionSchema.Type
 
 export interface PlatformRenderer {
   readonly component: string
@@ -39,6 +66,7 @@ export interface PlatformEntry {
   readonly showcase: ReadonlyArray<Specimen>
   readonly tui?: PlatformRenderer | undefined
   readonly native?: PlatformRenderer | undefined
+  readonly interact?: Interaction | undefined
 }
 
 export const GetTerminalVarsInputSchema = Schema.Struct({

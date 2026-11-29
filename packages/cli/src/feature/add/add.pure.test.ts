@@ -1,21 +1,33 @@
 import { assert, describe, it } from "@effect/vitest"
 import { Option } from "effect"
-import { getComponentNames, getComponentPath } from "./add.pure.ts"
+import { getComponentNames, getComponentPath, getImportLine, getPlatformPackages } from "./add.pure.ts"
 
 const exports = {
   "./button": "./src/platform/button/button.component.ts",
+  "./button-tui": "./src/platform/button/button-tui.component.ts",
+  "./button-native": "./src/platform/button/button-native.component.ts",
   "./layout/stack": "./src/feature/layout/stack.component.ts",
+  "./stack-tui": "./src/feature/layout/stack-tui.component.ts",
   "./tokens": "./src/platform/token/contract.token.ts"
 }
 
 describe("getComponentNames", () => {
-  it("lists components by their short names, sorted", () => {
+  it("lists web components by their short names, sorted", () => {
     // Arrange
-    const input = { exports }
+    const input = { exports, platform: "web" as const }
     // Act
     const names = getComponentNames(input)
     // Assert
     assert.deepStrictEqual(names, ["button", "stack"])
+  })
+
+  it("lists the components a platform has a version of", () => {
+    // Arrange
+    const platforms = ["terminal", "native"] as const
+    // Act
+    const names = platforms.map((platform) => getComponentNames({ exports, platform }))
+    // Assert
+    assert.deepStrictEqual(names, [["button", "stack"], ["button"]])
   })
 })
 
@@ -24,7 +36,7 @@ describe("getComponentPath", () => {
     // Arrange
     const names = ["stack", "layout/stack"]
     // Act
-    const paths = names.map((name) => getComponentPath({ exports, name }))
+    const paths = names.map((name) => getComponentPath({ exports, name, platform: "web" }))
     // Assert
     assert.deepStrictEqual(paths, [
       Option.some("src/feature/layout/stack.component.ts"),
@@ -32,12 +44,76 @@ describe("getComponentPath", () => {
     ])
   })
 
+  it("finds a component's terminal and native versions", () => {
+    // Arrange
+    const platforms = ["terminal", "native"] as const
+    // Act
+    const paths = platforms.map((platform) => getComponentPath({ exports, name: "button", platform }))
+    // Assert
+    assert.deepStrictEqual(paths, [
+      Option.some("src/platform/button/button-tui.component.ts"),
+      Option.some("src/platform/button/button-native.component.ts")
+    ])
+  })
+
+  it("finds nothing for a platform the component has no version for", () => {
+    // Arrange
+    const input = { exports, name: "layout/stack", platform: "native" as const }
+    // Act
+    const path = getComponentPath(input)
+    // Assert
+    assert.deepStrictEqual(path, Option.none())
+  })
+
   it("finds nothing for a module that isn't a component", () => {
     // Arrange
     const name = "tokens"
     // Act
-    const path = getComponentPath({ exports, name })
+    const path = getComponentPath({ exports, name, platform: "web" })
     // Assert
     assert.deepStrictEqual(path, Option.none())
+  })
+})
+
+describe("getImportLine", () => {
+  it("imports the copied component through @/ when it lives under src", () => {
+    // Arrange
+    const input = {
+      dir: "src/components/ui",
+      path: "src/feature/switch/switch-tui.component.ts",
+      source: "export const SwitchTui = () => null\nexport const SwitchTuiRecipe = {}"
+    }
+    // Act
+    const line = getImportLine(input)
+    // Assert
+    assert.strictEqual(line, 'import { SwitchTui } from "@/components/ui/switch-tui"')
+  })
+
+  it("imports from the folder as given otherwise", () => {
+    // Arrange
+    const input = {
+      dir: "app/ui/",
+      path: "src/feature/layout/stack.component.ts",
+      source: "export const HStack = () => null\nexport const VStack = () => null"
+    }
+    // Act
+    const line = getImportLine(input)
+    // Assert
+    assert.strictEqual(line, 'import { HStack, VStack } from "app/ui/stack"')
+  })
+})
+
+describe("getPlatformPackages", () => {
+  it("names each platform's runtime packages", () => {
+    // Arrange
+    const platforms = ["web", "terminal", "native"] as const
+    // Act
+    const packages = platforms.map((platform) => getPlatformPackages({ platform }))
+    // Assert
+    assert.deepStrictEqual(packages, [
+      [],
+      ["@effect/ui-opentui", "@opentui/core", "@weft/engine-tui", "@weft/theme-shadcn"],
+      ["@effect/ui-native", "react-native", "@weft/engine-native"]
+    ])
   })
 })

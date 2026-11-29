@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "collapsible",
   layout: "column",
+  interact: { kind: "flip", key: "open" },
   showcase: [
     { trigger: "Shipping details", open: true, content: "Standard shipping takes 3 to 5 working days." },
     { trigger: "Returns", open: false, focused: true },

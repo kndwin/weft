@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "menu",
   layout: "row",
+  interact: { kind: "list", focus: "none" },
   showcase: [
     {
       trigger: "File",

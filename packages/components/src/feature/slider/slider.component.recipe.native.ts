@@ -20,7 +20,8 @@ export const SliderNativeRecipe = Recipe.makeOverride(
     indicator: { left: Style.Length.Zero, borderRadius: Tokens.Radius.Full },
     thumb: {
       borderRadius: Tokens.Radius.Full,
-      borderCurve: Native.BorderCurve.Circular
+      borderCurve: Native.BorderCurve.Circular,
+      boxShadow: Tokens.Shadow.Control
     }
   }
 })

@@ -5,6 +5,7 @@ import type { PlatformEntry } from "../platforms.schema.ts"
 export const Platform: PlatformEntry = {
   recipe: "toggle-group",
   layout: "column",
+  interact: { kind: "multi" },
   showcase: [
     {
       label: "View",
