@@ -1,6 +1,8 @@
 import { Button } from "@weft/components/button"
-import { ButtonNativeRecipe } from "@weft/components/button-native-recipe"
-import { ButtonTuiRecipe } from "@weft/components/button-tui-recipe"
+import { ButtonNative } from "@weft/components/button-native"
+import { ButtonTui } from "@weft/components/button-tui"
+import * as MockHost from "../mock-host/mock-host.make.ts"
+import { NativeTree, TuiTree } from "../mock-host/mock-host.view.ts"
 import { CodeBlock } from "@weft/components/code-block"
 import { DeviceFrame } from "@weft/components/device-frame"
 import { Center } from "@weft/components/layout/center"
@@ -9,9 +11,6 @@ import { Tabs } from "@weft/components/tabs"
 import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
 import { mapCssColorToHex } from "@weft/design-system/Color"
-import { getNativeStyles } from "@weft/engine-native/Styles"
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import * as Tui from "@weft/engine-tui/Tui"
 import { Match, Option, Schema } from "effect"
 import buttonRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.ts?raw"
 import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.web.ts?raw"
@@ -21,7 +20,6 @@ import type { Vars } from "../theme/theme.schema.ts"
 import { Heading } from "../ui/ui.view.ts"
 import { platformTabs, terminalCells } from "./platforms.constant.ts"
 import { getTerminalVars } from "./platforms.pure.ts"
-import { mapNativeStyleToCss } from "./platforms.pure.map.ts"
 import { type Platform, PlatformSchema, type Specimen } from "./platforms.schema.ts"
 
 const showcase: ReadonlyArray<Specimen> = [
@@ -42,83 +40,43 @@ const recipes: Record<Platform, { readonly name: string; readonly code: string }
 const hexOf = (color: string | undefined, fallback: string) =>
   Option.getOrElse(mapCssColorToHex({ color: color ?? "" }), () => fallback)
 
-const has = (mask: number | undefined, bit: number) => ((mask ?? 0) & bit) === bit
-
-const TerminalButton = <Msg>(h: Html.H<Msg>, vars: Vars, screen: string, specimen: Specimen) => {
-  const { root } = getTuiStyles({
-    recipe: ButtonTuiRecipe,
-    theme: { vars: { base: vars, modes: {} } },
-    props: { tone: specimen.tone, size: specimen.size },
-    states: {
-      focusVisible: specimen.focused === true,
-      disabled: specimen.disabled === true,
-      pressed: specimen.pressed === true
-    }
-  })
-  const fill = root.box.backgroundColor
-  const fg = root.text.fg ?? hexOf(vars["--gray-12"], "#ffffff")
-  const color = Match.value(has(root.text.attributes, Tui.attributeBits.dim)).pipe(
-    Match.when(true, () => `color-mix(in srgb, ${fg} 50%, ${fill ?? screen})`),
-    Match.orElse(() => fg)
-  )
-  const half = (side: string) =>
-    Match.value(fill).pipe(
-      Match.when(undefined, () => ""),
-      Match.orElse((f) => `background:linear-gradient(to ${side},${f} 50%,transparent 50%)`)
-    )
-  const label = Match.value(root.uppercase).pipe(
-    Match.when(true, () => specimen.label.toUpperCase()),
-    Match.orElse(() => specimen.label)
-  )
-  return h.span.attr("style", "display:inline-flex;flex-direction:column").children(
-    h.span.attr("style", `height:1.2em;${half("top")}`),
-    h.span
-      .attr(
-        "style",
-        [
-          "height:1.2em",
-          "white-space:pre",
-          `padding:0 ${root.box.paddingRight ?? 0}ch 0 ${root.box.paddingLeft ?? 0}ch`,
-          `background:${fill ?? "transparent"}`,
-          `color:${color}`,
-          `font-weight:${Match.value(has(root.text.attributes, Tui.attributeBits.bold)).pipe(
-            Match.when(true, () => "700"),
-            Match.orElse(() => "400")
-          )}`,
-          `text-decoration:${Match.value(has(root.text.attributes, Tui.attributeBits.underline)).pipe(
-            Match.when(true, () => "underline"),
-            Match.orElse(() => "none")
-          )}`
-        ].join(";")
-      )
-      .children(label),
-    h.span.attr("style", `height:1.2em;${half("bottom")}`)
-  )
-}
+const terminalH = MockHost.make([
+  "box",
+  "text",
+  "span",
+  "b",
+  "i",
+  "u",
+  "scrollbox",
+  "input",
+  "select",
+  "tabSelect",
+  "slider"
+])
+const nativeH = MockHost.make(["view", "text", "image", "scrollView", "textInput", "switch", "activityIndicator"])
 
 const TerminalScreen = <Msg>(h: Html.H<Msg>, pageVars: Vars, specimens: ReadonlyArray<Specimen>) => {
   const vars = getTerminalVars({ vars: pageVars, cells: terminalCells })
   const screen = hexOf(vars["--gray-1"], "#000000")
+  const fg = hexOf(vars["--gray-12"], "#ffffff")
+  const look = { theme: { vars: { base: vars, modes: {} } } }
   return Text(h.div, { mono: true, size: "1" })
     .attr(
       "style",
-      `background:${screen};line-height:1.2;padding:1.2em 1ch;display:flex;flex-wrap:wrap;column-gap:1ch;row-gap:1.2em`
+      `background:${screen};color:${fg};line-height:1.2;padding:1.2em 1ch;display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:1ch;row-gap:1.2em`
     )
-    .children(...specimens.map((specimen) => TerminalButton(h, vars, screen, specimen)))
+    .children(
+      ...specimens.flatMap((specimen) =>
+        TuiTree(h, MockHost.makeTree(ButtonTui(terminalH as never, look, specimen)), screen, fg)
+      )
+    )
 }
 
-const nativeView = "display:flex;flex-direction:column;box-sizing:border-box;position:relative;flex-shrink:0"
-
-const NativeButton = <Msg>(h: Html.H<Msg>, vars: Vars, specimen: Specimen) => {
-  const { root } = getNativeStyles({
-    recipe: ButtonNativeRecipe,
-    theme: { vars: { base: vars, modes: {} } },
-    props: { tone: specimen.tone, size: specimen.size },
-    states: { disabled: specimen.disabled === true, pressed: specimen.pressed === true, active: false }
-  })
-  return h.div
-    .attr("style", `${nativeView};${mapNativeStyleToCss({ style: root.view })}`)
-    .children(h.span.attr("style", mapNativeStyleToCss({ style: root.text })).children(specimen.label))
+const NativeScreen = <Msg>(h: Html.H<Msg>, vars: Vars, specimens: ReadonlyArray<Specimen>) => {
+  const look = { theme: { vars: { base: vars, modes: {} } } }
+  return specimens.flatMap((specimen) =>
+    NativeTree(h, MockHost.makeTree(ButtonNative(nativeH as never, look, specimen)))
+  )
 }
 
 export const PlatformPreview = <Msg>(
@@ -159,7 +117,7 @@ export const PlatformPreview = <Msg>(
             Match.when("ios", () => "iOS (mocked)"),
             Match.orElse(() => "Android (mocked)")
           ),
-          children: options.specimens.map((specimen) => NativeButton(h, options.vars, specimen))
+          children: NativeScreen(h, options.vars, options.specimens)
         })
       )
     )

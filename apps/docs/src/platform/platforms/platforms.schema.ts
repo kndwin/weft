@@ -10,11 +10,11 @@ export type Platform = typeof PlatformSchema.Type
 
 export const SpecimenSchema = Schema.Struct({
   label: Schema.String,
-  tone: Schema.optional(Schema.Literals(["primary", "neutral", "danger", "ghost"])),
-  size: Schema.optional(Schema.Literals(["1", "2"])),
-  disabled: Schema.optional(Schema.Boolean),
-  focused: Schema.optional(Schema.Boolean),
-  pressed: Schema.optional(Schema.Boolean)
+  tone: Schema.optionalKey(Schema.Literals(["primary", "neutral", "danger", "ghost"])),
+  size: Schema.optionalKey(Schema.Literals(["1", "2"])),
+  disabled: Schema.optionalKey(Schema.Boolean),
+  focused: Schema.optionalKey(Schema.Boolean),
+  pressed: Schema.optionalKey(Schema.Boolean)
 })
 export type Specimen = typeof SpecimenSchema.Type
 
