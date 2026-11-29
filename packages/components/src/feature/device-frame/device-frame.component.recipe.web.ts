@@ -10,6 +10,11 @@ const centered = {
   transform: Web.TranslateX({ value: Style.Length.Percent({ value: -50 }) })
 } as const
 
+const phoneScreen = {
+  overflowY: Style.Overflow.Auto,
+  scrollbarWidth: Web.ScrollbarWidth.Thin
+} as const
+
 const phoneFrame = {
   width: TokenLength.makeCalc`${Tokens.Spacing({ value: 12 })} * 6.5`,
   height: TokenLength.makeCalc`${Tokens.Spacing({ value: 12 })} * 12`
@@ -40,6 +45,7 @@ export const DeviceFrameWebRecipe = Recipe.makeOverride(
           borderRadius: TokenLength.makeCalc`${Tokens.Spacing({ value: 12 })} - ${Tokens.Spacing({ value: 1 })}`
         },
         notch: { width: TokenLength.makeCalc`${Tokens.Spacing({ value: 12 })} * 1.75` },
+        screen: phoneScreen,
         bar: { width: TokenLength.makeCalc`${Tokens.Spacing({ value: 12 })} * 2` }
       },
       android: {
@@ -48,6 +54,7 @@ export const DeviceFrameWebRecipe = Recipe.makeOverride(
           borderWidth: TokenLength.makeCalc`${Tokens.Spacing({ value: 1 })} * 1.5`,
           borderRadius: TokenLength.makeCalc`${Tokens.Spacing({ value: 6 })} + ${Tokens.Spacing({ value: 1 })}`
         },
+        screen: phoneScreen,
         bar: {
           width: TokenLength.makeCalc`${Tokens.Spacing({ value: 12 })} * 1.5`,
           height: TokenLength.makeCalc`${Tokens.Spacing({ value: 1 })} * 0.75`

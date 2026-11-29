@@ -52,7 +52,7 @@ const collectImplicitBorders = (nodes: ReadonlyArray<MockNode | string>): Readon
   nodes.flatMap((node) => {
     if (typeof node === "string") return []
     const own = [node]
-      .filter((n) => n.tag === "box" && n.style["border"] !== true)
+      .filter((n) => n.tag === "box" && n.style["border"] !== true && !Array.isArray(n.style["border"]))
       .filter((n) => borderKeys.some((key) => n.style[key] !== undefined))
       .map((n) => JSON.stringify(n).slice(0, 100))
     return [...own, ...collectImplicitBorders(node.children)]

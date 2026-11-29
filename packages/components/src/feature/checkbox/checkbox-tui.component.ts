@@ -31,6 +31,9 @@ export const CheckboxTui = <Msg>(
     Match.orElse(() => "[ ]")
   )
   return h.box
-    .style({ ...root.box, flexDirection: "row" })
-    .children(h.text.style(box.text).children(glyph), h.text.style(root.text).children(options.label ?? ""))
+    .style({ ...root.box, flexDirection: "row", alignItems: "flex-start" })
+    .children(
+      h.text.style({ ...box.text, flexShrink: 0, wrapMode: "none" }).children(glyph),
+      h.text.style({ ...root.text, flexShrink: 1 }).children(options.label ?? "")
+    )
 }

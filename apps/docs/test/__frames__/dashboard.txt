@@ -1,0 +1,35 @@
+
+                                                                    ▄▄▄▄▄▄▄▄▄▄
+  Overview                                           7d  30d  90d     Export
+  How the business is doing, at a glance.                           ▀▀▀▀▀▀▀▀▀▀
+
+  ╭────────────────╮ ╭─────────────────╮ ╭────────────────╮ ╭────────────────╮
+  │ Revenue        │ │ Active users    │ │ Conversion     │ │ Churn          │
+  │ $54,120        │ │ 9,860           │ │ 3.1%           │ │ 1.2%           │
+  │ +11.6% vs prev │ │ +6.1% vs prev   │ │ +0.4% vs prev  │ │ +0.2% vs prev  │
+  ╰────────────────╯ ╰─────────────────╯ ╰────────────────╯ ╰────────────────╯
+
+  ╭────────────────────────────────────╮ ╭───────────────────────────────────╮
+  │ Goals                              │ │ Activity                          │
+  │                                    │ │                                   │
+  │ Monthly revenue target         74% │ │  All  Mentions                    │
+  │                                    │ │ ━━━━━──────────────────           │
+  │                                    │ │                                   │
+  │ New sign-ups                   58% │ │ 4 events in the last 24 hours     │
+  │                                    │ │                                   │
+  │                                    │ │ ▐GH▌ Grace Hopper              2m │
+  │ Support replies under 1h       91% │ │      upgraded to the Team plan    │
+  │                                    │ │                                   │
+  │                                    │ │ ▐AT▌ Alan Turing              18m │
+  │ Seats used                42 of 50 │ │      mentioned you in Q4          │
+  │                                    │ │      planning                     │
+  ╰────────────────────────────────────╯ │                                   │
+                                         │ ▐KJ▌ Katherine Johnson         1h │
+                                         │      invited 3 teammates          │
+                                         │                                   │
+                                         │ ▐MH▌ Margaret Hamilton         3h │
+                                         │      mentioned you in Release     │
+                                         │      notes                        │
+                                         ╰───────────────────────────────────╯
+
+  ←→ range  tab pane  e export  q quit                           updated 09:41

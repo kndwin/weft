@@ -9,7 +9,7 @@ export const DateFieldTuiRecipe = Recipe.makeOverride(
   Tui.Target
 )({
   base: {
-    root: { gap: Style.Length.Zero },
+    root: { maxWidth: Style.Length.Fill, gap: Style.Length.Zero },
     label: { attributes: [Tui.Attribute.Bold] },
     group: { gap: Style.Length.Zero },
     input: {

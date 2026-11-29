@@ -32,3 +32,9 @@ export const recipeAliases: Readonly<Record<string, string>> = {
   "date-picker": "date-field",
   "range-calendar": "calendar"
 }
+
+export const screenSources = import.meta.glob<string>("./screens/*.view.ts", {
+  eager: true,
+  query: "?raw",
+  import: "default"
+})

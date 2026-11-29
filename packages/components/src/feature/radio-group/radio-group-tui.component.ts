@@ -36,15 +36,20 @@ export const RadioGroupTui = <Msg>(
           focusVisible: options.focused === entry.value
         }
       })
-      return h.box.style({ ...item.box, flexDirection: "row" }).children(
-        h.text.style(radio.text).children(
+      return h.box.style({ ...item.box, flexDirection: "row", alignItems: "flex-start" }).children(
+        h.text.style({ ...radio.text, flexShrink: 0, wrapMode: "none" }).children(
           Match.value(checked).pipe(
             Match.when(true, () => "(●)"),
             Match.orElse(() => "( )")
           )
         ),
         h.text
-          .style({ ...root.text, ...item.text, attributes: (item.text.attributes ?? 0) | (radio.text.attributes ?? 0) })
+          .style({
+            ...root.text,
+            ...item.text,
+            flexShrink: 1,
+            attributes: (item.text.attributes ?? 0) | (radio.text.attributes ?? 0)
+          })
           .children(entry.label)
       )
     })

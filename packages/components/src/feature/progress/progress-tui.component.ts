@@ -21,28 +21,27 @@ export const ProgressTui = <Msg>(
   )
   const states = { indeterminate: options.value === null, complete: fraction >= 1 && options.value !== null }
   const { root, header, label, value, track, indicator } = getTuiStyles({ recipe: ProgressTuiRecipe, ...look, states })
-  const width = Match.value(root.box.width).pipe(
-    Match.when(Match.number, (n) => n),
-    Match.orElse(() => options.label.length)
-  )
-  const filled = Math.round(fraction * width)
   const text = Match.value(options.value).pipe(
     Match.when(null, () => options.valueText ?? ""),
     Match.orElse(() => options.valueText ?? `${Math.round(fraction * 100)}%`)
   )
   return h.box.style({ ...root.box, flexDirection: "column", gap: 0 }).children(
     h.box
-      .style({ ...header.box, flexDirection: "row", justifyContent: "space-between", width })
+      .style({ ...header.box, flexDirection: "row", justifyContent: "space-between", width: "100%" })
       .children(h.text.style(label.text).children(options.label), h.text.style(value.text).children(text)),
-    h.box.style({ flexDirection: "row" }).children(
-      ...[
-        { cells: filled, text: indicator.text, fg: indicator.box.backgroundColor },
-        { cells: width - filled, text: track.text, fg: track.box.backgroundColor }
-      ]
-        .filter((segment) => segment.cells > 0)
-        .map((segment) =>
-          h.text.style({ ...segment.text, fg: segment.fg ?? "transparent" }).children("█".repeat(segment.cells))
-        )
-    )
+    h.box
+      .style({
+        flexDirection: "row",
+        width: "100%",
+        height: 1,
+        backgroundColor: track.box.backgroundColor ?? "transparent"
+      })
+      .children(
+        h.box.style({
+          width: `${Math.round(fraction * 1000) / 10}%`,
+          height: 1,
+          backgroundColor: indicator.box.backgroundColor ?? "transparent"
+        })
+      )
   )
 }

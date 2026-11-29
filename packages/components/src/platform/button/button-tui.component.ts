@@ -31,10 +31,14 @@ export const ButtonTui = <Msg>(h: OpenTui.H<Msg>, look: Look, options: ButtonTui
   return Match.value(root.half).pipe(
     Match.when(true, () => {
       const { border: _border, borderColor: _color, ...layout } = borderOnly
-      const edge = { fg: backgroundColor ?? "transparent" }
-      const width = options.label.length + (paddingLeft ?? 0) + (paddingRight ?? 0)
+      const edge = { fg: backgroundColor ?? "transparent", wrapMode: "none" as const }
+      const width = Match.value(layout.width).pipe(
+        Match.when(Match.number, (cells) => cells),
+        Match.when(Match.string, () => 512),
+        Match.orElse(() => options.label.length + (paddingLeft ?? 0) + (paddingRight ?? 0))
+      )
       return h.box
-        .style({ ...layout, flexDirection: "column", gap: 0 })
+        .style({ ...layout, flexDirection: "column", gap: 0, overflow: "hidden" })
         .children(
           h.text.style(edge).children(Tui.HalfBlock.top.repeat(width)),
           fill,

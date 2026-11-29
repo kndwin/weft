@@ -9,6 +9,7 @@ export const SelectTuiRecipe = Recipe.makeOverride(
   Tui.Target
 )({
   base: {
+    root: { maxWidth: Style.Length.Fill },
     trigger: {
       border: Tui.Border.Rounded,
       states: { focusVisible: { borderColor: Tokens.Accent({ value: 9 }), attributes: [Tui.Attribute.Bold] } }

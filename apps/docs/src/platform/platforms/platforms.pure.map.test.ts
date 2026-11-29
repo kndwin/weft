@@ -113,4 +113,13 @@ describe("mapSpecimensToSource", () => {
       ].join("\n")
     )
   })
+
+  it("spreads React Native's vertical and horizontal padding over both sides", () => {
+    // Arrange
+    const style = { paddingVertical: 8, marginHorizontal: 4 }
+    // Act
+    const css = mapNativeStyleToCss({ style })
+    // Assert
+    assert.strictEqual(css, "padding-top:8px;padding-bottom:8px;margin-left:4px;margin-right:4px")
+  })
 })

@@ -1,4 +1,5 @@
 import * as Recipe from "@weft/design-system/Recipe"
+import * as Style from "@weft/design-system/Style"
 import * as Tui from "@weft/engine-tui/Tui"
 import * as Tokens from "../../platform/token/contract.token.ts"
 import { FileDropBaseRecipe } from "./file-drop.component.recipe.ts"
@@ -8,7 +9,11 @@ export const FileDropTuiRecipe = Recipe.makeOverride(
   Tui.Target
 )({
   base: {
-    root: { paddingInline: Tokens.Spacing({ value: 4 }), paddingBlock: Tokens.Spacing({ value: 2 }) },
+    root: {
+      maxWidth: Style.Length.Fill,
+      paddingInline: Tokens.Spacing({ value: 4 }),
+      paddingBlock: Tokens.Spacing({ value: 2 })
+    },
     label: { attributes: [Tui.Attribute.Bold] },
     trigger: {
       border: Tui.Border.Half,

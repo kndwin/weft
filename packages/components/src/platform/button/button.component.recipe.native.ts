@@ -10,6 +10,7 @@ export const ButtonNativeRecipe = Recipe.makeOverride(
 )({
   base: {
     root: {
+      flexDirection: Style.FlexDirection.Row,
       borderRadius: Tokens.Radius.Control,
       borderCurve: Native.BorderCurve.Continuous,
       states: { active: { opacity: Style.Opacity({ value: 0.85 }) } }

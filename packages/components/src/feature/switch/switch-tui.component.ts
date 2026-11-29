@@ -23,17 +23,18 @@ export const SwitchTui = <Msg>(
       focusVisible: options.focused === true
     }
   })
-  return h.box.style({ ...root.box, flexDirection: "row" }).children(
+  return h.box.style({ ...root.box, flexDirection: "row", alignItems: "flex-start" }).children(
     h.box
       .style({
         ...track.box,
         flexDirection: "row",
+        flexShrink: 0,
         justifyContent: Match.value(options.checked).pipe(
           Match.when(true, () => "flex-end" as const),
           Match.orElse(() => "flex-start" as const)
         )
       })
       .children(h.text.style({ ...thumb.text, fg: thumb.box.backgroundColor }).children("●")),
-    h.text.style(root.text).children(options.label ?? "")
+    h.text.style({ ...root.text, flexShrink: 1 }).children(options.label ?? "")
   )
 }
