@@ -5,7 +5,7 @@ import { update } from "./app.update.ts"
 import { head, view } from "./app.view.ts"
 
 export const App = AppDef.make({
-  init: ($) => ({ route: $.props.route, panel: false, choices: initialChoices, copied: false }),
+  init: ($) => ({ route: $.props.route, panel: false, choices: initialChoices, copied: false, menu: false }),
   update,
   subscriptions,
   head,

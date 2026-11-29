@@ -37,7 +37,7 @@ export const PositionSchema = Schema.TaggedStruct("WebPosition", {
 })
 export type Position = typeof PositionSchema.Type
 
-export const AlignSchema = Schema.TaggedStruct("WebAlign", { value: Schema.Literals(["start", "end"]) })
+export const AlignSchema = Schema.TaggedStruct("WebAlign", { value: Schema.Literals(["start", "end", "stretch"]) })
 export type Align = typeof AlignSchema.Type
 
 export const FontVariantNumericSchema = Schema.TaggedStruct("FontVariantNumeric", {

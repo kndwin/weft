@@ -12,13 +12,15 @@ export const AppModelSchema = Schema.Struct({
   route: AppRoute,
   panel: Schema.Boolean,
   choices: ChoicesSchema,
-  copied: Schema.Boolean
+  copied: Schema.Boolean,
+  menu: Schema.Boolean
 })
 export type AppModel = typeof AppModelSchema.Type
 
 export const AppMessageSchema = UiSchema.TaggedEnum({
   ChangedRoute: { route: AppRoute },
   PressedMode: {},
+  ToggledMenu: {},
   ChangedPanel: { open: Schema.Boolean },
   PickedTheme: { theme: Schema.String },
   PickedMode: { mode: ModeSchema },
