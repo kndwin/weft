@@ -21,8 +21,7 @@ export const SortableListTuiRecipe = Recipe.makeOverride(
       paddingInline: Tokens.Spacing({ value: 2 }),
       borderWidth: Style.Length.Zero,
       states: {
-        moving: {
-          opacity: Style.Opacity({ value: 1 }),
+        focusVisible: {
           background: Tokens.Accent({ value: 9 }),
           color: Tokens.Accent.Contrast,
           attributes: [Tui.Attribute.Bold]
@@ -30,10 +29,7 @@ export const SortableListTuiRecipe = Recipe.makeOverride(
       }
     },
     handle: {
-      states: {
-        focusVisible: { color: Tokens.Accent({ value: 9 }), attributes: [Tui.Attribute.Bold] },
-        moving: { color: Tokens.Accent.Contrast }
-      }
+      states: { focusVisible: { color: Tokens.Accent.Contrast, attributes: [Tui.Attribute.Bold] } }
     }
   }
 })

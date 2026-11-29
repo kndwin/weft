@@ -325,9 +325,16 @@ export const getPressedPreviewState = ({
           withSpecimen(
             focused,
             index,
-            Match.value((texts[0] ?? "").includes("━")).pipe(
-              Match.when(true, () => stepRange(interaction, current, -1, false)),
-              Match.orElse(() => stepRange(interaction, current, 1, true))
+            Match.value((texts[0] ?? "").trim()).pipe(
+              Match.when(
+                (text: string) => text.includes("━"),
+                () => stepRange(interaction, current, -1, false)
+              ),
+              Match.when(
+                (text: string) => text === "" || /^[─●◉]+$/u.test(text),
+                () => stepRange(interaction, current, 1, true)
+              ),
+              Match.orElse(() => current)
             )
           )
         ),

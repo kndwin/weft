@@ -28,9 +28,9 @@ export const LayoutTui = <Msg>(
   const footer = getTuiStyles({ recipe: LayoutFooterTuiRecipe, ...look }).root
   const getPanel = (side: "start" | "end") =>
     getTuiStyles({ recipe: LayoutPanelTuiRecipe, ...look, props: { side } }).root
-  const withoutStrayBorder = ({ borderColor, borderStyle, focusedBorderColor, ...box }: typeof root.box) =>
+  const withoutStrayBorder = ({ borderColor, borderStyle, ...box }: typeof root.box) =>
     Match.value(box.border === true).pipe(
-      Match.when(true, () => ({ ...box, borderColor, borderStyle, focusedBorderColor })),
+      Match.when(true, () => ({ ...box, borderColor, borderStyle })),
       Match.orElse(() => box)
     )
   const region = (

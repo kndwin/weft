@@ -20,9 +20,40 @@ describe("mapTuiBoxToCss", () => {
     // Act
     const css = mapTuiBoxToCss({ style })
     // Assert
-    assert.include(css, "border:1px solid #e5484d")
-    assert.include(css, "margin:0.6em 0.5ch")
+    assert.include(css, "border-top:1px solid #e5484d")
+    assert.include(css, "margin-top:calc(0px + 0.6em)")
     assert.include(css, "padding-left:calc(0.5ch - 1px)")
+  })
+
+  it("draws a border whenever a border colour or style is set, as OpenTUI does, even with border off", () => {
+    // Arrange
+    const style = { border: false, borderColor: "#ffffff" }
+    // Act
+    const css = mapTuiBoxToCss({ style })
+    // Assert
+    assert.include(css, "border-left:1px solid #ffffff")
+    assert.include(css, "border-bottom:1px solid #ffffff")
+  })
+
+  it("draws only the sides a partial border lists", () => {
+    // Arrange
+    const style = { border: ["top", "bottom"], borderColor: "#ffffff", paddingLeft: 1 }
+    // Act
+    const css = mapTuiBoxToCss({ style })
+    // Assert
+    assert.include(css, "border-top:1px solid #ffffff")
+    assert.notInclude(css, "border-left")
+    assert.include(css, "padding-left:calc(1ch - 0px)")
+    assert.include(css, "padding-top:calc(0.6em - 1px)")
+  })
+
+  it("draws no border on a plain box", () => {
+    // Arrange
+    const style = { flexDirection: "row" }
+    // Act
+    const css = mapTuiBoxToCss({ style })
+    // Assert
+    assert.notMatch(css, /border-(top|right|bottom|left):/)
   })
 })
 
@@ -50,6 +81,20 @@ describe("mapTuiTextToCss", () => {
 })
 
 const leaf = (text: string) => ({ tag: "text", style: {}, props: {}, handlers: {}, children: [text] })
+
+describe("mapTuiTextToCss wrapping", () => {
+  it("wraps long text by default and clips it with wrapMode none", () => {
+    // Arrange
+    const background = "#000000"
+    // Act
+    const wrapped = mapTuiTextToCss({ style: {}, background })
+    const clipped = mapTuiTextToCss({ style: { wrapMode: "none" }, background })
+    // Assert
+    assert.include(wrapped, "overflow-wrap:anywhere")
+    assert.include(clipped, "white-space:pre")
+    assert.include(clipped, "overflow:hidden")
+  })
+})
 
 describe("mapMockNodeToText", () => {
   it("joins the text of every node below, so a click can name what it hit", () => {

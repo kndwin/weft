@@ -22,7 +22,7 @@ export const SortableListNative = <Msg>(
     const { item, label, handle } = getNativeStyles({
       recipe: SortableListNativeRecipe,
       ...look,
-      states: { moving, disabled }
+      states: { disabled, focusVisible: moving }
     })
     return h.view
       .attr("accessibilityLabel", entry.label)

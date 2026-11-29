@@ -3,7 +3,7 @@ import * as Kit from "@weft/design-system/Kit"
 import * as Recipe from "@weft/design-system/Recipe"
 import * as Style from "@weft/design-system/Style"
 import * as TokenShadow from "@weft/design-system/TokenShadow"
-import * as Native from "../../platform/target/native.constant.ts"
+import * as Native from "@weft/engine-native/Native"
 import { getNativeStyles } from "./resolve.pure.ts"
 
 const ChipParts = Kit.makeSingle("Chip", { pressed: "[data-pressed]" })

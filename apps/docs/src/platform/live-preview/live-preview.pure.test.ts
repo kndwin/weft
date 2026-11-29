@@ -169,7 +169,9 @@ describe("getPressedPreviewState", () => {
     // Act
     const down = getPressedPreviewState({ state, interaction: { kind: "range" }, index: 0, texts: ["━━━━"] })
     const up = getPressedPreviewState({ state, interaction: { kind: "range" }, index: 0, texts: ["──────"] })
+    const label = getPressedPreviewState({ state, interaction: { kind: "range" }, index: 0, texts: ["Volume"] })
     // Assert
+    assert.strictEqual(label.specimens[0]?.["value"], 40)
     assert.strictEqual(down.specimens[0]?.["value"], 30)
     assert.strictEqual(up.specimens[0]?.["value"], 50)
   })

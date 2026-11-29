@@ -14,7 +14,7 @@ export const Platform: PlatformEntry = {
   layout: "column",
   showcase: [
     { label: "Tasks", items: todos, moving: "theme" },
-    { label: "Tasks", items: todos, focused: "docs", disabled: true }
+    { label: "Tasks", items: todos, disabled: true }
   ],
   tui: {
     component: "SortableListTui",

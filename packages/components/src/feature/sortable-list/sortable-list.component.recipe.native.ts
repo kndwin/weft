@@ -16,12 +16,9 @@ export const SortableListNativeRecipe = Recipe.makeOverride(
       borderRadius: Tokens.Radius.Control,
       borderCurve: Native.BorderCurve.Continuous,
       states: {
-        moving: {
-          opacity: Style.Opacity({ value: 1 }),
-          boxShadow: Tokens.Shadow.Overlay
-        }
+        focusVisible: { borderColor: Tokens.Accent({ value: 8 }), boxShadow: Tokens.Shadow.Overlay }
       }
     },
-    handle: { fontSize: Tokens.Text({ value: 4 }), states: { moving: { color: Tokens.Accent({ value: 9 }) } } }
+    handle: { fontSize: Tokens.Text({ value: 4 }), states: { focusVisible: { color: Tokens.Accent({ value: 9 }) } } }
   }
 })

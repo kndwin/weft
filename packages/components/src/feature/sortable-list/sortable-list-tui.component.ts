@@ -11,7 +11,6 @@ export const SortableListTui = <Msg>(
     readonly label: string
     readonly items: ReadonlyArray<{ readonly id: string; readonly label: string }>
     readonly moving?: string | undefined
-    readonly focused?: string | undefined
     readonly disabled?: boolean | undefined
   }
 ) => {
@@ -23,13 +22,14 @@ export const SortableListTui = <Msg>(
     const { item, label, handle } = getTuiStyles({
       recipe: SortableListTuiRecipe,
       ...look,
-      states: { moving, disabled, focusVisible: entry.id === options.focused }
+      states: { disabled, focusVisible: moving }
     })
     const ink = (text: { readonly fg?: string; readonly attributes?: number }) => ({
       ...text,
       attributes: (text.attributes ?? 0) | dim
     })
-    return h.box.style({ ...item.box, flexDirection: "row" }).children(
+    const { border: _border, borderColor: _borderColor, ...frame } = item.box
+    return h.box.style({ ...frame, flexDirection: "row" }).children(
       h.text.style(ink(handle.text)).children("⠿"),
       h.box
         .style({ ...label.box, flexDirection: "row" })

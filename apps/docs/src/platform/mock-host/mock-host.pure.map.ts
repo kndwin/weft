@@ -33,8 +33,23 @@ const sides = [
   ["Left", "x"]
 ] as const
 
+const borderKeys = ["borderColor", "borderStyle", "focusedBorderColor", "customBorderChars"]
+
+const bordersOf = (style: Readonly<Record<string, unknown>>): ReadonlyArray<(typeof sides)[number][0]> =>
+  Match.value(style["border"]).pipe(
+    Match.when(Array.isArray, (list: ReadonlyArray<unknown>) =>
+      sides.map(([side]) => side).filter((side) => list.includes(side.toLowerCase()))
+    ),
+    Match.when(
+      (border: unknown) => border === true || borderKeys.some((key) => style[key] !== undefined),
+      () => sides.map(([side]) => side)
+    ),
+    Match.orElse(() => [])
+  )
+
 export const mapTuiBoxToCss = ({ style }: MapTuiBoxToCssInput): string => {
-  const bordered = style["border"] === true
+  const edges = bordersOf(style)
+  const bordered = edges.length === 4
   const borderColor = Match.value(style["borderColor"]).pipe(
     Match.when(Match.string, (c) => c),
     Match.orElse(() => "currentColor")
@@ -77,7 +92,8 @@ export const mapTuiBoxToCss = ({ style }: MapTuiBoxToCssInput): string => {
     ),
     ...sides.map(([side, axis]) => {
       const padding = numberOf(style[`padding${side}`] ?? style["padding"])
-      const border = Match.value(bordered).pipe(
+      const edged = edges.includes(side)
+      const border = Match.value(edged).pipe(
         Match.when(true, () => 0.5),
         Match.orElse(() => 0)
       )
@@ -86,27 +102,35 @@ export const mapTuiBoxToCss = ({ style }: MapTuiBoxToCssInput): string => {
         Match.orElse(() => rowHeight)
       )
       return `padding-${side.toLowerCase()}:calc(${round((padding + border) * unit)}${cell[axis]} - ${Match.value(
-        bordered
+        edged
       ).pipe(
         Match.when(true, () => "1px"),
         Match.orElse(() => "0px")
       )})`
     }),
-    ...sides.map(([side, axis]) =>
-      Match.value(sizeOf(style[`margin${side}`], axis)).pipe(
-        Match.when(undefined, () => undefined),
-        Match.orElse((v) => `margin-${side.toLowerCase()}:${v}`)
+    ...sides.map(([side, axis]) => {
+      const margin = sizeOf(style[`margin${side}`], axis)
+      const half = Match.value(axis).pipe(
+        Match.when("x", () => "0.5ch"),
+        Match.orElse(() => `${round(0.5 * rowHeight)}em`)
       )
-    ),
+      return Match.value({ margin, edged: edges.includes(side) }).pipe(
+        Match.when({ edged: true }, () => `margin-${side.toLowerCase()}:calc(${margin ?? "0px"} + ${half})`),
+        Match.when(
+          ({ margin: m }) => m === undefined,
+          () => undefined
+        ),
+        Match.orElse(() => `margin-${side.toLowerCase()}:${margin}`)
+      )
+    }),
+    ...edges.map((side) => `border-${side.toLowerCase()}:1px solid ${borderColor}`),
     Match.value(style["backgroundColor"]).pipe(
       Match.when(Match.string, (c) => `background:${c}`),
       Match.orElse(() => undefined)
     ),
     ...Match.value(bordered).pipe(
       Match.when(true, () => [
-        `border:1px solid ${borderColor}`,
         "outline-offset:0",
-        `margin:${round(0.5 * rowHeight)}em 0.5ch`,
         `border-radius:${Match.value(style["borderStyle"]).pipe(
           Match.when("rounded", () => "0.5em"),
           Match.orElse(() => "0")
@@ -143,8 +167,12 @@ export const mapTuiTextToCss = ({ style, background }: MapTuiTextToCssInput): st
     Match.orElse(() => ownBg)
   )
   return [
-    "white-space:pre-wrap",
-    "overflow-wrap:anywhere",
+    ...Match.value(style["wrapMode"]).pipe(
+      Match.when("none", () => ["white-space:pre", "overflow:hidden"]),
+      Match.when("char", () => ["white-space:pre-wrap", "word-break:break-all"]),
+      Match.orElse(() => ["white-space:pre-wrap", "overflow-wrap:anywhere"])
+    ),
+    "min-width:0",
     `min-height:${rowHeight}em`,
     `color:${Match.value(has(style["attributes"], 2)).pipe(
       Match.when(true, () => `color-mix(in srgb, ${fg} 50%, ${bg ?? background})`),
