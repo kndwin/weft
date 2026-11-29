@@ -6,6 +6,8 @@ const CodeBlockDescriptor = Kit.make({
     root: { states: {} },
     header: { states: {} },
     title: { states: {} },
+    tabs: { states: {} },
+    tab: { states: { selected: "[aria-selected=true]" } },
     copy: { states: { copied: "[data-copied]", floating: "[data-floating]" } },
     content: { states: { wrap: "[data-wrap]", collapsed: "[data-collapsed]" } },
     scroll: { states: {} },

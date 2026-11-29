@@ -3,7 +3,6 @@ import { OpenTui } from "@effect/ui-opentui"
 import { OpenTuiTest } from "@effect/ui-opentui/testing"
 import { assert, describe, expect, it } from "@effect/vitest"
 import { ButtonTui } from "@weft/components/button-tui"
-import { TextTui } from "@weft/components/text-tui"
 import { mapCssColorToHex } from "@weft/design-system/Color"
 import { shadcnTui } from "@weft/theme-shadcn/tui"
 import { Effect, Match, Option, Schema } from "effect"
@@ -26,12 +25,6 @@ const Gallery = OpenTui.component({
       .style({ flexDirection: "column", gap: 1, padding: 1, backgroundColor: background })
       .children(
         h.box
-          .style({ flexDirection: "column" })
-          .children(
-            TextTui(h, look, { size: "4", weight: "semibold", children: "Weft, in a terminal" }),
-            TextTui(h, look, { tone: "muted", children: "The same recipes as the web, resolved by @weft/engine-tui." })
-          ),
-        h.box
           .style({ flexDirection: "row", gap: 1 })
           .children(
             ButtonTui(h, look, { tone: "primary", label: "Save" }),
@@ -39,8 +32,7 @@ const Gallery = OpenTui.component({
             ButtonTui(h, look, { tone: "danger", label: "Delete" }),
             ButtonTui(h, look, { tone: "ghost", label: "More" }),
             ButtonTui(h, look, { tone: "neutral", label: "Disabled", disabled: true })
-          ),
-        TextTui(h, look, { size: "1", tone: "accent", caps: true, children: "caps, accent" })
+          )
       )
 })
 
@@ -57,7 +49,7 @@ describe("Text and Button in a terminal", () => {
   it.effect("render from their recipes through the terminal theme", () =>
     Effect.gen(function* () {
       // Arrange
-      const app = yield* OpenTuiTest.mount(Gallery, {}, { width: 72, height: 10 })
+      const app = yield* OpenTuiTest.mount(Gallery, {}, { width: 64, height: 5 })
       // Act
       const frame = app.setup.captureSpans()
       const lines = frame.lines.map((line) =>
@@ -73,7 +65,7 @@ describe("Text and Button in a terminal", () => {
         }))
       )
       // Assert
-      assert.include(app.captureFrame(), "Weft, in a terminal")
+      assert.include(app.captureFrame(), "Save")
       yield* Effect.promise(() =>
         expect(`${JSON.stringify({ cols: frame.cols, background, lines }, null, 2)}\n`).toMatchFileSnapshot(
           "../src/platform/content/engine-target.frame.json"

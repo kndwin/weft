@@ -25,13 +25,18 @@ const copyIcon = <Msg>(h: Html.H<Msg>) =>
   )
 const checkIcon = <Msg>(h: Html.H<Msg>) => icon(h, "M20 6 9 17l-5-5")
 
+const collapseAfter = 24
+
 export const view = CodeBlockDef.view((h, model) => {
   const p = h.props
   const c = p.classes
   const first = p.startLine ?? 1
-  const lines = p.code.replace(/\n$/, "").split("\n")
-  const floating = p.title === undefined
-  const collapsed = p.collapsible === true && !model.expanded
+  const file = p.files?.[model.file]
+  const code = file?.code ?? p.code
+  const language = file?.language ?? p.language ?? "ts"
+  const lines = code.replace(/\n$/, "").split("\n")
+  const floating = p.title === undefined && p.files === undefined
+  const collapsed = p.collapsible === true && !model.expanded && lines.length > collapseAfter
   const copy = Match.value(p.copy === false).pipe(
     Match.when(true, () => undefined),
     Match.orElse(() =>
@@ -106,7 +111,7 @@ export const view = CodeBlockDef.view((h, model) => {
               ...Match.value(line === "").pipe(
                 Match.when(true, () => [" "]),
                 Match.orElse(() =>
-                  mapCodeToHighlightTokens({ code: line, language: p.language ?? "ts" }).map(([kind, text]) =>
+                  mapCodeToHighlightTokens({ code: line, language }).map(([kind, text]) =>
                     Match.value(kind === "plain").pipe(
                       Match.when(true, () => text),
                       Match.orElse(() => h.span.class(c.token).attr("data-token", kind).children(text))
@@ -121,7 +126,29 @@ export const view = CodeBlockDef.view((h, model) => {
   return h.div.class(c.root, p.extraClass).children(
     Match.value(floating).pipe(
       Match.when(true, () => copy),
-      Match.orElse(() => h.div.class(c.header).children(h.span.class(c.title).children(p.title ?? ""), copy))
+      Match.orElse(() =>
+        h.div.class(c.header).children(
+          Match.value(p.files).pipe(
+            Match.when(undefined, () => h.span.class(c.title).children(p.title ?? "")),
+            Match.orElse((files) =>
+              h.div
+                .class(c.tabs)
+                .attr("role", "tablist")
+                .attr("aria-label", "Files")
+                .children(
+                  ...files.map((f, index) =>
+                    KitButton(h, { onPress: CodeBlockMessageSchema.PressedFile({ index }) })
+                      .class(c.tab)
+                      .attr("role", "tab")
+                      .attr("aria-selected", String(index === model.file))
+                      .children(f.name)
+                  )
+                )
+            )
+          ),
+          copy
+        )
+      )
     ),
     Match.value(collapsed || p.wrap === true).pipe(
       Match.when(true, () => pre),

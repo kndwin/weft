@@ -6,37 +6,44 @@ import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
 import { Match } from "effect"
 import type { Block, TerminalFrame } from "../content/block.schema.ts"
+import { mapTerminalTextToRuns } from "./terminal.pure.map.ts"
 
 export const TerminalScreen = <Msg>(h: Html.H<Msg>, title: string, frame: TerminalFrame) =>
   Text(h.pre, { mono: true, size: "1" })
     .attr("aria-label", title)
     .attr("style", `background:${frame.background};overflow-x:auto;line-height:1.2;padding:0`)
     .children(
-      ...frame.lines.flatMap((line, row) => [
-        ...line.map((span) =>
-          h.span
-            .attr(
-              "style",
-              [
-                `color:${span.fg}`,
-                `background:${span.bg}`,
-                ...Match.value(span.bold).pipe(
-                  Match.when(true, () => ["font-weight:700"]),
-                  Match.orElse(() => [])
-                ),
-                ...Match.value(span.dim).pipe(
-                  Match.when(true, () => ["opacity:0.5"]),
-                  Match.orElse(() => [])
+      ...frame.lines.map((line) =>
+        h.span.attr("style", "display:flex;height:1.2em").children(
+          ...line.map((span) =>
+            h.span
+              .attr(
+                "style",
+                [
+                  "display:flex;white-space:pre",
+                  `color:${span.fg}`,
+                  `background:${span.bg}`,
+                  ...Match.value(span.bold).pipe(
+                    Match.when(true, () => ["font-weight:700"]),
+                    Match.orElse(() => [])
+                  ),
+                  ...Match.value(span.dim).pipe(
+                    Match.when(true, () => [`color:color-mix(in srgb, ${span.fg} 50%, ${span.bg})`]),
+                    Match.orElse(() => [])
+                  )
+                ].join(";")
+              )
+              .children(
+                ...mapTerminalTextToRuns({ text: span.text, fg: span.fg, bg: span.bg }).map((run) =>
+                  Match.value(run.block).pipe(
+                    Match.when(undefined, () => h.span.children(run.text)),
+                    Match.orElse((block) => h.span.attr("style", `width:1ch;${block}`).children(run.text))
+                  )
                 )
-              ].join(";")
-            )
-            .children(span.text)
-        ),
-        ...Match.value(row < frame.lines.length - 1).pipe(
-          Match.when(true, () => ["\n"]),
-          Match.orElse(() => [])
+              )
+          )
         )
-      ])
+      )
     )
 
 export const Blocks = <Msg>(h: Html.H<Msg>, key: string, blocks: ReadonlyArray<Block>, compact: boolean) =>

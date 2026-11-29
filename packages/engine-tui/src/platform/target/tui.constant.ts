@@ -6,7 +6,15 @@ export const Target = EngineTarget.make("tui", {
   states: ["disabled", "pressed", "current", "checked", "selected", "open", "focusVisible"]
 })
 
-export const Border = { Single: "single", Rounded: "rounded", Double: "double", Heavy: "heavy" } as const
+export const Border = {
+  Single: "single",
+  Rounded: "rounded",
+  Double: "double",
+  Heavy: "heavy",
+  Half: "half"
+} as const
+
+export const HalfBlock = { top: "▄", bottom: "▀" } as const
 
 export const Attribute = {
   Bold: "bold",
