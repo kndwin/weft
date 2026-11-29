@@ -9,33 +9,33 @@ export const SortableListWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    list: { boxSizing: Web.BoxSizing({ value: "border-box" }), listStyle: Web.ListStyle({ value: "none" }) },
+    list: { boxSizing: Web.BoxSizing.BorderBox, listStyle: Web.ListStyle.None },
     item: {
-      borderRadius: Tokens.Radius({ value: "control" }),
+      borderRadius: Tokens.Radius.Control,
       transitionProperty: Web.TransitionProperty({ value: ["border-color", "opacity"] }),
       states: {
         dropBefore: {
           borderTopColor: Tokens.Accent({ value: 9 }),
-          borderTopWidth: Tokens.Stroke({ value: "focus" })
+          borderTopWidth: Tokens.Stroke.Focus
         },
         dropAfter: {
           borderBottomColor: Tokens.Accent({ value: 9 }),
-          borderBottomWidth: Tokens.Stroke({ value: "focus" })
+          borderBottomWidth: Tokens.Stroke.Focus
         }
       }
     },
     handle: {
-      borderRadius: Tokens.Radius({ value: "control" }),
-      cursor: Web.Cursor({ value: "grab" }),
-      touchAction: Web.TouchAction({ value: "none" }),
+      borderRadius: Tokens.Radius.Control,
+      cursor: Web.Cursor.Grab,
+      touchAction: Web.TouchAction.None,
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        moving: { cursor: Web.Cursor({ value: "grabbing" }) },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        moving: { cursor: Web.Cursor.Grabbing },
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     },
     status: { clipPath: Web.ClipInset({ value: Style.Length.Percent({ value: 50 }) }) }

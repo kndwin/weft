@@ -14,10 +14,10 @@ export const TooltipBaseRecipe = Recipe.make(TooltipParts)({
       overflow: Style.Overflow.Visible
     },
     popup: {
-      maxWidth: Tokens.Size({ value: "tooltip" }),
+      maxWidth: Tokens.Size.Tooltip,
       paddingBlock: Tokens.Spacing({ value: 1 }),
       paddingInline: Tokens.Spacing({ value: 2 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 1 }),
       lineHeight: Style.LineHeight({ value: 1.4 }),
       color: Tokens.Gray({ value: 1 }),

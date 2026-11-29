@@ -8,24 +8,24 @@ export const NumberFieldWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    label: { cursor: Web.Cursor({ value: "ew-resize" }) },
+    label: { cursor: Web.Cursor.EwResize },
     group: {
-      borderRadius: Tokens.Radius({ value: "control" }),
+      borderRadius: Tokens.Radius.Control,
       transitionProperty: Web.TransitionProperty({ value: ["border-color"] })
     },
     input: {
-      fontVariantNumeric: Web.FontVariantNumeric({ value: "tabular-nums" }),
-      outlineStyle: Web.OutlineStyle({ value: "none" })
+      fontVariantNumeric: Web.FontVariantNumeric.TabularNums,
+      outlineStyle: Web.OutlineStyle.None
     },
     step: {
-      cursor: Web.Cursor({ value: "pointer" }),
+      cursor: Web.Cursor.Pointer,
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     }
   }

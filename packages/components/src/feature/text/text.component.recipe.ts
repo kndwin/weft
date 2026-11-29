@@ -23,11 +23,11 @@ export const TextBaseRecipe = Recipe.make(TextParts)({
       danger: { root: { color: Tokens.Danger({ value: 9 }) } }
     }),
     weight: Variant.make(TextWeightSchema, {
-      regular: { root: { fontWeight: Tokens.Weight({ value: "regular" }) } },
-      medium: { root: { fontWeight: Tokens.Weight({ value: "medium" }) } },
-      semibold: { root: { fontWeight: Tokens.Weight({ value: "semibold" }) } }
+      regular: { root: { fontWeight: Tokens.Weight.Regular } },
+      medium: { root: { fontWeight: Tokens.Weight.Medium } },
+      semibold: { root: { fontWeight: Tokens.Weight.Semibold } }
     }),
-    mono: Variant.makeFlag({ root: { fontFamily: Tokens.Font({ value: "mono" }) } }),
+    mono: Variant.makeFlag({ root: { fontFamily: Tokens.Font.Mono } }),
     truncate: Variant.makeFlag({
       root: {
         overflow: Style.Overflow.Hidden,

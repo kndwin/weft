@@ -9,31 +9,31 @@ export const SwitchWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    root: { cursor: Web.Cursor({ value: "pointer" }) },
+    root: { cursor: Web.Cursor.Pointer },
     track: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      borderRadius: Tokens.Radius({ value: "full" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      boxSizing: Web.BoxSizing.BorderBox,
+      borderRadius: Tokens.Radius.Full,
+      cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["background-color"] }),
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     },
     thumb: {
-      marginInline: TokenLength.makeCalc`(${Tokens.Size({ value: "switchHeight" })} - ${Tokens.Size({ value: "switchThumb" })}) / 2`,
-      borderRadius: Tokens.Radius({ value: "full" }),
-      boxShadow: Tokens.Shadow({ value: "control" }),
+      marginInline: TokenLength.makeCalc`(${Tokens.Size.SwitchHeight} - ${Tokens.Size.SwitchThumb}) / 2`,
+      borderRadius: Tokens.Radius.Full,
+      boxShadow: Tokens.Shadow.Control,
       transitionProperty: Web.TransitionProperty({ value: ["transform"] }),
       states: {
         checked: {
           transform: Web.TranslateX({
-            value: TokenLength.makeCalc`${Tokens.Size({ value: "switchWidth" })} - ${Tokens.Size({ value: "switchHeight" })}`
+            value: TokenLength.makeCalc`${Tokens.Size.SwitchWidth} - ${Tokens.Size.SwitchHeight}`
           })
         }
       }

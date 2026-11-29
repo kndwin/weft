@@ -9,9 +9,9 @@ export const ProgressBaseRecipe = Recipe.make(ProgressParts)({
       display: Style.Display.Flex,
       flexDirection: Style.FlexDirection.Column,
       gap: Tokens.Spacing({ value: 2 }),
-      width: Tokens.Size({ value: "field" }),
+      width: Tokens.Size.Field,
       maxWidth: Style.Length.Fill,
-      fontFamily: Tokens.Font({ value: "body" })
+      fontFamily: Tokens.Font.Body
     },
     header: {
       display: Style.Display.Flex,
@@ -19,11 +19,11 @@ export const ProgressBaseRecipe = Recipe.make(ProgressParts)({
       gap: Tokens.Spacing({ value: 2 }),
       fontSize: Tokens.Text({ value: 2 })
     },
-    label: { fontWeight: Tokens.Weight({ value: "medium" }), color: Tokens.Gray({ value: 12 }) },
+    label: { fontWeight: Tokens.Weight.Medium, color: Tokens.Gray({ value: 12 }) },
     value: { color: Tokens.Gray({ value: 11 }) },
     track: {
       position: Style.Position.Relative,
-      height: Tokens.Size({ value: "sliderTrack" }),
+      height: Tokens.Size.SliderTrack,
       overflow: Style.Overflow.Hidden,
       background: Tokens.Gray({ value: 3 })
     },
@@ -31,7 +31,7 @@ export const ProgressBaseRecipe = Recipe.make(ProgressParts)({
       position: Style.Position.Absolute,
       top: Style.Length.Zero,
       background: Tokens.Accent({ value: 9 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: { indeterminate: { width: Style.Length.Fill, opacity: Style.Opacity({ value: 0.35 }) } }
     }
   }

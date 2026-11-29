@@ -11,11 +11,11 @@ export const SeparatorBaseRecipe = Recipe.make(SeparatorParts)({
     orientation: Variant.make(
       OrientationSchema,
       {
-        horizontal: { root: { width: Style.Length.Fill, height: Tokens.Stroke({ value: "border" }) } },
+        horizontal: { root: { width: Style.Length.Fill, height: Tokens.Stroke.Border } },
         vertical: {
           root: {
             alignSelf: Style.Align.Stretch,
-            width: Tokens.Stroke({ value: "border" }),
+            width: Tokens.Stroke.Border,
             minHeight: Style.Length.Fill
           }
         }

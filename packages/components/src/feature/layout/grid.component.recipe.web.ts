@@ -16,7 +16,7 @@ export const GridWebRecipe = Recipe.makeOverride(
   GridBaseRecipe,
   Web.Target
 )({
-  base: { root: { display: Web.Display({ value: "grid" }) } },
+  base: { root: { display: Web.Display.Grid } },
   variants: {
     columns: {
       "1": columns(1),
@@ -31,7 +31,7 @@ export const GridWebRecipe = Recipe.makeOverride(
               Web.Repeat({
                 count: "auto-fill",
                 value: Web.MinMax({
-                  min: Web.Min({ value: [Style.Length.Fill, Tokens.Size({ value: "column" })] }),
+                  min: Web.Min({ value: [Style.Length.Fill, Tokens.Size.Column] }),
                   max: Web.Fr({ value: 1 })
                 })
               })

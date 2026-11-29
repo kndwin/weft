@@ -9,20 +9,20 @@ export const ButtonWebRecipe = Recipe.makeOverride(
 )({
   base: {
     root: {
-      borderRadius: Tokens.Radius({ value: "control" }),
-      boxShadow: Tokens.Shadow({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      borderRadius: Tokens.Radius.Control,
+      boxShadow: Tokens.Shadow.Control,
+      cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["background-color", "color", "border-color"] }),
       states: {
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) },
+        disabled: { cursor: Web.Cursor.NotAllowed },
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         }
       }
     }
   },
-  variants: { tone: { ghost: { root: { boxShadow: Web.BoxShadow({ value: "none" }) } } } }
+  variants: { tone: { ghost: { root: { boxShadow: Web.BoxShadow.None } } } }
 })

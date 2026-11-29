@@ -17,7 +17,7 @@ export const LayoutWebRecipe = Recipe.makeOverride(
 )({
   base: {
     root: {
-      display: Web.Display({ value: "grid" }),
+      display: Web.Display.Grid,
       gridTemplateColumns: Web.GridTemplate({
         value: [Style.Length.Auto, Web.MinMax({ min: Style.Length.Zero, max: Web.Fr({ value: 1 }) }), Style.Length.Auto]
       }),
@@ -50,19 +50,19 @@ export const LayoutHeaderWebRecipe = Recipe.makeOverride(
   base: {
     root: {
       gridArea: Web.GridArea({ value: "header" }),
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      position: Web.Position({ value: "sticky" }),
+      boxSizing: Web.BoxSizing.BorderBox,
+      position: Web.Position.Sticky,
       zIndex: Web.ZIndex({ value: 10 }),
-      borderBottomWidth: Tokens.Stroke({ value: "border" }),
+      borderBottomWidth: Tokens.Stroke.Border,
       media: {
         narrow: {
           flexWrap: Style.FlexWrap.Wrap,
           rowGap: Tokens.Spacing({ value: 2 }),
           height: Style.Length.Auto,
-          minHeight: Tokens.Size({ value: "header" }),
+          minHeight: Tokens.Size.Header,
           paddingInline: Tokens.Spacing({ value: 4 }),
           paddingBlock: Tokens.Spacing({ value: 2 }),
-          position: Web.Position({ value: "static" })
+          position: Web.Position.Static
         }
       }
     }
@@ -75,14 +75,14 @@ export const LayoutPanelWebRecipe = Recipe.makeOverride(
 )({
   base: {
     root: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      position: Web.Position({ value: "sticky" }),
-      alignSelf: Web.Align({ value: "start" }),
-      maxHeight: TokenLength.makeCalc`100vh - ${Tokens.Size({ value: "header" })}`,
+      boxSizing: Web.BoxSizing.BorderBox,
+      position: Web.Position.Sticky,
+      alignSelf: Web.Align.Start,
+      maxHeight: TokenLength.makeCalc`100vh - ${Tokens.Size.Header}`,
       overflowY: Style.Overflow.Auto,
       media: {
         narrow: {
-          position: Web.Position({ value: "static" }),
+          position: Web.Position.Static,
           maxHeight: Style.Length.NoLimit,
           width: Style.Length.Auto,
           padding: Tokens.Spacing({ value: 4 })
@@ -93,13 +93,13 @@ export const LayoutPanelWebRecipe = Recipe.makeOverride(
   variants: {
     side: {
       start: {
-        root: { gridArea: Web.GridArea({ value: "start" }), borderRightWidth: Tokens.Stroke({ value: "border" }) }
+        root: { gridArea: Web.GridArea({ value: "start" }), borderRightWidth: Tokens.Stroke.Border }
       },
       end: {
         root: {
           gridArea: Web.GridArea({ value: "end" }),
-          borderLeftWidth: Tokens.Stroke({ value: "border" }),
-          media: { narrow: { borderLeftWidth: Style.Length.Zero, borderTopWidth: Tokens.Stroke({ value: "border" }) } }
+          borderLeftWidth: Tokens.Stroke.Border,
+          media: { narrow: { borderLeftWidth: Style.Length.Zero, borderTopWidth: Tokens.Stroke.Border } }
         }
       }
     }
@@ -113,7 +113,7 @@ export const LayoutContentWebRecipe = Recipe.makeOverride(
   base: {
     root: {
       gridArea: Web.GridArea({ value: "content" }),
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
+      boxSizing: Web.BoxSizing.BorderBox,
       media: { narrow: { paddingInline: Tokens.Spacing({ value: 4 }), paddingBlock: Tokens.Spacing({ value: 6 }) } }
     }
   }
@@ -123,5 +123,5 @@ export const LayoutFooterWebRecipe = Recipe.makeOverride(
   LayoutFooterBaseRecipe,
   Web.Target
 )({
-  base: { root: { gridArea: Web.GridArea({ value: "footer" }), borderTopWidth: Tokens.Stroke({ value: "border" }) } }
+  base: { root: { gridArea: Web.GridArea({ value: "footer" }), borderTopWidth: Tokens.Stroke.Border } }
 })

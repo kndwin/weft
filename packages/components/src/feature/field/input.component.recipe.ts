@@ -10,15 +10,15 @@ export const InputBaseRecipe = Recipe.make(InputParts)({
     root: {
       width: Style.Length.Fill,
       minWidth: Style.Length.Zero,
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
       paddingInline: Tokens.Spacing({ value: 3 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         hover: { borderColor: Tokens.Gray({ value: 11 }) },
         invalid: { borderColor: Tokens.Danger({ value: 9 }) },
@@ -30,8 +30,8 @@ export const InputBaseRecipe = Recipe.make(InputParts)({
     size: Variant.make(
       ControlSizeSchema,
       {
-        1: { root: { height: Tokens.Size({ value: "control1" }) } },
-        2: { root: { height: Tokens.Size({ value: "control2" }) } }
+        1: { root: { height: Tokens.Size.Control1 } },
+        2: { root: { height: Tokens.Size.Control2 } }
       },
       { default: "2" }
     )

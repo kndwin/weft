@@ -8,7 +8,7 @@ import * as Tokens from "../../platform/token/contract.token.ts"
 
 export const SelectBaseRecipe = Recipe.make(SelectParts)({
   base: {
-    root: { display: Style.Display.InlineFlex, width: Style.Length.Fill, maxWidth: Tokens.Size({ value: "field" }) },
+    root: { display: Style.Display.InlineFlex, width: Style.Length.Fill, maxWidth: Tokens.Size.Field },
     trigger: {
       display: Style.Display.InlineFlex,
       alignItems: Style.Align.Center,
@@ -16,14 +16,14 @@ export const SelectBaseRecipe = Recipe.make(SelectParts)({
       gap: Tokens.Spacing({ value: 2 }),
       width: Style.Length.Fill,
       paddingInline: Tokens.Spacing({ value: 3 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         hover: { borderColor: Tokens.Gray({ value: 11 }) },
         open: { borderColor: Tokens.Accent({ value: 9 }) },
@@ -45,13 +45,13 @@ export const SelectBaseRecipe = Recipe.make(SelectParts)({
       overflow: Style.Overflow.Visible
     },
     popup: {
-      maxHeight: Tokens.Size({ value: "popup" }),
+      maxHeight: Tokens.Size.Popup,
       padding: Tokens.Spacing({ value: 1 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 })
     },
@@ -64,7 +64,7 @@ export const SelectBaseRecipe = Recipe.make(SelectParts)({
       paddingInline: Tokens.Spacing({ value: 2 }),
       states: {
         highlighted: { background: Tokens.Gray({ value: 3 }) },
-        selected: { fontWeight: Tokens.Weight({ value: "semibold" }) },
+        selected: { fontWeight: Tokens.Weight.Semibold },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
@@ -74,8 +74,8 @@ export const SelectBaseRecipe = Recipe.make(SelectParts)({
     size: Variant.make(
       ControlSizeSchema,
       {
-        1: { trigger: { height: Tokens.Size({ value: "control1" }) } },
-        2: { trigger: { height: Tokens.Size({ value: "control2" }) } }
+        1: { trigger: { height: Tokens.Size.Control1 } },
+        2: { trigger: { height: Tokens.Size.Control2 } }
       },
       { default: "2" }
     )

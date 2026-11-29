@@ -6,4 +6,4 @@ import { TooltipBaseRecipe } from "./tooltip.component.recipe.ts"
 export const TooltipWebRecipe = Recipe.makeOverride(
   TooltipBaseRecipe,
   Web.Target
-)({ base: { popup: { borderRadius: Tokens.Radius({ value: "control" }) } } })
+)({ base: { popup: { borderRadius: Tokens.Radius.Control } } })

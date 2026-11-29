@@ -6,19 +6,19 @@ import * as Tokens from "../../platform/token/contract.token.ts"
 export const SliderBaseRecipe = Recipe.make(SliderParts)({
   base: {
     root: {
-      width: Tokens.Size({ value: "field" }),
+      width: Tokens.Size.Field,
       maxWidth: Style.Length.Fill,
       states: { disabled: { opacity: Style.Opacity({ value: 0.5 }) } }
     },
     control: {
       display: Style.Display.Flex,
       alignItems: Style.Align.Center,
-      height: Tokens.Size({ value: "sliderThumb" })
+      height: Tokens.Size.SliderThumb
     },
     track: {
       position: Style.Position.Relative,
       flexGrow: Style.FlexFactor({ value: 1 }),
-      height: Tokens.Size({ value: "sliderTrack" }),
+      height: Tokens.Size.SliderTrack,
       background: Tokens.Gray({ value: 6 })
     },
     indicator: {
@@ -29,10 +29,10 @@ export const SliderBaseRecipe = Recipe.make(SliderParts)({
     },
     thumb: {
       position: Style.Position.Absolute,
-      width: Tokens.Size({ value: "sliderThumb" }),
-      height: Tokens.Size({ value: "sliderThumb" }),
+      width: Tokens.Size.SliderThumb,
+      height: Tokens.Size.SliderThumb,
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "focus" }),
+      borderWidth: Tokens.Stroke.Focus,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Accent({ value: 9 })
     }

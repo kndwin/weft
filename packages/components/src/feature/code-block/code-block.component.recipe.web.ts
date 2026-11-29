@@ -11,20 +11,20 @@ export const CodeBlockWebRecipe = Recipe.makeOverride(
   Web.Target
 )({
   base: {
-    root: { borderRadius: Tokens.Radius({ value: "container" }) },
+    root: { borderRadius: Tokens.Radius.Container },
     header: {
-      borderBottomWidth: Tokens.Stroke({ value: "border" }),
+      borderBottomWidth: Tokens.Stroke.Border,
       borderBottomStyle: Style.BorderStyle.Solid,
       borderBottomColor: Tokens.Gray({ value: 6 })
     },
     copy: {
-      borderRadius: Tokens.Radius({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      borderRadius: Tokens.Radius.Control,
+      cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["background-color", "color"] }),
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
           outlineColor: Tokens.Accent({ value: 8 })
         },
         floating: { zIndex: Web.ZIndex({ value: 1 }) }
@@ -33,9 +33,9 @@ export const CodeBlockWebRecipe = Recipe.makeOverride(
     content: {
       tabSize: Web.TabSize({ value: 2 }),
       states: {
-        wrap: { overflowWrap: Web.OverflowWrap({ value: "anywhere" }) },
-        focusVisible: { outline: Web.Outline({ value: "none" }) },
-        collapsed: { maxHeight: TokenLength.makeCalc`${Tokens.Size({ value: "header" })} * 2` }
+        wrap: { overflowWrap: Web.OverflowWrap.Anywhere },
+        focusVisible: { outline: Web.Outline.None },
+        collapsed: { maxHeight: TokenLength.makeCalc`${Tokens.Size.Header} * 2` }
       }
     },
     expand: {
@@ -46,18 +46,18 @@ export const CodeBlockWebRecipe = Recipe.makeOverride(
       })
     },
     expandButton: {
-      borderRadius: Tokens.Radius({ value: "control" }),
-      boxShadow: Tokens.Shadow({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      borderRadius: Tokens.Radius.Control,
+      boxShadow: Tokens.Shadow.Control,
+      cursor: Web.Cursor.Pointer,
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         }
       }
     },
-    lineNumber: { display: Web.Display({ value: "inline-block" }), userSelect: Web.UserSelect({ value: "none" }) }
+    lineNumber: { display: Web.Display.InlineBlock, userSelect: Web.UserSelect.None }
   }
 })

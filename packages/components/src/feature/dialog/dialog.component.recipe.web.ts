@@ -10,20 +10,20 @@ export const DialogWebRecipe = Recipe.makeOverride(
 )({
   base: {
     backdrop: {
-      position: Web.Position({ value: "fixed" }),
+      position: Web.Position.Fixed,
       transitionProperty: Web.TransitionProperty({ value: ["opacity"] })
     },
     viewport: {
-      position: Web.Position({ value: "fixed" }),
-      display: Web.Display({ value: "grid" }),
-      placeItems: Web.PlaceItems({ value: "center" }),
+      position: Web.Position.Fixed,
+      display: Web.Display.Grid,
+      placeItems: Web.PlaceItems.Center,
       overflowY: Style.Overflow.Auto
     },
     popup: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      borderRadius: Tokens.Radius({ value: "container" }),
-      boxShadow: Tokens.Shadow({ value: "overlay" }),
-      outlineStyle: Web.OutlineStyle({ value: "none" }),
+      boxSizing: Web.BoxSizing.BorderBox,
+      borderRadius: Tokens.Radius.Container,
+      boxShadow: Tokens.Shadow.Overlay,
+      outlineStyle: Web.OutlineStyle.None,
       transitionProperty: Web.TransitionProperty({ value: ["opacity", "transform"] }),
       states: { starting: { transform: Web.Scale({ value: 0.96 }) }, ending: { transform: Web.Scale({ value: 0.96 }) } }
     },

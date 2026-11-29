@@ -13,16 +13,16 @@ export const MenuBaseRecipe = Recipe.make(MenuParts, { extend: ["dangerItem"] })
       overflow: Style.Overflow.Visible
     },
     popup: {
-      minWidth: Tokens.Size({ value: "column" }),
+      minWidth: Tokens.Size.Column,
       padding: Tokens.Spacing({ value: 1 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
     item: {
@@ -37,7 +37,7 @@ export const MenuBaseRecipe = Recipe.make(MenuParts, { extend: ["dangerItem"] })
     },
     dangerItem: { color: Tokens.Danger({ value: 9 }) },
     separator: {
-      height: Tokens.Stroke({ value: "border" }),
+      height: Tokens.Stroke.Border,
       marginBlock: Tokens.Spacing({ value: 1 }),
       background: Tokens.Gray({ value: 6 })
     }

@@ -10,23 +10,23 @@ export const VirtualListWebRecipe = Recipe.makeOverride(
 )({
   base: {
     viewport: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
+      boxSizing: Web.BoxSizing.BorderBox,
       overflowY: Style.Overflow.Auto,
-      borderRadius: Tokens.Radius({ value: "container" }),
+      borderRadius: Tokens.Radius.Container,
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         }
       }
     },
-    list: { listStyle: Web.ListStyle({ value: "none" }) },
+    list: { listStyle: Web.ListStyle.None },
     item: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      fontVariantNumeric: Web.FontVariantNumeric({ value: "tabular-nums" }),
-      borderBottomWidth: Tokens.Stroke({ value: "border" }),
+      boxSizing: Web.BoxSizing.BorderBox,
+      fontVariantNumeric: Web.FontVariantNumeric.TabularNums,
+      borderBottomWidth: Tokens.Stroke.Border,
       borderBottomStyle: Style.BorderStyle.Solid,
       borderBottomColor: Tokens.Gray({ value: 6 })
     }

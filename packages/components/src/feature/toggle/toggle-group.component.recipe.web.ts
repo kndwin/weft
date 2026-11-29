@@ -6,4 +6,4 @@ import { ToggleGroupBaseRecipe } from "./toggle-group.component.recipe.ts"
 export const ToggleGroupWebRecipe = Recipe.makeOverride(
   ToggleGroupBaseRecipe,
   Web.Target
-)({ base: { root: { borderRadius: Tokens.Radius({ value: "control" }) } } })
+)({ base: { root: { borderRadius: Tokens.Radius.Control } } })

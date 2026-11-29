@@ -11,23 +11,23 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
       flexDirection: Style.FlexDirection.Column,
       gap: Tokens.Spacing({ value: 2 }),
       width: Style.Length.Fill,
-      maxWidth: Tokens.Size({ value: "field" }),
-      fontFamily: Tokens.Font({ value: "body" })
+      maxWidth: Tokens.Size.Field,
+      fontFamily: Tokens.Font.Body
     },
     label: {
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 12 })
     },
     group: {
       display: Style.Display.Flex,
       alignItems: Style.Align.Center,
-      height: Tokens.Size({ value: "control2" }),
+      height: Tokens.Size.Control2,
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         focused: { borderColor: Tokens.Accent({ value: 8 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
@@ -38,7 +38,7 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
       minWidth: Style.Length.Zero,
       height: Style.Length.Fill,
       padding: Style.Length.Zero,
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
       background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
@@ -49,7 +49,7 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Center,
       flexShrink: Style.FlexFactor({ value: 0 }),
-      width: Tokens.Size({ value: "control2" }),
+      width: Tokens.Size.Control2,
       height: Style.Length.Fill,
       padding: Style.Length.Zero,
       fontSize: Tokens.Text({ value: 2 }),
@@ -66,16 +66,16 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
       overflow: Style.Overflow.Visible
     },
     popup: {
-      maxHeight: Tokens.Size({ value: "popup" }),
+      maxHeight: Tokens.Size.Popup,
       padding: Tokens.Spacing({ value: 1 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: { starting: { opacity: Style.Opacity({ value: 0 }) }, ending: { opacity: Style.Opacity({ value: 0 }) } }
     },
     list: { display: Style.Display.Flex, flexDirection: Style.FlexDirection.Column },
@@ -93,7 +93,7 @@ export const ComboboxBaseRecipe = Recipe.make(ComboboxParts)({
       paddingInline: Tokens.Spacing({ value: 2 }),
       states: {
         highlighted: { background: Tokens.Gray({ value: 3 }) },
-        selected: { fontWeight: Tokens.Weight({ value: "medium" }) },
+        selected: { fontWeight: Tokens.Weight.Medium },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },

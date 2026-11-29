@@ -11,31 +11,31 @@ export const TabsWebRecipe = Recipe.makeOverride(
 )({
   base: {
     list: {
-      borderBottomWidth: Tokens.Stroke({ value: "border" }),
+      borderBottomWidth: Tokens.Stroke.Border,
       borderBottomStyle: Style.BorderStyle.Solid,
       borderBottomColor: Tokens.Gray({ value: 6 })
     },
     tab: {
-      borderRadius: Tokens.Radius({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      borderRadius: Tokens.Radius.Control,
+      cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["color"] }),
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     },
     indicator: {
-      bottom: TokenLength.makeCalc`-1 * ${Tokens.Stroke({ value: "border" })}`,
+      bottom: TokenLength.makeCalc`-1 * ${Tokens.Stroke.Border}`,
       left: TokenLength.makeCalc`var(--active-tab-left)`,
       width: TokenLength.makeCalc`var(--active-tab-width)`,
-      borderRadius: Tokens.Radius({ value: "full" }),
+      borderRadius: Tokens.Radius.Full,
       transitionProperty: Web.TransitionProperty({ value: ["left", "width"] })
     },
-    panel: { outlineStyle: Web.OutlineStyle({ value: "none" }) }
+    panel: { outlineStyle: Web.OutlineStyle.None }
   }
 })

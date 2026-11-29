@@ -25,7 +25,7 @@ const ChipBaseRecipe = Recipe.make(Parts)({
     }
   },
   variants: {
-    tone: Variant.make(Schema.Literals(["plain", "accent"]), { plain: {}, accent: { root: { color: Colors.accent } } })
+    tone: Variant.make(Schema.Literals(["plain", "accent"]), { plain: {}, accent: { root: { color: Colors.Accent } } })
   }
 })
 
@@ -59,14 +59,14 @@ describe("Recipe.makeOverride", () => {
         tone: Variant.make(Schema.Literals(["plain", "accent"]), { plain: {}, accent: {} }),
         raised: Variant.makeFlag({})
       },
-      compound: [{ when: { tone: "accent", raised: true }, root: { color: Colors.accent } }]
+      compound: [{ when: { tone: "accent", raised: true }, root: { color: Colors.Accent } }]
     })
     const spec = { compound: [{ when: { tone: "accent" as const, raised: true }, root: { inverse: true } }] }
     // Act
     const chip = Recipe.makeOverride(ChipWithCompound, Terminal)(spec) as unknown as Recipe.Definition
     // Assert
     assert.deepStrictEqual(chip.compound as unknown, [
-      { when: { tone: "accent", raised: true }, root: { color: Colors.accent, inverse: true } }
+      { when: { tone: "accent", raised: true }, root: { color: Colors.Accent, inverse: true } }
     ])
   })
 
@@ -90,7 +90,7 @@ describe("Recipe.makeOverride", () => {
     // Act
     const chip = Recipe.makeOverride(ChipBaseRecipe, Terminal)(spec) as unknown as Recipe.Definition
     // Assert
-    assert.deepStrictEqual(chip.variants.tone?.styles.accent, { root: { color: Colors.accent, inverse: true } })
+    assert.deepStrictEqual(chip.variants.tone?.styles.accent, { root: { color: Colors.Accent, inverse: true } })
   })
 })
 

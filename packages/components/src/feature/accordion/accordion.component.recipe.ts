@@ -8,8 +8,8 @@ export const AccordionBaseRecipe = Recipe.make(AccordionParts)({
   base: {
     root: {
       width: Style.Length.Fill,
-      maxWidth: Tokens.Size({ value: "content" }),
-      fontFamily: Tokens.Font({ value: "body" })
+      maxWidth: Tokens.Size.Content,
+      fontFamily: Tokens.Font.Body
     },
     header: { margin: Style.Length.Zero },
     trigger: {
@@ -20,9 +20,9 @@ export const AccordionBaseRecipe = Recipe.make(AccordionParts)({
       width: Style.Length.Fill,
       paddingBlock: Tokens.Spacing({ value: 4 }),
       paddingInline: Style.Length.Zero,
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       textAlign: Style.TextAlign.Left,
       color: Tokens.Gray({ value: 12 }),
       background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
@@ -32,10 +32,10 @@ export const AccordionBaseRecipe = Recipe.make(AccordionParts)({
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
       }
     },
-    icon: { color: Tokens.Gray({ value: 11 }), transitionDuration: Tokens.Motion({ value: "fast" }) },
+    icon: { color: Tokens.Gray({ value: 11 }), transitionDuration: Tokens.Motion.Fast },
     panel: {
       overflow: Style.Overflow.Hidden,
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: { starting: { height: Style.Length.Zero }, ending: { height: Style.Length.Zero } }
     },
     content: {

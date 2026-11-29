@@ -7,13 +7,13 @@ export const VirtualListBaseRecipe = Recipe.make(VirtualListParts)({
   base: {
     viewport: {
       width: Style.Length.Fill,
-      maxWidth: Tokens.Size({ value: "column" }),
-      height: Tokens.Size({ value: "popup" }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      maxWidth: Tokens.Size.Column,
+      height: Tokens.Size.Popup,
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 })
     },
@@ -21,7 +21,7 @@ export const VirtualListBaseRecipe = Recipe.make(VirtualListParts)({
     item: {
       display: Style.Display.Flex,
       alignItems: Style.Align.Center,
-      height: Tokens.Size({ value: "control2" }),
+      height: Tokens.Size.Control2,
       paddingInline: Tokens.Spacing({ value: 3 })
     }
   }

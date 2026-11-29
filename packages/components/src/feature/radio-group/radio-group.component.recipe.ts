@@ -10,21 +10,21 @@ export const RadioGroupBaseRecipe = Recipe.make(RadioGroupParts)({
     root: {
       display: Style.Display.Flex,
       gap: Tokens.Spacing({ value: 3 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 })
     },
     item: { display: Style.Display.InlineFlex, alignItems: Style.Align.Center, gap: Tokens.Spacing({ value: 2 }) },
     radio: {
       flexShrink: Style.FlexFactor({ value: 0 }),
-      width: Tokens.Size({ value: "check" }),
-      height: Tokens.Size({ value: "check" }),
+      width: Tokens.Size.Check,
+      height: Tokens.Size.Check,
       padding: Style.Length.Zero,
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         hover: { borderColor: Tokens.Gray({ value: 11 }) },
         checked: { borderColor: Tokens.Accent({ value: 9 }) },

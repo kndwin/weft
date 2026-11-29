@@ -11,35 +11,35 @@ export const ComboboxWebRecipe = Recipe.makeOverride(
 )({
   base: {
     group: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
+      boxSizing: Web.BoxSizing.BorderBox,
       paddingInlineStart: Tokens.Spacing({ value: 3 }),
-      borderRadius: Tokens.Radius({ value: "control" }),
+      borderRadius: Tokens.Radius.Control,
       transitionProperty: Web.TransitionProperty({ value: ["border-color"] })
     },
-    input: { outlineStyle: Web.OutlineStyle({ value: "none" }) },
+    input: { outlineStyle: Web.OutlineStyle.None },
     button: {
-      cursor: Web.Cursor({ value: "pointer" }),
+      cursor: Web.Cursor.Pointer,
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
           outlineColor: Tokens.Accent({ value: 8 })
         }
       }
     },
     popup: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
+      boxSizing: Web.BoxSizing.BorderBox,
       width: TokenLength.makeCalc`var(--anchor-width)`,
       overflowY: Style.Overflow.Auto,
-      borderRadius: Tokens.Radius({ value: "control" }),
-      boxShadow: Tokens.Shadow({ value: "overlay" }),
+      borderRadius: Tokens.Radius.Control,
+      boxShadow: Tokens.Shadow.Overlay,
       transitionProperty: Web.TransitionProperty({ value: ["opacity", "transform"] }),
       states: { starting: { transform: Web.Scale({ value: 0.98 }) }, ending: { transform: Web.Scale({ value: 0.98 }) } }
     },
     item: {
-      borderRadius: Tokens.Radius({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
-      states: { disabled: { cursor: Web.Cursor({ value: "not-allowed" }) } }
+      borderRadius: Tokens.Radius.Control,
+      cursor: Web.Cursor.Pointer,
+      states: { disabled: { cursor: Web.Cursor.NotAllowed } }
     }
   }
 })

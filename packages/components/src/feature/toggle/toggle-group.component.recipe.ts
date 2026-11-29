@@ -10,7 +10,7 @@ export const ToggleGroupBaseRecipe = Recipe.make(ToggleGroupParts)({
       gap: Tokens.Spacing({ value: 1 }),
       padding: Tokens.Spacing({ value: 1 }),
       background: Tokens.Gray({ value: 1 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 6 }),
       states: {

@@ -9,37 +9,37 @@ export const DateFieldWebRecipe = Recipe.makeOverride(
 )({
   base: {
     input: {
-      boxSizing: Web.BoxSizing({ value: "border-box" }),
-      fontVariantNumeric: Web.FontVariantNumeric({ value: "tabular-nums" }),
-      borderRadius: Tokens.Radius({ value: "control" }),
+      boxSizing: Web.BoxSizing.BorderBox,
+      fontVariantNumeric: Web.FontVariantNumeric.TabularNums,
+      borderRadius: Tokens.Radius.Control,
       transitionProperty: Web.TransitionProperty({ value: ["border-color"] }),
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     },
     trigger: {
-      borderRadius: Tokens.Radius({ value: "control" }),
-      cursor: Web.Cursor({ value: "pointer" }),
+      borderRadius: Tokens.Radius.Control,
+      cursor: Web.Cursor.Pointer,
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     },
     popup: {
-      borderRadius: Tokens.Radius({ value: "container" }),
-      boxShadow: Tokens.Shadow({ value: "overlay" }),
-      outlineStyle: Web.OutlineStyle({ value: "none" }),
+      borderRadius: Tokens.Radius.Container,
+      boxShadow: Tokens.Shadow.Overlay,
+      outlineStyle: Web.OutlineStyle.None,
       transformOrigin: Web.Var({ name: "transform-origin" }),
       transitionProperty: Web.TransitionProperty({ value: ["opacity", "transform"] }),
       states: { starting: { transform: Web.Scale({ value: 0.96 }) }, ending: { transform: Web.Scale({ value: 0.96 }) } }

@@ -13,15 +13,15 @@ export const ToggleBaseRecipe = Recipe.make(ToggleParts)({
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Center,
       gap: Tokens.Spacing({ value: 2 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight({ value: "medium" }),
+      fontWeight: Tokens.Weight.Medium,
       color: Tokens.Gray({ value: 11 }),
       background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
-      borderWidth: Tokens.Stroke({ value: "border" }),
+      borderWidth: Tokens.Stroke.Border,
       borderStyle: Style.BorderStyle.Solid,
       borderColor: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 6 }), percent: 0 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         hover: { background: Tokens.Gray({ value: 3 }), color: Tokens.Gray({ value: 12 }) },
         pressed: {
@@ -39,15 +39,15 @@ export const ToggleBaseRecipe = Recipe.make(ToggleParts)({
       {
         1: {
           root: {
-            minWidth: Tokens.Size({ value: "control1" }),
-            height: Tokens.Size({ value: "control1" }),
+            minWidth: Tokens.Size.Control1,
+            height: Tokens.Size.Control1,
             paddingInline: Tokens.Spacing({ value: 2 })
           }
         },
         2: {
           root: {
-            minWidth: Tokens.Size({ value: "control2" }),
-            height: Tokens.Size({ value: "control2" }),
+            minWidth: Tokens.Size.Control2,
+            height: Tokens.Size.Control2,
             paddingInline: Tokens.Spacing({ value: 3 })
           }
         }

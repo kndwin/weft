@@ -9,7 +9,7 @@ export const SwitchBaseRecipe = Recipe.make(SwitchParts)({
       display: Style.Display.InlineFlex,
       alignItems: Style.Align.Center,
       gap: Tokens.Spacing({ value: 2 }),
-      fontFamily: Tokens.Font({ value: "body" }),
+      fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
       color: Tokens.Gray({ value: 12 })
     },
@@ -17,12 +17,12 @@ export const SwitchBaseRecipe = Recipe.make(SwitchParts)({
       display: Style.Display.InlineFlex,
       alignItems: Style.Align.Center,
       flexShrink: Style.FlexFactor({ value: 0 }),
-      width: Tokens.Size({ value: "switchWidth" }),
-      height: Tokens.Size({ value: "switchHeight" }),
+      width: Tokens.Size.SwitchWidth,
+      height: Tokens.Size.SwitchHeight,
       padding: Style.Length.Zero,
       background: Tokens.Gray({ value: 6 }),
       borderWidth: Style.Length.Zero,
-      transitionDuration: Tokens.Motion({ value: "fast" }),
+      transitionDuration: Tokens.Motion.Fast,
       states: {
         checked: { background: Tokens.Accent({ value: 9 }) },
         disabled: { opacity: Style.Opacity({ value: 0.5 }) }
@@ -30,11 +30,11 @@ export const SwitchBaseRecipe = Recipe.make(SwitchParts)({
     },
     thumb: {
       display: Style.Display.Block,
-      width: Tokens.Size({ value: "switchThumb" }),
-      height: Tokens.Size({ value: "switchThumb" }),
+      width: Tokens.Size.SwitchThumb,
+      height: Tokens.Size.SwitchThumb,
       background: Tokens.Gray({ value: 1 }),
-      transitionDuration: Tokens.Motion({ value: "fast" }),
-      states: { checked: { background: Tokens.Accent({ value: "contrast" }) } }
+      transitionDuration: Tokens.Motion.Fast,
+      states: { checked: { background: Tokens.Accent.Contrast } }
     }
   }
 })

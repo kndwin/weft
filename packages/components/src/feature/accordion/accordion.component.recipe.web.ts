@@ -11,20 +11,20 @@ export const AccordionWebRecipe = Recipe.makeOverride(
 )({
   base: {
     item: {
-      borderBottomWidth: Tokens.Stroke({ value: "border" }),
+      borderBottomWidth: Tokens.Stroke.Border,
       borderBottomStyle: Style.BorderStyle.Solid,
       borderBottomColor: Tokens.Gray({ value: 6 })
     },
     trigger: {
-      cursor: Web.Cursor({ value: "pointer" }),
+      cursor: Web.Cursor.Pointer,
       states: {
         focusVisible: {
-          outlineStyle: Web.OutlineStyle({ value: "solid" }),
-          outlineWidth: Tokens.Stroke({ value: "focus" }),
-          outlineOffset: Tokens.Stroke({ value: "focusOffset" }),
+          outlineStyle: Web.OutlineStyle.Solid,
+          outlineWidth: Tokens.Stroke.Focus,
+          outlineOffset: Tokens.Stroke.FocusOffset,
           outlineColor: Tokens.Accent({ value: 8 })
         },
-        disabled: { cursor: Web.Cursor({ value: "not-allowed" }) }
+        disabled: { cursor: Web.Cursor.NotAllowed }
       }
     },
     icon: { transitionProperty: Web.TransitionProperty({ value: ["transform"] }) },
