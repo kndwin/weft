@@ -33,7 +33,7 @@ export const AvatarNative = <Msg>(
         Match.orElse((uri) =>
           (h as UiNative.H<Msg> & { readonly image: UiNative.H<Msg>["view"] }).image
             .prop("source", { uri })
-            .style({ ...(image.view as UiNative.ViewStyle) } as UiNative.ImageStyle)
+            .style(image.view as UiNative.ViewStyle)
         )
       )
     )
