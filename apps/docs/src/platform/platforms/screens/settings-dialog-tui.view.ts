@@ -41,7 +41,7 @@ export const SettingsDialogTui = <Msg>(h: OpenTui.H<Msg>, look: Look) =>
         title: "Preferences",
         description: "Changes apply when you save.",
         children: [
-          h.box.style({ flexDirection: "row", gap: 3, alignItems: "flex-start" }).children(
+          h.box.style({ flexDirection: "row", gap: 2, alignItems: "flex-start" }).children(
             h.box.style({ flexDirection: "column", width: 24, flexShrink: 0 }).children(
               FieldTui(h, look, { label: "Search settings", value: "", placeholder: "e.g. digest" }),
               h.box.style({ flexDirection: "column", marginTop: 1 }).children(

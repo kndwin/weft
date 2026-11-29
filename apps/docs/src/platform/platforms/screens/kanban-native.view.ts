@@ -2,7 +2,6 @@ import type * as UiNative from "@effect/ui-native/Native"
 import { MenuNative } from "@weft/components/menu-native"
 import { SortableListNative } from "@weft/components/sortable-list-native"
 import { TextNative } from "@weft/components/text-native"
-import { ToggleGroupNative } from "@weft/components/toggle-group-native"
 import type { Look } from "@weft/design-system/ResolveSchema"
 import { Match } from "effect"
 
@@ -65,11 +64,5 @@ export const KanbanNative = <Msg>(h: UiNative.H<Msg>, look: Look) =>
         TextNative(h, look, { size: "6", weight: "semibold", children: "Project board" }),
         TextNative(h, look, { size: "2", tone: "muted", children: "6 cards across 3 lanes" })
       ),
-    ToggleGroupNative(h, look, {
-      label: "Lanes",
-      size: "1",
-      value: ["todo", "doing", "done"],
-      items: lanes.map((lane) => ({ value: lane.id, label: lane.title }))
-    }),
     ...lanes.map((lane) => Lane(h, look, lane))
   )

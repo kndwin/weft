@@ -40,7 +40,7 @@ export const TemplatePage = <Msg>(
       CodeBlock(h, {
         key: `screen-${page.id}-${options.platform}`,
         code,
-        title: `${page.id}-${Match.value(options.platform).pipe(
+        title: `screens/${page.id}.${Match.value(options.platform).pipe(
           Match.when("terminal", () => "tui"),
           Match.orElse(() => "native")
         )}.ts`,

@@ -16,7 +16,7 @@ const details = [
   { label: "Kind", value: "TS" },
   { label: "Size", value: "3 KB" },
   { label: "Modified", value: "Today, 11:02" },
-  { label: "Where", value: "weft / packages / components" }
+  { label: "Where", value: "weft/packages/components" }
 ]
 
 const tabs = [
@@ -29,7 +29,12 @@ type File = (typeof files)[number]
 
 const FileRow = <Msg>(h: UiNative.H<Msg>, look: Look, file: File) => {
   const row = h.view
-    .style({ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 8, paddingHorizontal: 12 })
+    .style({
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      padding: 10
+    })
     .children(
       h.view
         .style({ flexDirection: "column", gap: 2 })

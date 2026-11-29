@@ -46,12 +46,12 @@ const Card = <Msg>(h: UiNative.H<Msg>, look: Look, product: Product) =>
   h.view.style({ flexGrow: 1, flexBasis: 0 }).children(
     SectionNative(h, look, {
       surface: "card",
-      pad: "2",
+      pad: "3",
       gap: "2",
       children: [
-        h.view.style({ height: 72 }).children(SectionNative(h, look, { surface: "muted", pad: "0" })),
+        SectionNative(h, look, { surface: "muted", pad: "8" }),
         h.view
-          .style({ flexDirection: "column", gap: 2 })
+          .style({ flexDirection: "column", gap: 2, flexGrow: 1 })
           .children(
             TextNative(h, look, { size: "2", weight: "medium", children: product.name }),
             TextNative(h, look, { size: "1", tone: "muted", children: product.category })
@@ -64,7 +64,7 @@ const Card = <Msg>(h: UiNative.H<Msg>, look: Look, product: Product) =>
           )
         )
       ]
-    })
+    }).style({ flexGrow: 1 })
   )
 
 const TabBar = <Msg>(h: UiNative.H<Msg>, look: Look) =>
