@@ -6,6 +6,7 @@ import { InstallationTargetSchema } from "./installation.schema.ts"
 export const GetInstallationSectionInputSchema = Schema.Struct({
   page: PageSchema,
   platform: Schema.optionalKey(PlatformSchema),
-  target: Schema.optionalKey(InstallationTargetSchema)
+  target: Schema.optionalKey(InstallationTargetSchema),
+  recipes: Schema.optionalKey(Schema.Boolean)
 })
 export type GetInstallationSectionInput = typeof GetInstallationSectionInputSchema.Type

@@ -60,19 +60,14 @@ export const PlatformPreview = <Msg>(
   const page = options.page ?? pageOf(options.entry)
   const key = options.key ?? page
   return Match.value(options.platform).pipe(
-    Match.when("web", () => DeviceFrame(h, { device: "browser", label: "Web", children: [options.web()] })),
+    Match.when("web", () => options.web()),
     Match.when("terminal", () =>
       DeviceFrame(h, {
         device: "terminal",
         label: "Terminal",
         children: [
           Match.value(options.entry?.tui).pipe(
-            Match.when(undefined, () =>
-              Placeholder(
-                h,
-                `${options.name} has no terminal version yet: it needs a terminal recipe override and component.`
-              )
-            ),
+            Match.when(undefined, () => Placeholder(h, "Not in the terminal yet.")),
             Match.orElse(() =>
               Live(h, {
                 platform: options.platform,
@@ -96,12 +91,7 @@ export const PlatformPreview = <Msg>(
             Match.orElse(() => "Android (mocked)")
           ),
           children: Match.value(options.entry?.native).pipe(
-            Match.when(undefined, () => [
-              Placeholder(
-                h,
-                `${options.name} has no native version yet: it needs a native recipe override and component.`
-              )
-            ]),
+            Match.when(undefined, () => [Placeholder(h, "Not on iOS and Android yet.")]),
             Match.orElse(() => [
               Live(h, {
                 platform: options.platform,
@@ -125,53 +115,54 @@ export const PlatformsSection = <Msg>(
     readonly platform: Platform
     readonly vars: Vars
     readonly name: string
-    readonly recipe: string
     readonly entry: PlatformEntry | undefined
     readonly web: () => Input<Msg, never>
     readonly onSelect: (platform: Platform) => Msg
   }
 ) =>
-  VStack(h.section, { gap: "4" }).children(
-    Heading(h, "Platforms"),
-    Text(h.p, { tone: "muted" }).children(
-      "One recipe, an override per engine, drawn in your theme. Pick a platform and the examples below follow it. The terminal and phones run the real terminal and native components, drawn in the browser."
-    ),
-    Tabs(h, {
-      key: "platform-tabs",
-      label: "Platform",
-      value: options.platform,
-      onSelect: ({ value }) =>
-        Option.getOrUndefined(Option.map(Schema.decodeUnknownOption(PlatformSchema)(value), options.onSelect)),
-      tabs: platformTabs.map(({ value, label }) => {
-        const files = getRecipeFiles({ recipe: options.recipe, platform: value, sources: recipeSources })
-        return {
-          value,
-          label,
-          content: [
-            VStack(h.div, { gap: "4" }).children(
-              PlatformPreview(h, {
-                platform: value,
-                vars: options.vars,
-                name: options.name,
-                entry: options.entry,
-                specimens: options.entry?.showcase ?? [],
-                web: options.web
-              }),
-              ...Option.match(Array.head(files), {
-                onNone: () => [],
-                onSome: (first) => [
-                  CodeBlock(h, {
-                    key: `recipe-${value}`,
-                    code: first.code,
-                    files,
-                    lineNumbers: true,
-                    collapsible: true
-                  })
-                ]
-              })
-            )
-          ]
-        }
-      })
-    })
-  )
+  Tabs(h, {
+    key: "platform-tabs",
+    label: "Platform",
+    value: options.platform,
+    onSelect: ({ value }) =>
+      Option.getOrUndefined(Option.map(Schema.decodeUnknownOption(PlatformSchema)(value), options.onSelect)),
+    tabs: platformTabs.map(({ value, label }) => ({
+      value,
+      label,
+      content: [
+        PlatformPreview(h, {
+          platform: value,
+          vars: options.vars,
+          name: options.name,
+          entry: options.entry,
+          specimens: options.entry?.showcase ?? [],
+          web: options.web
+        })
+      ]
+    }))
+  })
+
+export const RecipeSection = <Msg>(
+  h: Html.H<Msg>,
+  options: { readonly platform: Platform; readonly recipe: string }
+) => {
+  const files = getRecipeFiles({ recipe: options.recipe, platform: options.platform, sources: recipeSources })
+  return Option.match(Array.head(files), {
+    onNone: () => [],
+    onSome: (first) => [
+      VStack(h.section, { gap: "3" }).children(
+        Heading(h, "Recipe"),
+        Text(h.p, { tone: "muted" }).children(
+          "The portable recipe and this platform's override. weft add copies both."
+        ),
+        CodeBlock(h, {
+          key: `recipe-${options.platform}`,
+          code: first.code,
+          files,
+          lineNumbers: true,
+          collapsible: true
+        })
+      )
+    ]
+  })
+}

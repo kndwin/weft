@@ -50,6 +50,6 @@ describe("getInstallationSection", () => {
     // Act
     const section = getInstallationSection({ page, platform: "ios" })
     // Assert
-    assert.deepStrictEqual(section.blocks, [{ _tag: "Text", text: "Web only. Switch to Web to install it." }])
+    assert.deepStrictEqual(section.blocks, [{ _tag: "Text", text: "Not available on this platform yet." }])
   })
 })

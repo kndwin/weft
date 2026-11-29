@@ -5,18 +5,23 @@ import type { GetInstallationSectionInput } from "./component-docs.schema.ts"
 import { getInstallation } from "./installation.pure.ts"
 import type { GetInstallationInput } from "./installation.schema.ts"
 
-const getWebSection = (page: GetInstallationSectionInput["page"]): ContentSection => ({
+const getWebSection = (page: GetInstallationSectionInput["page"], recipes: boolean): ContentSection => ({
   heading: "Installation",
   blocks: [
     TextBlockSchema.make({
-      text: "Copy it into your app. weft add brings the component, its recipe and parts, and everything they import, then points the imports at your copies."
+      text: "Copies it, its recipe and everything they import into src/components/ui."
     }),
     CodeBlockSchema.make({ code: `pnpm weft add ${page.id}`, language: "shell" }),
-    ...Match.value(page.recipe).pipe(
+    ...Match.value(
+      Match.value(recipes).pipe(
+        Match.when(true, () => page.recipe),
+        Match.orElse(() => undefined)
+      )
+    ).pipe(
       Match.when(undefined, () => []),
       Match.orElse((recipe) => [
         TextBlockSchema.make({
-          text: "The component's look is its recipe: portable styles that only reference the token contract. Once it's in your app, edit it like any other file."
+          text: "The recipe: portable styles against the token contract."
         }),
         CodeBlockSchema.make({
           code: mapSourceToRecipe({ source: recipe }),
@@ -26,11 +31,16 @@ const getWebSection = (page: GetInstallationSectionInput["page"]): ContentSectio
         })
       ])
     ),
-    ...Match.value(page.webRecipe).pipe(
+    ...Match.value(
+      Match.value(recipes).pipe(
+        Match.when(true, () => page.webRecipe),
+        Match.orElse(() => undefined)
+      )
+    ).pipe(
       Match.when(undefined, () => []),
       Match.orElse((webRecipe) => [
         TextBlockSchema.make({
-          text: "What only a browser can do, such as cursors, transitions, radii and CSS calc(), is in its web override, which the web engine merges into the recipe."
+          text: "The web override: what only a browser can do."
         }),
         CodeBlockSchema.make({
           code: mapSourceToRecipe({ source: webRecipe }),
@@ -46,10 +56,10 @@ const getWebSection = (page: GetInstallationSectionInput["page"]): ContentSectio
 const getPlatformSection = (input: GetInstallationInput): ContentSection => ({
   heading: "Installation",
   blocks: Option.match(getInstallation(input), {
-    onNone: () => [TextBlockSchema.make({ text: "Web only. Switch to Web to install it." })],
+    onNone: () => [TextBlockSchema.make({ text: "Not available on this platform yet." })],
     onSome: (installation) => [
       TextBlockSchema.make({
-        text: `weft add copies this version in, with its recipe and override. It needs ${installation.packages.join(", ")}.`
+        text: `Needs ${installation.packages.join(", ")}.`
       }),
       CodeBlockSchema.make({ code: installation.command, language: "shell" }),
       CodeBlockSchema.make({ code: installation.usage, title: "src/main.ts", lineNumbers: true })
@@ -60,9 +70,10 @@ const getPlatformSection = (input: GetInstallationInput): ContentSection => ({
 export const getInstallationSection = ({
   page,
   platform = "web",
-  target
+  target,
+  recipes = true
 }: GetInstallationSectionInput): ContentSection =>
   Match.value(platform).pipe(
-    Match.when("web", () => getWebSection(page)),
+    Match.when("web", () => getWebSection(page, recipes)),
     Match.orElse((other) => getPlatformSection({ id: page.id, platform: other, ...(target && { target }) }))
   )

@@ -14,11 +14,13 @@ export const VirtualListNativeRecipe = Recipe.makeOverride(
       borderRadius: Tokens.Radius.Container,
       borderCurve: Native.BorderCurve.Continuous
     },
-    list: { background: Tokens.Gray({ value: 8 }), borderRadius: Tokens.Radius.Full },
-    item: {
-      borderBottomWidth: Tokens.Stroke.Border,
-      borderBottomStyle: Style.BorderStyle.Solid,
-      borderBottomColor: Tokens.Gray({ value: 4 })
+    list: {
+      position: Style.Position.Absolute,
+      top: Tokens.Spacing({ value: 1 }),
+      bottom: Tokens.Spacing({ value: 1 }),
+      right: Tokens.Spacing({ value: 1 }),
+      width: Tokens.Spacing({ value: 1 }),
+      color: Tokens.Gray({ value: 8 })
     }
   }
 })

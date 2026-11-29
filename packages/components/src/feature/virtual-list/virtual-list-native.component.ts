@@ -28,39 +28,40 @@ export const VirtualListNative = <Msg>(
   const format = (n: number) => n.toLocaleString("en-US")
   const name = options.item ?? "Row"
   const { height: _height, ...frame } = viewport.view as UiNative.ViewStyle
-  const inset = (list.view as { readonly padding?: number }).padding ?? 0
-  return h.view.style({ flexDirection: "column", gap: inset }).children(
+  const separator = h.view.style({
+    height: frame.borderWidth,
+    marginLeft: (item.view as { readonly paddingLeft?: number }).paddingLeft ?? 0,
+    backgroundColor: frame.borderColor
+  } as UiNative.ViewStyle)
+  return h.view.style({ flexDirection: "column", gap: (item.view as { readonly paddingLeft?: number }).paddingLeft ?? 0 }).children(
     h.view
       .attr("accessibilityLabel", options.label)
       .style(frame)
       .children(
-        ...Array.makeBy(visible, (index) =>
+        ...Array.makeBy(visible, (index) => [
+          ...Match.value(index).pipe(
+            Match.when(0, () => []),
+            Match.orElse(() => [separator])
+          ),
           h.view
-            .style({
-              ...(item.view as UiNative.ViewStyle),
-              ...Match.value(index === visible - 1).pipe(
-                Match.when(true, () => ({ borderBottomWidth: 0 })),
-                Match.orElse(() => ({}))
-              )
-            })
+            .style(item.view as UiNative.ViewStyle)
             .children(
               h.text
                 .style({ ...(viewport.text as UiNative.TextStyle), fontVariant: ["tabular-nums"] })
                 .children(`${name} ${format(offset + index + 1)}`)
             )
-        ),
-        h.view
-          .style({ position: "absolute", top: 4, bottom: 4, right: 3, width: 3 } as UiNative.ViewStyle)
-          .children(
-            h.view.style({
-              ...(list.view as UiNative.ViewStyle),
-              position: "absolute",
-              left: 0,
-              right: 0,
-              top: `${start * 100}%`,
-              height: `${size * 100}%`
-            } as UiNative.ViewStyle)
-          )
+        ]).flat(),
+        h.view.style(list.view as UiNative.ViewStyle).children(
+          h.view.style({
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: `${start * 100}%`,
+            height: `${size * 100}%`,
+            borderRadius: list.view["width"],
+            backgroundColor: (list.text as { readonly color?: string }).color
+          } as UiNative.ViewStyle)
+        )
       ),
     TextNative(h, look, {
       size: "1",
