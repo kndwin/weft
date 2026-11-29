@@ -9,6 +9,7 @@ import { Match } from "effect"
 import { PlatformPreview } from "../platforms/platforms.view.ts"
 import { mapSpecimensToSource } from "../platforms/platforms.pure.map.ts"
 import type { Platform } from "../platforms/platforms.schema.ts"
+import { platformEntries } from "../platforms/platforms.constant.ts"
 
 const WebExample = (h: Parameters<Parameters<typeof ExampleDef.view>[0]>[0], example: (typeof examples)[number]) => [
   Section(h.div, { surface: "base", pad: "6", gap: "4" })
@@ -39,24 +40,42 @@ export const view = ExampleDef.view((h) => {
     ),
     ...Match.value(h.props.platform ?? "web").pipe(
       Match.when("web", () => WebExample(h, example)),
-      Match.orElse((platform) =>
-        Match.value(example.specimens).pipe(
-          Match.when(undefined, () => WebExample(h, example)),
-          Match.orElse((specimens) => [
+      Match.orElse((platform) => {
+        const entry = platformEntries[example.page]
+        const renderer = Match.value(platform).pipe(
+          Match.when("terminal", () => entry?.tui),
+          Match.orElse(() => entry?.native)
+        )
+        return Match.value({ renderer, specimens: example.specimens }).pipe(
+          Match.when({ renderer: Match.defined, specimens: Match.defined }, ({ renderer: found, specimens }) => [
             Section(h.div, { surface: "base", pad: "6", gap: "4" }).children(
-              PlatformPreview(h, { platform, vars: h.props.vars ?? {}, specimens })
+              PlatformPreview(h, {
+                platform,
+                vars: h.props.vars ?? {},
+                name: example.title,
+                entry,
+                specimens,
+                web: () => example.component(h, { key: example.id })
+              })
             ),
             Section(h.div, { pad: "3" }).children(
               CodeBlock(h, {
-                code: mapSpecimensToSource({ platform, specimens }),
+                code: mapSpecimensToSource({
+                  component: found.component,
+                  module: found.module,
+                  layout: entry?.layout ?? "row",
+                  native: platform !== "terminal",
+                  specimens
+                }),
                 title: example.file.replace(".component.ts", platformSuffix(platform)),
                 lineNumbers: true,
                 key: `code-${example.id}-${platform}`
               })
             )
-          ])
+          ]),
+          Match.orElse(() => WebExample(h, example))
         )
-      )
+      })
     )
   )
 })

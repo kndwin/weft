@@ -30,14 +30,20 @@ describe("mapNativeStyleToCss", () => {
 })
 
 describe("mapSpecimensToSource", () => {
-  it("writes terminal buttons, with focus", () => {
+  it("writes a terminal row of component calls", () => {
     // Arrange
     const specimens = [
-      { tone: "primary" as const, label: "Save" },
+      { tone: "primary", label: "Save" },
       { label: "Cancel", focused: true }
     ]
     // Act
-    const source = mapSpecimensToSource({ platform: "terminal", specimens })
+    const source = mapSpecimensToSource({
+      component: "ButtonTui",
+      module: "button-tui",
+      layout: "row",
+      native: false,
+      specimens
+    })
     // Assert
     assert.strictEqual(
       source,
@@ -52,12 +58,19 @@ describe("mapSpecimensToSource", () => {
     )
   })
 
-  it("writes native buttons, and leaves out focus, which native has no prop for", () => {
+  it("writes a native column, with nested values", () => {
     // Arrange
-    const specimens = [{ size: "1" as const, label: "Small", focused: true, disabled: true }]
+    const specimens = [{ value: 40, items: ["a", "b"] }]
     // Act
-    const source = mapSpecimensToSource({ platform: "ios", specimens })
+    const source = mapSpecimensToSource({
+      component: "ProgressNative",
+      module: "progress-native",
+      layout: "column",
+      native: true,
+      specimens
+    })
     // Assert
-    assert.include(source, '  ButtonNative(h, look, { size: "1", label: "Small", disabled: true }),')
+    assert.include(source, 'h.view.style({ flexDirection: "column", gap: 12 }).children(')
+    assert.include(source, '  ProgressNative(h, look, { value: 40, items: ["a", "b"] }),')
   })
 })
