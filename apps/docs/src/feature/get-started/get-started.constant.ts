@@ -25,11 +25,12 @@ export const addCommand = "pnpm weft add button text stack layout"
 export const listCommand = "pnpm weft add"
 
 export const uiTree = `src/components/ui/
-  tokens.ts                   the token contract
-  scales.ts                   sizes and tones shared by components
-  button.ts                   import { Button } from "@/components/ui/button"
-  button.component.style.ts   compiled to CSS at build time
-  button.parts.constant.ts    ui-kit parts and states it styles
+  tokens.ts                       the token contract
+  scales.ts                       sizes and tones shared by components
+  button.ts                       import { Button } from "@/components/ui/button"
+  button.component.recipe.ts      its portable look, as typed data
+  button.component.recipe.web.ts  what only the web does, merged in
+  button.parts.constant.ts        ui-kit parts and states it styles
   text.ts  stack.ts  layout.ts  …`
 
 export const themeCommand = "pnpm weft theme shadcn --name brand"
@@ -42,15 +43,19 @@ export const brand = Theme.make(Tokens, {
   name: "brand",
   default: true,
   layer: Layer.mergeAll(
-    Layer.succeed(Tokens.Colors, {
-      accent: "oklch(0.49 0.22 293)",
-      accentFg: "oklch(0.99 0 0)",
-      // …every other colour
+    Layer.succeed(Tokens.Accent, {
+      1: "#fdfcfe",
+      // …2 to 8, a Radix-style scale
+      9: "#6e56cf",
+      10: "#654dc4",
+      11: "#6550b9",
+      12: "#2f265f",
+      contrast: "#ffffff"
     }),
-    // …Spacing, Size, Radius, Font and the rest of the contract
+    // …Gray, Danger and the hue scales, Spacing, Size, Radius, Font and the rest of the contract
   ),
   modes: {
-    dark: Layer.succeed(Tokens.Colors, { /* the colours in dark */ })
+    dark: Layer.succeed(Tokens.Accent, { /* the scale in dark */ })
   }
 })`
 
@@ -123,7 +128,7 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
       ),
       CodeBlockSchema.make({ code: weftConfig, title: "weft.config.ts" }),
       text(
-        "vite.config.ts adds the Weft plugin. It evaluates every *.component.style.ts and *.theme.ts during the build and replaces them with class names and static CSS, so nothing is styled at runtime. In dev it also serves Loom at /__weft/loom: a playground and message scenarios for every *.loom.ts. It also points @/ at src."
+        "vite.config.ts adds the Weft plugin. It evaluates every *.component.recipe.ts, its web override and *.theme.ts during the build and replaces them with class names and static CSS, so nothing is styled at runtime. In dev it also serves Loom at /__weft/loom: a playground and message scenarios for every *.loom.ts. It also points @/ at src."
       ),
       CodeBlockSchema.make({ code: viteConfig, title: "vite.config.ts" }),
       text("tsconfig.json resolves @/ the same way, so components import as @/components/ui/button."),
@@ -174,7 +179,7 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
     heading: "Make it yours",
     blocks: [
       text(
-        'The components are your code now. Change a style file and the CSS rebuilds; add a variant, a part or a token as you need. Add data-mode="dark" to any element to switch the mode below it. Theming covers the contract in depth, and Templates show whole pages built from these components.'
+        'The components are your code now. Change a recipe and the CSS rebuilds; add a variant, a part or a token as you need. Add data-mode="dark" to any element to switch the mode below it. Theming covers the contract in depth, and Templates show whole pages built from these components.'
       )
     ]
   }

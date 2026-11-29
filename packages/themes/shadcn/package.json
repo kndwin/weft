@@ -14,11 +14,13 @@
   ],
   "type": "module",
   "exports": {
-    ".": "./src/shadcn.theme.ts"
+    ".": "./src/shadcn.theme.ts",
+    "./tui": "./src/shadcn-tui.theme.ts"
   },
   "publishConfig": {
     "exports": {
-      ".": "./dist/shadcn.theme.js"
+      ".": "./dist/shadcn.theme.js",
+      "./tui": "./dist/shadcn-tui.theme.js"
     }
   },
   "scripts": {

@@ -1,13 +1,13 @@
-import type * as Style from "@weft/design-system/Style"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import type * as Recipe from "@weft/design-system/Recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Field as KitField } from "@effect/ui-kit/Field"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
 import { Input } from "./input.component.ts"
-import { FieldStyle } from "./field.component.style.ts"
+import { FieldBaseRecipe } from "./field.component.recipe.ts"
 
-export type FieldProps = Style.Props<typeof FieldStyle>
+export type FieldProps = Recipe.Props<typeof FieldBaseRecipe>
 
 export const Field = <Msg>(
   h: Html.H<Msg>,
@@ -25,7 +25,7 @@ export const Field = <Msg>(
     readonly class?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: FieldStyle, props: options })
+  const classes = getRecipeClasses({ recipe: FieldBaseRecipe, props: options })
   return KitField(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

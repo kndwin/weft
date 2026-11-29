@@ -64,7 +64,7 @@ describe("runTheme", () => {
       // Assert
       const theme = readFileSync(join(root, "src/custom.theme.ts"), "utf8")
       assert.include(theme, 'export const custom = Theme.make(Tokens, {\n  name: "custom",\n  default: true,')
-      assert.include(theme, "Layer.succeed(Tokens.Colors, {")
+      assert.include(theme, "Layer.succeed(Tokens.Accent, {")
       assert.include(theme, "      4: 17.6,")
     }).pipe(Effect.provide(NodeServices.layer))
   )

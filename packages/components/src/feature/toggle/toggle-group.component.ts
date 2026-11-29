@@ -1,13 +1,13 @@
-import type * as Style from "@weft/design-system/Style"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import type * as Recipe from "@weft/design-system/Recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { ToggleGroup as KitToggleGroup } from "@effect/ui-kit/ToggleGroup"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { ToggleStyle } from "./toggle.component.style.ts"
-import { ToggleGroupStyle } from "./toggle-group.component.style.ts"
+import { ToggleWebRecipe } from "./toggle.component.recipe.web.ts"
+import { ToggleGroupWebRecipe } from "./toggle-group.component.recipe.web.ts"
 
-export type ToggleGroupProps = Style.Props<typeof ToggleStyle>
+export type ToggleGroupProps = Recipe.Props<typeof ToggleWebRecipe>
 
 export const ToggleGroup = <Msg>(
   h: Html.H<Msg>,
@@ -26,8 +26,8 @@ export const ToggleGroup = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: ToggleGroupStyle, props: {} })
-  const item = getStyleClasses({ style: ToggleStyle, props: options })
+  const classes = getRecipeClasses({ recipe: ToggleGroupWebRecipe, props: {} })
+  const item = getRecipeClasses({ recipe: ToggleWebRecipe, props: options })
   return KitToggleGroup(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

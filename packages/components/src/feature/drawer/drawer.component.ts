@@ -1,13 +1,13 @@
 import { Button } from "../../platform/button/button.component.ts"
-import type * as Style from "@weft/design-system/Style"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import type * as Recipe from "@weft/design-system/Recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Drawer as KitDrawer } from "@effect/ui-kit/Drawer"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { DrawerStyle } from "./drawer.component.style.ts"
+import { DrawerWebRecipe } from "./drawer.component.recipe.web.ts"
 
-export type DrawerProps = Style.Props<typeof DrawerStyle>
+export type DrawerProps = Recipe.Props<typeof DrawerWebRecipe>
 
 const getSwipeDirection = (side: DrawerProps["side"]) =>
   Match.value(side).pipe(
@@ -29,7 +29,7 @@ export const Drawer = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: DrawerStyle, props: options })
+  const classes = getRecipeClasses({ recipe: DrawerWebRecipe, props: options })
   return KitDrawer(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

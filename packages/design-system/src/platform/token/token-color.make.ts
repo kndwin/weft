@@ -9,8 +9,11 @@ export const ValueSchema = Schema.String.check(
 
 export const make = Token.composeTokenKind({ kind: "Color", value: ValueSchema })
 
-export const makeAlpha = <E extends string>(
-  color: Token.Ref<"Color", E>,
-  percent: number
-): Token.Ref<"Color", `color-mix(in oklab, ${E} ${number}%, transparent)`> =>
+export const makeAlpha = <E extends string>({
+  color,
+  percent
+}: {
+  readonly color: Token.Ref<"Color", E>
+  readonly percent: number
+}): Token.Ref<"Color", `color-mix(in oklab, ${E} ${number}%, transparent)`> =>
   `color-mix(in oklab, ${color} ${percent}%, transparent)` as any

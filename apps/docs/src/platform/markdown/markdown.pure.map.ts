@@ -23,5 +23,16 @@ export const mapBlockToMarkdown = ({ block }: MapBlockToMarkdownInput): string =
       return `${fence}${info}\n${code.trimEnd()}\n${fence}`
     }),
     Match.tag("Cards", ({ cards }) => cards.map((card) => `- **${card.title}**: ${card.text}`).join("\n")),
+    Match.tag("Terminal", ({ frame, title }) => {
+      const screen = frame.lines
+        .map((line) =>
+          line
+            .map((span) => span.text)
+            .join("")
+            .trimEnd()
+        )
+        .join("\n")
+      return `\`\`\`text title="${title}"\n${screen}\n\`\`\``
+    }),
     Match.exhaustive
   )

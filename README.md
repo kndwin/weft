@@ -13,8 +13,9 @@
 </p>
 
 Components are styled against a token contract, and a theme fills that contract in. Like shadcn,
-you copy the components into your app and own them. Styles are typed TypeScript, compiled to static
-CSS by Weft's Effect CSS engine.
+you copy the components into your app and own them. A component's look is a recipe of typed,
+portable values that knows no engine: the web engine compiles it to static CSS at build time, and a
+terminal engine renders the same recipe with OpenTUI.
 
 ## Install
 
@@ -36,15 +37,16 @@ pnpm weft theme shadcn --name brand
 
 ## Packages
 
-| package               | what it is                                                   |
-| :-------------------- | :----------------------------------------------------------- |
-| `@weft/design-system` | token kinds, `Theme`, `Variant` and `Style`                  |
-| `@weft/vite`          | the Vite plugin: compiles styles at build time, serves Loom  |
-| `@weft/css-engine`    | the engine that compiles styles to CSS                       |
-| `@weft/loom`          | Loom: `Loom.make` for `*.loom.ts`, and its viewer            |
-| `@weft/cli`           | `weft install`, `weft add` and `weft theme`                  |
-| `@weft/components`    | the components as source, which `weft add` copies from       |
-| `@weft/theme-*`       | the shadcn and astryx themes, which `weft theme` starts from |
+| package                 | what it is                                                         |
+| :---------------------- | :----------------------------------------------------------------- |
+| `@weft/design-system`   | token kinds, `Theme`, `Variant`, `Recipe` and typed `Style` values |
+| `@weft/vite`            | the Vite plugin: compiles recipes at build time, serves Loom       |
+| `@weft/engine-html-css` | the web engine: compiles recipes to CSS                            |
+| `@weft/engine-tui`      | the terminal engine: resolves recipes to OpenTUI styles            |
+| `@weft/loom`            | Loom: `Loom.make` for `*.loom.ts`, and its viewer                  |
+| `@weft/cli`             | `weft install`, `weft add` and `weft theme`                        |
+| `@weft/components`      | the components as source, which `weft add` copies from             |
+| `@weft/theme-*`         | the shadcn and astryx themes, which `weft theme` starts from       |
 
 ## Develop
 

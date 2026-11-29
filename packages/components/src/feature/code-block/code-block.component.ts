@@ -1,20 +1,20 @@
-import type * as Style from "@weft/design-system/Style"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import type * as Recipe from "@weft/design-system/Recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { CodeBlockStyle } from "./code-block.component.style.ts"
+import { CodeBlockWebRecipe } from "./code-block.component.recipe.web.ts"
 import { CodeBlockDef } from "./code-block.define.ts"
 import type { CodeBlockOptions, LineMark } from "./code-block.schema.ts"
 import { update } from "./code-block.update.ts"
 import { view } from "./code-block.view.ts"
 
-export type CodeBlockProps = Style.Props<typeof CodeBlockStyle>
+export type CodeBlockProps = Recipe.Props<typeof CodeBlockWebRecipe>
 
 const CodeBlockImpl = CodeBlockDef.make({ init: () => ({ copied: false, expanded: false }), update, view })
 
 export const CodeBlock = <Msg>(h: Html.H<Msg>, options: CodeBlockOptions & CodeBlockProps): Child<Msg> => {
-  const classes = getStyleClasses({ style: CodeBlockStyle, props: options })
+  const classes = getRecipeClasses({ recipe: CodeBlockWebRecipe, props: options })
   return CodeBlockImpl(h, {
     ...Match.value(options.key === undefined).pipe(
       Match.when(true, () => ({})),

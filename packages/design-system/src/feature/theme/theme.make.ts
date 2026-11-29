@@ -10,8 +10,7 @@ export type Services<T extends Contract> = ServiceOf<T[keyof T]>
 export interface Theme<Name extends string = string, Mode extends string = string> {
   readonly "~weft": "Theme"
   readonly name: Name
-
-  readonly rules: ReadonlyArray<{ readonly selector: string; readonly vars: Readonly<Record<string, string>> }>
+  readonly default: boolean
   readonly modes: ReadonlyArray<Mode>
 
   readonly vars: {
@@ -50,8 +49,14 @@ const schemaOf = (tokens: Contract, partial: boolean): Schema.Codec<unknown> => 
   return Schema.Struct(groups) as unknown as Schema.Codec<unknown>
 }
 
-const decode = (tokens: Contract, values: unknown, theme: string, mode?: string): Record<string, string> => {
-  const exit = Schema.decodeUnknownExit(schemaOf(tokens, mode !== undefined), {
+const decode = (
+  tokens: Contract,
+  values: unknown,
+  theme: string,
+  mode?: string,
+  partial: boolean = mode !== undefined
+): Record<string, string> => {
+  const exit = Schema.decodeUnknownExit(schemaOf(tokens, partial), {
     errors: "all",
     onExcessProperty: "error"
   })(values)
@@ -82,39 +87,34 @@ export const make = <const T extends Contract, const Name extends string, const 
   options: {
     readonly name: Name
     readonly default?: boolean
-    readonly layer: Layer.Layer<Services<T>>
     readonly modes?: { readonly [M in Mode]: Layer.Layer<never> }
-  }
+  } & (
+    | { readonly extends?: undefined; readonly layer: Layer.Layer<Services<T>> }
+    | { readonly extends: Theme<string, string>; readonly layer: Layer.Layer<never> }
+  )
 ): Theme<Name, Mode> => {
   const { name } = options
-  const scope = (mode?: string) => {
-    const self = `[data-theme="${name}"]${Match.value(mode).pipe(
-      Match.when(undefined, () => ""),
-      Match.orElse((m) => `[data-mode="${m}"]`)
-    )}`
-    return Match.value(options.default).pipe(
-      Match.when(
-        true,
-        () =>
-          `${Match.value(mode).pipe(
-            Match.when(undefined, () => ":root"),
-            Match.orElse((m) => `:root[data-mode="${m}"]`)
-          )}, ${self}`
-      ),
-      Match.orElse(() => self)
-    )
-  }
-  const base = decode(tokens, valuesOf(tokens, options.layer as Layer.Layer<never>), name)
-  const modes = Record.map((options.modes ?? {}) as Record<string, Layer.Layer<never>>, (layer, mode) =>
-    changedFrom(base, decode(tokens, valuesOf(tokens, layer), name, mode))
+  const parent = options.extends
+  const own = decode(
+    tokens,
+    valuesOf(tokens, options.layer as Layer.Layer<never>),
+    name,
+    undefined,
+    parent !== undefined
+  )
+  const base = { ...parent?.vars.base, ...own }
+  const ownModes = Record.map((options.modes ?? {}) as Record<string, Layer.Layer<never>>, (layer, mode) =>
+    decode(tokens, valuesOf(tokens, layer), name, mode)
+  )
+  const parentModes = (parent?.vars.modes ?? {}) as Readonly<Record<string, Readonly<Record<string, string>>>>
+  const modes = Record.map(
+    Record.union(parentModes, ownModes, (a, b) => ({ ...a, ...b })),
+    (_vars, mode) => changedFrom(base, { ...base, ...parentModes[mode], ...own, ...ownModes[mode] })
   )
   return {
     "~weft": "Theme",
     name,
-    rules: [
-      { selector: scope(), vars: base },
-      ...Record.toEntries(modes).map(([mode, vars]) => ({ selector: scope(mode), vars }))
-    ],
+    default: options.default === true,
     modes: Record.keys(modes) as Array<Mode>,
     vars: { base, modes: modes as Record<Mode, Record<string, string>> }
   }

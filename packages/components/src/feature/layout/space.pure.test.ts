@@ -10,6 +10,6 @@ describe("space", () => {
     // Assert
     assert.deepStrictEqual(Object.keys(steps), ["0", "1", "2", "3", "4", "6", "8", "12"])
     assert.deepStrictEqual<unknown>(steps["4"].root, { gap: "var(--spacing-4)" })
-    assert.deepStrictEqual(steps["0"].root, { gap: 0 })
+    assert.deepStrictEqual<unknown>(steps["0"].root, { gap: { _tag: "Px", value: 0 } })
   })
 })

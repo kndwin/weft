@@ -5,33 +5,15 @@ import * as TokenLength from "@weft/design-system/TokenLength"
 import * as TokenShadow from "@weft/design-system/TokenShadow"
 import * as TokenWeight from "@weft/design-system/TokenWeight"
 
-export const Colors = TokenColor.make("color", [
-  "surface",
-  "surfaceMuted",
-  "fg",
-  "fgMuted",
-  "border",
-  "accent",
-  "accentFg",
-  "danger",
-  "dangerFg",
-  "ring",
-  "overlay"
-])
+export const Gray = TokenColor.make("gray", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+export const Accent = TokenColor.make("accent", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "contrast"])
+export const Danger = TokenColor.make("danger", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "contrast"])
+export const Blue = TokenColor.make("blue", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "contrast"])
+export const Green = TokenColor.make("green", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "contrast"])
+export const Amber = TokenColor.make("amber", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "contrast"])
+export const Rose = TokenColor.make("rose", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "contrast"])
+export const BlackA = TokenColor.make("black-a", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
 
-export const Code = TokenColor.make("code", [
-  "surface",
-  "fg",
-  "muted",
-  "border",
-  "lineHighlighted",
-  "lineAdded",
-  "lineRemoved"
-])
-
-export const Syntax = TokenColor.make("syntax", ["comment", "string", "keyword", "number", "type", "call"])
-
-export const Hues = TokenColor.make("hue", ["blue", "green", "amber", "rose", "onHue"])
 export const Spacing = TokenLength.make("spacing", [1, 2, 3, 4, 6, 8, 12])
 export const Size = TokenLength.make("size", [
   "control1",
@@ -65,10 +47,14 @@ export const Shadow = TokenShadow.make("shadow", ["control", "overlay"])
 export const Motion = TokenDuration.make("motion", ["fast"])
 
 export const Tokens = {
-  Colors,
-  Code,
-  Syntax,
-  Hues,
+  Gray,
+  Accent,
+  Danger,
+  Blue,
+  Green,
+  Amber,
+  Rose,
+  BlackA,
   Spacing,
   Size,
   Radius,

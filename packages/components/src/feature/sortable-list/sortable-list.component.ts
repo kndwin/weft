@@ -1,12 +1,12 @@
-import type * as Style from "@weft/design-system/Style"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import type * as Recipe from "@weft/design-system/Recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { SortableList as KitSortableList } from "@effect/ui-kit/SortableList"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Array, Match, Option } from "effect"
-import { SortableListStyle } from "./sortable-list.component.style.ts"
+import { SortableListWebRecipe } from "./sortable-list.component.recipe.web.ts"
 
-export type SortableListProps = Style.Props<typeof SortableListStyle>
+export type SortableListProps = Recipe.Props<typeof SortableListWebRecipe>
 
 export const SortableList = <Msg>(
   h: Html.H<Msg>,
@@ -20,7 +20,7 @@ export const SortableList = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: SortableListStyle, props: options })
+  const classes = getRecipeClasses({ recipe: SortableListWebRecipe, props: options })
   const getLabel = (id: string) =>
     Array.findFirst(options.items, (item) => item.id === id).pipe(
       Option.map((item) => item.label),

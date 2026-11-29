@@ -20,6 +20,8 @@
     "@effect/ui": "link:vendor/effect-ui/packages/ui",
     "@effect/ui-devtools": "link:vendor/effect-ui/packages/ui-devtools",
     "@effect/ui-kit": "link:vendor/effect-ui/packages/ui-kit",
+    "@effect/ui-opentui": "link:vendor/effect-ui/packages/ui-opentui",
+    "@opentui/core": "0.9.9",
     "effect": "4.1.6"
   },
   "devDependencies": {

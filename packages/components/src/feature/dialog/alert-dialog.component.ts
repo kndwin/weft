@@ -1,10 +1,10 @@
 import { Button } from "../../platform/button/button.component.ts"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { AlertDialog as KitAlertDialog } from "@effect/ui-kit/AlertDialog"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { DialogStyle } from "./dialog.component.style.ts"
+import { DialogWebRecipe } from "./dialog.component.recipe.web.ts"
 
 export const AlertDialog = <Msg>(
   h: Html.H<Msg>,
@@ -21,7 +21,7 @@ export const AlertDialog = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: DialogStyle, props: { size: "1" } })
+  const classes = getRecipeClasses({ recipe: DialogWebRecipe, props: { size: "1" } })
   return KitAlertDialog(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

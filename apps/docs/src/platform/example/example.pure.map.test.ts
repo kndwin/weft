@@ -42,10 +42,10 @@ describe("mapSourceToRecipe", () => {
     )
   })
 
-  it("points a style file at the copied contract and scales", () => {
+  it("points a recipe at the copied contract and scales", () => {
     // Arrange
     const source = [
-      'import { Colors } from "../../platform/token/contract.token.ts"',
+      'import * as Tokens from "../../platform/token/contract.token.ts"',
       'import { ToneSchema } from "../scale/scales.schema.ts"'
     ].join("\n")
     // Act
@@ -53,7 +53,7 @@ describe("mapSourceToRecipe", () => {
     // Assert
     assert.strictEqual(
       recipe,
-      ['import { Colors } from "./tokens.ts"', 'import { ToneSchema } from "./scales.ts"'].join("\n")
+      ['import * as Tokens from "./tokens.ts"', 'import { ToneSchema } from "./scales.ts"'].join("\n")
     )
   })
 })

@@ -1,10 +1,10 @@
 import { Button } from "../../platform/button/button.component.ts"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { ToastProvider } from "@effect/ui-kit/Toast"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { ToastStyle } from "./toast.component.style.ts"
+import { ToastWebRecipe } from "./toast.component.recipe.web.ts"
 
 export const Toaster = <Msg>(
   h: Html.H<Msg>,
@@ -15,7 +15,7 @@ export const Toaster = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: ToastStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: ToastWebRecipe, props: {} })
   return ToastProvider(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

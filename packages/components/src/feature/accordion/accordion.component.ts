@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Accordion as KitAccordion, AccordionItem } from "@effect/ui-kit/Accordion"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { AccordionStyle } from "./accordion.component.style.ts"
+import { AccordionWebRecipe } from "./accordion.component.recipe.web.ts"
 
 export const Accordion = <Msg>(
   h: Html.H<Msg>,
@@ -20,7 +20,7 @@ export const Accordion = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: AccordionStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: AccordionWebRecipe, props: {} })
   return KitAccordion(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

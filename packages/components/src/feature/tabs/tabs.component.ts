@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Tabs as KitTabs } from "@effect/ui-kit/Tabs"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { TabsStyle } from "./tabs.component.style.ts"
+import { TabsWebRecipe } from "./tabs.component.recipe.web.ts"
 
 export const Tabs = <Msg>(
   h: Html.H<Msg>,
@@ -20,7 +20,7 @@ export const Tabs = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: TabsStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: TabsWebRecipe, props: {} })
   return KitTabs(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

@@ -85,6 +85,7 @@ const getBodyMarkdown = (page: Page): ReadonlyArray<string> =>
       Match.value(page.section).pipe(
         Match.when("Design system", () => getSystemMarkdown(page)),
         Match.when("CSS engine", () => getSystemMarkdown(page)),
+        Match.when("Engine targets", () => getSystemMarkdown(page)),
         Match.when("Components", () => [
           ["## Examples", ...getExamplesMarkdown(page)].join("\n\n"),
           getSectionMarkdown(getInstallationSection({ page }))
@@ -106,6 +107,7 @@ export const getPagePath = ({ page }: GetPageMarkdownInput): string =>
     Match.when("Templates", () => `/templates/${page.id}`),
     Match.when("Design system", () => getSystemPath(page)),
     Match.when("CSS engine", () => getSystemPath(page)),
+    Match.when("Engine targets", () => getSystemPath(page)),
     Match.orElse(() =>
       Match.value(page.id).pipe(
         Match.when("introduction", () => "/"),

@@ -6,13 +6,13 @@ import { Schema } from "effect"
 export const title = "Line numbers and highlighted lines"
 export const order = 2
 
-const code = `export const ButtonStyle = Style.make(Button)({
-  base: { root: { borderRadius: Radius.control } },
+const code = `export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
+  base: { root: { display: Style.Display.InlineFlex } },
   variants: {
-    tone: Variant.make(Tone, {
-      primary: { root: { background: Colors.accent } },
-      neutral: { root: { background: Colors.surface } },
-      danger: { root: { background: Colors.danger } }
+    tone: Variant.make(ToneSchema, {
+      primary: { root: { background: Tokens.Accent({ value: 9 }) } },
+      neutral: { root: { background: Tokens.Gray({ value: 1 }) } },
+      danger: { root: { background: Tokens.Danger({ value: 9 }) } }
     })
   }
 })`
@@ -24,7 +24,7 @@ export default Html.component({ name: "CodeBlockLineNumbers", model: Schema.Null
     StackItem(h.div, { fill: true }).children(
       CodeBlock(h, {
         code,
-        title: "button.component.style.ts",
+        title: "button.component.recipe.ts",
         lineNumbers: true,
         startLine: 10,
         marks: { 14: "highlighted", 15: "highlighted", 16: "highlighted" },

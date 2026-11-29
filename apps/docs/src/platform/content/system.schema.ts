@@ -9,7 +9,8 @@ export const SystemSlugSchema = Schema.Literals([
   "engine",
   "css",
   "runtime",
-  "adapters"
+  "adapters",
+  "targets"
 ])
 export type SystemSlug = typeof SystemSlugSchema.Type
 

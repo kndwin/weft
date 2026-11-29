@@ -39,7 +39,9 @@ export const kinds: Readonly<Record<string, ReadonlyArray<string>>> = {
     ".route.ts",
     ".schema.ts",
     ".constant.ts",
-    ".component.style.ts",
+    ".component.recipe.ts",
+    ".component.recipe.web.ts",
+    ".component.recipe.tui.ts",
     ".token.ts",
     ".theme.ts"
   ],
@@ -49,14 +51,16 @@ export const kinds: Readonly<Record<string, ReadonlyArray<string>>> = {
   "constant-files": [".constant.ts"],
   "test-files": [".test.ts"],
   "component-files": [".component.ts"],
-  "component-style-files": [".component.style.ts"],
+  "component-recipe-files": [".component.recipe.ts", ".component.recipe.web.ts", ".component.recipe.tui.ts"],
   "token-files": [".token.ts"],
   "theme-files": [".theme.ts"],
   "build-files": [".build.ts"]
 }
 
 export const fileKinds = [
-  { suffix: ".component.style.ts", doc: "component-style-files" },
+  { suffix: ".component.recipe.web.ts", doc: "component-recipe-files" },
+  { suffix: ".component.recipe.tui.ts", doc: "component-recipe-files" },
+  { suffix: ".component.recipe.ts", doc: "component-recipe-files" },
   { suffix: ".component.ts", doc: "component-files" },
   { suffix: ".define.ts", doc: "component-parts" },
   { suffix: ".update.ts", doc: "component-parts" },

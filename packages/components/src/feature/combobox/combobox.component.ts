@@ -1,10 +1,10 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Combobox as KitCombobox } from "@effect/ui-kit/Combobox"
 import { Field as KitField } from "@effect/ui-kit/Field"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { ComboboxStyle } from "./combobox.component.style.ts"
+import { ComboboxWebRecipe } from "./combobox.component.recipe.web.ts"
 
 export const Combobox = <Msg>(
   h: Html.H<Msg>,
@@ -28,7 +28,7 @@ export const Combobox = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: ComboboxStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: ComboboxWebRecipe, props: {} })
   return KitField(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

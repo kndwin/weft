@@ -1,10 +1,10 @@
-import * as Element from "@weft/design-system/Element"
-import { StackItemStyle, StackStyle } from "./stack.component.style.ts"
+import * as Element from "@weft/engine-html-css/Element"
+import { StackItemBaseRecipe, StackBaseRecipe } from "./stack.component.recipe.ts"
 
-type Options = Omit<Element.StyledOptions<typeof StackStyle>, "direction">
+type Options = Omit<Element.StyledOptions<typeof StackBaseRecipe>, "direction">
 
-export const Stack = Element.make(StackStyle)
-export const StackItem = Element.make(StackItemStyle)
+export const Stack = Element.make(StackBaseRecipe)
+export const StackItem = Element.make(StackItemBaseRecipe)
 
 export const HStack = <E extends Element.Classable>(element: E, options: Options = {}): Element.Classed<E> =>
   Stack(element, { align: "center", ...options, direction: "row" })

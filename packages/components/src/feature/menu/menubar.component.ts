@@ -1,12 +1,12 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Menu as KitMenu } from "@effect/ui-kit/Menu"
 import { Menubar as KitMenubar } from "@effect/ui-kit/Menubar"
 import { Html as H } from "@effect/ui/html"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Array, Match } from "effect"
-import { MenuStyle } from "./menu.component.style.ts"
-import { MenubarStyle } from "./menubar.component.style.ts"
+import { MenuWebRecipe } from "./menu.component.recipe.web.ts"
+import { MenubarWebRecipe } from "./menubar.component.recipe.web.ts"
 import type { MenuItem } from "./menu.schema.ts"
 
 export const Menubar = <Msg>(
@@ -20,8 +20,8 @@ export const Menubar = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: MenuStyle, props: {} })
-  const bar = getStyleClasses({ style: MenubarStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: MenuWebRecipe, props: {} })
+  const bar = getRecipeClasses({ recipe: MenubarWebRecipe, props: {} })
   return KitMenubar(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

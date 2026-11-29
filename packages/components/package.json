@@ -72,7 +72,9 @@
     "./menubar": "./src/feature/menu/menubar.component.ts",
     "./file-drop": "./src/feature/file-drop/file-drop.component.ts",
     "./sortable-list": "./src/feature/sortable-list/sortable-list.component.ts",
-    "./virtual-list": "./src/feature/virtual-list/virtual-list.component.ts"
+    "./virtual-list": "./src/feature/virtual-list/virtual-list.component.ts",
+    "./button-tui": "./src/platform/button/button-tui.component.ts",
+    "./text-tui": "./src/feature/text/text-tui.component.ts"
   },
   "publishConfig": {
     "exports": {
@@ -133,7 +135,9 @@
       "./menubar": "./dist/feature/menu/menubar.component.js",
       "./file-drop": "./dist/feature/file-drop/file-drop.component.js",
       "./sortable-list": "./dist/feature/sortable-list/sortable-list.component.js",
-      "./virtual-list": "./dist/feature/virtual-list/virtual-list.component.js"
+      "./virtual-list": "./dist/feature/virtual-list/virtual-list.component.js",
+      "./button-tui": "./dist/platform/button/button-tui.component.js",
+      "./text-tui": "./dist/feature/text/text-tui.component.js"
     }
   },
   "scripts": {
@@ -141,13 +145,16 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@weft/design-system": "workspace:*"
+    "@weft/design-system": "workspace:*",
+    "@weft/engine-html-css": "workspace:*"
   },
   "devDependencies": {
     "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
     "@effect/ui-kit": "link:../../vendor/effect-ui/packages/ui-kit",
+    "@effect/ui-opentui": "link:../../vendor/effect-ui/packages/ui-opentui",
     "@effect/vitest": "4.1.6",
-    "@weft/css-engine": "workspace:*",
+    "@opentui/core": "0.9.9",
+    "@weft/engine-tui": "workspace:*",
     "@weft/loom": "workspace:*",
     "effect": "4.1.6",
     "vitest": "5.1.1"

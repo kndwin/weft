@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Slider as KitSlider } from "@effect/ui-kit/Slider"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { SliderStyle } from "./slider.component.style.ts"
+import { SliderWebRecipe } from "./slider.component.recipe.web.ts"
 
 const getNumber = (value: number | ReadonlyArray<number>): number =>
   Match.value(value).pipe(
@@ -26,7 +26,7 @@ export const Slider = <Msg>(
     readonly class?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: SliderStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: SliderWebRecipe, props: {} })
   return KitSlider(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

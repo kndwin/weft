@@ -1,20 +1,20 @@
-import type * as Style from "@weft/design-system/Style"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import type * as Recipe from "@weft/design-system/Recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Avatar as KitAvatar } from "@effect/ui-kit/Avatar"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { HueSchema } from "../../platform/scale/scales.schema.ts"
-import { AvatarStyle } from "./avatar.component.style.ts"
+import { AvatarWebRecipe } from "./avatar.component.recipe.web.ts"
 import type { AvatarOptions } from "./avatar.schema.ts"
 import { getByName } from "./avatar.pure.ts"
 import { mapNameToInitials } from "./avatar.pure.map.ts"
 import { Match } from "effect"
 
-export type AvatarProps = Style.Props<typeof AvatarStyle>
+export type AvatarProps = Recipe.Props<typeof AvatarWebRecipe>
 
 export const Avatar = <Msg>(h: Html.H<Msg>, options: AvatarOptions & AvatarProps): Child<Msg> => {
-  const classes = getStyleClasses({
-    style: AvatarStyle,
+  const classes = getRecipeClasses({
+    recipe: AvatarWebRecipe,
     props: {
       ...options,
       hue: options.hue ?? getByName({ name: options.name, values: HueSchema.literals })

@@ -132,9 +132,9 @@ const Canvas = AppDef.fragment((h, model: AppModel) =>
         display: "grid",
         "place-items": "center",
         "min-height": 0,
-        "background-image": "radial-gradient(circle, var(--color-border) 1px, transparent 1px)",
+        "background-image": "radial-gradient(circle, var(--gray-6) 1px, transparent 1px)",
         "background-size": "16px 16px",
-        "border-bottom": "1px solid var(--color-border)"
+        "border-bottom": "1px solid var(--gray-6)"
       })
     )
     .children(
@@ -164,7 +164,7 @@ const Canvas = AppDef.fragment((h, model: AppModel) =>
 const Ruler = (h: H, clips: ReadonlyArray<Clip>) => {
   const duration = getDuration({ clips })
   return h.div
-    .attr("style", css({ position: "relative", height: "26px", "border-bottom": "1px solid var(--color-border)" }))
+    .attr("style", css({ position: "relative", height: "26px", "border-bottom": "1px solid var(--gray-6)" }))
     .children(
       ...getTicks({ duration }).map((tick) =>
         h.div
@@ -179,7 +179,7 @@ const Ruler = (h: H, clips: ReadonlyArray<Clip>) => {
                 () => "10px",
                 () => "5px"
               ),
-              "border-left": "1px solid var(--color-border)"
+              "border-left": "1px solid var(--gray-6)"
             })
           )
           .children(
@@ -225,15 +225,15 @@ const ClipBox = (
         "box-sizing": "border-box",
         padding: "4px 8px",
         "border-radius": "6px",
-        border: "1px solid var(--color-accent)",
+        border: "1px solid var(--accent-9)",
         background: when(
           active,
-          () => "var(--color-accent)",
-          () => "color-mix(in oklch, var(--color-accent) 8%, var(--color-surface))"
+          () => "var(--accent-9)",
+          () => "color-mix(in oklch, var(--accent-9) 8%, var(--gray-1))"
         ),
         color: when(
           active,
-          () => "var(--color-accentFg)",
+          () => "var(--accent-contrast)",
           () => "inherit"
         ),
         opacity: when(
@@ -277,7 +277,7 @@ const Track = AppDef.fragment((h, model: AppModel) => {
   return h.div.attr("style", css({ position: "relative", "padding-left": `${lane}px` })).children(
     Ruler(h, clips),
     h.div
-      .attr("style", css({ position: "relative", height: "98px", "border-bottom": "1px solid var(--color-border)" }))
+      .attr("style", css({ position: "relative", height: "98px", "border-bottom": "1px solid var(--gray-6)" }))
       .children(
         Text(h.div, { size: "1", tone: "muted", mono: true })
           .attr("style", css({ position: "absolute", left: `-${lane - 12}px`, top: "40px" }))
@@ -292,7 +292,7 @@ const Track = AppDef.fragment((h, model: AppModel) => {
         bottom: "-12px",
         left: `calc(${lane}px + (100% - ${lane}px) * ${getPercent({ clips, at: playhead }) / 100})`,
         width: "2px",
-        background: "var(--color-accent)",
+        background: "var(--accent-9)",
         "pointer-events": "none"
       })
     ),
@@ -306,8 +306,8 @@ const Track = AppDef.fragment((h, model: AppModel) => {
           transform: "translateX(-50%)",
           padding: "1px 6px",
           "border-radius": "4px",
-          background: "var(--color-accent)",
-          color: "var(--color-accentFg)",
+          background: "var(--accent-9)",
+          color: "var(--accent-contrast)",
           "pointer-events": "none"
         })
       )
@@ -393,7 +393,7 @@ const Block = (h: H, heading: string, body: string) =>
           margin: 0,
           padding: "8px 10px",
           "border-radius": "6px",
-          background: "var(--color-surfaceMuted)",
+          background: "var(--gray-3)",
           "white-space": "pre-wrap"
         })
       )
@@ -405,9 +405,9 @@ const field = css({
   "box-sizing": "border-box",
   padding: "6px 8px",
   "border-radius": "6px",
-  border: "1px solid var(--color-border)",
-  background: "var(--color-surface)",
-  color: "var(--color-fg)",
+  border: "1px solid var(--gray-6)",
+  background: "var(--gray-1)",
+  color: "var(--gray-12)",
   font: "inherit",
   "font-size": "13px"
 })

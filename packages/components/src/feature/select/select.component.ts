@@ -1,15 +1,15 @@
-import type * as Style from "@weft/design-system/Style"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import type * as Recipe from "@weft/design-system/Recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { SelectStyle } from "./select.component.style.ts"
+import { SelectWebRecipe } from "./select.component.recipe.web.ts"
 import { SelectDef } from "./select.define.ts"
 import type { SelectItem } from "./select.schema.ts"
 import { update } from "./select.update.ts"
 import { view } from "./select.view.ts"
 
-export type SelectProps = Style.Props<typeof SelectStyle>
+export type SelectProps = Recipe.Props<typeof SelectWebRecipe>
 
 const SelectImpl = SelectDef.make({ init: () => ({ open: false }), update, view })
 
@@ -40,7 +40,7 @@ export const Select = <Msg>(
       disabled: options.disabled,
       name: options.name,
       extraClass: options.class,
-      classes: getStyleClasses({ style: SelectStyle, props: options })
+      classes: getRecipeClasses({ recipe: SelectWebRecipe, props: options })
     },
     onEmit: { Picked: ({ value }) => options.onPick({ value }) }
   }) as Child<Msg>

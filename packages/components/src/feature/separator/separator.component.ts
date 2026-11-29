@@ -1,11 +1,11 @@
-import type * as Style from "@weft/design-system/Style"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import type * as Recipe from "@weft/design-system/Recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Separator as KitSeparator } from "@effect/ui-kit/Separator"
 import type { Html } from "@effect/ui/html"
 import { Match } from "effect"
-import { SeparatorStyle } from "./separator.component.style.ts"
+import { SeparatorBaseRecipe } from "./separator.component.recipe.ts"
 
-export type SeparatorProps = Style.Props<typeof SeparatorStyle>
+export type SeparatorProps = Recipe.Props<typeof SeparatorBaseRecipe>
 
 export const Separator = <Msg>(h: Html.H<Msg>, options: SeparatorProps & { readonly decorative?: boolean } = {}) =>
   KitSeparator(h, {
@@ -17,4 +17,4 @@ export const Separator = <Msg>(h: Html.H<Msg>, options: SeparatorProps & { reado
       )
     ),
     props: { orientation: options.orientation ?? "horizontal" }
-  }).class(getStyleClasses({ style: SeparatorStyle, props: options }).root)
+  }).class(getRecipeClasses({ recipe: SeparatorBaseRecipe, props: options }).root)

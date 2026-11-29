@@ -1,4 +1,4 @@
-import * as Element from "@weft/design-system/Element"
-import { SectionStyle } from "./section.component.style.ts"
+import * as Element from "@weft/engine-html-css/Element"
+import { SectionWebRecipe } from "./section.component.recipe.web.ts"
 
-export const Section = Element.make(SectionStyle)
+export const Section = Element.make(SectionWebRecipe)

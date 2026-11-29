@@ -1,0 +1,55 @@
+{
+  "name": "@weft/engine-html-css",
+  "version": "0.0.0",
+  "description": "Weft web engine: compiles recipes to static CSS at build time, and picks their class names at runtime.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kndwin/weft.git",
+    "directory": "packages/engine-html-css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    "./rules": "./src/platform/rules/rules.schema.ts",
+    "./runtime": "./src/feature/recipe/runtime.pure.ts",
+    "./vite": "./src/platform/vite/vite.build.ts",
+    "./adapter": "./src/feature/adapter/adapter.pure.ts",
+    "./Web": "./src/platform/web/web.constant.ts",
+    "./Classes": "./src/feature/classes/classes.pure.ts",
+    "./Element": "./src/feature/classes/element.make.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./rules": "./dist/platform/rules/rules.schema.js",
+      "./runtime": "./dist/feature/recipe/runtime.pure.js",
+      "./vite": "./dist/platform/vite/vite.build.js",
+      "./adapter": "./dist/feature/adapter/adapter.pure.js",
+      "./Web": "./dist/platform/web/web.constant.js",
+      "./Classes": "./dist/feature/classes/classes.pure.js",
+      "./Element": "./dist/feature/classes/element.make.js"
+    }
+  },
+  "scripts": {
+    "test": "bun --bun x vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@weft/design-system": "workspace:*",
+    "csstype": "^3.1.3"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.1.6",
+    "@types/node": "22",
+    "effect": "4.1.6",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  },
+  "peerDependencies": {
+    "effect": "^4.1.6",
+    "vite": "^8.0.0"
+  }
+}

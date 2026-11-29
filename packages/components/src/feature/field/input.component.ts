@@ -1,10 +1,10 @@
-import type * as Style from "@weft/design-system/Style"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import type * as Recipe from "@weft/design-system/Recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Input as KitInput, type InputElement } from "@effect/ui-kit/Input"
 import { Html } from "@effect/ui/html"
-import { InputStyle } from "./input.component.style.ts"
+import { InputWebRecipe } from "./input.component.recipe.web.ts"
 
-export type InputProps = Style.Props<typeof InputStyle>
+export type InputProps = Recipe.Props<typeof InputWebRecipe>
 
 export const Input = <Msg, R = never>(
   h: { readonly input: InputElement<Msg> },
@@ -23,6 +23,6 @@ export const Input = <Msg, R = never>(
     props: { value: options.value, disabled: options.disabled },
     onUpdate: options.onUpdate
   })
-    .class(Html.classNames(getStyleClasses({ style: InputStyle, props: options }).root, options.class))
+    .class(Html.classNames(getRecipeClasses({ recipe: InputWebRecipe, props: options }).root, options.class))
     .attr("placeholder", options.placeholder)
     .attr("aria-label", options.label)

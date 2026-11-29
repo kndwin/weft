@@ -1,4 +1,4 @@
-import * as Element from "@weft/design-system/Element"
-import { TextStyle } from "./text.component.style.ts"
+import * as Element from "@weft/engine-html-css/Element"
+import { TextBaseRecipe } from "./text.component.recipe.ts"
 
-export const Text = Element.make(TextStyle)
+export const Text = Element.make(TextBaseRecipe)

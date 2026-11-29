@@ -1,12 +1,12 @@
-import type * as Style from "@weft/design-system/Style"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import type * as Recipe from "@weft/design-system/Recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { RadioGroup as KitRadioGroup } from "@effect/ui-kit/RadioGroup"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { RadioGroupStyle } from "./radio-group.component.style.ts"
+import { RadioGroupWebRecipe } from "./radio-group.component.recipe.web.ts"
 
-export type RadioGroupProps = Style.Props<typeof RadioGroupStyle>
+export type RadioGroupProps = Recipe.Props<typeof RadioGroupWebRecipe>
 
 export const RadioGroup = <Msg>(
   h: Html.H<Msg>,
@@ -21,7 +21,7 @@ export const RadioGroup = <Msg>(
     readonly class?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: RadioGroupStyle, props: options })
+  const classes = getRecipeClasses({ recipe: RadioGroupWebRecipe, props: options })
   return KitRadioGroup(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

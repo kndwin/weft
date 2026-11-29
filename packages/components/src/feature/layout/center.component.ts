@@ -1,4 +1,4 @@
-import * as Element from "@weft/design-system/Element"
-import { CenterStyle } from "./center.component.style.ts"
+import * as Element from "@weft/engine-html-css/Element"
+import { CenterWebRecipe } from "./center.component.recipe.web.ts"
 
-export const Center = Element.make(CenterStyle)
+export const Center = Element.make(CenterWebRecipe)

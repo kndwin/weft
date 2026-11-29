@@ -1,7 +1,7 @@
 {
   "name": "@weft/design-system",
   "version": "0.0.0",
-  "description": "Token kinds, Theme, Variant and Style for Weft, a themeable design system for @effect/ui-kit.",
+  "description": "Token kinds, Theme, Variant, Recipe and typed Style values for Weft. It knows no engine: engines read recipes and render them.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kndwin/weft.git",
@@ -24,14 +24,17 @@
     "./Theme": "./src/feature/theme/theme.make.ts",
     "./ThemeSchema": "./src/feature/theme/theme.schema.ts",
     "./ThemeSource": "./src/feature/theme/theme-source.pure.map.ts",
-    "./Style": "./src/feature/style/style.make.ts",
-    "./StyleClasses": "./src/feature/style/style.pure.ts",
-    "./Rule": "./src/feature/style/rule.constant.ts",
+    "./Recipe": "./src/feature/recipe/recipe.make.ts",
+    "./RecipePredicate": "./src/feature/recipe/recipe.pure.predicate.ts",
+    "./Style": "./src/platform/style/style.make.ts",
+    "./StyleSchema": "./src/platform/style/style.schema.ts",
+    "./StylePredicate": "./src/platform/style/style.pure.predicate.ts",
+    "./Rule": "./src/platform/style/rule.constant.ts",
     "./Variant": "./src/platform/variant/variant.make.ts",
     "./Kit": "./src/platform/kit/kit.make.ts",
-    "./Element": "./src/feature/style/element.make.ts",
-    "./Manifest": "./src/platform/manifest/manifest.make.ts",
-    "./Compile": "./src/platform/compile/compile.pure.ts"
+    "./KitSchema": "./src/platform/kit/kit.schema.ts",
+    "./EngineTarget": "./src/platform/target/engine-target.make.ts",
+    "./Manifest": "./src/platform/manifest/manifest.make.ts"
   },
   "publishConfig": {
     "exports": {
@@ -45,23 +48,22 @@
       "./Theme": "./dist/feature/theme/theme.make.js",
       "./ThemeSchema": "./dist/feature/theme/theme.schema.js",
       "./ThemeSource": "./dist/feature/theme/theme-source.pure.map.js",
-      "./Style": "./dist/feature/style/style.make.js",
-      "./StyleClasses": "./dist/feature/style/style.pure.js",
-      "./Rule": "./dist/feature/style/rule.constant.js",
+      "./Recipe": "./dist/feature/recipe/recipe.make.js",
+      "./RecipePredicate": "./dist/feature/recipe/recipe.pure.predicate.js",
+      "./Style": "./dist/platform/style/style.make.js",
+      "./StyleSchema": "./dist/platform/style/style.schema.js",
+      "./StylePredicate": "./dist/platform/style/style.pure.predicate.js",
+      "./Rule": "./dist/platform/style/rule.constant.js",
       "./Variant": "./dist/platform/variant/variant.make.js",
       "./Kit": "./dist/platform/kit/kit.make.js",
-      "./Element": "./dist/feature/style/element.make.js",
-      "./Manifest": "./dist/platform/manifest/manifest.make.js",
-      "./Compile": "./dist/platform/compile/compile.pure.js"
+      "./KitSchema": "./dist/platform/kit/kit.schema.js",
+      "./EngineTarget": "./dist/platform/target/engine-target.make.js",
+      "./Manifest": "./dist/platform/manifest/manifest.make.js"
     }
   },
   "scripts": {
     "test": "bun --bun x vitest run",
     "build": "tsc -p tsconfig.build.json"
-  },
-  "dependencies": {
-    "@weft/css-engine": "workspace:*",
-    "csstype": "^3.1.3"
   },
   "devDependencies": {
     "@effect/vitest": "4.1.6",

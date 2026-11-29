@@ -1,0 +1,418 @@
+{
+  "cols": 72,
+  "background": "#111111",
+  "lines": [
+    [
+      {
+        "text": "                                                                        ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      }
+    ],
+    [
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "Weft, in a terminal",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": true,
+        "dim": false
+      },
+      {
+        "text": "                                                    ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      }
+    ],
+    [
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "The same recipes as the web, resolved by @weft/engine-tui.",
+        "fg": "#b4b4b4",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "             ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      }
+    ],
+    [
+      {
+        "text": "                                                                        ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      }
+    ],
+    [
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╭────────╮",
+        "fg": "#e5e5e5",
+        "bg": "#e5e5e5",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╭──────────╮",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╭──────────╮",
+        "fg": "#e5484d",
+        "bg": "#e5484d",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " ┌────────┐ ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╭────────────╮",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "         ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      }
+    ],
+    [
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#e5e5e5",
+        "bg": "#e5e5e5",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "  ",
+        "fg": "#ffffff",
+        "bg": "#e5e5e5",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "Save",
+        "fg": "#171717",
+        "bg": "#e5e5e5",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "  ",
+        "fg": "#ffffff",
+        "bg": "#e5e5e5",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#e5e5e5",
+        "bg": "#e5e5e5",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "  ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "Cancel",
+        "fg": "#eeeeee",
+        "bg": "#111111",
+        "bold": true,
+        "dim": false
+      },
+      {
+        "text": "  ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#e5484d",
+        "bg": "#e5484d",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "  Delete  ",
+        "fg": "#ffffff",
+        "bg": "#e5484d",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#e5484d",
+        "bg": "#e5484d",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " │  ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "More",
+        "fg": "#b4b4b4",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "  │ ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "  ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "Disabled",
+        "fg": "#eeeeee",
+        "bg": "#111111",
+        "bold": false,
+        "dim": true
+      },
+      {
+        "text": "  ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "│",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "         ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      }
+    ],
+    [
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╰────────╯",
+        "fg": "#e5e5e5",
+        "bg": "#e5e5e5",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╰──────────╯",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╰──────────╯",
+        "fg": "#e5484d",
+        "bg": "#e5484d",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": " └────────┘ ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "╰────────────╯",
+        "fg": "#3a3a3a",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "         ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      }
+    ],
+    [
+      {
+        "text": "                                                                        ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      }
+    ],
+    [
+      {
+        "text": " ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "CAPS, ACCENT",
+        "fg": "#e5e5e5",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      },
+      {
+        "text": "                                                           ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      }
+    ],
+    [
+      {
+        "text": "                                                                        ",
+        "fg": "#ffffff",
+        "bg": "#111111",
+        "bold": false,
+        "dim": false
+      }
+    ]
+  ]
+}

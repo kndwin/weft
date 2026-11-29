@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { RangeCalendar as KitRangeCalendar } from "@effect/ui-kit/RangeCalendar"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { DateTime, Match } from "effect"
-import { CalendarStyle } from "./calendar.component.style.ts"
+import { CalendarWebRecipe } from "./calendar.component.recipe.web.ts"
 
 export const RangeCalendar = <Msg>(
   h: Html.H<Msg>,
@@ -20,7 +20,7 @@ export const RangeCalendar = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: CalendarStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: CalendarWebRecipe, props: {} })
   return KitRangeCalendar(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),
