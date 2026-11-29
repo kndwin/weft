@@ -1,0 +1,22 @@
+
+  weft › packages › components                                  2 items · 5 KB
+
+  ╭──────────────────╮ ╭──────────────────────╮ ╭────────────────────────────╮
+  │ weft             │ │ packages             │ │ components                 │
+  │ ▸ apps           │ │ ▸ components         │ │   button.component.ts 2 KB │
+  │ ▸ packages       │ │ ▸ design-system      │ │   contract.token.ts   3 KB │
+  │   README.md 9 KB │ │ ▸ engine-html-css    │ │                            │
+  │   logo.svg  1 KB │ │                      │ │                            │
+  ╰──────────────────╯ ╰──────────────────────╯ ╰────────────────────────────╯
+
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │                                                                          │
+  │                                                  ▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄▄▄▄  │
+  │  contract.token.ts                                 Open      Download    │
+  │                                                  ▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀▀▀  │
+  │  Kind      TypeScript    Modified  Today, 11:02                          │
+  │  Size      3 KB          Where     weft/packages/components              │
+  │                                                                          │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+  ↑↓ move   ←→ column   ⏎ open   d download   / search   q quit

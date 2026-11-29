@@ -47,14 +47,70 @@ const bordersOf = (style: Readonly<Record<string, unknown>>): ReadonlyArray<(typ
     Match.orElse(() => [])
   )
 
-export const mapTuiBoxToCss = ({ style }: MapTuiBoxToCssInput): string => {
+const kebab = (key: string) => key.replaceAll(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)
+
+const basisOf = (value: unknown, direction: "row" | "column") =>
+  Match.value(value).pipe(
+    Match.when(0, () => "0"),
+    Match.when(Match.number, () =>
+      sizeOf(
+        value,
+        Match.value(direction).pipe(
+          Match.when("row", () => "x" as const),
+          Match.orElse(() => "y" as const)
+        )
+      )
+    ),
+    Match.when(Match.string, (s) => s),
+    Match.orElse(() => undefined)
+  )
+
+const mapTuiFlexToCss = (
+  style: Readonly<Record<string, unknown>>,
+  direction: "row" | "column"
+): ReadonlyArray<string | undefined> => [
+  Match.value(style["flexGrow"]).pipe(
+    Match.when(Match.number, (v) => `flex-grow:${v}`),
+    Match.orElse(() => "flex-grow:0")
+  ),
+  `flex-shrink:${Match.value(style["flexShrink"]).pipe(
+    Match.when(Match.number, (v) => v),
+    Match.when(
+      () => typeof style["width"] === "number" || typeof style["height"] === "number",
+      () => 0
+    ),
+    Match.orElse(() => 1)
+  )}`,
+  Match.value(basisOf(style["flexBasis"], direction)).pipe(
+    Match.when(undefined, () => undefined),
+    Match.orElse((v) => `flex-basis:${v}`)
+  ),
+  "min-width:0",
+  "min-height:0",
+  ...[
+    ["width", "x"],
+    ["minWidth", "x"],
+    ["maxWidth", "x"],
+    ["height", "y"],
+    ["minHeight", "y"],
+    ["maxHeight", "y"]
+  ].map(([key, axis]) =>
+    Match.value(sizeOf(style[key!], axis as "x" | "y")).pipe(
+      Match.when(undefined, () => undefined),
+      Match.orElse((v) => `${kebab(key!)}:${v}`)
+    )
+  )
+]
+
+export const mapTuiBoxToCss = ({ style, direction = "column" }: MapTuiBoxToCssInput): string => {
   const edges = bordersOf(style)
   const bordered = edges.length === 4
   const borderColor = Match.value(style["borderColor"]).pipe(
     Match.when(Match.string, (c) => c),
     Match.orElse(() => "currentColor")
   )
-  const gap = numberOf(style["gap"])
+  const columnGap = numberOf(style["columnGap"] ?? style["gap"])
+  const rowGap = numberOf(style["rowGap"] ?? style["gap"])
   const entries: ReadonlyArray<string | undefined> = [
     "display:flex",
     "box-sizing:border-box",
@@ -65,33 +121,24 @@ export const mapTuiBoxToCss = ({ style }: MapTuiBoxToCssInput): string => {
     )}`,
     ...["alignItems", "alignSelf", "justifyContent", "flexWrap"].map((key) =>
       Match.value(style[key]).pipe(
-        Match.when(Match.string, (v) => `${key.replaceAll(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)}:${v}`),
+        Match.when(Match.string, (v) => `${kebab(key)}:${v}`),
         Match.orElse(() => undefined)
       )
     ),
-    ...["flexGrow", "flexShrink"].map((key) =>
-      Match.value(style[key]).pipe(
-        Match.when(Match.number, (v) => `${key.replaceAll(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)}:${v}`),
-        Match.orElse(() => undefined)
-      )
-    ),
-    `column-gap:${gap}ch`,
-    `row-gap:${round(gap * rowHeight)}em`,
-    ...[
-      ["width", "x"],
-      ["minWidth", "x"],
-      ["maxWidth", "x"],
-      ["height", "y"],
-      ["minHeight", "y"],
-      ["maxHeight", "y"]
-    ].map(([key, axis]) =>
-      Match.value(sizeOf(style[key!], axis as "x" | "y")).pipe(
-        Match.when(undefined, () => undefined),
-        Match.orElse((v) => `${key!.replaceAll(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)}:${v}`)
-      )
-    ),
+    ...mapTuiFlexToCss(style, direction),
+    `column-gap:${columnGap}ch`,
+    `row-gap:${round(rowGap * rowHeight)}em`,
     ...sides.map(([side, axis]) => {
-      const padding = numberOf(style[`padding${side}`] ?? style["padding"])
+      const padding = numberOf(
+        style[`padding${side}`] ??
+          style[
+            Match.value(axis).pipe(
+              Match.when("x", () => "paddingX"),
+              Match.orElse(() => "paddingY")
+            )
+          ] ??
+          style["padding"]
+      )
       const edged = edges.includes(side)
       const border = Match.value(edged).pipe(
         Match.when(true, () => 0.5),
@@ -148,7 +195,7 @@ export const mapTuiBoxToCss = ({ style }: MapTuiBoxToCssInput): string => {
 
 const has = (mask: unknown, bit: number) => (numberOf(mask) & bit) === bit
 
-export const mapTuiTextToCss = ({ style, background }: MapTuiTextToCssInput): string => {
+export const mapTuiTextToCss = ({ style, background, direction = "column" }: MapTuiTextToCssInput): string => {
   const ownFg = Match.value(style["fg"]).pipe(
     Match.when(Match.string, (c) => c),
     Match.orElse(() => "currentColor")
@@ -172,7 +219,9 @@ export const mapTuiTextToCss = ({ style, background }: MapTuiTextToCssInput): st
       Match.when("char", () => ["white-space:pre-wrap", "word-break:break-all"]),
       Match.orElse(() => ["white-space:pre-wrap", "overflow-wrap:anywhere"])
     ),
-    "min-width:0",
+    ...mapTuiFlexToCss(style, direction).filter(
+      (entry): entry is string => entry !== undefined && entry !== "min-height:0"
+    ),
     `min-height:${rowHeight}em`,
     `color:${Match.value(has(style["attributes"], 2)).pipe(
       Match.when(true, () => `color-mix(in srgb, ${fg} 50%, ${bg ?? background})`),

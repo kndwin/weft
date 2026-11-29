@@ -140,7 +140,15 @@ export const view = LivePreviewDef.view((h, model) => {
             .on("keydown", onKey, { preventDefault: true })
             .children(
               ...shown.flatMap((specimen, index) =>
-                TuiTree(h, MockHost.makeTree(draw(terminalH, look, found, specimen, index)), screen, fg, pressOf(index))
+                TuiTree(
+                  h,
+                  MockHost.makeTree(draw(terminalH, look, found, specimen, index)),
+                  screen,
+                  fg,
+                  pressOf(index),
+                  [],
+                  layout
+                )
               ),
               ...Match.value(note).pipe(
                 Match.when(null, () => []),
@@ -175,7 +183,7 @@ export const view = LivePreviewDef.view((h, model) => {
                 "display:flex",
                 "flex-direction:column",
                 "gap:inherit",
-                "justify-content:inherit",
+                "justify-content:safe center",
                 "flex-grow:1",
                 ...Match.value(live).pipe(
                   Match.when(true, () => [

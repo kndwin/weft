@@ -1,0 +1,24 @@
+
+  ╭──────────────────────────────────╮ ╭─────────────────────────────────────╮
+  │ Inbox                   1 unread │ │ ▐GH▌ Grace Hopper             09:41 │
+  │                                  │ │                                     │
+  │ ╭──────────────────────────────╮ │ │ Compiler review on Thursday         │
+  │ │ / sender or subject          │ │ │                                     │
+  │ ╰──────────────────────────────╯ │ │ Could you look over the new parser  │
+  │                                  │ │ before Thursday? I left notes on    │
+  │  All  Unread only                │ │ the error recovery path.            │
+  │                                  │ │                                     │
+  │ ▌ Grace Hopper             09:41 │ │ ────────────────────────────────    │
+  │   Compiler review on Thursday    │ │                                     │
+  │                                  │ │ Reply to Grace Hopper               │
+  │   Alan Turing              08:15 │ │ ╭──────────────────────────────╮    │
+  │   Re: Q4 planning              ● │ │ │ Happy to. I'll go through  ▏ │    │
+  │                                  │ │ │ it tomorrow                  │    │
+  │   Katherine Johnson    Yesterday │ │ ╰──────────────────────────────╯    │
+  │   Launch window numbers          │ │                                     │
+  │                                  │ │                ▄▄▄▄▄▄▄▄▄▄▄ ▄▄▄▄▄▄▄▄ │
+  │   Margaret Hamilton          Mon │ │  Mark unread     Archive     Send   │
+  │   Release notes draft            │ │                ▀▀▀▀▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀▀ │
+  ╰──────────────────────────────────╯ ╰─────────────────────────────────────╯
+
+  j/k move  ⏎ open  r reply  a archive  / search                    4 messages

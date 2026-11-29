@@ -1,0 +1,29 @@
+
+   ◆ weft  Settings                                         ● Unsaved changes
+
+   Profile  Notifications  Appearance
+  ━━━━━━━━━───────────────────────────────────
+
+  Your name, bio and language, as teammates see them.
+
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │                                                                          │
+  │  ▄▄▄▄                                                                    │
+  │ ▐ AL ▌  Ada Lovelace                                                     │
+  │  ▀▀▀▀   ada@example.com                                                  │
+  │                                                                          │
+  │ Display name                          Bio                                │
+  │ ╭──────────────────────────────╮      ╭──────────────────────────────╮   │
+  │ │ Ada Lovelace▏                │      │ Writes the first programs.   │   │
+  │ ╰──────────────────────────────╯      ╰──────────────────────────────╯   │
+  │                                       Shown on your profile and next     │
+  │ Language                              to your comments.                  │
+  │ ╭──────────────────────────────╮                                         │
+  │ │ English                    ▾ │                                         │
+  │ ╰──────────────────────────────╯                                         │
+  │                                                                          │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+                                                                      ▄▄▄▄▄▄▄▄
+  tab next field  ←→ section  ^s save  q quit                           Save
+                                                                      ▀▀▀▀▀▀▀▀

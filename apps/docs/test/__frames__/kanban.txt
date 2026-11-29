@@ -1,0 +1,17 @@
+
+  Project board                                              6 cards · 3 lanes
+
+   TO DO                 3   IN PROGRESS          2   DONE                  1
+
+  ╭───────────────────────╮ ╭──────────────────────╮ ╭───────────────────────╮
+  │ ⠿ Audit the tokens    │ │ ⠿ Kanban template  ↕ │ │ ⠿ Rename to Weft      │
+  │ ⠿ Chart dark mode     │ │ ⠿ Inbox template     │ ╰───────────────────────╯
+  │ ⠿ Theming guide       │ ╰──────────────────────╯
+  ╰───────────────────────╯
+                             Move to…
+                             ╭──────────────────────────╮
+                             │   To do                1 │
+                             │ ▸ Done                 3 │
+                             ╰──────────────────────────╯
+
+  ←→ lane  ↑↓ card  space lift  m move  q quit         moving: Kanban template

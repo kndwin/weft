@@ -47,6 +47,65 @@ describe("mapTuiBoxToCss", () => {
     assert.include(css, "padding-top:calc(0.6em - 1px)")
   })
 
+  it("splits flexBasis 0 columns by flexGrow alone, as Yoga does", () => {
+    // Arrange
+    const style = { flexGrow: 1, flexBasis: 0 }
+    // Act
+    const css = mapTuiBoxToCss({ style, direction: "row" })
+    // Assert
+    assert.include(css, "flex-grow:1")
+    assert.include(css, "flex-basis:0")
+    assert.include(css, "min-width:0")
+  })
+
+  it("measures a numeric flexBasis along the parent's main axis", () => {
+    // Arrange
+    const style = { flexBasis: 10 }
+    // Act
+    const across = mapTuiBoxToCss({ style, direction: "row" })
+    const down = mapTuiBoxToCss({ style, direction: "column" })
+    // Assert
+    assert.include(across, "flex-basis:10ch")
+    assert.include(down, "flex-basis:12em")
+  })
+
+  it("shrinks like OpenTUI: by default, but not with a fixed size, and never below zero content", () => {
+    // Arrange
+    const plain = {}
+    const sized = { width: 20 }
+    const pinned = { flexShrink: 0 }
+    // Act
+    const css = [plain, sized, pinned].map((style) => mapTuiBoxToCss({ style }))
+    // Assert
+    assert.include(css[0], "flex-shrink:1")
+    assert.include(css[1], "flex-shrink:0")
+    assert.include(css[1], "width:20ch")
+    assert.include(css[2], "flex-shrink:0")
+    assert.include(css[0], "min-width:0")
+    assert.include(css[0], "flex-grow:0")
+  })
+
+  it("keeps an explicit minWidth instead of the Yoga zero", () => {
+    // Arrange
+    const style = { minWidth: 12 }
+    // Act
+    const css = mapTuiBoxToCss({ style })
+    // Assert
+    assert.include(css, "min-width:12ch")
+  })
+
+  it("reads paddingX, paddingY and separate row and column gaps", () => {
+    // Arrange
+    const style = { paddingX: 2, paddingY: 1, columnGap: 3, rowGap: 1 }
+    // Act
+    const css = mapTuiBoxToCss({ style })
+    // Assert
+    assert.include(css, "padding-left:calc(2ch - 0px)")
+    assert.include(css, "padding-top:calc(1.2em - 0px)")
+    assert.include(css, "column-gap:3ch")
+    assert.include(css, "row-gap:1.2em")
+  })
+
   it("draws no border on a plain box", () => {
     // Arrange
     const style = { flexDirection: "row" }
@@ -67,6 +126,21 @@ describe("mapTuiTextToCss", () => {
     assert.include(css, "color:color-mix(in srgb, #ffffff 50%, #000000)")
     assert.include(css, "font-weight:700")
     assert.include(css, "text-decoration:underline")
+  })
+
+  it("keeps a flexShrink 0 glyph whole beside a label that wraps", () => {
+    // Arrange
+    const glyph = { flexShrink: 0, wrapMode: "none" }
+    const label = { flexShrink: 1 }
+    // Act
+    const [glyphCss, labelCss] = [glyph, label].map((style) =>
+      mapTuiTextToCss({ style, background: "#000000", direction: "row" })
+    )
+    // Assert
+    assert.include(glyphCss, "flex-shrink:0")
+    assert.include(glyphCss, "white-space:pre")
+    assert.include(labelCss, "flex-shrink:1")
+    assert.include(labelCss, "min-width:0")
   })
 
   it("swaps the text and background colours for inverse", () => {

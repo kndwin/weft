@@ -1,0 +1,29 @@
+
+   ◆ weft  Inbox                                      Preferences saved once.
+
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │                                                                          │
+  │  Preferences                                                          ✕  │
+  │  Changes apply when you save.                                            │
+  │                                                                          │
+  │  Search settings            Notifications                                │
+  │  ╭──────────────────────╮                                                │
+  │  │ e.g. digest          │   ────────────────────────────────             │
+  │  ╰──────────────────────╯                                                │
+  │                                ● Email                                   │
+  │    General                       Replies and mentions, as they happen.   │
+  │  ▸ Notifications                                                         │
+  │    Privacy                  ●    Push                                    │
+  │    Shortcuts                     On this device, when the app is         │
+  │                                  closed.                                 │
+  │                                                                          │
+  │                                ● Weekly digest                           │
+  │                                  One summary every Monday.               │
+  │                                                                          │
+  │                                                     ▄▄▄▄▄▄▄▄▄▄ ▄▄▄▄▄▄▄▄  │
+  │                                                       Cancel     Save    │
+  │                                                     ▀▀▀▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀▀  │
+  │                                                                          │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+  ↑↓ section  tab next control  space toggle  ⏎ save  esc close

@@ -27,12 +27,18 @@ export const MockNodeSchema: Schema.Codec<MockNode> = Schema.Struct({
   children: Schema.Array(Schema.Union([Schema.String, Schema.suspend(() => MockNodeSchema)]))
 })
 
-export const MapTuiBoxToCssInputSchema = Schema.Struct({ style: Schema.Record(Schema.String, Schema.Unknown) })
+const DirectionSchema = Schema.Literals(["row", "column"])
+
+export const MapTuiBoxToCssInputSchema = Schema.Struct({
+  style: Schema.Record(Schema.String, Schema.Unknown),
+  direction: Schema.optional(DirectionSchema)
+})
 export type MapTuiBoxToCssInput = typeof MapTuiBoxToCssInputSchema.Type
 
 export const MapTuiTextToCssInputSchema = Schema.Struct({
   style: Schema.Record(Schema.String, Schema.Unknown),
-  background: Schema.String
+  background: Schema.String,
+  direction: Schema.optional(DirectionSchema)
 })
 export type MapTuiTextToCssInput = typeof MapTuiTextToCssInputSchema.Type
 

@@ -1,0 +1,28 @@
+
+                    ╭──────────────────────────────────────╮
+                    │                                      │
+                    │  Sign in to Weft                     │
+                    │  Welcome back. Use your work email.  │
+                    │  Email                               │
+                    │  ╭──────────────────────────────╮    │
+                    │  │ ada.lovelace▏                │    │
+                    │  ╰──────────────────────────────╯    │
+                    │  ✕ Enter the email you signed up     │
+                    │  with.                               │
+                    │  Password                            │
+                    │  ╭──────────────────────────────╮    │
+                    │  │ ••••••••••                   │    │
+                    │  ╰──────────────────────────────╯    │
+                    │  [✓] Remember me   Forgot password?  │
+                    │              ▄▄▄▄▄▄▄▄▄▄▄             │
+                    │                Sign in               │
+                    │              ▀▀▀▀▀▀▀▀▀▀▀             │
+                    │  ─────────────── or ───────────────  │
+                    │     ▄▄▄▄▄▄▄▄▄▄        ▄▄▄▄▄▄▄▄▄▄     │
+                    │       GitHub            Google       │
+                    │     ▀▀▀▀▀▀▀▀▀▀        ▀▀▀▀▀▀▀▀▀▀     │
+                    │  No account yet? Create one          │
+                    │                                      │
+                    ╰──────────────────────────────────────╯
+
+             tab next field   space toggle   ⏎ sign in   ctrl+c quit

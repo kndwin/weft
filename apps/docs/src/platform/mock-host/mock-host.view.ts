@@ -52,7 +52,8 @@ export const TuiTree = <Msg>(
   background: string,
   fg: string,
   press?: PressNode<Msg> | undefined,
-  chain: ReadonlyArray<string> = []
+  chain: ReadonlyArray<string> = [],
+  direction: "row" | "column" = "column"
 ): ReadonlyArray<Input<Msg, never>> =>
   nodes.map((node) =>
     Match.value(node).pipe(
@@ -69,7 +70,7 @@ export const TuiTree = <Msg>(
               Match.orElse(() => background)
             )
             return pressable(
-              h.span.attr("style", `display:block;${mapTuiTextToCss({ style: element.style, background })}`),
+              h.span.attr("style", `display:block;${mapTuiTextToCss({ style: element.style, background, direction })}`),
               element,
               press,
               chain
@@ -81,11 +82,24 @@ export const TuiTree = <Msg>(
               Match.orElse(() => background)
             )
             return pressable(
-              h.div.attr("style", mapTuiBoxToCss({ style: element.style })),
+              h.div.attr("style", mapTuiBoxToCss({ style: element.style, direction })),
               element,
               press,
               chain
-            ).children(...TuiTree(h, element.children, fill, fg, press, chainOf(element, chain)))
+            ).children(
+              ...TuiTree(
+                h,
+                element.children,
+                fill,
+                fg,
+                press,
+                chainOf(element, chain),
+                Match.value(element.style["flexDirection"]).pipe(
+                  Match.when("row", () => "row" as const),
+                  Match.orElse(() => "column" as const)
+                )
+              )
+            )
           })
         )
       )

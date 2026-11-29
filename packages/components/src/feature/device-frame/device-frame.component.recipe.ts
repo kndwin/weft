@@ -13,7 +13,7 @@ const phone = {
   chrome: { display: Style.Display.None },
   notch: { display: Style.Display.Block },
   status: { display: Style.Display.Flex },
-  screen: { justifyContent: Style.Justify.Center, paddingInline: Tokens.Spacing({ value: 4 }) },
+  screen: { justifyContent: Style.Justify.Start, paddingInline: Tokens.Spacing({ value: 4 }) },
   bar: { display: Style.Display.Block },
   caption: { textAlign: Style.TextAlign.Center }
 } as const
