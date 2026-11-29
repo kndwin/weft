@@ -614,7 +614,11 @@ pnpm add ${effectUiBase}/ui-native@${effectUiCommit}`
 
 export const nativeApp =
   nativeAppFixture
-    .replace('from "@weft/components/button-native"', 'from "./components/ui/button-native.component.ts"')
+    .replace(
+      'import { ButtonNative } from "@weft/components/button-native"',
+      'import { Button } from "./components/ui/button.ts"'
+    )
+    .replace("ButtonNative(h, look", "Button(h, look")
     .replace('from "@weft/theme-shadcn"', 'from "./themes/shadcn.theme.ts"') +
   `
 NativeApp.register(NativeApp.mount(App, {}))`.replace("NativeApp.register", "// src/main.ts\nNativeApp.register")

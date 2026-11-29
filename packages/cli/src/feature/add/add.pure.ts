@@ -1,10 +1,11 @@
 import { Array, Match, Option, Order } from "effect"
-import { mapPathToRecipeFile } from "../../platform/recipe/recipe.pure.map.ts"
+import { mapPathToRecipeFile, mapSourcesToRenames } from "../../platform/recipe/recipe.pure.map.ts"
 import { platformPackages, platformSuffixes } from "./add.constant.ts"
 import type {
   GetComponentNamesInput,
   GetComponentPathInput,
   GetImportLineInput,
+  GetPlatformDirInput,
   GetPlatformPackagesInput
 } from "./add.schema.ts"
 
@@ -47,9 +48,13 @@ export const getComponentPath = ({ exports, name, platform }: GetComponentPathIn
 }
 
 export const getImportLine = ({ dir, path, source }: GetImportLineInput): string => {
-  const names = Array.filter(
-    Array.map([...source.matchAll(exportedComponent)], (match) => match[1] ?? ""),
-    (name) => !name.endsWith("Recipe") && !name.endsWith("Def")
+  const renames = mapSourcesToRenames({ sources: { [path]: source } })
+  const names = Array.map(
+    Array.filter(
+      Array.map([...source.matchAll(exportedComponent)], (match) => match[1] ?? ""),
+      (name) => !name.endsWith("Recipe") && !name.endsWith("Def")
+    ),
+    (name) => renames[name] ?? name
   )
   const module = mapPathToRecipeFile({ path }).replace(/\.ts$/, "")
   const folder = dir.replace(/\/+$/, "")
@@ -65,3 +70,9 @@ export const getImportLine = ({ dir, path, source }: GetImportLineInput): string
 
 export const getPlatformPackages = ({ platform }: GetPlatformPackagesInput): ReadonlyArray<string> =>
   platformPackages[platform]
+
+export const getPlatformDir = ({ dir, platform, platforms }: GetPlatformDirInput): string =>
+  Match.value(platforms.length > 1 && platform !== "web").pipe(
+    Match.when(true, () => `${dir.replace(/\/+$/, "")}/${platform}`),
+    Match.orElse(() => dir)
+  )

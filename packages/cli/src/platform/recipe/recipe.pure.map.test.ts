@@ -2,6 +2,7 @@ import { assert, describe, it } from "@effect/vitest"
 import {
   mapPathToRecipeFile,
   mapPathToSourcePath,
+  mapSourcesToRenames,
   mapSourceToImports,
   mapSourceToRecipeSource
 } from "./recipe.pure.map.ts"
@@ -19,6 +20,43 @@ describe("mapPathToRecipeFile", () => {
     const files = paths.map((path) => mapPathToRecipeFile({ path }))
     // Assert
     assert.deepStrictEqual(files, ["button.ts", "button.component.recipe.ts", "tokens.ts", "scales.ts"])
+  })
+
+  it("names terminal and native components like their web version", () => {
+    // Arrange
+    const paths = [
+      "src/platform/button/button-tui.component.ts",
+      "src/platform/button/button-native.component.ts",
+      "src/feature/date/date-field-tui.component.ts",
+      "src/platform/button/button.component.recipe.tui.ts"
+    ]
+    // Act
+    const files = paths.map((path) => mapPathToRecipeFile({ path }))
+    // Assert
+    assert.deepStrictEqual(files, ["button.ts", "button.ts", "date-field.ts", "button.component.recipe.tui.ts"])
+  })
+})
+
+describe("mapSourcesToRenames", () => {
+  it("drops the platform suffix from a variant's components and options", () => {
+    // Arrange
+    const sources = {
+      "src/platform/button/button-tui.component.ts": [
+        "export type ButtonTuiOptions = {}",
+        "export const ButtonTui = () => null"
+      ].join("\n"),
+      "src/feature/menu/menu-native.component.ts": "export const MenuPopupNative = () => null",
+      "src/platform/button/button.component.recipe.tui.ts": "export const ButtonTuiRecipe = {}",
+      "src/platform/button/button.component.ts": "export const Button = () => null"
+    }
+    // Act
+    const renames = mapSourcesToRenames({ sources })
+    // Assert
+    assert.deepStrictEqual(renames, {
+      ButtonTuiOptions: "ButtonOptions",
+      ButtonTui: "Button",
+      MenuPopupNative: "MenuPopup"
+    })
   })
 })
 
@@ -49,7 +87,7 @@ describe("mapSourceToRecipeSource", () => {
       'import { Colors } from "../../platform/token/contract.token.ts"'
     ].join("\n")
     // Act
-    const recipe = mapSourceToRecipeSource({ path: "src/feature/dialog/dialog.component.ts", source })
+    const recipe = mapSourceToRecipeSource({ path: "src/feature/dialog/dialog.component.ts", source, renames: {} })
     // Assert
     assert.strictEqual(
       recipe,
@@ -57,6 +95,31 @@ describe("mapSourceToRecipeSource", () => {
         'import { Recipe } from "@weft/design-system/Recipe"',
         'import { Button } from "./button.ts"',
         'import { Colors } from "./tokens.ts"'
+      ].join("\n")
+    )
+  })
+})
+
+describe("mapSourceToRecipeSource renames", () => {
+  it("renames variant components and points at their plain files", () => {
+    // Arrange
+    const source = [
+      'import type { OpenTui } from "@effect/ui-opentui"',
+      'import { ButtonTui, type ButtonTuiOptions } from "../../platform/button/button-tui.component.ts"',
+      'import { DialogTuiRecipe } from "./dialog.component.recipe.tui.ts"',
+      "export const DialogTui = (h: OpenTui.H<never>, options: ButtonTuiOptions) => ButtonTui(h, options)"
+    ].join("\n")
+    const renames = { ButtonTui: "Button", ButtonTuiOptions: "ButtonOptions", DialogTui: "Dialog" }
+    // Act
+    const recipe = mapSourceToRecipeSource({ path: "src/feature/dialog/dialog-tui.component.ts", source, renames })
+    // Assert
+    assert.strictEqual(
+      recipe,
+      [
+        'import type { OpenTui } from "@effect/ui-opentui"',
+        'import { Button, type ButtonOptions } from "./button.ts"',
+        'import { DialogTuiRecipe } from "./dialog.component.recipe.tui.ts"',
+        "export const Dialog = (h: OpenTui.H<never>, options: ButtonOptions) => Button(h, options)"
       ].join("\n")
     )
   })

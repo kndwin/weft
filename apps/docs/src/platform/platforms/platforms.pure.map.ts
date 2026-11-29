@@ -174,9 +174,7 @@ const mapCallToSource = (
   indent: string
 ) => {
   const line = `${indent}${call}(h, look, ${mapValueToSource({ value, renderers, indent })}),`
-  return Match.value(
-    line.length > 80 && typeof value === "object" && value !== null && !Array.isArray(value)
-  ).pipe(
+  return Match.value(line.length > 80 && typeof value === "object" && value !== null && !Array.isArray(value)).pipe(
     Match.when(true, () =>
       [
         `${indent}${call}(h, look, {`,
@@ -195,11 +193,17 @@ const mapCallToSource = (
   )
 }
 
-export const mapSpecimensToSource = (input: MapSpecimensToSourceInput): string => {
-  const { layout, native, specimens } = input
-  const { component, module } = mapRendererToUiName(input)
+export const mapSpecimensToSource = ({
+  layout,
+  native,
+  specimens,
+  name,
+  renderers: given = {},
+  ...renderer
+}: MapSpecimensToSourceInput): string => {
+  const { component, module } = mapRendererToUiName(renderer)
   const renderers = Object.fromEntries(
-    Object.entries(input.renderers ?? {}).map(([key, renderer]) => [key, mapRendererToUiName(renderer)])
+    Object.entries(given).map(([key, renderer]) => [key, mapRendererToUiName(renderer)])
   )
   const host = Match.value(native).pipe(
     Match.when(true, () => ({
@@ -222,7 +226,7 @@ export const mapSpecimensToSource = (input: MapSpecimensToSourceInput): string =
     'import { Schema } from "effect"',
     "",
     `export default ${host.define}({`,
-    `  name: "${input.name ?? component}",`,
+    `  name: "${name ?? component}",`,
     "  props: Schema.Struct({ look: LookSchema }),",
     "  model: Schema.Struct({}),",
     "  message: Schema.Never",
@@ -231,12 +235,14 @@ export const mapSpecimensToSource = (input: MapSpecimensToSourceInput): string =
     "  view: (h) => {",
     "    const { look } = h.props",
     `    return ${host.root}.children(`,
-    ...specimens.map((specimen) => mapCallToSource(component, specimen, renderers, "      ")).map((line, index, all) =>
-      Match.value(index === all.length - 1).pipe(
-        Match.when(true, () => line.replace(/,$/, "")),
-        Match.orElse(() => line)
-      )
-    ),
+    ...specimens
+      .map((specimen) => mapCallToSource(component, specimen, renderers, "      "))
+      .map((line, index, all) =>
+        Match.value(index === all.length - 1).pipe(
+          Match.when(true, () => line.replace(/,$/, "")),
+          Match.orElse(() => line)
+        )
+      ),
     "    )",
     "  }",
     "})"

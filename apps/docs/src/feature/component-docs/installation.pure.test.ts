@@ -12,9 +12,10 @@ describe("getInstallation", () => {
     const installation = Option.getOrThrow(getInstallation(input))
     // Assert
     assert.strictEqual(installation.command, "pnpm weft add switch --platform terminal")
-    assert.strictEqual(installation.importLine, 'import { SwitchTui } from "@/components/ui/switch-tui"')
-    assert.include(installation.usage, 'SwitchTui(h, look, { label: "Wi-Fi", checked: true })')
-    assert.include(installation.usage, "OpenTuiHost.run(App, {})")
+    assert.strictEqual(installation.importLine, 'import { Switch } from "@/components/ui/switch"')
+    assert.include(installation.usage, 'Switch(h, h.props.look, { label: "Wi-Fi", checked: true })')
+    assert.notInclude(installation.usage, "SwitchTui")
+    assert.include(installation.usage, 'OpenTuiHost.run(App, {\n  look: { theme: shadcnTui, mode: "dark" }\n})')
   })
 
   it("adds the native version for iOS and Android", () => {
@@ -24,7 +25,8 @@ describe("getInstallation", () => {
     const installation = Option.getOrThrow(getInstallation({ id: "switch", platform: "ios", target: native }))
     // Assert
     assert.strictEqual(installation.command, "pnpm weft add switch --platform native")
-    assert.include(installation.usage, "NativeApp.register(NativeApp.mount(App, {}))")
+    assert.strictEqual(installation.importLine, 'import { Switch } from "@/components/ui/switch"')
+    assert.include(installation.usage, 'NativeApp.mount(App, { look: { theme: shadcn, mode: "dark" } })')
     assert.includeMembers([...installation.packages], ["@effect/ui-native", "react-native"])
   })
 

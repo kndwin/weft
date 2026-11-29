@@ -15,17 +15,21 @@ export const getInstallation = ({ id, platform, target }: GetInstallationInput):
       command: `pnpm weft add ${id} --platform ${recipe.flag}`,
       importLine,
       usage: [
-        ...recipe.imports,
+        ...recipe.imports.slice(0, -2),
         importLine,
+        ...recipe.imports.slice(-2),
         "",
-        `const look = { theme: ${recipe.theme}, mode: "dark" }`,
-        "",
-        `const App = ${recipe.define}({ name: "App", model: Schema.Struct({}), message: Schema.Never }).make({`,
+        `const App = ${recipe.define}({`,
+        '  name: "App",',
+        "  props: Schema.Struct({ look: LookSchema }),",
+        "  model: Schema.Struct({}),",
+        "  message: Schema.Never",
+        "}).make({",
         "  init: () => ({}),",
-        `  view: (h) => ${component}(h, look, ${mapValueToSource({ value: specimen })})`,
+        `  view: (h) => ${component}(h, h.props.look, ${mapValueToSource({ value: specimen })})`,
         "})",
         "",
-        recipe.mount
+        ...recipe.mount
       ].join("\n"),
       packages: recipe.packages
     }

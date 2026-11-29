@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest"
 import { Option } from "effect"
-import { getComponentNames, getComponentPath, getImportLine, getPlatformPackages } from "./add.pure.ts"
+import { getComponentNames, getComponentPath, getImportLine, getPlatformDir, getPlatformPackages } from "./add.pure.ts"
 
 const exports = {
   "./button": "./src/platform/button/button.component.ts",
@@ -86,7 +86,7 @@ describe("getImportLine", () => {
     // Act
     const line = getImportLine(input)
     // Assert
-    assert.strictEqual(line, 'import { SwitchTui } from "@/components/ui/switch-tui"')
+    assert.strictEqual(line, 'import { Switch } from "@/components/ui/switch"')
   })
 
   it("imports from the folder as given otherwise", () => {
@@ -100,6 +100,28 @@ describe("getImportLine", () => {
     const line = getImportLine(input)
     // Assert
     assert.strictEqual(line, 'import { HStack, VStack } from "app/ui/stack"')
+  })
+})
+
+describe("getPlatformDir", () => {
+  it("keeps the folder when adding for one platform", () => {
+    // Arrange
+    const platforms = ["web", "terminal", "native"] as const
+    // Act
+    const dirs = platforms.map((platform) =>
+      getPlatformDir({ dir: "src/components/ui", platform, platforms: [platform] })
+    )
+    // Assert
+    assert.deepStrictEqual(dirs, ["src/components/ui", "src/components/ui", "src/components/ui"])
+  })
+
+  it("gives each non-web platform its own folder when adding for several", () => {
+    // Arrange
+    const platforms = ["web", "terminal", "native"] as const
+    // Act
+    const dirs = platforms.map((platform) => getPlatformDir({ dir: "src/components/ui/", platform, platforms }))
+    // Assert
+    assert.deepStrictEqual(dirs, ["src/components/ui/", "src/components/ui/terminal", "src/components/ui/native"])
   })
 })
 

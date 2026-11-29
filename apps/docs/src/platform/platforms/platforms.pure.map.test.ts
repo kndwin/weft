@@ -89,7 +89,13 @@ describe("mapSpecimensToSource", () => {
     assert.include(source, 'h.view.style({ flexDirection: "column", gap: 12 }).children(')
     assert.include(
       source,
-      ["      Progress(h, look, {", "        value: 40,", '        label: "Uploading the quarterly report",', '        items: ["a", "b"]', "      })"].join("\n")
+      [
+        "      Progress(h, look, {",
+        "        value: 40,",
+        '        label: "Uploading the quarterly report",',
+        '        items: ["a", "b"]',
+        "      })"
+      ].join("\n")
     )
   })
 
@@ -115,7 +121,10 @@ describe("mapSpecimensToSource", () => {
       renderers
     })
     // Assert
-    assert.include(source, 'import { Popover } from "@/components/ui/popover"\nimport { Switch } from "@/components/ui/switch"')
+    assert.include(
+      source,
+      'import { Popover } from "@/components/ui/popover"\nimport { Switch } from "@/components/ui/switch"'
+    )
     assert.include(
       source,
       [
