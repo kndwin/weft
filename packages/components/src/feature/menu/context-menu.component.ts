@@ -1,11 +1,11 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { ContextMenu as KitContextMenu } from "@effect/ui-kit/ContextMenu"
 import { Html as H } from "@effect/ui/html"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Array, Match } from "effect"
-import { ContextMenuStyle } from "./context-menu.component.style.ts"
-import { MenuStyle } from "./menu.component.style.ts"
+import { ContextMenuWebRecipe } from "./context-menu.component.recipe.web.ts"
+import { MenuWebRecipe } from "./menu.component.recipe.web.ts"
 import type { MenuItem } from "./menu.schema.ts"
 
 export const ContextMenu = <Msg>(
@@ -19,8 +19,8 @@ export const ContextMenu = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: MenuStyle, props: {} })
-  const area = getStyleClasses({ style: ContextMenuStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: MenuWebRecipe, props: {} })
+  const area = getRecipeClasses({ recipe: ContextMenuWebRecipe, props: {} })
   const items = Array.filter(options.items, (entry): entry is MenuItem => entry !== "separator")
   const { children } = options
   return KitContextMenu(h, {

@@ -1,11 +1,11 @@
 import contract from "../../../../../packages/components/src/platform/token/contract.token.ts?raw"
 import astryxTheme from "../../../../../packages/themes/astryx/src/astryx.theme.ts?raw"
 import shadcnTheme from "../../../../../packages/themes/shadcn/src/shadcn.theme.ts?raw"
-import { Array, Order } from "effect"
+import { Array, Match, Order } from "effect"
 import { type ComponentId, ComponentIdSchema } from "./component.schema.ts"
 import type { Page } from "./content.schema.ts"
 
-const styles = import.meta.glob<string>("../../../../../packages/components/src/*/*/*.component.style.ts", {
+const recipes = import.meta.glob<string>("../../../../../packages/components/src/*/*/*.component.recipe{,.web}.ts", {
   eager: true,
   query: "?raw",
   import: "default"
@@ -284,13 +284,20 @@ const componentPages: {
 }
 
 const getComponentPage = (id: ComponentId): Page => {
-  const styleFile = `packages/components/src/${componentPages[id].source ?? `feature/${id}/${id}`}.component.style.ts`
+  const base = `packages/components/src/${componentPages[id].source ?? `feature/${id}/${id}`}`
+  const recipeFile = `${base}.component.recipe.ts`
+  const webRecipeFile = `${base}.component.recipe.web.ts`
+  const webRecipe = recipes[`../../../../../${webRecipeFile}`] as string | undefined
   return {
     id,
     section: "Components",
     ...componentPages[id],
-    style: styles[`../../../../../${styleFile}`] ?? "",
-    styleFile
+    recipe: recipes[`../../../../../${recipeFile}`] ?? "",
+    recipeFile,
+    ...Match.value(webRecipe).pipe(
+      Match.when(undefined, () => ({})),
+      Match.orElse((source) => ({ webRecipe: source, webRecipeFile }))
+    )
   }
 }
 
@@ -394,7 +401,7 @@ export const pages: ReadonlyArray<Page> = [
     system: "overview",
     section: "Design system",
     title: "Overview",
-    lead: "How Weft works underneath: @weft/design-system, the typed interface components are written in, and @weft/css-engine, which compiles it to static CSS at build time."
+    lead: "How Weft works underneath: @weft/design-system, the typed interface components are written in, and @weft/engine-html-css, which compiles it to static CSS at build time."
   },
   {
     id: "system-tokens",
@@ -415,7 +422,7 @@ export const pages: ReadonlyArray<Page> = [
     system: "styles",
     section: "Design system",
     title: "Styles",
-    lead: "Recipe.make writes declarations per part with tokens only, plus variants and compound rules. getStyleClasses and Element.make apply them."
+    lead: "Recipe.make writes declarations per part with tokens only, plus variants and compound rules. getRecipeClasses and Element.make apply them."
   },
   {
     id: "system-themes",

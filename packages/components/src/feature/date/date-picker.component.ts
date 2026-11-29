@@ -1,11 +1,11 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { DatePicker as KitDatePicker } from "@effect/ui-kit/DatePicker"
 import { Field as KitField } from "@effect/ui-kit/Field"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { DateTime, Match } from "effect"
-import { CalendarStyle } from "./calendar.component.style.ts"
-import { DateFieldStyle } from "./date-field.component.style.ts"
+import { CalendarWebRecipe } from "./calendar.component.recipe.web.ts"
+import { DateFieldWebRecipe } from "./date-field.component.recipe.web.ts"
 
 export const DatePicker = <Msg>(
   h: Html.H<Msg>,
@@ -24,8 +24,8 @@ export const DatePicker = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: DateFieldStyle, props: {} })
-  const calendar = getStyleClasses({ style: CalendarStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: DateFieldWebRecipe, props: {} })
+  const calendar = getRecipeClasses({ recipe: CalendarWebRecipe, props: {} })
   return KitField(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

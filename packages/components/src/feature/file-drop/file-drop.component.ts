@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { FileDrop as KitFileDrop } from "@effect/ui-kit/FileDrop"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { FileDropStyle } from "./file-drop.component.style.ts"
+import { FileDropWebRecipe } from "./file-drop.component.recipe.web.ts"
 
 export const FileDrop = <Msg>(
   h: Html.H<Msg>,
@@ -19,7 +19,7 @@ export const FileDrop = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: FileDropStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: FileDropWebRecipe, props: {} })
   return KitFileDrop(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

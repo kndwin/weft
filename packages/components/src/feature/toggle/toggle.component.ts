@@ -1,12 +1,12 @@
 import type * as Recipe from "@weft/design-system/Recipe"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Toggle as KitToggle, type ToggleElement } from "@effect/ui-kit/Toggle"
 import { Html } from "@effect/ui/html"
 import type * as View from "@effect/ui/View"
 import { Match } from "effect"
-import { ToggleStyle } from "./toggle.component.style.ts"
+import { ToggleWebRecipe } from "./toggle.component.recipe.web.ts"
 
-export type ToggleProps = Recipe.Props<typeof ToggleStyle>
+export type ToggleProps = Recipe.Props<typeof ToggleWebRecipe>
 
 export const Toggle = <Msg, R = never>(
   h: { readonly button: ToggleElement<Msg> },
@@ -23,7 +23,7 @@ export const Toggle = <Msg, R = never>(
     props: { pressed: options.pressed, disabled: options.disabled },
     onToggle: options.onToggle
   })
-    .class(Html.classNames(getStyleClasses({ style: ToggleStyle, props: options }).root, options.class))
+    .class(Html.classNames(getRecipeClasses({ recipe: ToggleWebRecipe, props: options }).root, options.class))
     .attr("aria-label", options.label)
   const { children } = options
   return Match.value(children).pipe(

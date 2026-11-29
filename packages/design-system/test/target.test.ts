@@ -1,9 +1,8 @@
 import { assert, describe, it } from "@effect/vitest"
 import { Layer, Schema } from "effect"
-import * as Recipe from "../src/feature/style/style.make.ts"
-import * as Style from "../src/feature/style/style-value.make.ts"
+import * as Recipe from "../src/feature/recipe/recipe.make.ts"
+import * as Style from "../src/platform/style/style.make.ts"
 import * as Theme from "../src/feature/theme/theme.make.ts"
-import { composeOutput } from "../src/platform/compile/compile.pure.ts"
 import * as Kit from "../src/platform/kit/kit.make.ts"
 import * as EngineTarget from "../src/platform/target/engine-target.make.ts"
 import * as TokenColor from "../src/platform/token/token-color.make.ts"
@@ -17,10 +16,13 @@ const Terminal = EngineTarget.make("terminal", {
   extensions: Schema.Struct({ inverse: Schema.optionalKey(Schema.Boolean) }),
   states: ["disabled"]
 })
-const Web = EngineTarget.make("web", { extensions: Schema.Struct({ cursor: Schema.optionalKey(Schema.String) }) })
-const ChipStyle = Recipe.make(Parts)({
+const ChipRecipe = Recipe.make(Parts)({
   base: {
-    root: { display: Style.Display.Flex, gap: Spacing(2), states: { disabled: { opacity: Style.Opacity(0.5) } } }
+    root: {
+      display: Style.Display.Flex,
+      gap: Spacing(2),
+      states: { disabled: { opacity: Style.Opacity({ value: 0.5 }) } }
+    }
   },
   variants: {
     tone: Variant.make(Schema.Literals(["plain", "accent"]), { plain: {}, accent: { root: { color: Colors.accent } } })
@@ -43,7 +45,7 @@ describe("Style values", () => {
     // Arrange
     const value = 1.5
     // Act
-    const make = () => Style.Opacity(value)
+    const make = () => Style.Opacity({ value })
     // Assert
     assert.throws(make)
   })
@@ -54,13 +56,13 @@ describe("Recipe.makeOverride", () => {
     // Arrange
     const spec = { base: { root: { inverse: true, states: { disabled: { inverse: false } } } } }
     // Act
-    const chip = Recipe.makeOverride(ChipStyle, Terminal)(spec) as unknown as Recipe.Definition
+    const chip = Recipe.makeOverride(ChipRecipe, Terminal)(spec) as unknown as Recipe.Definition
     // Assert
     assert.deepStrictEqual(chip.base.root as unknown, {
       display: Style.Display.Flex,
       gap: Spacing[2],
       inverse: true,
-      states: { disabled: { opacity: Style.Opacity(0.5), inverse: false } }
+      states: { disabled: { opacity: Style.Opacity({ value: 0.5 }), inverse: false } }
     })
   })
 
@@ -68,28 +70,9 @@ describe("Recipe.makeOverride", () => {
     // Arrange
     const spec = { variants: { tone: { accent: { root: { inverse: true } } } } }
     // Act
-    const chip = Recipe.makeOverride(ChipStyle, Terminal)(spec) as unknown as Recipe.Definition
+    const chip = Recipe.makeOverride(ChipRecipe, Terminal)(spec) as unknown as Recipe.Definition
     // Assert
     assert.deepStrictEqual(chip.variants.tone?.styles.accent, { root: { color: Colors.accent, inverse: true } })
-  })
-
-  it("leaves a terminal override out of the web compile", () => {
-    // Arrange
-    const chip = Recipe.makeOverride(ChipStyle, Terminal)({ base: { root: { inverse: true } } })
-    // Act
-    const output = composeOutput({ value: chip, exportName: "ChipTerminalStyle" })
-    // Assert
-    assert.isUndefined(output)
-  })
-
-  it("compiles a web override under the kit's name, with typed values printed as CSS", () => {
-    // Arrange
-    const chip = Recipe.makeOverride(ChipStyle, Web)({ base: { root: { cursor: "pointer" } } })
-    // Act
-    const output = composeOutput({ value: chip, exportName: "ChipWebStyle" })
-    // Assert
-    assert.deepStrictEqual(output?.recipes?.root?.debugId, "Chip_root")
-    assert.deepInclude(output?.recipes?.root?.base, { display: "flex", gap: "var(--spacing-2)", cursor: "pointer" })
   })
 })
 

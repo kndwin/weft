@@ -1,13 +1,13 @@
 import { Button } from "../../platform/button/button.component.ts"
 import type * as Recipe from "@weft/design-system/Recipe"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Dialog as KitDialog } from "@effect/ui-kit/Dialog"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { DialogStyle } from "./dialog.component.style.ts"
+import { DialogWebRecipe } from "./dialog.component.recipe.web.ts"
 
-export type DialogProps = Recipe.Props<typeof DialogStyle>
+export type DialogProps = Recipe.Props<typeof DialogWebRecipe>
 
 export const Dialog = <Msg>(
   h: Html.H<Msg>,
@@ -22,7 +22,7 @@ export const Dialog = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: DialogStyle, props: options })
+  const classes = getRecipeClasses({ recipe: DialogWebRecipe, props: options })
   return KitDialog(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

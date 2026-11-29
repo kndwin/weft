@@ -145,7 +145,8 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@weft/design-system": "workspace:*"
+    "@weft/design-system": "workspace:*",
+    "@weft/engine-html-css": "workspace:*"
   },
   "devDependencies": {
     "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
@@ -153,7 +154,6 @@
     "@effect/ui-opentui": "link:../../vendor/effect-ui/packages/ui-opentui",
     "@effect/vitest": "4.1.6",
     "@opentui/core": "0.9.9",
-    "@weft/css-engine": "workspace:*",
     "@weft/engine-tui": "workspace:*",
     "@weft/loom": "workspace:*",
     "effect": "4.1.6",

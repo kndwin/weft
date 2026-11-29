@@ -1,13 +1,13 @@
 import type * as Recipe from "@weft/design-system/Recipe"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Button as KitButton, type ButtonElement } from "@effect/ui-kit/Button"
 import { Html } from "@effect/ui/html"
 import type * as View from "@effect/ui/View"
-import * as Element from "@weft/design-system/Element"
-import { ButtonWebStyle } from "./button-web.component.style.ts"
+import * as Element from "@weft/engine-html-css/Element"
+import { ButtonWebRecipe } from "./button.component.recipe.web.ts"
 import { Match } from "effect"
 
-export type ButtonProps = Recipe.Props<typeof ButtonWebStyle>
+export type ButtonProps = Recipe.Props<typeof ButtonWebRecipe>
 
 export interface ButtonOptions<Msg, R> {
   readonly onPress?: NoInfer<Msg> | undefined
@@ -29,7 +29,7 @@ export const Button = <Msg, R = never>(
   h: { readonly button: ButtonElement<Msg> },
   options: ButtonOptions<Msg, R> & ButtonProps
 ): ButtonElement<Msg, R> => {
-  const classes = getStyleClasses({ style: ButtonWebStyle, props: options })
+  const classes = getRecipeClasses({ recipe: ButtonWebRecipe, props: options })
   const loading = options.loading === true
   const el = KitButton<Msg, R>(h, {
     element: options.element,
@@ -64,4 +64,4 @@ export const Button = <Msg, R = never>(
   ) as ButtonElement<Msg, R>
 }
 
-export const ButtonLink = Element.make(ButtonWebStyle)
+export const ButtonLink = Element.make(ButtonWebRecipe)

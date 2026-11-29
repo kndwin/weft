@@ -2,15 +2,17 @@ import { assert, describe, it } from "@effect/vitest"
 import { getInstallationSection } from "./component-docs.pure.ts"
 
 describe("getInstallationSection", () => {
-  it("installs with weft add and shows the style file as it lands in your app", () => {
+  it("installs with weft add and shows the recipe and its web override as they land in your app", () => {
     // Arrange
     const page = {
       id: "switch",
       section: "Components" as const,
       title: "Switch",
       lead: "",
-      style: 'import { Colors } from "../../platform/token/contract.token.ts"',
-      styleFile: "packages/components/src/feature/switch/switch.component.style.ts"
+      recipe: 'import * as Tokens from "../../platform/token/contract.token.ts"',
+      recipeFile: "packages/components/src/feature/switch/switch.component.recipe.ts",
+      webRecipe: 'import { SwitchRecipe } from "./switch.component.recipe.ts"',
+      webRecipeFile: "packages/components/src/feature/switch/switch.component.recipe.web.ts"
     }
     // Act
     const section = getInstallationSection({ page })
@@ -19,7 +21,11 @@ describe("getInstallationSection", () => {
       section.blocks.filter((block) => "code" in block).map((block) => [block.code, block.title]),
       [
         ["pnpm weft add switch", undefined],
-        ['import { Colors } from "./tokens.ts"', "src/components/ui/switch.component.style.ts"]
+        ['import * as Tokens from "./tokens.ts"', "src/components/ui/switch.component.recipe.ts"],
+        [
+          'import { SwitchRecipe } from "./switch.component.recipe.ts"',
+          "src/components/ui/switch.component.recipe.web.ts"
+        ]
       ]
     )
   })

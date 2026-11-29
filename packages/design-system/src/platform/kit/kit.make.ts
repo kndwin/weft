@@ -1,11 +1,6 @@
-import type { PartSpec } from "./kit.schema.ts"
+import type { PartSpec, Pseudo } from "./kit.schema.ts"
 
-export const pseudoSelectors = {
-  hover: ":hover",
-  focusVisible: ":focus-visible",
-  active: ":active"
-} as const
-export type Pseudo = keyof typeof pseudoSelectors
+export type { Pseudo }
 
 export interface Descriptor<
   Name extends string = string,

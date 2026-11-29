@@ -1,14 +1,14 @@
 import { Button } from "../../platform/button/button.component.ts"
 import type { ToneSchema } from "../../platform/scale/scales.schema.ts"
 import type * as Recipe from "@weft/design-system/Recipe"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Popover as KitPopover } from "@effect/ui-kit/Popover"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { PopoverStyle } from "./popover.component.style.ts"
+import { PopoverWebRecipe } from "./popover.component.recipe.web.ts"
 
-export type PopoverProps = Recipe.Props<typeof PopoverStyle>
+export type PopoverProps = Recipe.Props<typeof PopoverWebRecipe>
 
 export const Popover = <Msg>(
   h: Html.H<Msg>,
@@ -25,7 +25,7 @@ export const Popover = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: PopoverStyle, props: options })
+  const classes = getRecipeClasses({ recipe: PopoverWebRecipe, props: options })
   return KitPopover(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

@@ -1,11 +1,11 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Checkbox as KitCheckbox } from "@effect/ui-kit/Checkbox"
 import { CheckboxGroup as KitCheckboxGroup } from "@effect/ui-kit/CheckboxGroup"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { CheckboxStyle } from "./checkbox.component.style.ts"
-import { CheckboxGroupStyle } from "./checkbox-group.component.style.ts"
+import { CheckboxWebRecipe } from "./checkbox.component.recipe.web.ts"
+import { CheckboxGroupWebRecipe } from "./checkbox-group.component.recipe.web.ts"
 
 const getIconPath = (indeterminate: boolean) =>
   Match.value(indeterminate).pipe(
@@ -21,7 +21,7 @@ const viewBox = <Msg>(
     readonly props: { readonly value?: string; readonly parent?: boolean }
   }
 ) => {
-  const classes = getStyleClasses({ style: CheckboxStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: CheckboxWebRecipe, props: {} })
   return h.label.class(classes.root).children(
     KitCheckbox(h, {
       key: options.key,
@@ -59,7 +59,7 @@ export const CheckboxGroup = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: CheckboxGroupStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: CheckboxGroupWebRecipe, props: {} })
   const members = options.items.map((item) =>
     viewBox(h, { key: item.value, label: item.label, props: { value: item.value } })
   )

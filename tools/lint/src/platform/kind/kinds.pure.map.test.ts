@@ -3,16 +3,16 @@ import { mapRuleFileToRuleKind, mapRuleFileToScope, mapRuleKindToDocPath } from 
 describe("kinds mappers", () => {
   it("reads a rule's kind and scope from its +rule folder", () => {
     // Arrange
-    const ruleFile = "/repo/packages/components/+rule/component-style-files/component-style-files.lint.ts"
+    const ruleFile = "/repo/packages/components/+rule/component-recipe-files/component-recipe-files.lint.ts"
     // Act
     const kind = mapRuleFileToRuleKind({ ruleFile: ruleFile })
     const scope = mapRuleFileToScope({ ruleFile: ruleFile })
     // Assert
-    assert.strictEqual(kind, "component-style-files")
+    assert.strictEqual(kind, "component-recipe-files")
     assert.strictEqual(scope, "/repo/packages/components")
     assert.strictEqual(
       mapRuleKindToDocPath({ dir: scope, kind: kind }),
-      "/repo/packages/components/+rule/component-style-files/component-style-files.md"
+      "/repo/packages/components/+rule/component-recipe-files/component-recipe-files.md"
     )
   })
 })

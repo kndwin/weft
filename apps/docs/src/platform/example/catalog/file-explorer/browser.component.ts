@@ -21,7 +21,7 @@ const nodes = {
   build: { name: "docs.build.ts", parent: "docs", folder: false, size: "2 KB", modified: "Mon" },
   components: { name: "components", parent: "packages", folder: true, size: "", modified: "" },
   design: { name: "design-system", parent: "packages", folder: true, size: "", modified: "" },
-  engine: { name: "css-engine", parent: "packages", folder: true, size: "", modified: "" },
+  engine: { name: "engine-html-css", parent: "packages", folder: true, size: "", modified: "" },
   contract: { name: "contract.token.ts", parent: "components", folder: false, size: "3 KB", modified: "Today, 11:02" },
   button: { name: "button.component.ts", parent: "components", folder: false, size: "2 KB", modified: "Tue" },
   style: { name: "style.make.ts", parent: "design", folder: false, size: "4 KB", modified: "Last week" },

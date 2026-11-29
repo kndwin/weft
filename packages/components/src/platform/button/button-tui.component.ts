@@ -2,9 +2,9 @@ import type { OpenTui } from "@effect/ui-opentui"
 import type * as Recipe from "@weft/design-system/Recipe"
 import { getTuiStyles } from "@weft/engine-tui/Styles"
 import type { Look } from "@weft/engine-tui/StylesSchema"
-import { ButtonTuiStyle } from "./button-tui.component.style.ts"
+import { ButtonTuiRecipe } from "./button.component.recipe.tui.ts"
 
-export type ButtonTuiOptions = Recipe.Props<typeof ButtonTuiStyle> & {
+export type ButtonTuiOptions = Recipe.Props<typeof ButtonTuiRecipe> & {
   readonly label: string
   readonly focused?: boolean
   readonly disabled?: boolean
@@ -13,7 +13,7 @@ export type ButtonTuiOptions = Recipe.Props<typeof ButtonTuiStyle> & {
 
 export const ButtonTui = <Msg>(h: OpenTui.H<Msg>, look: Look, options: ButtonTuiOptions) => {
   const { root } = getTuiStyles({
-    recipe: ButtonTuiStyle,
+    recipe: ButtonTuiRecipe,
     ...look,
     props: options,
     states: {

@@ -12,12 +12,12 @@ describe("kinds predicates", () => {
 
   it("covers files of the rule's kind under its folder only", () => {
     // Arrange
-    const ruleFile = "/repo/packages/components/+rule/component-style-files/component-style-files.yml"
+    const ruleFile = "/repo/packages/components/+rule/component-recipe-files/component-recipe-files.yml"
     // Act
     const results = [
-      "/repo/packages/components/src/button/button.component.style.ts",
+      "/repo/packages/components/src/button/button.component.recipe.ts",
       "/repo/packages/components/src/button/button.component.ts",
-      "/repo/packages/themes/x.component.style.ts"
+      "/repo/packages/themes/x.component.recipe.ts"
     ].map((f) => isInScope({ ruleFile: ruleFile, file: f }))
     // Assert
     assert.deepStrictEqual(results, [true, false, false])

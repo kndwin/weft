@@ -1,11 +1,11 @@
 import { Button } from "../../platform/button/button.component.ts"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Toolbar as KitToolbar } from "@effect/ui-kit/Toolbar"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Array, Match } from "effect"
 
-import { ToolbarStyle } from "./toolbar.component.style.ts"
+import { ToolbarWebRecipe } from "./toolbar.component.recipe.web.ts"
 
 export const Toolbar = <Msg>(
   h: Html.H<Msg>,
@@ -25,7 +25,7 @@ export const Toolbar = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: ToolbarStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: ToolbarWebRecipe, props: {} })
   const buttons = Array.flatMap(options.items, (entry) =>
     Match.value(entry).pipe(
       Match.when("separator", () => []),

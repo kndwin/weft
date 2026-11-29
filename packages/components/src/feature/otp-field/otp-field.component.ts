@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { OTPField as KitOTPField } from "@effect/ui-kit/OTPField"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Array, Match, type Redacted } from "effect"
-import { OtpFieldStyle } from "./otp-field.component.style.ts"
+import { OtpFieldWebRecipe } from "./otp-field.component.recipe.web.ts"
 
 export const OtpField = <Msg>(
   h: Html.H<Msg>,
@@ -20,7 +20,7 @@ export const OtpField = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: OtpFieldStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: OtpFieldWebRecipe, props: {} })
   return KitOTPField(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

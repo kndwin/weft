@@ -1,7 +1,7 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Switch as KitSwitch } from "@effect/ui-kit/Switch"
 import type { Html } from "@effect/ui/html"
-import { SwitchStyle } from "./switch.component.style.ts"
+import { SwitchWebRecipe } from "./switch.component.recipe.web.ts"
 
 export const Switch = <Msg>(
   h: Html.H<Msg>,
@@ -14,7 +14,7 @@ export const Switch = <Msg>(
     readonly class?: string | undefined
   }
 ) => {
-  const classes = getStyleClasses({ style: SwitchStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: SwitchWebRecipe, props: {} })
   return KitSwitch(h, {
     props: { checked: options.checked, disabled: options.disabled, name: options.name },
     onToggle: options.onToggle,

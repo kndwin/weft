@@ -1,10 +1,10 @@
 import { Button } from "../../platform/button/button.component.ts"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Tooltip as KitTooltip } from "@effect/ui-kit/Tooltip"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { TooltipStyle } from "./tooltip.component.style.ts"
+import { TooltipWebRecipe } from "./tooltip.component.recipe.web.ts"
 
 export const Tooltip = <Msg>(
   h: Html.H<Msg>,
@@ -18,7 +18,7 @@ export const Tooltip = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: TooltipStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: TooltipWebRecipe, props: {} })
   return KitTooltip(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

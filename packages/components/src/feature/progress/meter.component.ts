@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Meter as KitMeter } from "@effect/ui-kit/Meter"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { ProgressStyle } from "./progress.component.style.ts"
+import { ProgressWebRecipe } from "./progress.component.recipe.web.ts"
 
 export const Meter = <Msg>(
   h: Html.H<Msg>,
@@ -15,7 +15,7 @@ export const Meter = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: ProgressStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: ProgressWebRecipe, props: {} })
   return KitMeter(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

@@ -10,8 +10,7 @@ export type Services<T extends Contract> = ServiceOf<T[keyof T]>
 export interface Theme<Name extends string = string, Mode extends string = string> {
   readonly "~weft": "Theme"
   readonly name: Name
-
-  readonly rules: ReadonlyArray<{ readonly selector: string; readonly vars: Readonly<Record<string, string>> }>
+  readonly default: boolean
   readonly modes: ReadonlyArray<Mode>
 
   readonly vars: {
@@ -95,23 +94,6 @@ export const make = <const T extends Contract, const Name extends string, const 
   )
 ): Theme<Name, Mode> => {
   const { name } = options
-  const scope = (mode?: string) => {
-    const self = `[data-theme="${name}"]${Match.value(mode).pipe(
-      Match.when(undefined, () => ""),
-      Match.orElse((m) => `[data-mode="${m}"]`)
-    )}`
-    return Match.value(options.default).pipe(
-      Match.when(
-        true,
-        () =>
-          `${Match.value(mode).pipe(
-            Match.when(undefined, () => ":root"),
-            Match.orElse((m) => `:root[data-mode="${m}"]`)
-          )}, ${self}`
-      ),
-      Match.orElse(() => self)
-    )
-  }
   const parent = options.extends
   const own = decode(
     tokens,
@@ -132,10 +114,7 @@ export const make = <const T extends Contract, const Name extends string, const 
   return {
     "~weft": "Theme",
     name,
-    rules: [
-      { selector: scope(), vars: base },
-      ...Record.toEntries(modes).map(([mode, vars]) => ({ selector: scope(mode), vars }))
-    ],
+    default: options.default === true,
     modes: Record.keys(modes) as Array<Mode>,
     vars: { base, modes: modes as Record<Mode, Record<string, string>> }
   }

@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Checkbox as KitCheckbox } from "@effect/ui-kit/Checkbox"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
-import { CheckboxStyle } from "./checkbox.component.style.ts"
+import { CheckboxWebRecipe } from "./checkbox.component.recipe.web.ts"
 
 const getIconPath = (indeterminate: boolean) =>
   Match.value(indeterminate).pipe(
@@ -24,7 +24,7 @@ export const Checkbox = <Msg>(
     readonly class?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: CheckboxStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: CheckboxWebRecipe, props: {} })
   return KitCheckbox(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

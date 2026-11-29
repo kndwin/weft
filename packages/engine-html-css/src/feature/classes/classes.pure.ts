@@ -1,0 +1,22 @@
+import type { Recipe } from "@weft/design-system/Recipe"
+import { isRecipeDefinition } from "@weft/design-system/RecipePredicate"
+import { Array, Record } from "effect"
+import * as Uncompiled from "./uncompiled.make.ts"
+
+export const getRecipeClasses = <Slot extends string, P>({
+  recipe,
+  props
+}: {
+  readonly recipe: Recipe<any, Slot, P, any>
+  readonly props: NoInfer<P>
+}): { readonly [S in Slot]: string } => {
+  if (isRecipeDefinition({ value: recipe }))
+    throw Uncompiled.make((recipe as unknown as { readonly kit: { readonly name: string } }).kit.name)
+  const picked = Record.filter(
+    Record.fromEntries(Array.map(Record.keys(recipe.variants), (k) => [k, (props as any)?.[k]] as const)),
+    (v) => v !== undefined
+  )
+  return Record.map(recipe.slots as Record<Slot, (p: unknown) => string>, (fn) => fn(picked)) as {
+    readonly [S in Slot]: string
+  }
+}

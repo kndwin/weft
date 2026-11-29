@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { PreviewCard as KitPreviewCard } from "@effect/ui-kit/PreviewCard"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { PreviewCardStyle } from "./preview-card.component.style.ts"
+import { PreviewCardWebRecipe } from "./preview-card.component.recipe.web.ts"
 
 export const PreviewCard = <Msg>(
   h: Html.H<Msg>,
@@ -17,7 +17,7 @@ export const PreviewCard = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: PreviewCardStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: PreviewCardWebRecipe, props: {} })
   return KitPreviewCard(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

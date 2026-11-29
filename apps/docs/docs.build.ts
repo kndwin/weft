@@ -1,4 +1,4 @@
-import * as CssEngine from "@weft/css-engine/vite"
+import * as CssEngine from "@weft/engine-html-css/vite"
 import * as LoomVite from "@weft/loom/vite"
 import { BunRuntime, BunServices } from "@effect/platform-bun"
 import { Effect, FileSystem, Layer, Match, Path, String } from "effect"
@@ -60,8 +60,8 @@ const loadRelease = Effect.gen(function* () {
 
 const config = Effect.gen(function* () {
   const css = yield* CssEngine.loadPlugin({
-    include: /\.(component\.style|theme)\.ts$/,
-    adapter: "@weft/design-system/Compile"
+    include: /\.(component\.recipe(\.[a-z]+)?|theme)\.ts$/,
+    adapter: "@weft/engine-html-css/adapter"
   })
   const release = yield* loadRelease
   return {

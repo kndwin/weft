@@ -30,8 +30,8 @@ const textOf = (value: unknown, vars: Readonly<Record<string, string>>): string 
     Match.when(Predicate.isString, (s) => substitute(s, vars).trim()),
     Match.when(Predicate.isNumber, (n) => String(n)),
     Match.when(
-      (v: unknown) => isTagged(v, "Keyword"),
-      (v) => String((v as { readonly value: string }).value)
+      (v: unknown) => Predicate.isObject(v) && Predicate.isString((v as { readonly value?: unknown }).value),
+      (v) => (v as { readonly value: string }).value
     ),
     Match.orElse(() => undefined)
   )
@@ -44,14 +44,10 @@ const colorOf = (value: unknown, vars: Readonly<Record<string, string>>): Option
 }
 
 const sizeOf = (value: unknown, vars: Readonly<Record<string, string>>): Option.Option<Size> => {
-  if (isTagged(value, "Length")) {
-    const { unit, value: n } = value as { readonly unit: string; readonly value: number }
-    return Match.value(unit).pipe(
-      Match.when("auto", () => Option.some<Size>("auto")),
-      Match.when("percent", () => Option.some<Size>(`${n}%`)),
-      Match.orElse(() => Option.some<Size>(n))
-    )
-  }
+  if (isTagged(value, "Px")) return Option.some<Size>((value as { readonly value: number }).value)
+  if (isTagged(value, "Percent")) return Option.some<Size>(`${(value as { readonly value: number }).value}%`)
+  if (isTagged(value, "Auto")) return Option.some<Size>("auto")
+  if (isTagged(value, "NoLimit")) return Option.none()
   const css = textOf(value, vars) ?? ""
   return Match.value(css).pipe(
     Match.when("auto", () => Option.some<Size>("auto")),
@@ -68,7 +64,7 @@ const sizeOf = (value: unknown, vars: Readonly<Record<string, string>>): Option.
 }
 
 const numberOf = (value: unknown, vars: Readonly<Record<string, string>>): Option.Option<number> => {
-  if (isTagged(value, "Opacity") || isTagged(value, "LineHeight"))
+  if (isTagged(value, "Opacity") || isTagged(value, "LineHeight") || isTagged(value, "FlexFactor"))
     return Option.some((value as { readonly value: number }).value)
   return Option.filter(Option.some(Number.parseFloat(textOf(value, vars) ?? "")), (n) => !Number.isNaN(n))
 }
@@ -79,7 +75,8 @@ const sides = {
   paddingBlock: ["paddingTop", "paddingBottom"],
   margin: ["marginTop", "marginRight", "marginBottom", "marginLeft"],
   marginInline: ["marginRight", "marginLeft"],
-  marginBlock: ["marginTop", "marginBottom"]
+  marginBlock: ["marginTop", "marginBottom"],
+  inset: ["top", "right", "bottom", "left"]
 } as const satisfies Readonly<Record<string, ReadonlyArray<keyof BoxStyle>>>
 
 const boxLengths = [
@@ -99,12 +96,26 @@ const boxLengths = [
   "minWidth",
   "minHeight",
   "maxWidth",
-  "maxHeight"
+  "maxHeight",
+  "top",
+  "right",
+  "bottom",
+  "left",
+  "flexBasis"
 ] as const
 
-const keywords = ["flexDirection", "alignItems", "alignSelf", "justifyContent"] as const
+const keywords = ["flexDirection", "alignItems", "alignSelf", "justifyContent", "position"] as const
 
-const ignored = ["fontSize", "fontFamily", "lineHeight", "overflow", "textOverflow", "whiteSpace", "transitionDuration"]
+const ignored = [
+  "fontSize",
+  "fontFamily",
+  "lineHeight",
+  "overflow",
+  "textOverflow",
+  "whiteSpace",
+  "textAlign",
+  "transitionDuration"
+]
 
 const empty: Flat = { box: {}, fg: undefined, attributes: [], uppercase: false, dropped: [] }
 
@@ -164,6 +175,15 @@ const applyProp = (flat: Flat, prop: string, value: unknown, vars: Readonly<Reco
       withAttribute(flat, "bold", Option.getOrElse(numberOf(value, vars), () => 400) >= 600)
     ),
     Match.when("textDecoration", () => withAttribute(flat, "underline", textOf(value, vars) === "underline")),
+    Match.when("flexWrap", () =>
+      withBox(flat, {
+        flexWrap: Match.value(textOf(value, vars)).pipe(
+          Match.when("wrap", () => "wrap"),
+          Match.orElse(() => "no-wrap")
+        )
+      })
+    ),
+    Match.when("fontStyle", () => withAttribute(flat, "italic", textOf(value, vars) === "italic")),
     Match.when("textTransform", () => ({ ...flat, uppercase: textOf(value, vars) === "uppercase" })),
     Match.when("attributes", () =>
       Array.reduce(value as ReadonlyArray<Attribute>, flat, (acc, attribute) => withAttribute(acc, attribute, true))
@@ -227,7 +247,7 @@ export const getTuiStyles = <Slot extends string, P>({
   mode,
   props,
   states
-}: GetTuiStylesInput & { readonly recipe: Recipe.Style<any, Slot, P, any>; readonly props?: NoInfer<P> }): {
+}: GetTuiStylesInput & { readonly recipe: Recipe.Recipe<any, Slot, P, any>; readonly props?: NoInfer<P> }): {
   readonly [S in Slot]: SlotStyle
 } => {
   const def = recipe as unknown as Recipe.Definition

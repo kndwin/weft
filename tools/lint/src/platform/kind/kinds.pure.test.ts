@@ -4,7 +4,7 @@ import { Match } from "effect"
 describe("kinds", () => {
   it("matches the most specific suffix first", () => {
     // Arrange
-    const files = ["a.component.style.ts", "a.component.ts", "a.pure.test.ts", "a.pure.ts", "main.ts", "a.ts"]
+    const files = ["a.component.recipe.ts", "a.component.ts", "a.pure.test.ts", "a.pure.ts", "main.ts", "a.ts"]
     // Act
     const kinds = files.map((f) => {
       const k = getFileKind({ path: f })
@@ -16,7 +16,7 @@ describe("kinds", () => {
     })
     // Assert
     assert.deepStrictEqual(kinds, [
-      ".component.style.ts",
+      ".component.recipe.ts",
       ".component.ts",
       ".pure.test.ts",
       ".pure.ts",

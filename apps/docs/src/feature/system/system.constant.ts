@@ -1,6 +1,6 @@
-import buttonRecipe from "../../../../../packages/components/src/platform/button/button.component.style.ts?raw"
-import buttonTuiRecipe from "../../../../../packages/components/src/platform/button/button-tui.component.style.ts?raw"
-import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button-web.component.style.ts?raw"
+import buttonRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.ts?raw"
+import buttonTuiRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.tui.ts?raw"
+import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.web.ts?raw"
 import buttonTuiComponent from "../../../../../packages/components/src/platform/button/button-tui.component.ts?raw"
 import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
 import { Schema } from "effect"
@@ -32,13 +32,13 @@ export const modulesList = `@weft/design-system/TokenColor     Color tokens, and
 @weft/design-system/EngineTarget   EngineTarget.make: a target an engine renders, with its own styles and states
 @weft/design-system/Web            the web target, for Recipe.makeOverride
 @weft/design-system/Rule           Decl, the typed CSS declarations a slot takes
-@weft/design-system/StyleClasses   getStyleClasses: a compiled style's class names per slot
-@weft/design-system/Element        Element.make: a styled element with one root
+@weft/engine-html-css/Classes   getRecipeClasses: a compiled style's class names per slot
+@weft/engine-html-css/Element        Element.make: a styled element with one root
 @weft/design-system/Theme          Theme.make
 @weft/design-system/ThemeSchema    the shape of a compiled theme
 @weft/design-system/ThemeSource    mapVarsToThemeSource: a theme written out as source
 @weft/design-system/Manifest       Manifest.make: the contract and styles as data
-@weft/design-system/Compile        the adapter @weft/css-engine compiles with`
+@weft/engine-html-css/adapter        the adapter @weft/engine-html-css compiles with`
 
 export const tokensFile = `import * as TokenColor from "@weft/design-system/TokenColor"
 import * as TokenDuration from "@weft/design-system/TokenDuration"
@@ -132,16 +132,16 @@ color: "#000"                      // a raw colour: use a Color token
 padding: Colors.accent             // a Color where a Length goes
 states: { open: { opacity: 1 } }   // Badge has no "open" state`
 
-export const componentFile = `import * as Element from "@weft/design-system/Element"
+export const componentFile = `import * as Element from "@weft/engine-html-css/Element"
 import type * as Recipe from "@weft/design-system/Recipe"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import type { Html } from "@effect/ui/html"
 import { BadgeStyle, CardStyle } from "./card.component.style.ts"
 
 export type CardProps = Recipe.Props<typeof CardStyle>
 
 export const Card = <Msg>(h: Html.H<Msg>, options: CardProps & { readonly title: string; readonly body: string }) => {
-  const classes = getStyleClasses({ style: CardStyle, props: options })
+  const classes = getRecipeClasses({ recipe: CardStyle, props: options })
   return h.article.class(classes.root).children(
     h.h3.class(classes.title).children(options.title),
     h.p.class(classes.body).children(options.body)
@@ -221,14 +221,14 @@ export default defineConfig({
   plugins: [makePlugin()]
 })`
 
-export const engineViteConfig = `import { makePlugin } from "@weft/css-engine/vite"
+export const engineViteConfig = `import { makePlugin } from "@weft/engine-html-css/vite"
 import { defineConfig } from "vite"
 
 export default defineConfig({
   plugins: [
     makePlugin({
-      include: /\\.(component\\.style|theme)\\.ts$/,
-      adapter: "@weft/design-system/Compile"
+      include: /\\.(component\\.recipe(\\.[a-z]+)?|theme)\\.ts$/,
+      adapter: "@weft/engine-html-css/adapter"
     })
   ]
 })`
@@ -253,12 +253,12 @@ badge.parts.constant.ts   Kit.make                               parts and state
 badge.component.style.ts  Recipe.make, Variant.make               declarations per part
 brand.theme.ts            Theme.make                             a value for every token
                              │
-                             ▼  vite build, through @weft/css-engine
+                             ▼  vite build, through @weft/engine-html-css
 static CSS                class rules per part and variant, and CSS variables per theme
 badge.component.style.ts  a small module of class names
                              │
                              ▼  render
-getStyleClasses(props)    "Badge_root__3f7lgg Badge_root_tone_accent__p02oh …"`
+getRecipeClasses(props)    "Badge_root__3f7lgg Badge_root_tone_accent__p02oh …"`
 
 export const badgeStyleFile = `import * as Kit from "@weft/design-system/Kit"
 import * as Recipe from "@weft/design-system/Recipe"
@@ -304,7 +304,7 @@ export const badgeCssBuild = `.a3f7lgg{padding-inline:var(--spacing-1);border-ra
 .acrppfy{font-weight:var(--weight-semibold)}`
 
 export const badgeModule = `import "./badge.component.style.ts.weft.css"
-import { composeRecipe as __recipe } from "@weft/css-engine/runtime"
+import { composeRecipe as __recipe } from "@weft/engine-html-css/runtime"
 
 export const BadgeStyle = {
   kit: "Badge",
@@ -363,7 +363,7 @@ interface StyleRule {
   readonly "@media"?: Record<string, StyleRule>
 }`
 
-export const adapterFile = `import type { ComposeOutputInput, Output } from "@weft/css-engine/rules"
+export const adapterFile = `import type { ComposeOutputInput, Output } from "@weft/engine-html-css/rules"
 import { Predicate } from "effect"
 
 const isBox = (value: unknown): value is { readonly box: { readonly padding: number } } =>
@@ -418,7 +418,7 @@ h.box.children(
 export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } = {
   targets: {
     notice: NoticeBlockSchema.make({
-      text: "This is a spike. Text and Button are written this way so far; every other component still uses the older, untyped CSS values. @weft/css-engine is the web engine, and will be renamed @weft/engine-html-css."
+      text: "This is a spike. Text and Button are written this way so far; every other component still uses the older, untyped CSS values. @weft/engine-html-css is the web engine, and will be renamed @weft/engine-html-css."
     }),
     sections: [
       {
@@ -517,7 +517,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
                 mono: true
               },
               {
-                title: "@weft/css-engine",
+                title: "@weft/engine-html-css",
                 text: "The compiler: evaluates style and theme files during the Vite build and writes static CSS. @weft/vite sets it up for you.",
                 mono: true
               },
@@ -529,7 +529,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             ]
           }),
           text(
-            "The engine doesn't know about Weft. It compiles whatever an adapter hands it, and @weft/design-system ships that adapter as @weft/design-system/Compile. That split is why the interface can stay plain data, and why the engine could compile another style API too."
+            "The engine doesn't know about Weft. It compiles whatever an adapter hands it, and @weft/design-system ships that adapter as @weft/engine-html-css/adapter. That split is why the interface can stay plain data, and why the engine could compile another style API too."
           )
         ]
       },
@@ -656,7 +656,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "Using a style",
         blocks: [
           text(
-            "Style files are named *.component.style.ts, and the build replaces each one with its class names. getStyleClasses gives you a class name per part for the props passed, with defaults filled in and compound rules applied. Recipe.Props is the props type, built from the variants."
+            "Style files are named *.component.style.ts, and the build replaces each one with its class names. getRecipeClasses gives you a class name per part for the props passed, with defaults filled in and compound rules applied. Recipe.Props is the props type, built from the variants."
           ),
           CodeBlockSchema.make({ code: componentFile, title: "card.ts" }),
           text(
@@ -736,7 +736,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
               },
               {
                 title: "UncompiledStyleError",
-                text: "getStyleClasses got a style the CSS engine didn't compile.",
+                text: "getRecipeClasses got a style the CSS engine didn't compile.",
                 mono: true
               },
               {
@@ -924,7 +924,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           ),
           CodeBlockSchema.make({ code: badgeRuntimeCalls }),
           text(
-            "getStyleClasses calls every slot with only the props that are variants, and returns a class per slot. Element.make does the same for a single root. Nothing is injected into the page at runtime and nothing is computed from tokens: the CSS was all written at build time."
+            "getRecipeClasses calls every slot with only the props that are variants, and returns a class per slot. Element.make does the same for a single root. Nothing is injected into the page at runtime and nothing is computed from tokens: the CSS was all written at build time."
           )
         ]
       },
@@ -932,7 +932,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "Outside the build",
         blocks: [
           text(
-            "Without the engine, in a test without the plugin say, a style file is still its definition, and getStyleClasses fails with UncompiledStyleError, naming the kit and saying to add the plugin."
+            "Without the engine, in a test without the plugin say, a style file is still its definition, and getRecipeClasses fails with UncompiledStyleError, naming the kit and saying to add the plugin."
           )
         ]
       }
@@ -944,7 +944,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "The contract",
         blocks: [
           text(
-            "An adapter is a module that exports composeOutput. The engine calls it with each export of each matching file and its name. Returning undefined leaves the export alone. Otherwise it returns recipes, global rules, or both, plus runtime data to export in place of the original value. The shape, simplified from @weft/css-engine/rules:"
+            "An adapter is a module that exports composeOutput. The engine calls it with each export of each matching file and its name. Returning undefined leaves the export alone. Otherwise it returns recipes, global rules, or both, plus runtime data to export in place of the original value. The shape, simplified from @weft/engine-html-css/rules:"
           ),
           CodeBlockSchema.make({ code: outputShape }),
           text(
@@ -956,7 +956,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "A minimal adapter",
         blocks: [
           text(
-            "This one compiles any export with a box key into a recipe with a hover rule and a tight variant. @weft/design-system/Compile is the same idea, built from Style definitions and Themes."
+            "This one compiles any export with a box key into a recipe with a hover rule and a tight variant. @weft/engine-html-css/adapter is the same idea, built from Style definitions and Themes."
           ),
           CodeBlockSchema.make({ code: adapterFile, title: "box.adapter.ts" }),
           CodeBlockSchema.make({ code: adapterInput, title: "panel.box.ts" }),

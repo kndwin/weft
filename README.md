@@ -36,16 +36,16 @@ pnpm weft theme shadcn --name brand
 
 ## Packages
 
-| package               | what it is                                                   |
-| :-------------------- | :----------------------------------------------------------- |
-| `@weft/design-system` | token kinds, `Theme`, `Variant`, `Recipe` and `Style` values |
-| `@weft/vite`          | the Vite plugin: compiles styles at build time, serves Loom  |
-| `@weft/css-engine`    | the web engine: compiles recipes to CSS                      |
-| `@weft/engine-tui`    | the terminal engine: resolves recipes to OpenTUI styles      |
-| `@weft/loom`          | Loom: `Loom.make` for `*.loom.ts`, and its viewer            |
-| `@weft/cli`           | `weft install`, `weft add` and `weft theme`                  |
-| `@weft/components`    | the components as source, which `weft add` copies from       |
-| `@weft/theme-*`       | the shadcn and astryx themes, which `weft theme` starts from |
+| package                 | what it is                                                   |
+| :---------------------- | :----------------------------------------------------------- |
+| `@weft/design-system`   | token kinds, `Theme`, `Variant`, `Recipe` and `Style` values |
+| `@weft/vite`            | the Vite plugin: compiles styles at build time, serves Loom  |
+| `@weft/engine-html-css` | the web engine: compiles recipes to CSS                      |
+| `@weft/engine-tui`      | the terminal engine: resolves recipes to OpenTUI styles      |
+| `@weft/loom`            | Loom: `Loom.make` for `*.loom.ts`, and its viewer            |
+| `@weft/cli`             | `weft install`, `weft add` and `weft theme`                  |
+| `@weft/components`      | the components as source, which `weft add` copies from       |
+| `@weft/theme-*`         | the shadcn and astryx themes, which `weft theme` starts from |
 
 ## Develop
 

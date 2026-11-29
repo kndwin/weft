@@ -5,7 +5,7 @@ const VarsSchema = Schema.Record(Schema.String, Schema.String)
 export const ThemeDataSchema = Schema.Struct({
   "~weft": Schema.Literal("Theme"),
   name: Schema.String,
-  rules: Schema.Array(Schema.Struct({ selector: Schema.String, vars: VarsSchema })),
+  default: Schema.Boolean,
   modes: Schema.Array(Schema.String),
   vars: Schema.Struct({ base: VarsSchema, modes: Schema.Record(Schema.String, VarsSchema) })
 })

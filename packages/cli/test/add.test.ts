@@ -15,7 +15,14 @@ describe("runAdd", () => {
       yield* runAdd({ names: ["dialog"], dir, overwrite: false })
       // Assert
       const files = readdirSync(dir)
-      assert.includeMembers(files, ["dialog.ts", "button.ts", "tokens.ts", "scales.ts", "dialog.component.style.ts"])
+      assert.includeMembers(files, [
+        "dialog.ts",
+        "button.ts",
+        "tokens.ts",
+        "scales.ts",
+        "dialog.component.recipe.ts",
+        "dialog.component.recipe.web.ts"
+      ])
       assert.notMatch(readFileSync(join(dir, "dialog.ts"), "utf8"), /from "\.\.\//)
     }).pipe(Effect.provide(NodeServices.layer))
   )

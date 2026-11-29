@@ -2,7 +2,7 @@
 
 A `*.pure.ts`, `*.pure.map.ts` or `*.pure.predicate.ts` file holds **pure functions**. Importing it does nothing, and its functions give the
 same output for the same input. The other data kinds follow the same no-effects rule: `*.make.ts`,
-`*.schema.ts`, `*.constant.ts`, `*.component.style.ts`, `*.token.ts` and `*.theme.ts`.
+`*.schema.ts`, `*.constant.ts`, `*.component.recipe*.ts`, `*.token.ts` and `*.theme.ts`.
 
 A `*.pure.ts` exports functions and types only. Plain values go in a `*.constant.ts`
 (`+rule/constant-files/constant-files.md`), and Schemas in a `*.schema.ts` (`+rule/schema-files/schema-files.md`).

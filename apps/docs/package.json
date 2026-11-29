@@ -16,6 +16,7 @@
     "@weft/cli": "workspace:*",
     "@weft/components": "workspace:*",
     "@weft/design-system": "workspace:*",
+    "@weft/engine-html-css": "workspace:*",
     "@weft/theme-astryx": "workspace:*",
     "@weft/theme-shadcn": "workspace:*",
     "effect": "4.1.6"
@@ -27,7 +28,6 @@
     "@effect/vitest": "4.1.6",
     "@opentui/core": "0.9.9",
     "@types/node": "^22.20.7",
-    "@weft/css-engine": "workspace:*",
     "@weft/engine-tui": "workspace:*",
     "@weft/loom": "workspace:*",
     "alchemy": "2.0.0-beta.87",

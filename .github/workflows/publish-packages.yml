@@ -36,7 +36,7 @@ jobs:
         run: >-
           pnpm exec pkg-pr-new publish --pnpm --packageManager=pnpm
           ./packages/design-system
-          ./packages/css-engine
+          ./packages/engine-html-css
           ./packages/cli
           ./packages/components
           ./packages/loom

@@ -9,7 +9,7 @@ import { Layer } from "effect"
 import type { Html } from "@effect/ui/html"
 import { Avatar } from "../src/feature/avatar/avatar.component.ts"
 import { Button } from "../src/platform/button/button.component.ts"
-import type { ButtonStyle } from "../src/platform/button/button.component.style.ts"
+import type { ButtonWebRecipe } from "../src/platform/button/button.component.recipe.web.ts"
 import { Colors, Spacing, Tokens } from "../src/platform/token/contract.token.ts"
 import { ToneSchema } from "../src/platform/scale/scales.schema.ts"
 
@@ -18,7 +18,7 @@ declare const h: Html.H<typeof M.Type>
 
 Button(h, { tone: "primary", size: "1", onPress: M.A(), children: "ok" })
 Avatar(h, { name: "Ada Lovelace", size: "3", shape: "square" })
-export type P = Recipe.Props<typeof ButtonStyle>
+export type P = Recipe.Props<typeof ButtonWebRecipe>
 
 // @ts-expect-error
 Button(h, { tone: "warning", children: "x" })

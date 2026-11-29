@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Fieldset as KitFieldset } from "@effect/ui-kit/Fieldset"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { FieldsetStyle } from "./fieldset.component.style.ts"
+import { FieldsetWebRecipe } from "./fieldset.component.recipe.web.ts"
 
 export const Fieldset = <Msg>(
   h: Html.H<Msg>,
@@ -14,7 +14,7 @@ export const Fieldset = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: FieldsetStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: FieldsetWebRecipe, props: {} })
   return KitFieldset(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

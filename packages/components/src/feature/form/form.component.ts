@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Form as KitForm } from "@effect/ui-kit/Form"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { FormStyle } from "./form.component.style.ts"
+import { FormRecipe } from "./form.component.recipe.ts"
 
 export const Form = <Msg>(
   h: Html.H<Msg>,
@@ -14,7 +14,7 @@ export const Form = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: FormStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: FormRecipe, props: {} })
   return KitForm(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

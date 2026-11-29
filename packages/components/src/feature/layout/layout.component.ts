@@ -1,14 +1,14 @@
-import * as Element from "@weft/design-system/Element"
+import * as Element from "@weft/engine-html-css/Element"
 import {
-  LayoutContentStyle,
-  LayoutFooterStyle,
-  LayoutHeaderStyle,
-  LayoutPanelStyle,
-  LayoutStyle
-} from "./layout.component.style.ts"
+  LayoutContentWebRecipe,
+  LayoutFooterWebRecipe,
+  LayoutHeaderWebRecipe,
+  LayoutPanelWebRecipe,
+  LayoutWebRecipe
+} from "./layout.component.recipe.web.ts"
 
-export const Layout = Element.make(LayoutStyle)
-export const LayoutHeader = Element.make(LayoutHeaderStyle)
-export const LayoutPanel = Element.make(LayoutPanelStyle)
-export const LayoutContent = Element.make(LayoutContentStyle)
-export const LayoutFooter = Element.make(LayoutFooterStyle)
+export const Layout = Element.make(LayoutWebRecipe)
+export const LayoutHeader = Element.make(LayoutHeaderWebRecipe)
+export const LayoutPanel = Element.make(LayoutPanelWebRecipe)
+export const LayoutContent = Element.make(LayoutContentWebRecipe)
+export const LayoutFooter = Element.make(LayoutFooterWebRecipe)

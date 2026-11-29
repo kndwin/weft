@@ -1,6 +1,6 @@
 # rule: feature and platform folders
 
-Every package with real code (`components`, `design-system`, `css-engine`), every app and every
+Every package with real code (`components`, `design-system`, `engine-html-css`), every app and every
 tool (`tools/lint`) has the same `src/` layout, after [Bulletproof React](https://github.com/alan2207/bulletproof-react),
 adapted to `@effect/ui`:
 

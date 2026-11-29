@@ -1,5 +1,5 @@
-import * as Element from "@weft/design-system/Element"
-import { GridSpanStyle, GridStyle } from "./grid.component.style.ts"
+import * as Element from "@weft/engine-html-css/Element"
+import { GridSpanWebRecipe, GridWebRecipe } from "./grid.component.recipe.web.ts"
 
-export const Grid = Element.make(GridStyle)
-export const GridSpan = Element.make(GridSpanStyle)
+export const Grid = Element.make(GridWebRecipe)
+export const GridSpan = Element.make(GridSpanWebRecipe)

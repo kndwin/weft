@@ -1,11 +1,11 @@
 import { Button } from "../../platform/button/button.component.ts"
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Menu as KitMenu } from "@effect/ui-kit/Menu"
 import type { Html } from "@effect/ui/html"
 import type { Child } from "@effect/ui/View"
 import { Html as H } from "@effect/ui/html"
 import { Array, Match } from "effect"
-import { MenuStyle } from "./menu.component.style.ts"
+import { MenuWebRecipe } from "./menu.component.recipe.web.ts"
 import type { MenuItem } from "./menu.schema.ts"
 
 export const Menu = <Msg>(
@@ -20,7 +20,7 @@ export const Menu = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: MenuStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: MenuWebRecipe, props: {} })
   const items = Array.filter(options.items, (entry): entry is MenuItem => entry !== "separator")
   return KitMenu(h, {
     ...Match.value(options.key).pipe(

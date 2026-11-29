@@ -7,18 +7,32 @@ export const getInstallationSection = ({ page }: GetInstallationSectionInput): C
   heading: "Installation",
   blocks: [
     TextBlockSchema.make({
-      text: "Copy it into your app. weft add brings the component, its style and parts, and everything they import, then points the imports at your copies."
+      text: "Copy it into your app. weft add brings the component, its recipe and parts, and everything they import, then points the imports at your copies."
     }),
     CodeBlockSchema.make({ code: `pnpm weft add ${page.id}`, language: "shell" }),
-    ...Match.value(page.style).pipe(
+    ...Match.value(page.recipe).pipe(
       Match.when(undefined, () => []),
-      Match.orElse((style) => [
+      Match.orElse((recipe) => [
         TextBlockSchema.make({
-          text: "The component's whole look is its style file, and it only references the token contract. Once it's in your app, edit it like any other file."
+          text: "The component's look is its recipe: portable styles that only reference the token contract. Once it's in your app, edit it like any other file."
         }),
         CodeBlockSchema.make({
-          code: mapSourceToRecipe({ source: style }),
-          title: `src/components/ui/${page.styleFile?.split("/").at(-1) ?? ""}`,
+          code: mapSourceToRecipe({ source: recipe }),
+          title: `src/components/ui/${page.recipeFile?.split("/").at(-1) ?? ""}`,
+          lineNumbers: true,
+          collapsible: true
+        })
+      ])
+    ),
+    ...Match.value(page.webRecipe).pipe(
+      Match.when(undefined, () => []),
+      Match.orElse((webRecipe) => [
+        TextBlockSchema.make({
+          text: "What only a browser can do, such as cursors, transitions, radii and CSS calc(), is in its web override, which the web engine merges into the recipe."
+        }),
+        CodeBlockSchema.make({
+          code: mapSourceToRecipe({ source: webRecipe }),
+          title: `src/components/ui/${page.webRecipeFile?.split("/").at(-1) ?? ""}`,
           lineNumbers: true,
           collapsible: true
         })

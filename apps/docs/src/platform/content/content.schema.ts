@@ -15,8 +15,10 @@ export const PageSchema = Schema.Struct({
   title: Schema.String,
   lead: Schema.String,
   kit: Schema.optionalKey(Schema.String),
-  style: Schema.optionalKey(Schema.String),
-  styleFile: Schema.optionalKey(Schema.String),
+  recipe: Schema.optionalKey(Schema.String),
+  recipeFile: Schema.optionalKey(Schema.String),
+  webRecipe: Schema.optionalKey(Schema.String),
+  webRecipeFile: Schema.optionalKey(Schema.String),
   system: Schema.optionalKey(SystemPageIdSchema)
 })
 export type Page = typeof PageSchema.Type

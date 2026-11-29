@@ -1,9 +1,9 @@
-import { getStyleClasses } from "@weft/design-system/StyleClasses"
+import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { VirtualList as KitVirtualList } from "@effect/ui-kit/VirtualList"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"
-import { VirtualListStyle } from "./virtual-list.component.style.ts"
+import { VirtualListWebRecipe } from "./virtual-list.component.recipe.web.ts"
 
 export const VirtualList = <Msg>(
   h: Html.H<Msg>,
@@ -16,7 +16,7 @@ export const VirtualList = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getStyleClasses({ style: VirtualListStyle, props: {} })
+  const classes = getRecipeClasses({ recipe: VirtualListWebRecipe, props: {} })
   return KitVirtualList(h, {
     ...Match.value(options.key).pipe(
       Match.when(undefined, () => ({})),

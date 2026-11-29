@@ -5,7 +5,7 @@ names are allowed. Read a call site and you know what it does without opening th
 
 | file                  | exported functions are named                                        | e.g.                                                  |
 | :-------------------- | :------------------------------------------------------------------ | :---------------------------------------------------- |
-| `*.pure.ts`           | `get…` derives or looks up a value; `compose…` builds new data      | `getThemeVars`, `getStyleClasses`, `composeRecipe`    |
+| `*.pure.ts`           | `get…` derives or looks up a value; `compose…` builds new data      | `getThemeVars`, `getRecipeClasses`, `composeRecipe`   |
 | `*.pure.map.ts`       | `mapXToY`: turns one representation into another                    | `mapStyleRuleToCssRules`, `mapNameToInitials`         |
 | `*.pure.predicate.ts` | `is…`, `has…`, `should…`: answers yes or no                         | `isStyleDefinition`, `isCustomized`, `isInScope`      |
 | `*.make.ts`           | `make`, or `make…` for another constructor                          | `Theme.make`, `Variant.makeFlag`, `Kit.makeSingle`    |

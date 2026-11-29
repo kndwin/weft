@@ -6,8 +6,8 @@ const button = {
   section: "Components" as const,
   title: "Button",
   lead: "A native button.",
-  style: 'import { Colors } from "../token/contract.token.ts"',
-  styleFile: "packages/components/src/platform/button/button.component.style.ts"
+  recipe: 'import * as Tokens from "../token/contract.token.ts"',
+  recipeFile: "packages/components/src/platform/button/button.component.recipe.ts"
 }
 
 const introduction = { id: "introduction", section: "Getting started" as const, title: "Introduction", lead: "Hi." }
@@ -34,7 +34,7 @@ describe("getPageMarkdown", () => {
     assert.include(markdown, 'from "@/components/ui/button"')
     assert.include(markdown, "## Installation\n\n")
     assert.include(markdown, "```bash\npnpm weft add button\n```")
-    assert.include(markdown, 'import { Colors } from "./tokens.ts"')
+    assert.include(markdown, 'import * as Tokens from "./tokens.ts"')
   })
 })
 
