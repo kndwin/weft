@@ -2,7 +2,13 @@
 
 Each `v*` tag is published to pkg.pr.new and deploys the docs. Releases, with install commands, are on [GitHub](https://github.com/kndwin/weft/releases).
 
-## v0.1.0
+## v0.0.19
+
+- fix: pnpm 11 needs `blockExoticSubdeps: false` to install from pkg.pr.new, now in Get started, the README and the release notes
+- fix: `weft add --platform terminal|native` lists its components again (`v0.0.18` stopped publishing them)
+- ci: the release smoke test fails the job when the install fails
+
+## v0.0.18
 
 - chore: release prep — MIT licence, a README for each package, a from-scratch install check on every release, and docs that work on phones and in link previews
 - fix(cli): `weft install` adds `@weft/engine-html-css`, which copied components import

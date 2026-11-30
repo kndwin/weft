@@ -15,6 +15,8 @@ export const appPackage = `{
   "scripts": { "dev": "vite", "build": "vite build" }
 }`
 
+export const pnpmWorkspace = "blockExoticSubdeps: false"
+
 export const cliCommand = `pnpm add -D ${weftBase}/cli@${release}
 pnpm weft install`
 
@@ -121,6 +123,10 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
     blocks: [
       text("Start from an empty folder with this package.json."),
       CodeBlockSchema.make({ code: appPackage, title: "package.json", language: "plain" }),
+      text(
+        "Weft's packages come from pkg.pr.new URLs, and pnpm 11 blocks a package installed from a URL from pulling in more of them. Allow it in pnpm-workspace.yaml. npm, Bun and pnpm 10 don't need this."
+      ),
+      CodeBlockSchema.make({ code: pnpmWorkspace, title: "pnpm-workspace.yaml", language: "plain" }),
       text(
         "Add the CLI and let it install Effect, @effect/ui, the design system, the web engine, the Vite plugin and TypeScript, pinned to one release. Add --dry-run to preview."
       ),

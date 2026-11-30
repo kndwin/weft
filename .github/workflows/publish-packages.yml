@@ -60,7 +60,9 @@ jobs:
           node-version: 24
 
       - name: "smoke: weft install, add, theme, typecheck and build"
+        shell: bash
         run: |
+          set -o pipefail
           .github/scripts/smoke-install.sh "${GITHUB_SHA::7}" "$RUNNER_TEMP/app" | tee "$RUNNER_TEMP/smoke.log"
           {
             echo "### Bundle of the Get started app (Button, Text, Stack, Layout and a theme)"
@@ -87,6 +89,6 @@ jobs:
           case "$body" in
             *"## Install"*) exit 0 ;;
           esac
-          printf '%s\n\n## Install\n\n```bash\npnpm add -D https://pkg.pr.new/%s/@weft/cli@%s\npnpm weft install\n```\n' \
+          printf '%s\n\n## Install\n\n```bash\necho "blockExoticSubdeps: false" >> pnpm-workspace.yaml  # pnpm 11 only\npnpm add -D https://pkg.pr.new/%s/@weft/cli@%s\npnpm weft install\n```\n' \
             "$body" "$GH_REPO" "${GITHUB_SHA::7}" > notes.md
           gh release edit "$TAG" --notes-file notes.md
