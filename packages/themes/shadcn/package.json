@@ -1,7 +1,9 @@
 {
   "name": "@weft/theme-shadcn",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A shadcn-style Weft theme, light and dark. weft theme shadcn copies it into your app.",
+  "homepage": "https://weft-docs.kndwin.workers.dev",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kndwin/weft.git",

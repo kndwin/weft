@@ -9,13 +9,19 @@ import { themesIntro, themingSections } from "../../feature/theming/theming.cons
 import { CodeBlockSchema, type ContentSection } from "../content/block.schema.ts"
 import { sources } from "../content/content.constant.ts"
 import type { Page } from "../content/content.schema.ts"
-import { siteUrl } from "../content/site.constant.ts"
+import { siteDescription, siteUrl } from "../content/site.constant.ts"
 import { mapSourceToRecipe } from "../example/example.pure.map.ts"
 import { examples } from "../example/registry.constant.ts"
 import { getThemeVars } from "../theme/theme.pure.ts"
 import { themes } from "../theme/themes.constant.ts"
 import { mapBlockToMarkdown } from "./markdown.pure.map.ts"
-import type { GetMarkdownFilesInput, GetPageMarkdownInput, MarkdownFile } from "./markdown.schema.ts"
+import type {
+  GetMarkdownFilesInput,
+  GetPageMarkdownInput,
+  GetPageShellInput,
+  GetShellFilesInput,
+  MarkdownFile
+} from "./markdown.schema.ts"
 
 const getSectionMarkdown = (section: ContentSection, level = "##") =>
   [`${level} ${section.heading}`, ...Array.map(section.blocks, (block) => mapBlockToMarkdown({ block }))].join("\n\n")
@@ -146,6 +152,41 @@ export const getLlmsIndex = ({ pages }: GetMarkdownFilesInput): string =>
 
 export const getLlmsFull = ({ pages }: GetMarkdownFilesInput): string =>
   pages.map((page) => getPageMarkdown({ page })).join("\n---\n\n")
+
+export const getSitemap = ({ pages }: GetMarkdownFilesInput): string =>
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...pages.map((page) => `  <url><loc>${siteUrl}${getPagePath({ page })}</loc></url>`),
+    "</urlset>"
+  ].join("\n") + "\n"
+
+const escapeAttribute = (text: string) =>
+  text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+
+const getShellPath = (path: string) =>
+  Match.value(path).pipe(
+    Match.when("/", () => "/index.html"),
+    Match.orElse((route) => `${route}.html`)
+  )
+
+export const getPageShell = ({ page, shell }: GetPageShellInput): string => {
+  const title = escapeAttribute(`${page.title} · weft`)
+  const description = escapeAttribute(page.lead)
+  const site = escapeAttribute(siteDescription)
+  return shell
+    .replace(
+      "<title>weft</title>",
+      `<title>${title}</title>\n    <link rel="canonical" href="${siteUrl}${getPagePath({ page })}" />`
+    )
+    .replaceAll(`content="${site}"`, `content="${description}"`)
+    .replace('<meta property="og:title" content="weft" />', `<meta property="og:title" content="${title}" />`)
+}
+
+export const getShellFiles = ({ pages, shell }: GetShellFilesInput): ReadonlyArray<MarkdownFile> => [
+  { path: "/sitemap.xml", content: getSitemap({ pages }) },
+  ...pages.map((page) => ({ path: getShellPath(getPagePath({ page })), content: getPageShell({ page, shell }) }))
+]
 
 export const getMarkdownFiles = ({ pages }: GetMarkdownFilesInput): ReadonlyArray<MarkdownFile> => [
   { path: "/llms.txt", content: getLlmsIndex({ pages }) },

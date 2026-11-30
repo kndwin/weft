@@ -361,12 +361,21 @@ export const view = AppDef.view((h, model) => {
     )
 })
 
-export const head = ({ model }: { readonly model: AppModel }) => [
-  HtmlHead.meta({ name: "color-scheme", content: model.route.search.mode }),
-  Head.title(
-    Match.value(getPage({ route: model.route })).pipe(
-      Match.when(undefined, () => "Not found · weft"),
-      Match.orElse((page) => `${page.title} · weft`)
-    )
+export const head = ({ model }: { readonly model: AppModel }) => {
+  const page = getPage({ route: model.route })
+  const title = Match.value(page).pipe(
+    Match.when(undefined, () => "Not found · weft"),
+    Match.orElse((found) => `${found.title} · weft`)
   )
-]
+  return [
+    HtmlHead.meta({ name: "color-scheme", content: model.route.search.mode }),
+    HtmlHead.htmlData(
+      "data-menu",
+      Match.value(model.menu).pipe(
+        Match.when(true, () => "open"),
+        Match.orElse(() => "closed")
+      )
+    ),
+    Head.title(title)
+  ]
+}

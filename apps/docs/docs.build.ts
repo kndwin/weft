@@ -16,6 +16,13 @@ interface MarkdownModule {
   }) => ReadonlyArray<{ readonly path: string; readonly content: string }>
 }
 
+interface ShellModule {
+  readonly getShellFiles: (input: {
+    readonly pages: ReadonlyArray<unknown>
+    readonly shell: string
+  }) => ReadonlyArray<{ readonly path: string; readonly content: string }>
+}
+
 interface ContentModule {
   readonly pages: ReadonlyArray<unknown>
 }
@@ -81,13 +88,20 @@ const writeMarkdownFiles = Effect.fn("docs/writeMarkdownFiles")(function* (inlin
     ),
     (s) => Effect.promise(() => s.close())
   )
-  const files = yield* loadMarkdownFiles(server)
+  const markdown = yield* loadMarkdownFiles(server)
+  const shell = yield* fs.readFileString(path.join(root, "dist", "index.html"))
+  const shells = yield* Effect.tryPromise(async () => {
+    const module = (await server.ssrLoadModule("/src/platform/markdown/markdown.pure.ts")) as ShellModule
+    const content = (await server.ssrLoadModule("/src/platform/content/content.constant.ts")) as ContentModule
+    return module.getShellFiles({ pages: content.pages, shell })
+  })
+  const files = [...markdown, ...shells]
   for (const file of files) {
     const target = path.join(root, "dist", file.path)
     yield* fs.makeDirectory(path.dirname(target), { recursive: true })
     yield* fs.writeFileString(target, file.content)
   }
-  yield* Effect.log(`wrote ${files.length} Markdown files`)
+  yield* Effect.log(`wrote ${markdown.length} Markdown files and ${shells.length} page shells`)
 })
 
 const serve = <S extends { close(): Promise<void>; printUrls(): void }>(start: () => Promise<S>) =>

@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { getLlmsIndex, getMarkdownPath, getPageMarkdown } from "./markdown.pure.ts"
+import { getLlmsIndex, getMarkdownPath, getPageMarkdown, getShellFiles } from "./markdown.pure.ts"
 
 const button = {
   id: "button",
@@ -54,5 +54,23 @@ describe("getLlmsIndex", () => {
     // Assert
     assert.include(index, "## Start\n- [Introduction](https://weft-docs.kndwin.workers.dev/index.md): Hi.")
     assert.include(index, "## Actions\n- [Button](https://weft-docs.kndwin.workers.dev/components/button.md)")
+  })
+})
+
+describe("getShellFiles", () => {
+  it("writes a sitemap, and an HTML file per page with its own title and canonical link", () => {
+    // Arrange
+    const shell = `<title>weft</title><meta property="og:title" content="weft" />`
+    // Act
+    const files = getShellFiles({ pages: [button, introduction], shell })
+    // Assert
+    assert.deepStrictEqual(
+      files.map((file) => file.path),
+      ["/sitemap.xml", "/components/button.html", "/index.html"]
+    )
+    assert.include(files[0]?.content, "<loc>https://weft-docs.kndwin.workers.dev/components/button</loc>")
+    assert.include(files[1]?.content, "<title>Button · weft</title>")
+    assert.include(files[1]?.content, 'href="https://weft-docs.kndwin.workers.dev/components/button"')
+    assert.include(files[1]?.content, '<meta property="og:title" content="Button · weft" />')
   })
 })

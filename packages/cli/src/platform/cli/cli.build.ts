@@ -106,4 +106,4 @@ const install = Command.make(
 
 const weft = Command.make("weft").pipe(Command.withSubcommands([install, add, theme]))
 
-Command.run(weft, { version: "0.0.0" }).pipe(Effect.provide(NodeServices.layer), NodeRuntime.runMain)
+Command.run(weft, { version: "0.1.0" }).pipe(Effect.provide(NodeServices.layer), NodeRuntime.runMain)

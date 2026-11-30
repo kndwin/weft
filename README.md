@@ -35,6 +35,17 @@ pnpm weft theme shadcn --name brand
 
 `weft.config.ts` sets where components and themes go, and which themes Loom shows. In dev, the Vite plugin serves Loom at `/__weft/loom`: a playground and message scenarios for each component's `*.loom.ts`. For coding agents, the docs serve [`llms.txt`](https://weft-docs.kndwin.workers.dev/llms.txt), and every page is available as Markdown.
 
+## Size
+
+Measured on the Get started app (Button, Text, Stack, Layout and a theme), built with Vite against the `v0.0.17` release:
+
+|                                    |       JS | JS gzip |     CSS | CSS gzip |
+| :--------------------------------- | -------: | ------: | ------: | -------: |
+| the same app in plain `@effect/ui` | 176.8 kB | 61.2 kB |       — |        — |
+| with Weft                          | 183.9 kB | 63.9 kB | 10.4 kB |   3.3 kB |
+
+So Weft adds about 7 kB of JS (under 3 kB gzipped): recipes become static CSS at build time, and at runtime the engine only picks class names. Each release's publish job rebuilds this app from the published packages and lists its bundle in the job summary.
+
 ## Packages
 
 | package                 | what it is                                                         |
@@ -62,4 +73,9 @@ pnpm ci     # format, lint, typecheck, test and build
 - Conventions are `+rule/<rule>/` folders whose docs run as tests.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/), checked by a pre-push hook.
 - Pushing a `v*` tag deploys the docs to Cloudflare. That needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
-- Pushing a `v*` tag also publishes the packages to pkg.pr.new.
+- Pushing a `v*` tag also publishes the packages to pkg.pr.new, installs them into a new app with `.github/scripts/smoke-install.sh`, and adds the install command to the GitHub release.
+- [CHANGELOG.md](CHANGELOG.md) lists every release.
+
+## License
+
+[MIT](LICENSE)

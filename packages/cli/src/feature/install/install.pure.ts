@@ -47,7 +47,8 @@ export const getInstallCommands = ({
       `effect@${effectVersion}`,
       `${effectUiBase}/ui@${effectUiCommit}`,
       `${effectUiBase}/ui-kit@${effectUiCommit}`,
-      `${weftBase}/design-system@${release}`
+      `${weftBase}/design-system@${release}`,
+      `${weftBase}/engine-html-css@${release}`
     ],
     [
       ...add,
