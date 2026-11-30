@@ -1,7 +1,9 @@
 {
   "name": "@weft/engine-html-css",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Weft web engine: compiles recipes to static CSS at build time, and picks their class names at runtime.",
+  "homepage": "https://weft-docs.kndwin.workers.dev",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kndwin/weft.git",

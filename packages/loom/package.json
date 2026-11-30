@@ -1,7 +1,9 @@
 {
   "name": "@weft/loom",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Loom: a playground and message scenarios for each Weft component.",
+  "homepage": "https://weft-docs.kndwin.workers.dev",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kndwin/weft.git",

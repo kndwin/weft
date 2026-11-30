@@ -91,7 +91,7 @@ export const App = Html.component({ name: "App", model: Schema.Number, message: 
   view: (h, count) =>
     Layout(h.div).children(
       LayoutContent(h.main).children(
-        VStack(h.div, { gap: "3" }).children(
+        VStack(h.div, { gap: "3", align: "start" }).children(
           Text(h.h1, { size: "6", weight: "semibold" }).children("Hello, Weft"),
           Button(h, { tone: "primary", onPress: Msg.Pressed(), children: \`Pressed \${count} times\` })
         )
@@ -122,7 +122,7 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
       text("Start from an empty folder with this package.json."),
       CodeBlockSchema.make({ code: appPackage, title: "package.json", language: "plain" }),
       text(
-        "Add the CLI and let it install Effect, @effect/ui, the design system, the Vite plugin and TypeScript, pinned to one release. Add --dry-run to preview."
+        "Add the CLI and let it install Effect, @effect/ui, the design system, the web engine, the Vite plugin and TypeScript, pinned to one release. Add --dry-run to preview."
       ),
       CodeBlockSchema.make({ code: cliCommand, language: "shell" }),
       text(
