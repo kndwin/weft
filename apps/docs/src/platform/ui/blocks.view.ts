@@ -78,6 +78,23 @@ export const Blocks = <Msg>(h: Html.H<Msg>, key: string, blocks: ReadonlyArray<B
         )
       ),
       Match.tag("Diagram", (diagram) => StepDiagram(h, { ...diagram, key: `${key}-${index}` })),
+      Match.tag("Image", ({ src, alt, width, height, caption }) =>
+        VStack(h.figure, { gap: "2" })
+          .attr("style", "margin:0")
+          .children(
+            h.img
+              .attr("src", src)
+              .attr("alt", alt)
+              .attr("width", String(width))
+              .attr("height", String(height))
+              .attr("loading", "lazy")
+              .attr("style", "width:100%;height:auto;border-radius:8px;border:1px solid var(--gray-6)"),
+            ...Match.value(caption).pipe(
+              Match.when(undefined, () => []),
+              Match.orElse((text) => [Text(h.figcaption, { size: "2", tone: "muted" }).children(text)])
+            )
+          )
+      ),
       Match.tag("Terminal", ({ frame, title }) =>
         Section(h.div, { surface: "card", pad: "3", gap: "2" }).children(
           Text(h.div, { size: "1", tone: "muted", mono: true }).children(title),

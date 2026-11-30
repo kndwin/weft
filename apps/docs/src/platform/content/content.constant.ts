@@ -529,6 +529,14 @@ export const pages: ReadonlyArray<Page> = [
     section: "Design system",
     title: "Reference",
     lead: "Every module of @weft/design-system and the engines, the manifest, and every error they raise."
+  },
+  {
+    id: "system-loom",
+    system: "loom",
+    area: "System",
+    section: "Tools",
+    title: "Loom",
+    lead: "A playground for your components in dev: change props live, and replay scenarios message by message."
   }
 ]
 
