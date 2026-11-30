@@ -57,13 +57,22 @@ export const TerminalBlockSchema = Schema.TaggedStruct("Terminal", {
   frame: TerminalFrameSchema
 })
 
+export const ImageBlockSchema = Schema.TaggedStruct("Image", {
+  src: Schema.String,
+  alt: Schema.String,
+  width: Schema.Number,
+  height: Schema.Number,
+  caption: Schema.optionalKey(Schema.String)
+})
+
 export const BlockSchema = Schema.Union([
   TextBlockSchema,
   NoticeBlockSchema,
   CodeBlockSchema,
   EntriesBlockSchema,
   DiagramBlockSchema,
-  TerminalBlockSchema
+  TerminalBlockSchema,
+  ImageBlockSchema
 ])
 export type Block = typeof BlockSchema.Type
 

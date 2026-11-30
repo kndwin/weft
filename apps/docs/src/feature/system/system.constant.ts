@@ -5,6 +5,7 @@ import buttonRecipe from "../../../../../packages/components/src/platform/button
 import buttonTuiRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.tui.ts?raw"
 import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.web.ts?raw"
 import buttonTuiComponent from "../../../../../packages/components/src/platform/button/button-tui.component.ts?raw"
+import selectLoom from "../../../../../packages/components/src/feature/select/select.loom.ts?raw"
 import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
 import { effectUiBase, effectUiCommit, weftBase } from "@weft/cli/templates"
 import { Schema } from "effect"
@@ -13,6 +14,7 @@ import terminalFrame from "../../platform/content/engine-target.frame.json?raw"
 import {
   DiagramBlockSchema,
   EntriesBlockSchema,
+  ImageBlockSchema,
   CodeBlockSchema,
   type ContentSection,
   NoticeBlockSchema,
@@ -528,6 +530,46 @@ export const adapterCss = `.Panel__1nyqod6{padding:12px}
 export const adapterUse = `Panel.root()                // "Panel__1nyqod6 Panel_tight_false__1pbhb0e"
 Panel.root({ tight: true })  // "Panel__1nyqod6 Panel_tight_true__1skmt4l"
 label                        // "Panel", passed through untouched`
+
+const loomOpen = `pnpm dev
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Loom:    http://localhost:5173/__weft/loom`
+
+const loomStepKinds = `scenarios: {
+  // a message the component handles, dispatched as if the component sent it
+  opens: [SelectMessageSchema.RequestedOpen()],
+
+  // a function that gets the rendered root, for real DOM events
+  "opens with the keyboard": [
+    (root: HTMLElement) =>
+      HtmlLocator.keydown(HtmlLocator.getByRole(root, "combobox", { name: "Fruit" }), "ArrowDown")
+  ],
+
+  // its own args, merged over the loom's
+  "click while disabled": {
+    args: { disabled: true },
+    steps: [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "combobox"))]
+  }
+}`
+
+const loomConfig = `import * as WeftConfig from "@weft/cli/WeftConfig"
+import { brand } from "./src/brand.theme.ts"
+import { dark } from "./src/dark.theme.ts"
+
+export default WeftConfig.make({
+  themes: [brand, dark],              // the theme switcher in Loom
+  loom: {
+    include: ["src/**/*.loom.ts"],    // the default
+    theme: brand                      // the theme Loom opens with; the first theme if left out
+  }
+})`
+
+const loomRoute = `import { makePlugin } from "@weft/vite"
+
+export default defineConfig({
+  plugins: [makePlugin({ route: "/loom" })]
+})`
 
 export interface SystemPageContent {
   readonly notice?: ReturnType<typeof NoticeBlockSchema.make>
@@ -1900,6 +1942,112 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
   recipes: { sections: [...sourcePages.recipes.sections, ...sourcePages.parts.sections] },
   themes: sourcePages.themes,
   reference: sourcePages.reference,
+  loom: {
+    notice: NoticeBlockSchema.make({
+      text: "Loom is a playground for the components in your app. Write a *.loom.ts file next to a component, run the dev server, and open /__weft/loom to change its props live and replay scenarios message by message. It only runs in dev, so nothing is added to your build."
+    }),
+    sections: [
+      {
+        heading: "Open it",
+        blocks: [
+          text(
+            "The Weft Vite plugin serves Loom, so weft install has already set it up. Start the dev server and it prints the address next to your app's."
+          ),
+          CodeBlockSchema.make({ code: loomOpen, language: "shell" }),
+          ImageBlockSchema.make({
+            src: "/loom-scenario.webp",
+            alt: "Loom replaying a Select scenario: the component on a dotted canvas, a timeline of four messages underneath, and the last message, the model and the args on the right.",
+            width: 1600,
+            height: 950,
+            caption:
+              "A scenario mid-replay. Every message is a clip on the timeline; the panel shows the selected message, the component's model and its args."
+          })
+        ]
+      },
+      {
+        heading: "Write a loom file",
+        blocks: [
+          text(
+            "Loom.make takes a title, the args a playground starts with, a render function that turns args into the component, and named scenarios. Loom picks up every Loom.make exported from a file matching loom.include."
+          ),
+          CodeBlockSchema.make({ code: selectLoom, title: "select.loom.ts", lineNumbers: true }),
+          EntriesBlockSchema.make({
+            entries: [
+              {
+                title: "title",
+                text: "The name in Loom's sidebar. Each loom lists a Playground and then its scenarios.",
+                mono: true
+              },
+              {
+                title: "args",
+                text: "Plain data the playground starts from. Each arg becomes a control: a text field for strings, a toggle for booleans, a number field for numbers, and a JSON field for arrays and objects.",
+                mono: true
+              },
+              {
+                title: "render",
+                text: "(h, args) => the component. Give callbacks such as onPick something that returns plain data; every message the component sends shows up on the timeline.",
+                mono: true
+              },
+              {
+                title: "scenarios",
+                text: "Named lists of steps that Loom replays in order, a short gap apart.",
+                mono: true
+              }
+            ]
+          })
+        ]
+      },
+      {
+        heading: "Scenarios",
+        blocks: [
+          text(
+            "A step is either a message the component handles, sent straight to it, or a function that gets the rendered root, for real clicks and keys through HtmlLocator from @effect/ui/html/testing. A scenario can also be { args, steps } to start from different args, such as a disabled state."
+          ),
+          CodeBlockSchema.make({ code: loomStepKinds, title: "select.loom.ts" }),
+          text(
+            "Message steps test what the component does with a message; function steps test that the DOM produces that message in the first place. Most components want a few of each."
+          )
+        ]
+      },
+      {
+        heading: "The playground and the timeline",
+        blocks: [
+          ImageBlockSchema.make({
+            src: "/loom-playground.webp",
+            alt: "Loom's playground for Select, with a control on the right for each arg: label, value, disabled and items.",
+            width: 1600,
+            height: 950,
+            caption: "The playground: edit an arg and the component re-renders with it."
+          }),
+          text(
+            "The playground renders the loom with its args and records whatever you do to it. Run replays a scenario; the arrows step one message back or forward, and dragging the playhead pauses the component at the state after any message, popups included. Change a control and the component re-renders with the new args."
+          ),
+          text(
+            "The header switches between the themes in weft.config.ts and between light and dark, so one scenario can be checked against every theme."
+          )
+        ]
+      },
+      {
+        heading: "Configure it",
+        blocks: [
+          text(
+            "loom.include lists the globs to scan, relative to the app; it defaults to src/**/*.loom.ts. loom.theme is the theme Loom opens with. New and deleted loom files are picked up without restarting the dev server."
+          ),
+          CodeBlockSchema.make({ code: loomConfig, title: "weft.config.ts" }),
+          text("To serve Loom somewhere else, pass route to the Vite plugin."),
+          CodeBlockSchema.make({ code: loomRoute, title: "vite.config.ts" })
+        ]
+      },
+      {
+        heading: "What it doesn't do yet",
+        blocks: [
+          text(
+            "Loom renders the web version of a component only, so terminal and phone versions are checked in the docs previews instead. weft add doesn't copy a component's loom file into your app, and scenarios don't run as tests: they're for looking at, not for CI."
+          )
+        ]
+      }
+    ]
+  },
   platforms: {
     sections: [
       ...without(sourcePages.engines, ["What an engine does", "Adding an engine"]),

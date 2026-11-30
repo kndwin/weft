@@ -1,4 +1,5 @@
 import { Match } from "effect"
+import { siteUrl } from "../content/site.constant.ts"
 import type { MapBlockToMarkdownInput } from "./markdown.schema.ts"
 
 const getFence = (code: string) => "`".repeat(Math.max(3, ...[...code.matchAll(/`+/g)].map((m) => m[0].length + 1)))
@@ -52,5 +53,14 @@ export const mapBlockToMarkdown = ({ block }: MapBlockToMarkdownInput): string =
         .join("\n")
       return `\`\`\`text title="${title}"\n${screen}\n\`\`\``
     }),
+    Match.tag("Image", ({ src, alt, caption }) =>
+      [
+        `![${alt}](${siteUrl}${src})`,
+        ...Match.value(caption).pipe(
+          Match.when(undefined, () => []),
+          Match.orElse((text) => [`*${text}*`])
+        )
+      ].join("\n\n")
+    ),
     Match.exhaustive
   )

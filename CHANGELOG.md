@@ -7,6 +7,7 @@ Each `v*` tag is published to pkg.pr.new and deploys the docs. Releases, with in
 - fix: pnpm 11 needs `blockExoticSubdeps: false` to install from pkg.pr.new, now in Get started, the README and the release notes
 - fix: `weft add --platform terminal|native` lists its components again (`v0.0.18` stopped publishing them)
 - ci: the release smoke test fails the job when the install fails
+- docs: a Loom page under System, with screenshots of the playground and a scenario replay
 
 ## v0.0.18
 

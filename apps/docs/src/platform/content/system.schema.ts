@@ -1,6 +1,6 @@
 import { Schema } from "effect"
 
-export const SystemSlugSchema = Schema.Literals(["tokens", "recipes", "themes", "reference"])
+export const SystemSlugSchema = Schema.Literals(["tokens", "recipes", "themes", "reference", "loom"])
 export type SystemSlug = typeof SystemSlugSchema.Type
 
 export const LegacySystemSlugSchema = Schema.Literals(["values", "composition", "parts", "targets"])
