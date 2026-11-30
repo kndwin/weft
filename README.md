@@ -22,6 +22,7 @@ terminal engine renders the same recipe with OpenTUI.
 Weft isn't on npm yet. Each `v*` release is published to [pkg.pr.new](https://pkg.pr.new), addressed by the release's commit. Add the CLI from a release, and it installs the rest at the same release:
 
 ```bash
+echo "blockExoticSubdeps: false" >> pnpm-workspace.yaml   # pnpm 11 only
 pnpm add -D https://pkg.pr.new/kndwin/weft/@weft/cli@<commit>
 pnpm weft install
 ```

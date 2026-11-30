@@ -12,6 +12,7 @@ cat > package.json <<'EOF'
 { "name": "my-app", "private": true, "type": "module", "scripts": { "dev": "vite", "build": "vite build" } }
 EOF
 
+echo "blockExoticSubdeps: false" > pnpm-workspace.yaml
 pnpm add -D "https://pkg.pr.new/kndwin/weft/@weft/cli@$release"
 pnpm weft install
 pnpm weft add button text stack layout
