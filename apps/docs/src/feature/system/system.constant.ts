@@ -565,6 +565,37 @@ export default WeftConfig.make({
   }
 })`
 
+const loomAddresses = `/__weft/loom?story=Select&scenario=opens            a scenario
+/__weft/loom?story=Select&theme=astryx&mode=dark   the playground, in a theme and mode
+/__weft/loom?story=Pricing&view=full&width=phone   only the story, 390px wide
+/__weft/loom?follow=sketches&view=full             whichever sketch was saved last`
+
+const loomSketch = `import * as Loom from "@weft/loom/Loom"
+import { Button } from "@/components/ui/button"
+import { HStack, VStack } from "@/components/ui/stack"
+import { Text } from "@/components/ui/text"
+
+const Plan = (h: Parameters<Loom.Loom["render"]>[0], name: string, price: string) =>
+  VStack(h.div, { gap: "2" }).children(
+    Text(h.div, { weight: "semibold" }).children(name),
+    Text(h.div, { size: "6" }).children(price),
+    Button(h, { tone: "primary", children: \`Choose \${name}\` })
+  )
+
+export const PricingSideBySide = Loom.make({
+  title: "Pricing: side by side",
+  args: {},
+  render: (h) => HStack(h.div, { gap: "6" }).children(Plan(h, "Free", "$0"), Plan(h, "Pro", "$12")),
+  scenarios: {}
+})
+
+export const PricingStacked = Loom.make({
+  title: "Pricing: stacked",
+  args: {},
+  render: (h) => VStack(h.div, { gap: "4" }).children(Plan(h, "Free", "$0"), Plan(h, "Pro", "$12")),
+  scenarios: {}
+})`
+
 const loomRoute = `import { makePlugin } from "@weft/vite"
 
 export default defineConfig({
@@ -2028,10 +2059,54 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         ]
       },
       {
+        heading: "Addresses",
+        blocks: [
+          text(
+            "Everything you pick is in the address: the story, the scenario, the theme, light or dark, and the view. Copy a link to share exactly what you're looking at, and back and forward step through what you've looked at."
+          ),
+          CodeBlockSchema.make({ code: loomAddresses, language: "plain" }),
+          EntriesBlockSchema.make({
+            entries: [
+              { title: "story", text: "A loom's title. Without one, Loom opens the first.", mono: true },
+              { title: "scenario", text: "One of its scenarios. Without one, the playground.", mono: true },
+              { title: "theme, mode", text: "A theme from weft.config.ts, and light or dark.", mono: true },
+              {
+                title: "view=full",
+                text: "Only the story, filling the page: no sidebar, timeline, controls or devtools. Full screen ↗ above the canvas opens the current story this way in a new tab.",
+                mono: true
+              },
+              {
+                title: "width",
+                text: "In full view, phone (390px), tablet (820px), desktop (1280px), or a number of pixels. Without one, the story gets the page's width.",
+                mono: true
+              },
+              {
+                title: "follow=sketches",
+                text: "Opens the last loom in whichever sketch file was saved most recently, and keeps doing so as files change. Picking a story yourself turns it off.",
+                mono: true
+              }
+            ]
+          })
+        ]
+      },
+      {
+        heading: "Sketches",
+        blocks: [
+          text(
+            "A file ending in .sketch.loom.ts is a sketch: somewhere to try ideas without touching a component. Sketches get their own group at the top of the sidebar, newest first, and their render can be anything, from one button to a whole page made of your components."
+          ),
+          CodeBlockSchema.make({ code: loomSketch, title: "src/pricing.sketch.loom.ts", collapsible: true }),
+          text(
+            "Loom reloads whenever a loom file is saved, so a tab open at ?follow=sketches&view=full always shows the latest sketch. That makes it a canvas for brainstorming with a coding agent: ask for a few takes on a screen, and the agent writes each one as a new export or a new sketch file while you watch them appear. The agent can open the same address in a headless browser to check its own work."
+          ),
+          text("When one is worth keeping, move its render into a component of its own, and delete the sketch.")
+        ]
+      },
+      {
         heading: "Configure it",
         blocks: [
           text(
-            "loom.include lists the globs to scan, relative to the app; it defaults to src/**/*.loom.ts. loom.theme is the theme Loom opens with. New and deleted loom files are picked up without restarting the dev server."
+            "loom.include lists the globs to scan, relative to the app; it defaults to src/**/*.loom.ts. loom.theme is the theme Loom opens with. Loom reloads when a loom file is added, changed or deleted, with the same address, so you stay where you were."
           ),
           CodeBlockSchema.make({ code: loomConfig, title: "weft.config.ts" }),
           text("To serve Loom somewhere else, pass route to the Vite plugin."),

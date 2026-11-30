@@ -1,8 +1,8 @@
-import { existsSync, readdirSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { join, relative, resolve } from "node:path"
 import type { Plugin, ViteDevServer } from "vite"
 import { mapGlobToRegExp } from "./vite.pure.map.ts"
-import { getEntrySource, getGlobBase, getPageHtml } from "./vite.pure.ts"
+import { getEntrySource, getExportOrder, getGlobBase, getPageHtml, getIsSketch } from "./vite.pure.ts"
 
 const virtualId = "virtual:weft/loom"
 const resolvedId = `\u0000${virtualId}`
@@ -65,6 +65,7 @@ export const makePlugin = (options: { readonly config?: string; readonly route?:
       )
       server.watcher.on("add", refresh)
       server.watcher.on("unlink", refresh)
+      server.watcher.on("change", refresh)
     },
     resolveId: (id) => {
       if (id === virtualId) return resolvedId
@@ -74,7 +75,15 @@ export const makePlugin = (options: { readonly config?: string; readonly route?:
       if (id !== resolvedId || state.server === undefined) return undefined
       const config = configPath()
       const include = await loadInclude(state.server, config)
-      return getEntrySource({ config, files: scanFiles(state.root, include) })
+      state.server.watcher.add(include.map((glob) => resolve(state.root, getGlobBase({ glob }))))
+      const files = scanFiles(state.root, include).map((path) => ({
+        path,
+        name: relative(state.root, path),
+        sketch: getIsSketch({ path }),
+        modified: statSync(path).mtimeMs,
+        exports: getExportOrder({ source: readFileSync(path, "utf8") })
+      }))
+      return getEntrySource({ config, files })
     }
   }
 }

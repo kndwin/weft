@@ -8,6 +8,9 @@ Each `v*` tag is published to pkg.pr.new and deploys the docs. Releases, with in
 - fix: `weft add --platform terminal|native` lists its components again (`v0.0.18` stopped publishing them)
 - ci: the release smoke test fails the job when the install fails
 - docs: a Loom page under System, with screenshots of the playground and a scenario replay
+- feat(loom): the story, scenario, theme, mode and view live in the address, with back and forward
+- feat(loom): `view=full` shows only the story, at an optional `width`
+- feat(loom): `*.sketch.loom.ts` sketches, and `follow=sketches` to show the newest as files change
 
 ## v0.0.18
 

@@ -1,5 +1,11 @@
 import { Match } from "effect"
-import type { GetEntrySourceInput, GetGlobBaseInput, GetPageHtmlInput } from "./vite.schema.ts"
+import type {
+  GetEntrySourceInput,
+  GetExportOrderInput,
+  GetGlobBaseInput,
+  GetPageHtmlInput,
+  IsSketchInput
+} from "./vite.schema.ts"
 
 export const getGlobBase = ({ glob }: GetGlobBaseInput) => {
   const segments = glob.split("/")
@@ -10,6 +16,11 @@ export const getGlobBase = ({ glob }: GetGlobBaseInput) => {
   )
 }
 
+export const getExportOrder = ({ source }: GetExportOrderInput): ReadonlyArray<string> =>
+  [...source.matchAll(/export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*Loom\.make\b/g)].map((match) => match[1] ?? "")
+
+export const getIsSketch = ({ path }: IsSketchInput): boolean => path.endsWith(".sketch.loom.ts")
+
 const configImport = (config: string | null) =>
   Match.value(config).pipe(
     Match.when(null, () => "const config = { themes: [], loom: {} }"),
@@ -18,20 +29,41 @@ const configImport = (config: string | null) =>
 
 export const getEntrySource = ({ config, files }: GetEntrySourceInput) =>
   [
-    `import { BrowserHost } from "@effect/ui/html"`,
+    `import { Router } from "@effect/ui"`,
+    `import { BrowserHost, BrowserRouter } from "@effect/ui/html"`,
     `import { Effect, Layer } from "effect"`,
     `import { App } from "@weft/loom/App"`,
+    `import { LoomRoute } from "@weft/loom/Route"`,
     `import { LoomRegistry } from "@weft/loom/Canvas"`,
     configImport(config),
-    ...files.map((file, index) => `import * as loom${index} from ${JSON.stringify(`/@fs${file}`)}`),
-    `const looms = [${files.map((_, index) => `loom${index}`).join(", ")}].flatMap((module) =>`,
-    `  Object.values(module).filter((value) => value?.["~weft"] === "Loom")`,
-    `)`,
+    ...files.map((file, index) => `import * as loom${index} from ${JSON.stringify(`/@fs${file.path}`)}`),
+    `const sources = [`,
+    ...files.map(
+      (file, index) =>
+        `  { module: loom${index}, file: ${JSON.stringify(file.name)}, sketch: ${file.sketch}, modified: ${file.modified}, order: ${JSON.stringify(file.exports)} },`
+    ),
+    `]`,
+    `const found = sources.flatMap((source) => {`,
+    `  const rank = (name) => (source.order.indexOf(name) + source.order.length + 1) % (source.order.length + 1)`,
+    `  return Object.entries(source.module)`,
+    `    .filter(([, value]) => value?.["~weft"] === "Loom")`,
+    `    .toSorted(([a], [b]) => rank(a) - rank(b))`,
+    `    .map(([, loom]) => ({ loom, file: source.file, sketch: source.sketch, modified: source.modified }))`,
+    `})`,
+    `const looms = found.map((entry) => entry.loom)`,
     `const themes = (config.themes ?? []).map((theme) => ({ name: theme.name, modes: [...(theme.modes ?? [])] }))`,
     `const theme = config.loom?.theme?.name ?? themes[0]?.name ?? ""`,
-    `const index = looms.map((loom) => ({ title: loom.title, scenarios: Object.keys(loom.scenarios) }))`,
-    `BrowserHost.mount(App, { looms: index, themes, theme }, document.getElementById("root")).pipe(`,
+    `const index = found.map((entry) => ({`,
+    `  title: entry.loom.title,`,
+    `  scenarios: Object.keys(entry.loom.scenarios),`,
+    `  file: entry.file,`,
+    `  sketch: entry.sketch,`,
+    `  modified: entry.modified`,
+    `}))`,
+    `const props = Effect.map(Router.props(LoomRoute), (routed) => ({ ...routed, looms: index, themes, theme }))`,
+    `BrowserHost.mount(App, props, document.getElementById("root")).pipe(`,
     `  Layer.provide(Layer.succeed(LoomRegistry, looms)),`,
+    `  Layer.provide(BrowserRouter.layer({ routes: LoomRoute })),`,
     `  Layer.launch,`,
     `  Effect.runFork`,
     `)`,

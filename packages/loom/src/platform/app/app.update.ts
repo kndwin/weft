@@ -1,10 +1,45 @@
+import { Command, Router } from "@effect/ui"
 import { Match } from "effect"
 import { composePatch } from "../../feature/controls/controls.pure.ts"
 import { getSteppedAt } from "../../feature/timeline/timeline.pure.ts"
+import { LoomRoute } from "../route/route.route.ts"
 import { AppDef } from "./app.define.ts"
+import { getLook, getSelected } from "./app.pure.ts"
 
 export const update = AppDef.update({
-  PressedScenario: ($, { selected }) => ({ ...$.model, selected, clips: [], at: null, run: $.model.run + 1 }),
+  ChangedRoute: ($, { route }) => {
+    const was = getSelected({ looms: $.props.looms, route: $.model.route })
+    const now = getSelected({ looms: $.props.looms, route })
+    return Match.value(was.title === now.title && was.scenario === now.scenario).pipe(
+      Match.when(true, () => ({ ...$.model, route })),
+      Match.orElse(() => ({ ...$.model, route, clips: [], at: null, run: $.model.run + 1 }))
+    )
+  },
+  PressedScenario: ($, { selected }) =>
+    Match.value(
+      selected.title === $.model.route.search.story && selected.scenario === $.model.route.search.scenario
+    ).pipe(
+      Match.when(true, () => ({ ...$.model, clips: [], at: null, run: $.model.run + 1 })),
+      Match.orElse(() =>
+        $.run(
+          Router.patchSearch(
+            LoomRoute,
+            $.model.route,
+            { story: selected.title, scenario: selected.scenario, follow: "off" },
+            { history: "push" }
+          ).pipe(Command.asNoop)
+        )
+      )
+    ),
+  PressedFollow: ($) =>
+    $.run(
+      Router.patchSearch(LoomRoute, $.model.route, {
+        follow: Match.value($.model.route.search.follow).pipe(
+          Match.when("off", () => "sketches" as const),
+          Match.orElse(() => "off" as const)
+        )
+      }).pipe(Command.asNoop)
+    ),
   PressedRun: ($) => ({ ...$.model, clips: [], at: null, run: $.model.run + 1 }),
   PressedStep: ($, { direction }) => ({
     ...$.model,
@@ -14,14 +49,16 @@ export const update = AppDef.update({
     )
   }),
   Scrubbed: ($, { at }) => ({ ...$.model, at }),
-  PressedMode: ($) => ({
-    ...$.model,
-    mode: Match.value($.model.mode).pipe(
-      Match.when("light", () => "dark" as const),
-      Match.orElse(() => "light" as const)
-    )
-  }),
-  PressedTheme: ($, { theme }) => ({ ...$.model, theme }),
+  PressedMode: ($) =>
+    $.run(
+      Router.patchSearch(LoomRoute, $.model.route, {
+        mode: Match.value(getLook({ themes: $.props.themes, theme: $.props.theme, route: $.model.route }).mode).pipe(
+          Match.when("light", () => "dark" as const),
+          Match.orElse(() => "light" as const)
+        )
+      }).pipe(Command.asNoop)
+    ),
+  PressedTheme: ($, { theme }) => $.run(Router.patchSearch(LoomRoute, $.model.route, { theme }).pipe(Command.asNoop)),
   EditedArg: ($, { name, kind, value }) => ({
     ...$.model,
     at: null,

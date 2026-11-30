@@ -20,7 +20,8 @@
     "./LoomSchema": "./src/platform/loom/loom.schema.ts",
     "./App": "./src/platform/app/app.component.ts",
     "./Canvas": "./src/platform/canvas/canvas.command.ts",
-    "./vite": "./src/platform/vite/vite.build.ts"
+    "./vite": "./src/platform/vite/vite.build.ts",
+    "./Route": "./src/platform/route/route.route.ts"
   },
   "publishConfig": {
     "exports": {
@@ -28,7 +29,8 @@
       "./LoomSchema": "./dist/platform/loom/loom.schema.js",
       "./App": "./dist/platform/app/app.component.js",
       "./Canvas": "./dist/platform/canvas/canvas.command.js",
-      "./vite": "./dist/platform/vite/vite.build.js"
+      "./vite": "./dist/platform/vite/vite.build.js",
+      "./Route": "./dist/platform/route/route.route.js"
     }
   },
   "scripts": {

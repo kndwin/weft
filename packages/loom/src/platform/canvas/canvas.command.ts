@@ -171,7 +171,8 @@ export const LoomCanvas = Mount.makeStream(
       scenario: Schema.String,
       run: Schema.Number,
       seq: Schema.NullOr(Schema.Number),
-      edit: Schema.Struct({ count: Schema.Number, patch: Schema.String })
+      edit: Schema.Struct({ count: Schema.Number, patch: Schema.String }),
+      devtools: Schema.Boolean
     }
   },
   (node: HTMLElement, _args, changes) =>
@@ -190,7 +191,7 @@ export const LoomCanvas = Mount.makeStream(
           }>()
         )
 
-        const start = (title: string, name: string, key: string, edits: number) =>
+        const start = (title: string, name: string, key: string, edits: number, withDevtools: boolean) =>
           Effect.gen(function* () {
             yield* Ref.get(session).pipe(
               Effect.flatMap(
@@ -208,10 +209,26 @@ export const LoomCanvas = Mount.makeStream(
             const last = { key: "" }
             yield* Ref.set(session, Option.some({ key, scope, entries, root, paused, edits: editCount }))
             yield* Queue.offer(out, { clips: [], args: "" })
-            const devtools = yield* Layer.build(DevTools.layer({ position: "BottomLeft" })).pipe(Scope.provide(scope))
-            const devtoolsControllables = Context.get(devtools, BrowserHost.Controllables)
+            const devtools = yield* Match.value(withDevtools).pipe(
+              Match.when(true, () =>
+                Layer.build(DevTools.layer({ position: "BottomLeft" })).pipe(
+                  Scope.provide(scope),
+                  Effect.map((context) => ({
+                    controllables: Context.get(context, BrowserHost.Controllables),
+                    logs: [Context.get(context, Log.MessageLog)]
+                  }))
+                )
+              ),
+              Match.orElse(() =>
+                Effect.succeed({
+                  controllables: { register: () => () => {} } satisfies BrowserHost.Controllables,
+                  logs: []
+                })
+              )
+            )
+            const devtoolsControllables = devtools.controllables
             const log = Log.fanoutAll([
-              Context.get(devtools, Log.MessageLog),
+              ...devtools.logs,
               {
                 enabled: true,
                 record: (entry) => {
@@ -337,11 +354,11 @@ export const LoomCanvas = Mount.makeStream(
         yield* changes.pipe(
           Stream.runForEach((args) =>
             Effect.gen(function* () {
-              const key = `${args.title}/${args.scenario}/${args.run}`
+              const key = `${args.title}/${args.scenario}/${args.run}/${args.devtools}`
               const current = yield* Ref.get(session)
               yield* Match.value(Option.exists(current, (s) => s.key === key)).pipe(
                 Match.when(true, () => Effect.andThen(edit(args.edit.count, args.edit.patch), scrub(args.seq))),
-                Match.orElse(() => start(args.title, args.scenario, key, args.edit.count))
+                Match.orElse(() => start(args.title, args.scenario, key, args.edit.count, args.devtools))
               )
             })
           ),
