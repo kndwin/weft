@@ -41,7 +41,7 @@ export const NoPlainShapesLint = RuleLint.make({
   id: "no-plain-shapes",
   message: "Data shapes are Schemas: declare a Schema in a *.schema.ts and use `typeof X.Type`.",
   check: ({ filename, report }) => {
-    if (exempt.test(filename)) {
+    if (exempt.test(filename) || !/(^|\/)src\//.test(filename)) {
       return {}
     }
     const check = (node: any, members: ReadonlyArray<any>) => {

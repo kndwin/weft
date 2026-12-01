@@ -37,8 +37,8 @@ importers:
         specifier: 4.1.6
         version: 4.1.6(effect@4.1.6)(vitest@5.1.1(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
       '@kndwin/reed':
-        specifier: github:kndwin/reed#75b1273f8d8dc4246e104cffd3ec14c0151daea9&path:/packages/reed
-        version: https://codeload.github.com/kndwin/reed/tar.gz/75b1273f8d8dc4246e104cffd3ec14c0151daea9#path:/packages/reed(@types/node@22.20.7)(esbuild@0.28.2)(oxlint@1.95.0)(redis@6.4.0)(terser@5.51.4)(vitest@5.1.1(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))(yaml@2.9.1)
+        specifier: github:kndwin/reed#37c3366e42f6fd61296432e2490b611be7c4c063&path:/packages/reed
+        version: https://codeload.github.com/kndwin/reed/tar.gz/37c3366e42f6fd61296432e2490b611be7c4c063#path:/packages/reed(@types/node@22.20.7)(esbuild@0.28.2)(oxlint@1.95.0)(redis@6.4.0)(terser@5.51.4)(vitest@5.1.1(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))(yaml@2.9.1)
       '@types/node':
         specifier: ^22.20.7
         version: 22.20.7
@@ -1191,8 +1191,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kndwin/reed@https://codeload.github.com/kndwin/reed/tar.gz/75b1273f8d8dc4246e104cffd3ec14c0151daea9#path:/packages/reed':
-    resolution: {gitHosted: true, integrity: sha512-S3BP0738qt9UBJY5+r8oyA0cFz/E8c71BtTWm6T8heQvWHPwE8uhHxi+cGXoWMeHNkyZFot/lneWaa9FAl9kkg==, path: /packages/reed, tarball: https://codeload.github.com/kndwin/reed/tar.gz/75b1273f8d8dc4246e104cffd3ec14c0151daea9}
+  '@kndwin/reed@https://codeload.github.com/kndwin/reed/tar.gz/37c3366e42f6fd61296432e2490b611be7c4c063#path:/packages/reed':
+    resolution: {gitHosted: true, integrity: sha512-+6FrxzJ2fTnec66MKX7Nh0Dx1ji8AsJdYnw7uUBLrKTxDQZ9NEbSQzWonXUoAV6YK9UchohH+NT4ge2qgg5xNA==, path: /packages/reed, tarball: https://codeload.github.com/kndwin/reed/tar.gz/37c3366e42f6fd61296432e2490b611be7c4c063}
     version: 0.0.0
     hasBin: true
     peerDependencies:
@@ -4182,7 +4182,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kndwin/reed@https://codeload.github.com/kndwin/reed/tar.gz/75b1273f8d8dc4246e104cffd3ec14c0151daea9#path:/packages/reed(@types/node@22.20.7)(esbuild@0.28.2)(oxlint@1.95.0)(redis@6.4.0)(terser@5.51.4)(vitest@5.1.1(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))(yaml@2.9.1)':
+  '@kndwin/reed@https://codeload.github.com/kndwin/reed/tar.gz/37c3366e42f6fd61296432e2490b611be7c4c063#path:/packages/reed(@types/node@22.20.7)(esbuild@0.28.2)(oxlint@1.95.0)(redis@6.4.0)(terser@5.51.4)(vitest@5.1.1(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))(yaml@2.9.1)':
     dependencies:
       '@ast-grep/napi': 0.51.3
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.4.0)

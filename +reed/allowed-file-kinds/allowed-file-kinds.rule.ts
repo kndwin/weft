@@ -55,7 +55,7 @@ export const AllowedFileKindsRule = Rule.make({
     points: [
       'No barrels. No `index.ts`, and no `export … from "…"`. Packages list each module in `package.json` `exports`.',
       "kebab-case. Every folder and file name is lowercase words joined by `-`: `feature/code-block/code-block.parts.constant.ts`, `catalog/introduction/profile-card.component.ts`. Checked by `config/naming`.",
-      "Reed checks `src/` only. The only tests in `src/` are `*.pure.test.ts` files, each next to the `*.pure.ts` it tests (`test-placement`); every other test lives in the package's `test/` folder.",
+      "Reed checks `src/`, plus the config and rule files `config-files` declares. The only tests in `src/` are `*.pure.test.ts` files, each next to the `*.pure.ts` it tests (`test-placement`); every other test lives in the package's `test/` folder.",
       "`main.ts` is an app's entry, so it only appears under `apps/*`."
     ],
     sections: [
