@@ -227,7 +227,11 @@ const ReferenceBody = (h: H, model: AppModel, page: Page) =>
 
 const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
   AppRoute.match(model.route, {
-    Introduction: () => IntroductionPage(h),
+    Introduction: () =>
+      IntroductionPage(h, {
+        start: AppRoute.print(getPageRoute({ id: "get-started", route: model.route })),
+        example: AppRoute.print(getPageRoute({ id: "dashboard", route: model.route }))
+      }),
     GetStarted: () => GetStartedPage(h),
     Theming: () =>
       ThemingPage(
@@ -298,41 +302,48 @@ const Content = AppDef.fragment((h, model: AppModel) =>
     ),
     Match.orElse((page) =>
       VStack(h.div, { gap: "8" }).children(
-        VStack(h.header, { gap: "2" }).children(
-          HStack(h.div, {
-            justify: "between",
-            align: "center",
-            gap: "2",
-            wrap: true
-          }).children(
-            Text(h.div, {
-              size: "2",
-              tone: "muted",
-              weight: "medium"
-            }).children(page.section),
-            HStack(h.div, { gap: "2", align: "center" }).children(
-              Button(h, {
-                size: "1",
-                onPress: AppMessageSchema.PressedCopyPage(),
-                label: "Copy this page as Markdown",
-                children: Match.value(model.copied).pipe(
-                  Match.when(true, () => "Copied"),
-                  Match.orElse(() => "Copy page")
-                )
-              }),
-              ButtonLink(h.a.attr("href", getMarkdownPath({ page })).attr("target", "_top"), {
-                tone: "ghost",
-                size: "1"
-              }).children("Markdown")
-            )
-          ),
-          Text(h.h1, { size: "6", weight: "semibold" }).children(page.title),
-          Text(h.p, { size: "4", tone: "muted" }).children(page.lead)
+        ...Match.value(page.id).pipe(
+          Match.when("introduction", () => []),
+          Match.orElse(() => [PageHeader(h, model, page)])
         ),
         ...Body(h, model, page),
         Pager(h, model, page)
       )
     )
+  )
+)
+
+const PageHeader = AppDef.fragment((h, model: AppModel, page: Page) =>
+  VStack(h.header, { gap: "2" }).children(
+    HStack(h.div, {
+      justify: "between",
+      align: "center",
+      gap: "2",
+      wrap: true
+    }).children(
+      Text(h.div, {
+        size: "2",
+        tone: "muted",
+        weight: "medium"
+      }).children(page.section),
+      HStack(h.div, { gap: "2", align: "center" }).children(
+        Button(h, {
+          size: "1",
+          onPress: AppMessageSchema.PressedCopyPage(),
+          label: "Copy this page as Markdown",
+          children: Match.value(model.copied).pipe(
+            Match.when(true, () => "Copied"),
+            Match.orElse(() => "Copy page")
+          )
+        }),
+        ButtonLink(h.a.attr("href", getMarkdownPath({ page })).attr("target", "_top"), {
+          tone: "ghost",
+          size: "1"
+        }).children("Markdown")
+      )
+    ),
+    Text(h.h1, { size: "6", weight: "semibold" }).children(page.title),
+    Text(h.p, { size: "4", tone: "muted" }).children(page.lead)
   )
 )
 
