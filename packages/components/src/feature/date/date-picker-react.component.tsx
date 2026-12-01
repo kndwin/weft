@@ -198,7 +198,7 @@ export const DatePickerReact = ({
         </div>
         {name !== undefined && <input type="hidden" name={name} value={current ?? ""} disabled={disabled} />}
         {container !== null && (
-          <BasePopover.Portal container={container}>
+          <BasePopover.Portal container={container} style={{ display: "contents" }}>
             <BasePopover.Positioner
               className={classes.positioner}
               anchor={inputRef}

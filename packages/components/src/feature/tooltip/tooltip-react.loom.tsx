@@ -43,9 +43,11 @@ export const TooltipReactLoom = LoomReact.make({
 
     "shows on hover": [
       (root: HTMLElement) =>
-        HtmlLocator.getByRole(root, "button", { name: "Undo" }).dispatchEvent(
-          new MouseEvent("mouseenter", { bubbles: false })
-        )
+        [
+          new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }),
+          new MouseEvent("mouseenter", { bubbles: false }),
+          new MouseEvent("mousemove", { bubbles: true })
+        ].forEach((event) => HtmlLocator.getByRole(root, "button", { name: "Undo" }).dispatchEvent(event))
     ],
 
     "focuses the trigger": [(root: HTMLElement) => HtmlLocator.getByRole(root, "button", { name: "Undo" }).focus()]

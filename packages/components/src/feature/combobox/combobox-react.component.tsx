@@ -47,7 +47,7 @@ export const ComboboxReact = ({
           <BaseCombobox.Clear className={classes.button} aria-label="Clear">
             ×
           </BaseCombobox.Clear>
-          <BaseCombobox.Trigger className={classes.button} aria-label="Open popup">
+          <BaseCombobox.Trigger className={classes.button} aria-label="Open popup" aria-labelledby={undefined}>
             <BaseCombobox.Icon>▾</BaseCombobox.Icon>
           </BaseCombobox.Trigger>
         </BaseCombobox.InputGroup>
