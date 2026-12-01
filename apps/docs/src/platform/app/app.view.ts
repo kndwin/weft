@@ -31,7 +31,7 @@ import { PlatformMatrix } from "../platforms/matrix.view.ts"
 import { platformEntries } from "../platforms/platforms.constant.ts"
 import { getLlmsIndex, getMarkdownPath, getPageTitle } from "../markdown/markdown.pure.ts"
 import { pages } from "../content/content.constant.ts"
-import { relatedSites } from "../content/site.constant.ts"
+import { notFoundTitle, relatedSites } from "../content/site.constant.ts"
 import type { Page } from "../content/content.schema.ts"
 import { type Area, AreaSchema } from "../content/system.schema.ts"
 import { getMode, getTheme, getThemeVars } from "../theme/theme.pure.ts"
@@ -450,7 +450,7 @@ export const view = AppDef.view((h, model) => {
 export const head = ({ model }: { readonly model: AppModel }) => {
   const page = getPage({ route: model.route })
   const title = Match.value(page).pipe(
-    Match.when(undefined, () => "Not found · weft"),
+    Match.when(undefined, () => notFoundTitle),
     Match.orElse((found) => getPageTitle({ page: found }))
   )
   return [

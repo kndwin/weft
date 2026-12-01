@@ -33,15 +33,25 @@ const textOf = (value: unknown, vars: Readonly<Record<string, string>>): string 
 const colorOf = (value: unknown, vars: Readonly<Record<string, string>>): Option.Option<string> => {
   const css = textOf(value, vars) ?? ""
   const mix = css.match(mixPattern)
-  if (mix !== null && Number.parseFloat(mix[2] ?? "0") < 50) return Option.none()
+  if (mix !== null && Number.parseFloat(mix[2] ?? "0") < 50) {
+    return Option.none()
+  }
   return mapCssColorToHex({ color: mix?.[1] ?? css })
 }
 
 const sizeOf = (value: unknown, vars: Readonly<Record<string, string>>): Option.Option<Size> => {
-  if (isTagged(value, "Px")) return Option.some<Size>((value as { readonly value: number }).value)
-  if (isTagged(value, "Percent")) return Option.some<Size>(`${(value as { readonly value: number }).value}%`)
-  if (isTagged(value, "Auto")) return Option.some<Size>("auto")
-  if (isTagged(value, "NoLimit")) return Option.none()
+  if (isTagged(value, "Px")) {
+    return Option.some<Size>((value as { readonly value: number }).value)
+  }
+  if (isTagged(value, "Percent")) {
+    return Option.some<Size>(`${(value as { readonly value: number }).value}%`)
+  }
+  if (isTagged(value, "Auto")) {
+    return Option.some<Size>("auto")
+  }
+  if (isTagged(value, "NoLimit")) {
+    return Option.none()
+  }
   const css = textOf(value, vars) ?? ""
   return Match.value(css).pipe(
     Match.when("auto", () => Option.some<Size>("auto")),
@@ -58,8 +68,9 @@ const sizeOf = (value: unknown, vars: Readonly<Record<string, string>>): Option.
 }
 
 const numberOf = (value: unknown, vars: Readonly<Record<string, string>>): Option.Option<number> => {
-  if (isTagged(value, "Opacity") || isTagged(value, "LineHeight") || isTagged(value, "FlexFactor"))
+  if (isTagged(value, "Opacity") || isTagged(value, "LineHeight") || isTagged(value, "FlexFactor")) {
     return Option.some((value as { readonly value: number }).value)
+  }
   return Option.filter(Option.some(Number.parseFloat(textOf(value, vars) ?? "")), (n) => !Number.isNaN(n))
 }
 
@@ -126,19 +137,25 @@ const withAttribute = (flat: Flat, attribute: Attribute, on: boolean): Flat => (
 const drop = (flat: Flat, prop: string): Flat => ({ ...flat, dropped: Array.dedupe([...flat.dropped, prop]) })
 
 const applyProp = (flat: Flat, prop: string, value: unknown, vars: Readonly<Record<string, string>>): Flat => {
-  if (prop in sides)
+  if (prop in sides) {
     return Option.match(sizeOf(value, vars), {
       onNone: () => drop(flat, prop),
       onSome: (n) =>
         withBox(flat, Record.fromEntries(sides[prop as keyof typeof sides].map((side) => [side, n] as const)))
     })
-  if ((boxLengths as ReadonlyArray<string>).includes(prop))
+  }
+  if ((boxLengths as ReadonlyArray<string>).includes(prop)) {
     return Option.match(sizeOf(value, vars), {
       onNone: () => drop(flat, prop),
       onSome: (n) => withBox(flat, { [prop]: n })
     })
-  if ((keywords as ReadonlyArray<string>).includes(prop)) return withBox(flat, { [prop]: textOf(value, vars) })
-  if (ignored.includes(prop)) return drop(flat, prop)
+  }
+  if ((keywords as ReadonlyArray<string>).includes(prop)) {
+    return withBox(flat, { [prop]: textOf(value, vars) })
+  }
+  if (ignored.includes(prop)) {
+    return drop(flat, prop)
+  }
   return Match.value(prop).pipe(
     Match.when("display", () => withBox(flat, { visible: textOf(value, vars) !== "none" })),
     Match.whenOr("flexGrow", "flexShrink", () =>

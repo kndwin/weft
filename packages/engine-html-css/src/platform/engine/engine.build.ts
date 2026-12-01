@@ -38,7 +38,9 @@ export class ModuleLoader extends Context.Service<
 const adapterOf = Effect.fn("engine-html-css/adapterOf")(function* (options: CompileOptions, file: string) {
   const loader = yield* ModuleLoader
   const mod = yield* loader.load(options.adapter, file)
-  if (isAdapter({ value: mod.composeOutput })) return mod.composeOutput as Adapter
+  if (isAdapter({ value: mod.composeOutput })) {
+    return mod.composeOutput as Adapter
+  }
   return yield* new AdapterError({
     adapter: options.adapter,
     exportName: "composeOutput",
@@ -47,10 +49,13 @@ const adapterOf = Effect.fn("engine-html-css/adapterOf")(function* (options: Com
 })
 
 const getLowered = (name: string, value: unknown, out: Output | undefined, options: CompileOptions) => {
-  if (out === undefined) return { css: [], exported: { name, value } satisfies CompiledExport }
+  if (out === undefined) {
+    return { css: [], exported: { name, value } satisfies CompiledExport }
+  }
   const globals = (out.globals ?? []).flatMap((rule) => mapGlobalRuleToCssRules({ rule }))
-  if (out.recipes === undefined)
+  if (out.recipes === undefined) {
     return { css: globals, exported: { name, value: out.runtime } satisfies CompiledExport }
+  }
   const compiled = Record.map(out.recipes, (recipe) =>
     mapRecipeToCompiledRecipe({ recipe, scope: options.scope, debug: options.debug })
   )

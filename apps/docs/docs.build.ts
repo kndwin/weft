@@ -39,11 +39,15 @@ const markdownPlugin: Plugin = {
   configureServer: (server) => {
     server.middlewares.use((req, res, next) => {
       const path = (req.url ?? "").split("?")[0] ?? ""
-      if (!/\.(md|txt)$/.test(path)) return next()
+      if (!/\.(md|txt)$/.test(path)) {
+        return next()
+      }
       Effect.runPromise(loadMarkdownFiles(server)).then(
         (files) => {
           const file = files.find((f) => f.path === path)
-          if (file === undefined) return next()
+          if (file === undefined) {
+            return next()
+          }
           res.setHeader(
             "content-type",
             Match.value(path.endsWith(".md")).pipe(

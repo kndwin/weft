@@ -273,7 +273,9 @@ const parseHtml = (html: string): Array<Shape | string> => {
   for (const match of html.matchAll(tokenPattern)) {
     const [token, closing, tag, rawAttrs, selfClosing] = match
     const top = stack[stack.length - 1]!
-    if (token.startsWith("<!--")) continue
+    if (token.startsWith("<!--")) {
+      continue
+    }
     if (tag === undefined) {
       top.children.push(decode(token))
       continue
@@ -295,7 +297,9 @@ const parseHtml = (html: string): Array<Shape | string> => {
       children: []
     }
     top.children.push(shape)
-    if (selfClosing !== "/" && !voidTags.has(tag)) stack.push(shape)
+    if (selfClosing !== "/" && !voidTags.has(tag)) {
+      stack.push(shape)
+    }
   }
   return root.children
 }
@@ -303,8 +307,12 @@ const parseHtml = (html: string): Array<Shape | string> => {
 const mergeText = (children: ReadonlyArray<Shape | string>): Array<Shape | string> =>
   children.reduce<Array<Shape | string>>((out, child) => {
     const last = out[out.length - 1]
-    if (typeof child === "string" && typeof last === "string") return [...out.slice(0, -1), last + child]
-    if (typeof child === "string") return [...out, child]
+    if (typeof child === "string" && typeof last === "string") {
+      return [...out.slice(0, -1), last + child]
+    }
+    if (typeof child === "string") {
+      return [...out, child]
+    }
     return [...out, { ...child, children: mergeText(child.children) }]
   }, [])
 

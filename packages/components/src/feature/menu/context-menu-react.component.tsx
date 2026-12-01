@@ -8,7 +8,9 @@ import { MenuWebRecipe } from "./menu.component.recipe.web.ts"
 import type { MenuItem } from "./menu.schema.ts"
 
 const onContextKey = (event: KeyboardEvent<HTMLDivElement>) => {
-  if (!(event.shiftKey && event.key === "F10")) return
+  if (!(event.shiftKey && event.key === "F10")) {
+    return
+  }
   event.preventDefault()
   const area = event.currentTarget.getBoundingClientRect()
   event.currentTarget.dispatchEvent(

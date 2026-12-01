@@ -4,7 +4,9 @@ import type { CompiledExport, MapExportsToModuleSourceInput } from "./codegen.sc
 const getJson = (value: unknown): string => JSON.stringify(value) ?? "undefined"
 
 const getExportExpression = (e: CompiledExport): string => {
-  if ("value" in e) return getJson(e.value)
+  if ("value" in e) {
+    return getJson(e.value)
+  }
   const classes = `{${Record.collect(e.recipes, (key, r) => `${getJson(key)}: __recipe({ runtime: ${getJson(r)} })`).join(", ")}}`
   return Match.value(e.recipesAt === undefined).pipe(
     Match.when(true, () => `{ ...${getJson(e.runtime)}, ...${classes} }`),

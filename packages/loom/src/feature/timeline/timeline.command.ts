@@ -12,7 +12,9 @@ export const FollowPlayhead = Mount.makeStream(
             Effect.sync(() => {
               const view = { start: node.scrollLeft, end: node.scrollLeft + node.clientWidth }
               const target = Math.max(0, Math.min(left, right - node.clientWidth))
-              if (left < view.start || right > view.end) node.scrollTo({ left: target, behavior: "smooth" })
+              if (left < view.start || right > view.end) {
+                node.scrollTo({ left: target, behavior: "smooth" })
+              }
             })
           ),
           Effect.forkScoped

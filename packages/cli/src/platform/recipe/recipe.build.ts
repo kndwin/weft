@@ -22,7 +22,9 @@ export const loadPackageRoot = Effect.fn("cli/recipe/loadPackageRoot")(function*
   const fs = yield* FileSystem.FileSystem
   const path = yield* Path.Path
   let dir = path.dirname(file)
-  while (!(yield* fs.exists(path.join(dir, "package.json"))) && path.dirname(dir) !== dir) dir = path.dirname(dir)
+  while (!(yield* fs.exists(path.join(dir, "package.json"))) && path.dirname(dir) !== dir) {
+    dir = path.dirname(dir)
+  }
   return dir
 })
 
@@ -64,7 +66,9 @@ export const scanRecipeFiles = Effect.fn("cli/recipe/scanRecipeFiles")(function*
   const queue = [...entries]
   while (queue.length > 0) {
     const file = queue.shift() ?? ""
-    if (sources.has(file)) continue
+    if (sources.has(file)) {
+      continue
+    }
     const source = yield* fs.readFileString(path.join(root, file))
     sources.set(file, source)
     queue.push(...mapSourceToImports({ path: file, source }))
@@ -97,7 +101,9 @@ export const runWriteRecipes = Effect.fn("cli/recipe/runWriteRecipes")(function*
   const path = yield* Path.Path
   const sources = yield* scanRecipeFiles(root, entries)
   const collisions = getRecipeCollisions({ paths: [...sources.keys()] })
-  if (collisions.length > 0) return yield* new RecipeCollisionError({ files: collisions })
+  if (collisions.length > 0) {
+    return yield* new RecipeCollisionError({ files: collisions })
+  }
   const renames = mapSourcesToRenames({ sources: Object.fromEntries(sources) })
   const written: Array<string> = []
   for (const [file, source] of sources) {
@@ -107,7 +113,9 @@ export const runWriteRecipes = Effect.fn("cli/recipe/runWriteRecipes")(function*
       mapSourceToRecipeSource({ path: file, source, renames }),
       options.overwrite
     )
-    if (wrote) written.push(target)
+    if (wrote) {
+      written.push(target)
+    }
   }
   return written
 })

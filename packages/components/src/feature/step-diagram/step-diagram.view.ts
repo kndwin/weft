@@ -36,7 +36,9 @@ export const view = StepDiagramDef.view((h, { step }) => {
   const Edge = (edge: (typeof edges)[number]) => {
     const from = byId.get(edge.from)
     const to = byId.get(edge.to)
-    if (from === undefined || to === undefined) return []
+    if (from === undefined || to === undefined) {
+      return []
+    }
     const path = getEdgePath({ from, to, shape: edge.shape ?? "straight" })
     const active = activeEdges.includes(getEdgeKey(edge))
     const stroke = Match.value(active).pipe(

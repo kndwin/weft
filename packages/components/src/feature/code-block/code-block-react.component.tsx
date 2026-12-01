@@ -96,7 +96,9 @@ export const CodeBlockReact = ({
   const expanded = controlledExpanded ?? uncontrolledExpanded
   const fileIndex = controlledFile ?? uncontrolledFile
   useEffect(() => {
-    if (!copied) return undefined
+    if (!copied) {
+      return undefined
+    }
     const timer = setTimeout(() => setCopied(false), 2000)
     return () => clearTimeout(timer)
   }, [copied])

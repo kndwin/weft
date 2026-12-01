@@ -56,16 +56,22 @@ export const runAdd = Effect.fn("cli/add/runAdd")(function* (options: AddOptions
   for (const platform of options.platforms) {
     const entries = Array.filter(found, (entry) => entry.platform === platform)
     for (const entry of entries) {
-      if (Option.isNone(entry.path)) yield* Console.log(`  skipped ${entry.name}: no ${platform} version`)
+      if (Option.isNone(entry.path)) {
+        yield* Console.log(`  skipped ${entry.name}: no ${platform} version`)
+      }
     }
     const paths = Array.getSomes(Array.map(entries, (entry) => entry.path))
-    if (paths.length === 0) continue
+    if (paths.length === 0) {
+      continue
+    }
     const dir = getPlatformDir({ dir: options.dir, platform, platforms: options.platforms })
     const looms: Array<string> = []
     if (options.loom && platform === "web") {
       for (const file of paths) {
         const loom = getLoomPath({ path: file })
-        if (loom !== file && (yield* fs.exists(path.join(root, loom)))) looms.push(loom)
+        if (loom !== file && (yield* fs.exists(path.join(root, loom)))) {
+          looms.push(loom)
+        }
       }
     }
     const targets = yield* runWriteRecipes(root, [...paths, ...looms], { dir, overwrite: options.overwrite })
@@ -75,7 +81,9 @@ export const runAdd = Effect.fn("cli/add/runAdd")(function* (options: AddOptions
       yield* Console.log(getImportLine({ dir, path: file, source }))
     }
     const packages = getPlatformPackages({ platform, renderer: options.renderer })
-    if (packages.length > 0) yield* Console.log(`  needs   ${packages.join(" ")}`)
+    if (packages.length > 0) {
+      yield* Console.log(`  needs   ${packages.join(" ")}`)
+    }
   }
   return written
 })

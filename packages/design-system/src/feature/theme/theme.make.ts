@@ -62,7 +62,9 @@ const decode = (
   })(values)
   if (Exit.isFailure(exit)) {
     const error = Cause.squash(exit.cause)
-    if (Schema.isSchemaError(error)) throw new InvalidTokensError({ theme, mode, issue: error.issue })
+    if (Schema.isSchemaError(error)) {
+      throw new InvalidTokensError({ theme, mode, issue: error.issue })
+    }
     throw error
   }
   const decoded = exit.value as Readonly<Record<string, Readonly<Record<string, string>> | undefined>>
