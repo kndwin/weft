@@ -16,12 +16,18 @@
   ],
   "type": "module",
   "exports": {
+    "./tui": "./src/platform/target/tui.constant.ts",
+    "./styles": "./src/feature/resolve/resolve.pure.ts",
+    "./styles-schema": "./src/feature/resolve/resolve.schema.ts",
     "./Tui": "./src/platform/target/tui.constant.ts",
     "./Styles": "./src/feature/resolve/resolve.pure.ts",
     "./StylesSchema": "./src/feature/resolve/resolve.schema.ts"
   },
   "publishConfig": {
     "exports": {
+      "./tui": "./dist/platform/target/tui.constant.js",
+      "./styles": "./dist/feature/resolve/resolve.pure.js",
+      "./styles-schema": "./dist/feature/resolve/resolve.schema.js",
       "./Tui": "./dist/platform/target/tui.constant.js",
       "./Styles": "./dist/feature/resolve/resolve.pure.js",
       "./StylesSchema": "./dist/feature/resolve/resolve.schema.js"

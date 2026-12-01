@@ -20,9 +20,13 @@
     "./runtime": "./src/feature/recipe/runtime.pure.ts",
     "./vite": "./src/platform/vite/vite.build.ts",
     "./adapter": "./src/feature/adapter/adapter.pure.ts",
+    "./web": "./src/platform/web/web.constant.ts",
+    "./classes": "./src/feature/classes/classes.pure.ts",
+    "./Element": "./src/feature/classes/effect-ui-style.make.ts",
+    "./effect-ui-style": "./src/feature/classes/effect-ui-style.make.ts",
+    "./react-style": "./src/feature/classes/react-style.make.ts",
     "./Web": "./src/platform/web/web.constant.ts",
-    "./Classes": "./src/feature/classes/classes.pure.ts",
-    "./Element": "./src/feature/classes/element.make.ts"
+    "./Classes": "./src/feature/classes/classes.pure.ts"
   },
   "publishConfig": {
     "exports": {
@@ -30,9 +34,13 @@
       "./runtime": "./dist/feature/recipe/runtime.pure.js",
       "./vite": "./dist/platform/vite/vite.build.js",
       "./adapter": "./dist/feature/adapter/adapter.pure.js",
+      "./web": "./dist/platform/web/web.constant.js",
+      "./classes": "./dist/feature/classes/classes.pure.js",
+      "./Element": "./dist/feature/classes/effect-ui-style.make.js",
+      "./effect-ui-style": "./dist/feature/classes/effect-ui-style.make.js",
+      "./react-style": "./dist/feature/classes/react-style.make.js",
       "./Web": "./dist/platform/web/web.constant.js",
-      "./Classes": "./dist/feature/classes/classes.pure.js",
-      "./Element": "./dist/feature/classes/element.make.js"
+      "./Classes": "./dist/feature/classes/classes.pure.js"
     }
   },
   "scripts": {
@@ -46,12 +54,20 @@
   "devDependencies": {
     "@effect/vitest": "4.1.6",
     "@types/node": "22",
+    "@types/react": "19.3.3",
     "effect": "4.1.6",
+    "react": "19.3.1",
     "vite": "8.3.8",
     "vitest": "5.1.1"
   },
   "peerDependencies": {
     "effect": "^4.1.6",
+    "react": "^19.0.0",
     "vite": "^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }

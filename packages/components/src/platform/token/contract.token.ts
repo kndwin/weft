@@ -1,9 +1,9 @@
-import * as TokenColor from "@weft/design-system/TokenColor"
-import * as TokenDuration from "@weft/design-system/TokenDuration"
-import * as TokenFont from "@weft/design-system/TokenFont"
-import * as TokenLength from "@weft/design-system/TokenLength"
-import * as TokenShadow from "@weft/design-system/TokenShadow"
-import * as TokenWeight from "@weft/design-system/TokenWeight"
+import * as TokenColor from "@weft/design-system/token-color"
+import * as TokenDuration from "@weft/design-system/token-duration"
+import * as TokenFont from "@weft/design-system/token-font"
+import * as TokenLength from "@weft/design-system/token-length"
+import * as TokenShadow from "@weft/design-system/token-shadow"
+import * as TokenWeight from "@weft/design-system/token-weight"
 
 export const Gray = TokenColor.make("gray", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
 export const Accent = TokenColor.make("accent", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "contrast"])

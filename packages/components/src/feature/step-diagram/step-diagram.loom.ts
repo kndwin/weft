@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { StepDiagram } from "./step-diagram.component.ts"
 import { StepDiagramMessageSchema } from "./step-diagram.schema.ts"
 

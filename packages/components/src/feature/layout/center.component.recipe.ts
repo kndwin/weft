@@ -1,7 +1,7 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Variant from "@weft/design-system/Variant"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Variant from "@weft/design-system/variant"
 import { CenterParts } from "./layout.parts.constant.ts"
-import * as Style from "@weft/design-system/Style"
+import * as Style from "@weft/design-system/style"
 
 export const CenterBaseRecipe = Recipe.make(CenterParts)({
   base: { root: { minWidth: Style.Length.Zero } },

@@ -1,4 +1,4 @@
-import * as Manifest from "@weft/design-system/Manifest"
+import * as Manifest from "@weft/design-system/manifest"
 import { CalendarWebRecipe } from "../../feature/date/calendar.component.recipe.web.ts"
 import { DateFieldWebRecipe } from "../../feature/date/date-field.component.recipe.web.ts"
 import { ComboboxWebRecipe } from "../../feature/combobox/combobox.component.recipe.web.ts"

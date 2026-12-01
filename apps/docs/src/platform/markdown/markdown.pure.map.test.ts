@@ -28,4 +28,18 @@ describe("mapBlockToMarkdown", () => {
     // Assert
     assert.strictEqual(markdown, "> Not on npm yet.")
   })
+
+  it("lists a live loom's scenarios", () => {
+    // Arrange
+    const block = {
+      _tag: "Loom" as const,
+      title: "Button",
+      renderer: "effect-ui" as const,
+      scenarios: ["presses", "press while disabled"]
+    }
+    // Act
+    const markdown = mapBlockToMarkdown({ block })
+    // Assert
+    assert.strictEqual(markdown, "**Live loom: Button**\n1. presses\n2. press while disabled")
+  })
 })

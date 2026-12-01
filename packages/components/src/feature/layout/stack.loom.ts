@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { Stack, StackItem } from "./stack.component.ts"
 
 const box = "padding:12px;border-radius:6px;background:rgba(127,127,127,0.18)"

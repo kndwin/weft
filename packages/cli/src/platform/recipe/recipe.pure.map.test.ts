@@ -101,7 +101,7 @@ describe("mapSourceToImports", () => {
   it("resolves relative imports and skips packages", () => {
     // Arrange
     const source = [
-      'import { Recipe } from "@weft/design-system/Recipe"',
+      'import { Recipe } from "@weft/design-system/recipe"',
       'import { ButtonBaseRecipe } from "./button.component.recipe.ts"',
       'import { Colors } from "../../platform/token/contract.token.ts"'
     ].join("\n")
@@ -119,7 +119,7 @@ describe("mapSourceToRecipeSource", () => {
   it("points relative imports at the flat copies", () => {
     // Arrange
     const source = [
-      'import { Recipe } from "@weft/design-system/Recipe"',
+      'import { Recipe } from "@weft/design-system/recipe"',
       'import { Button } from "../../platform/button/button.component.ts"',
       'import { Colors } from "../../platform/token/contract.token.ts"'
     ].join("\n")
@@ -129,7 +129,7 @@ describe("mapSourceToRecipeSource", () => {
     assert.strictEqual(
       recipe,
       [
-        'import { Recipe } from "@weft/design-system/Recipe"',
+        'import { Recipe } from "@weft/design-system/recipe"',
         'import { Button } from "./button.ts"',
         'import { Colors } from "./tokens.ts"'
       ].join("\n")

@@ -1,5 +1,5 @@
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import { getTuiStyles } from "@weft/engine-tui/styles"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { Match } from "effect"
 import { TuiBox, TuiText } from "../../platform/opentui-react/opentui-react.component.tsx"
 import { SortableListTuiRecipe } from "./sortable-list.component.recipe.tui.ts"

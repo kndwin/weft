@@ -14,7 +14,28 @@ import { Text } from "@weft/components/text"
 import { Array, Match, Option } from "effect"
 import { Blocks } from "../../platform/ui/blocks.view.ts"
 import { Heading } from "../../platform/ui/ui.view.ts"
-import { getInstallationSection, getLoomSection, getReactSections } from "./component-docs.pure.ts"
+import { getInstallationSection, getLoomEmbed, getLoomSection, getReactSections } from "./component-docs.pure.ts"
+import { Embed } from "@weft/loom/embed"
+import type { ContentSection } from "../../platform/content/block.schema.ts"
+import type { Child } from "@effect/ui/View"
+
+const LoomCanvasEmbed = <Msg>(h: Html.H<Msg>, page: Page, renderer: Renderer) =>
+  Option.match(getLoomEmbed({ page, renderer }), {
+    onNone: () => [],
+    onSome: (embed) => [
+      Embed(h, { key: `loom-embed-${page.id}-${renderer}`, props: { ...embed, renderer } }) as Child<Msg>
+    ]
+  })
+
+const DocsSection = <Msg>(h: Html.H<Msg>, page: Page, renderer: Renderer, key: string, section: ContentSection) =>
+  VStack(h.section, { gap: "3" }).children(
+    Heading(h, section.heading),
+    ...Match.value(section.heading).pipe(
+      Match.when("Loom", () => LoomCanvasEmbed(h, page, renderer)),
+      Match.orElse(() => [])
+    ),
+    ...Blocks(h, key, section.blocks, false)
+  )
 
 export const ComponentDocsPage = <Msg>(
   h: Html.H<Msg>,
@@ -87,12 +108,7 @@ export const ComponentDocsPage = <Msg>(
     ),
     ...Match.value(platform).pipe(
       Match.when("web", () =>
-        getLoomSection({ page }).map((section) =>
-          VStack(h.section, { gap: "3" }).children(
-            Heading(h, section.heading),
-            ...Blocks(h, `loom-${page.id}`, section.blocks, false)
-          )
-        )
+        getLoomSection({ page }).map((section) => DocsSection(h, page, "effect-ui", `loom-${page.id}`, section))
       ),
       Match.orElse(() => [])
     )
@@ -109,10 +125,7 @@ export const ComponentDocsPage = <Msg>(
     ...Match.value(options.renderer).pipe(
       Match.when("react", () =>
         getReactSections({ page, platform, specimen: entry?.showcase[0] ?? {} }).map((section) =>
-          VStack(h.section, { gap: "3" }).children(
-            Heading(h, section.heading),
-            ...Blocks(h, `react-${page.id}-${platform}-${section.heading}`, section.blocks, false)
-          )
+          DocsSection(h, page, "react", `react-${page.id}-${platform}-${section.heading}`, section)
         )
       ),
       Match.orElse(() => effectUiSections)

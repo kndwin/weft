@@ -1,4 +1,4 @@
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Schema } from "effect"
 
 export const DimensionSchema = Schema.Union([

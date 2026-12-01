@@ -1,9 +1,9 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Variant from "@weft/design-system/Variant"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Variant from "@weft/design-system/variant"
 import { StackParts, StackItemParts } from "./layout.parts.constant.ts"
 import { AlignSchema, DirectionSchema, JustifySchema, SpaceSchema } from "../../platform/scale/scales.schema.ts"
 import { composeSpaceVariants } from "./space.pure.ts"
-import * as Style from "@weft/design-system/Style"
+import * as Style from "@weft/design-system/style"
 
 export const StackBaseRecipe = Recipe.make(StackParts)({
   base: { root: { display: Style.Display.Flex, minWidth: Style.Length.Zero } },

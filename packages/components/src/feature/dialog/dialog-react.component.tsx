@@ -1,10 +1,29 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog"
-import type * as Recipe from "@weft/design-system/Recipe"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import type * as Recipe from "@weft/design-system/recipe"
+import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import type { ReactNode } from "react"
 import { ButtonWebRecipe } from "../../platform/button/button.component.recipe.web.ts"
 import { DialogWebRecipe } from "./dialog.component.recipe.web.ts"
+
+const Trigger = ReactStyle.make(ButtonWebRecipe)(BaseDialog.Trigger)
+const Backdrop = ReactStyle.make(DialogWebRecipe, { slot: "backdrop" })(BaseDialog.Backdrop)
+const Viewport = ReactStyle.make(DialogWebRecipe, { slot: "viewport" })(BaseDialog.Viewport)
+const Popup = ReactStyle.make(DialogWebRecipe, { slot: "popup" })(BaseDialog.Popup)
+const Header = ReactStyle.make(DialogWebRecipe, { slot: "header" })("div")
+const Title = ReactStyle.make(DialogWebRecipe, { slot: "title" })(BaseDialog.Title)
+const Description = ReactStyle.make(DialogWebRecipe, { slot: "description" })(BaseDialog.Description)
+const Body = ReactStyle.make(DialogWebRecipe, { slot: "body" })("div")
+const Footer = ReactStyle.make(DialogWebRecipe, { slot: "footer" })("div")
+
+const getCloseClassName = () =>
+  composeClassName({
+    parts: [
+      getRecipeClasses({ recipe: ButtonWebRecipe, props: { tone: "ghost", size: "1" } }).root,
+      getRecipeClasses({ recipe: DialogWebRecipe, props: {} }).close
+    ]
+  })
 
 export const DialogReact = ({
   trigger,
@@ -24,37 +43,30 @@ export const DialogReact = ({
     readonly children?: ReactNode
     readonly footer?: ReactNode
     readonly container?: BaseDialog.Portal.Props["container"]
-  }) => {
-  const classes = getRecipeClasses({ recipe: DialogWebRecipe, props: { size, wide } })
-  const button = getRecipeClasses({ recipe: ButtonWebRecipe, props: {} })
-  const close = getRecipeClasses({ recipe: ButtonWebRecipe, props: { tone: "ghost", size: "1" } })
-  return (
-    <BaseDialog.Root {...root}>
-      <BaseDialog.Trigger className={button.root}>{trigger}</BaseDialog.Trigger>
-      <BaseDialog.Portal container={container}>
-        <BaseDialog.Backdrop className={classes.backdrop} />
-        <BaseDialog.Viewport className={classes.viewport}>
-          <BaseDialog.Popup className={classes.popup}>
-            <div className={classes.header}>
-              <BaseDialog.Title className={classes.title}>{title}</BaseDialog.Title>
-              {Match.value(description).pipe(
-                Match.when(undefined, () => null),
-                Match.orElse((text) => (
-                  <BaseDialog.Description className={classes.description}>{text}</BaseDialog.Description>
-                ))
-              )}
-            </div>
-            <div className={classes.body}>{children}</div>
-            {Match.value(footer).pipe(
+  }) => (
+  <BaseDialog.Root {...root}>
+    <Trigger>{trigger}</Trigger>
+    <BaseDialog.Portal container={container}>
+      <Backdrop />
+      <Viewport>
+        <Popup size={size} wide={wide}>
+          <Header>
+            <Title>{title}</Title>
+            {Match.value(description).pipe(
               Match.when(undefined, () => null),
-              Match.orElse((nodes) => <div className={classes.footer}>{nodes}</div>)
+              Match.orElse((text) => <Description>{text}</Description>)
             )}
-            <BaseDialog.Close className={composeClassName({ parts: [close.root, classes.close] })} aria-label="Close">
-              ✕
-            </BaseDialog.Close>
-          </BaseDialog.Popup>
-        </BaseDialog.Viewport>
-      </BaseDialog.Portal>
-    </BaseDialog.Root>
-  )
-}
+          </Header>
+          <Body>{children}</Body>
+          {Match.value(footer).pipe(
+            Match.when(undefined, () => null),
+            Match.orElse((nodes) => <Footer>{nodes}</Footer>)
+          )}
+          <BaseDialog.Close className={getCloseClassName()} aria-label="Close">
+            ✕
+          </BaseDialog.Close>
+        </Popup>
+      </Viewport>
+    </BaseDialog.Portal>
+  </BaseDialog.Root>
+)

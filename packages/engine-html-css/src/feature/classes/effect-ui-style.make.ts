@@ -1,4 +1,4 @@
-import type { Props, Recipe } from "@weft/design-system/Recipe"
+import type { Props, Recipe } from "@weft/design-system/recipe"
 import { getRecipeClasses } from "./classes.pure.ts"
 
 export interface Classable {

@@ -1,6 +1,6 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
-import * as Web from "@weft/engine-html-css/Web"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
+import * as Web from "@weft/engine-html-css/web"
 import * as Tokens from "../../platform/token/contract.token.ts"
 import { StepDiagramBaseRecipe } from "./step-diagram.component.recipe.ts"
 

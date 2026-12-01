@@ -1,4 +1,4 @@
-import * as LoomReact from "@weft/loom/LoomReact"
+import * as LoomReact from "@weft/loom/loom-react"
 import { VirtualListReact } from "./virtual-list-react.component.tsx"
 
 export const VirtualListReactLoom = LoomReact.make({

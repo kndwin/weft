@@ -12,7 +12,7 @@ import { ModeSchema } from "../../platform/theme/theme.schema.ts"
 import { type ControlOption, getControls } from "@weft/components/customize"
 import { customDefaults, scales } from "./theme-builder.constant.ts"
 import { ThemeBuilderDef } from "./theme-builder.define.ts"
-import { type Choices, ChoiceKeySchema } from "@weft/components/CustomizeSchema"
+import { type Choices, ChoiceKeySchema } from "@weft/components/customize-schema"
 import { isHexColor } from "@weft/components/customize-predicate"
 import { ThemeBuilderMessageSchema } from "./theme-builder.schema.ts"
 

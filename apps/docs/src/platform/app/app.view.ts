@@ -12,7 +12,7 @@ import { Array, Match, Option, Schema } from "effect"
 import { RendererSchema } from "../platforms/platforms.schema.ts"
 import { Blocks } from "../ui/blocks.view.ts"
 import { NoticeBlockSchema } from "../content/block.schema.ts"
-import { loomReactNotice, referenceReactNotice, templateReactNotice } from "./renderer-notice.constant.ts"
+import { referenceReactNotice, templateReactNotice } from "./renderer-notice.constant.ts"
 import { AstryxMark, EffectMark, ReactMark, ShadcnMark } from "../ui/brand.view.ts"
 import { ComponentDocsPage } from "../../feature/component-docs/component-docs.view.ts"
 import { GetStartedPage } from "../../feature/get-started/get-started.view.ts"
@@ -355,18 +355,11 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
     Platforms: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
     PlatformPage: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
     System: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
-    SystemPage: () =>
-      withReactNotice(
-        h,
-        model,
-        Match.value(page.system).pipe(
-          Match.when("loom", () => loomReactNotice),
-          Match.orElse(() => referenceReactNotice)
-        ),
-        ReferenceBody(h, model, page)
-      ),
+    SystemPage: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
     Engines: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
     EnginePage: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
+    Loom: () => ReferenceBody(h, model, page),
+    LoomPage: () => ReferenceBody(h, model, page),
     NotFound: () => []
   })
 )

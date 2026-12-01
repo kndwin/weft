@@ -1,4 +1,4 @@
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import { useId, useMemo, useState, type ReactNode } from "react"
 import { getDateFormat } from "./calendar-grid.pure.ts"
@@ -11,6 +11,10 @@ const flagOf = (on: boolean) =>
     Match.orElse(() => undefined)
   )
 
+const Root = ReactStyle.make(DateFieldWebRecipe)("div")
+const Label = ReactStyle.make(DateFieldWebRecipe, { slot: "label" })("label")
+const Input = ReactStyle.make(DateFieldWebRecipe, { slot: "input" })("input")
+
 export const DateFieldReact = ({
   label,
   value,
@@ -22,8 +26,7 @@ export const DateFieldReact = ({
   name,
   disabled = false,
   readOnly = false,
-  required = false,
-  className
+  required = false
 }: {
   readonly label: ReactNode
   readonly value?: string | null | undefined
@@ -36,9 +39,7 @@ export const DateFieldReact = ({
   readonly disabled?: boolean | undefined
   readonly readOnly?: boolean | undefined
   readonly required?: boolean | undefined
-  readonly className?: string | undefined
 }) => {
-  const classes = getRecipeClasses({ recipe: DateFieldWebRecipe, props: {} })
   const id = useId()
   const format = useMemo(() => getDateFormat({ locale }), [locale])
   const [innerValue, setInnerValue] = useState(defaultValue)
@@ -82,14 +83,11 @@ export const DateFieldReact = ({
       )
     )
   return (
-    <div className={composeClassName({ parts: [classes.root, className] })} data-disabled={flagOf(disabled)}>
-      <label className={classes.label} htmlFor={id}>
-        {label}
-      </label>
-      <input
+    <Root data-disabled={flagOf(disabled)}>
+      <Label htmlFor={id}>{label}</Label>
+      <Input
         id={id}
         type="text"
-        className={classes.input}
         placeholder={format.pattern}
         value={text}
         disabled={disabled}
@@ -130,6 +128,6 @@ export const DateFieldReact = ({
         }
       />
       {name !== undefined && <input type="hidden" name={name} value={current ?? ""} disabled={disabled} />}
-    </div>
+    </Root>
   )
 }

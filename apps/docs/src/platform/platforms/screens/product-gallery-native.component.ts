@@ -7,8 +7,8 @@ import { SelectNative } from "@weft/components/select-native"
 import { SeparatorNative } from "@weft/components/separator-native"
 import { TextNative } from "@weft/components/text-native"
 import { ToggleGroupNative } from "@weft/components/toggle-group-native"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Array, Match, Order, Schema } from "effect"
 
 const categories = [

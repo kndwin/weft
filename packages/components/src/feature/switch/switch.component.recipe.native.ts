@@ -1,5 +1,5 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Native from "@weft/engine-native/Native"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Native from "@weft/engine-native/native"
 import * as Tokens from "../../platform/token/contract.token.ts"
 import { SwitchBaseRecipe } from "./switch.component.recipe.ts"
 

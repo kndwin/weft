@@ -1,4 +1,4 @@
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { VirtualList as KitVirtualList } from "@effect/ui-kit/VirtualList"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"

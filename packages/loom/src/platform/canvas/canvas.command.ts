@@ -31,6 +31,14 @@ export class LoomRegistry extends Context.Service<LoomRegistry, ReadonlyArray<Lo
   "weft/loom/LoomRegistry"
 ) {}
 
+export class LoomLoader extends Context.Service<
+  LoomLoader,
+  (input: {
+    readonly title: string
+    readonly renderer: typeof RendererSchema.Type
+  }) => Effect.Effect<Option.Option<Loom.Loom | LoomReact.LoomReact>>
+>()("weft/loom/LoomLoader") {}
+
 const stepGap = 400
 const firstStep = 300
 
@@ -374,7 +382,20 @@ export const LoomCanvas = Mount.makeStream(
   (node: HTMLElement, _args, changes) =>
     Stream.unwrap(
       Effect.gen(function* () {
-        const looms = yield* LoomRegistry
+        const registry = yield* Effect.serviceOption(LoomRegistry)
+        const loader = yield* Effect.serviceOption(LoomLoader)
+        const load = (title: string, renderer: typeof RendererSchema.Type) =>
+          Option.match(loader, {
+            onSome: (loadLoom) => loadLoom({ title, renderer }),
+            onNone: () =>
+              Effect.succeed(
+                findLoom(
+                  Option.getOrElse(registry, () => []),
+                  title,
+                  renderer
+                )
+              )
+          })
         const out = yield* Queue.unbounded<Recording>()
         const session = yield* Ref.make(
           Option.none<{
@@ -411,7 +432,8 @@ export const LoomCanvas = Mount.makeStream(
               Match.orElse(() => Number.MAX_SAFE_INTEGER)
             )
             yield* Queue.offer(out, { clips: [], args: "", from })
-            const controls = yield* Option.match(findLoom(looms, title, renderer), {
+            const found = yield* load(title, renderer)
+            const controls = yield* Option.match(found, {
               onNone: () => Effect.succeed(noControls),
               onSome: (found) =>
                 Match.value(found).pipe(

@@ -1,7 +1,7 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Variant from "@weft/design-system/Variant"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Variant from "@weft/design-system/variant"
 import { ScrollAreaParts } from "./scroll-area.parts.constant.ts"
-import * as Style from "@weft/design-system/Style"
+import * as Style from "@weft/design-system/style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
 export const ScrollAreaBaseRecipe = Recipe.make(ScrollAreaParts)({

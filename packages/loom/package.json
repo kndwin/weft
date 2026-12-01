@@ -16,23 +16,39 @@
   ],
   "type": "module",
   "exports": {
+    "./loom": "./src/platform/loom/loom.make.ts",
+    "./loom-schema": "./src/platform/loom/loom.schema.ts",
+    "./app": "./src/platform/app/app.component.ts",
+    "./canvas": "./src/platform/canvas/canvas.command.ts",
+    "./vite": "./src/platform/vite/vite.build.ts",
+    "./route": "./src/platform/route/route.route.ts",
+    "./loom-react": "./src/platform/loom/loom-react.make.ts",
+    "./embed": "./src/platform/embed/embed.component.ts",
     "./Loom": "./src/platform/loom/loom.make.ts",
     "./LoomSchema": "./src/platform/loom/loom.schema.ts",
     "./App": "./src/platform/app/app.component.ts",
     "./Canvas": "./src/platform/canvas/canvas.command.ts",
-    "./vite": "./src/platform/vite/vite.build.ts",
     "./Route": "./src/platform/route/route.route.ts",
-    "./LoomReact": "./src/platform/loom/loom-react.make.ts"
+    "./LoomReact": "./src/platform/loom/loom-react.make.ts",
+    "./Embed": "./src/platform/embed/embed.component.ts"
   },
   "publishConfig": {
     "exports": {
+      "./loom": "./dist/platform/loom/loom.make.js",
+      "./loom-schema": "./dist/platform/loom/loom.schema.js",
+      "./app": "./dist/platform/app/app.component.js",
+      "./canvas": "./dist/platform/canvas/canvas.command.js",
+      "./vite": "./dist/platform/vite/vite.build.js",
+      "./route": "./dist/platform/route/route.route.js",
+      "./loom-react": "./dist/platform/loom/loom-react.make.js",
+      "./embed": "./dist/platform/embed/embed.component.js",
       "./Loom": "./dist/platform/loom/loom.make.js",
       "./LoomSchema": "./dist/platform/loom/loom.schema.js",
       "./App": "./dist/platform/app/app.component.js",
       "./Canvas": "./dist/platform/canvas/canvas.command.js",
-      "./vite": "./dist/platform/vite/vite.build.js",
       "./Route": "./dist/platform/route/route.route.js",
-      "./LoomReact": "./dist/platform/loom/loom-react.make.js"
+      "./LoomReact": "./dist/platform/loom/loom-react.make.js",
+      "./Embed": "./dist/platform/embed/embed.component.js"
     }
   },
   "scripts": {

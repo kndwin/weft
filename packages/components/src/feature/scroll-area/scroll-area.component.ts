@@ -1,6 +1,6 @@
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { ScrollArea as KitScrollArea } from "@effect/ui-kit/ScrollArea"
-import type * as Recipe from "@weft/design-system/Recipe"
+import type * as Recipe from "@weft/design-system/recipe"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
 import { Match } from "effect"

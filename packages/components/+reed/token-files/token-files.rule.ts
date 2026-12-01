@@ -22,7 +22,7 @@ export const TokenFilesRule = Rule.make({
       RuleExample.make({
         file: "packages/components/src/platform/token/contract.token.ts",
         code: `
-          import * as TokenColor from "@weft/design-system/TokenColor"
+          import * as TokenColor from "@weft/design-system/token-color"
 
           export const Colors = TokenColor.make("color", ["surface", "accent"])
           export const Tokens = { Colors }

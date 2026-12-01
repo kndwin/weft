@@ -1,4 +1,4 @@
-import type { Look } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
 import { ProgressReactNative } from "./progress-react-native.component.tsx"
 
 export const MeterReactNative = (props: {

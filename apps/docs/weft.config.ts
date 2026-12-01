@@ -1,4 +1,4 @@
-import * as WeftConfig from "@weft/cli/WeftConfig"
+import * as WeftConfig from "@weft/cli/weft-config"
 import { astryx } from "@weft/theme-astryx"
 import { shadcn } from "@weft/theme-shadcn"
 

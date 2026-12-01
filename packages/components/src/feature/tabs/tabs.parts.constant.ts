@@ -1,4 +1,4 @@
-import * as Kit from "@weft/design-system/Kit"
+import * as Kit from "@weft/design-system/kit"
 
 const TabsDescriptor = Kit.make({
   name: "Tabs",

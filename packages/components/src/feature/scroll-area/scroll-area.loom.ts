@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { ScrollArea } from "./scroll-area.component.ts"
 
 export const ScrollAreaLoom = Loom.make({

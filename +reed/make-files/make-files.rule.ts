@@ -12,7 +12,7 @@ export const MakeFilesRule = Rule.make({
     summary:
       "A `*.make.ts` file is a module's interface: it exports a `make` constructor, plus the types and companion constructors that go with it.",
     points: [
-      'Callers import it as a namespace: `import * as TokenColor from "@weft/design-system/TokenColor"`, then `TokenColor.make("color", ["accent"])`.',
+      'Callers import it as a namespace: `import * as TokenColor from "@weft/design-system/token-color"`, then `TokenColor.make("color", ["accent"])`.',
       "It must export `const make`.",
       "It is a data module, so `pure-files` applies: no effects at import or call time.",
       "File names are kebab-case and say what they make: `tokens/token-color.make.ts`, `theme/theme.make.ts`."

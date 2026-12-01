@@ -1,18 +1,20 @@
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area"
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import type { ReactNode } from "react"
 import { PopupScrollWebRecipe } from "./popup-scroll.component.recipe.web.ts"
 
-export const PopupScrollReact = ({ children }: { readonly children: ReactNode }) => {
-  const classes = getRecipeClasses({ recipe: PopupScrollWebRecipe, props: {} })
-  return (
-    <BaseScrollArea.Root className={classes.root}>
-      <BaseScrollArea.Viewport className={classes.viewport}>
-        <BaseScrollArea.Content>{children}</BaseScrollArea.Content>
-      </BaseScrollArea.Viewport>
-      <BaseScrollArea.Scrollbar className={classes.scrollbar}>
-        <BaseScrollArea.Thumb className={classes.thumb} />
-      </BaseScrollArea.Scrollbar>
-    </BaseScrollArea.Root>
-  )
-}
+const Root = ReactStyle.make(PopupScrollWebRecipe)(BaseScrollArea.Root)
+const Viewport = ReactStyle.make(PopupScrollWebRecipe, { slot: "viewport" })(BaseScrollArea.Viewport)
+const Scrollbar = ReactStyle.make(PopupScrollWebRecipe, { slot: "scrollbar" })(BaseScrollArea.Scrollbar)
+const Thumb = ReactStyle.make(PopupScrollWebRecipe, { slot: "thumb" })(BaseScrollArea.Thumb)
+
+export const PopupScrollReact = ({ children }: { readonly children: ReactNode }) => (
+  <Root>
+    <Viewport>
+      <BaseScrollArea.Content>{children}</BaseScrollArea.Content>
+    </Viewport>
+    <Scrollbar>
+      <Thumb />
+    </Scrollbar>
+  </Root>
+)

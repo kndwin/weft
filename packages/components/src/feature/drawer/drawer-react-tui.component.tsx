@@ -1,5 +1,5 @@
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import { getTuiStyles } from "@weft/engine-tui/styles"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { Match } from "effect"
 import { Children, type ReactNode } from "react"
 import { ButtonReactTui, type ButtonReactTuiOptions } from "../../platform/button/button-react-tui.component.tsx"

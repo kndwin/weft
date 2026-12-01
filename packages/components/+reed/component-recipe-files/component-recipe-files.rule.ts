@@ -53,13 +53,13 @@ export const ComponentRecipeFilesRule = Rule.make({
       {
         heading: "Recipe values are typed",
         paragraphs: [
-          "A recipe takes only portable properties, and its types reject anything else. Keywords and numbers come from `@weft/design-system/Style` (`Style.Display.Flex`, `Style.Length.Zero`, `Style.Opacity({ value: 0.5 })`), and lengths, colours, fonts, weights and durations are tokens: a named key is a PascalCase member (`Tokens.Weight.Semibold`, `Tokens.Radius.Full`) and a numbered step is called with its key (`Tokens.Spacing({ value: 3 })`, `Tokens.Accent({ value: 9 })`), or derived from them (`TokenColor.makeAlpha({ color, percent })`). Colours are Radix-style scales, 1 to 12."
+          "A recipe takes only portable properties, and its types reject anything else. Keywords and numbers come from `@weft/design-system/style` (`Style.Display.Flex`, `Style.Length.Zero`, `Style.Opacity({ value: 0.5 })`), and lengths, colours, fonts, weights and durations are tokens: a named key is a PascalCase member (`Tokens.Weight.Semibold`, `Tokens.Radius.Full`) and a numbered step is called with its key (`Tokens.Spacing({ value: 3 })`, `Tokens.Accent({ value: 9 })`), or derived from them (`TokenColor.makeAlpha({ color, percent })`). Colours are Radix-style scales, 1 to 12."
         ]
       },
       {
         heading: "Overrides take their target's styles, typed too",
         paragraphs: [
-          "A web override takes cursors, transitions, radii, shadows, grid, `calc()` and media queries, each as a constructor from `@weft/engine-html-css/Web` (`Web.Cursor.Pointer`, `Web.OutlineStyle.Solid`), never a string. Colours, lengths, durations and shadows are still tokens. No raw `#hex`, `rgb()`, `oklch()`, `12px`, `1rem` or `150ms`, in any kind, and no `Style.Length.Px`: a length is a token."
+          "A web override takes cursors, transitions, radii, shadows, grid, `calc()` and media queries, each as a constructor from `@weft/engine-html-css/web` (`Web.Cursor.Pointer`, `Web.OutlineStyle.Solid`), never a string. Colours, lengths, durations and shadows are still tokens. No raw `#hex`, `rgb()`, `oklch()`, `12px`, `1rem` or `150ms`, in any kind, and no `Style.Length.Px`: a length is a token."
         ]
       },
       {
@@ -71,8 +71,8 @@ export const ComponentRecipeFilesRule = Rule.make({
       RuleExample.make({
         file: "packages/components/src/feature/button/button.component.recipe.ts",
         code: `
-          import * as Recipe from "@weft/design-system/Recipe"
-          import * as Style from "@weft/design-system/Style"
+          import * as Recipe from "@weft/design-system/recipe"
+          import * as Style from "@weft/design-system/style"
           import { ButtonParts } from "./button.parts.constant.ts"
           import * as Tokens from "./contract.token.ts"
 
@@ -85,8 +85,8 @@ export const ComponentRecipeFilesRule = Rule.make({
         title: "an override for one target",
         file: "packages/components/src/feature/button/button.component.recipe.web.ts",
         code: `
-          import * as Recipe from "@weft/design-system/Recipe"
-          import * as Web from "@weft/engine-html-css/Web"
+          import * as Recipe from "@weft/design-system/recipe"
+          import * as Web from "@weft/engine-html-css/web"
           import { ButtonBaseRecipe } from "./button.component.recipe.ts"
           import * as Tokens from "./contract.token.ts"
 
@@ -102,8 +102,8 @@ export const ComponentRecipeFilesRule = Rule.make({
         title: "raw value",
         file: "packages/components/src/feature/button/button.component.recipe.web.ts",
         code: `
-          import * as Recipe from "@weft/design-system/Recipe"
-          import * as Web from "@weft/engine-html-css/Web"
+          import * as Recipe from "@weft/design-system/recipe"
+          import * as Web from "@weft/engine-html-css/web"
           import { ButtonBaseRecipe } from "./button.component.recipe.ts"
 
           export const ButtonWebRecipe = Recipe.makeOverride(
@@ -117,8 +117,8 @@ export const ComponentRecipeFilesRule = Rule.make({
         title: "a raw length",
         file: "packages/components/src/feature/button/button.component.recipe.ts",
         code: `
-          import * as Recipe from "@weft/design-system/Recipe"
-          import * as Style from "@weft/design-system/Style"
+          import * as Recipe from "@weft/design-system/recipe"
+          import * as Style from "@weft/design-system/style"
           import { ButtonParts } from "./button.parts.constant.ts"
 
           export const ButtonBaseRecipe = Recipe.make(ButtonParts)({ base: { root: { gap: Style.Length.Px({ value: 12 }) } } })

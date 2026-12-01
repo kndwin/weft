@@ -1,4 +1,4 @@
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { Checkbox as KitCheckbox } from "@effect/ui-kit/Checkbox"
 import { CheckboxGroup as KitCheckboxGroup } from "@effect/ui-kit/CheckboxGroup"
 import type { Html } from "@effect/ui/html"

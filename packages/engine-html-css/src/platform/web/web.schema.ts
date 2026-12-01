@@ -1,4 +1,4 @@
-import { PercentSchema, PxSchema } from "@weft/design-system/StyleSchema"
+import { PercentSchema, PxSchema } from "@weft/design-system/style-schema"
 import { Schema } from "effect"
 
 const RefSchema = Schema.String.check(Schema.isPattern(/^(var|calc|color-mix)\(/))

@@ -1,13 +1,16 @@
 import { Toolbar as BaseToolbar } from "@base-ui/react/toolbar"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import { ButtonWebRecipe } from "../../platform/button/button.component.recipe.web.ts"
 import { ToolbarWebRecipe } from "./toolbar.component.recipe.web.ts"
 
+const Root = ReactStyle.make(ToolbarWebRecipe)(BaseToolbar.Root)
+const Separator = ReactStyle.make(ToolbarWebRecipe, { slot: "separator" })(BaseToolbar.Separator)
+const Button = ReactStyle.make(ButtonWebRecipe)(BaseToolbar.Button)
+
 export const ToolbarReact = ({
   label,
   items,
-  className,
   ...root
 }: Omit<BaseToolbar.Root.Props, "className" | "render" | "children"> & {
   readonly label: string
@@ -22,34 +25,28 @@ export const ToolbarReact = ({
       }
     | "separator"
   >
-  readonly className?: string | undefined
-}) => {
-  const classes = getRecipeClasses({ recipe: ToolbarWebRecipe, props: {} })
-  const button = getRecipeClasses({ recipe: ButtonWebRecipe, props: { tone: "ghost", size: "1" } })
-  return (
-    <BaseToolbar.Root {...root} aria-label={label} className={composeClassName({ parts: [classes.root, className] })}>
-      {items.map((entry, index) =>
-        Match.value(entry).pipe(
-          Match.when("separator", () => (
-            <BaseToolbar.Separator key={`separator-${index}`} className={classes.separator} />
-          )),
-          Match.orElse((item) => (
-            <BaseToolbar.Button
-              key={item.value}
-              className={button.root}
-              disabled={item.disabled}
-              aria-pressed={item.pressed}
-              aria-label={Match.value(item.glyph).pipe(
-                Match.when(undefined, () => undefined),
-                Match.orElse(() => item.label)
-              )}
-              onClick={item.onClick}
-            >
-              {item.glyph ?? item.label}
-            </BaseToolbar.Button>
-          ))
-        )
-      )}
-    </BaseToolbar.Root>
-  )
-}
+}) => (
+  <Root {...root} aria-label={label}>
+    {items.map((entry, index) =>
+      Match.value(entry).pipe(
+        Match.when("separator", () => <Separator key={`separator-${index}`} />),
+        Match.orElse((item) => (
+          <Button
+            key={item.value}
+            tone="ghost"
+            size="1"
+            disabled={item.disabled}
+            aria-pressed={item.pressed}
+            aria-label={Match.value(item.glyph).pipe(
+              Match.when(undefined, () => undefined),
+              Match.orElse(() => item.label)
+            )}
+            onClick={item.onClick}
+          >
+            {item.glyph ?? item.label}
+          </Button>
+        ))
+      )
+    )}
+  </Root>
+)

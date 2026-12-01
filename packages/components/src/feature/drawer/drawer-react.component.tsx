@@ -1,6 +1,6 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer"
-import type * as Recipe from "@weft/design-system/Recipe"
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import type * as Recipe from "@weft/design-system/recipe"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import type { ReactNode } from "react"
 import { ButtonWebRecipe } from "../../platform/button/button.component.recipe.web.ts"
@@ -14,6 +14,17 @@ const getSwipeDirection = (side: DrawerSide) =>
     Match.when("bottom", () => "down" as const),
     Match.orElse(() => "right" as const)
   )
+
+const Trigger = ReactStyle.make(ButtonWebRecipe)(BaseDrawer.Trigger)
+const Backdrop = ReactStyle.make(DrawerWebRecipe, { slot: "backdrop" })(BaseDrawer.Backdrop)
+const Viewport = ReactStyle.make(DrawerWebRecipe, { slot: "viewport" })(BaseDrawer.Viewport)
+const Popup = ReactStyle.make(DrawerWebRecipe, { slot: "popup" })(BaseDrawer.Popup)
+const Handle = ReactStyle.make(DrawerWebRecipe, { slot: "handle" })("div")
+const Title = ReactStyle.make(DrawerWebRecipe, { slot: "title" })(BaseDrawer.Title)
+const Description = ReactStyle.make(DrawerWebRecipe, { slot: "description" })(BaseDrawer.Description)
+const Content = ReactStyle.make(DrawerWebRecipe, { slot: "content" })(BaseDrawer.Content)
+const Footer = ReactStyle.make(DrawerWebRecipe, { slot: "footer" })("div")
+const Close = ReactStyle.make(ButtonWebRecipe)(BaseDrawer.Close)
 
 export const DrawerReact = ({
   trigger,
@@ -32,32 +43,26 @@ export const DrawerReact = ({
     readonly children?: ReactNode
     readonly footer?: ReactNode
     readonly container?: BaseDrawer.Portal.Props["container"]
-  }) => {
-  const classes = getRecipeClasses({ recipe: DrawerWebRecipe, props: { side } })
-  const button = getRecipeClasses({ recipe: ButtonWebRecipe, props: {} })
-  return (
-    <BaseDrawer.Root swipeDirection={getSwipeDirection(side)} {...root}>
-      <BaseDrawer.Trigger className={button.root}>{trigger}</BaseDrawer.Trigger>
-      <BaseDrawer.Portal container={container}>
-        <BaseDrawer.Backdrop className={classes.backdrop} />
-        <BaseDrawer.Viewport className={classes.viewport}>
-          <BaseDrawer.Popup className={classes.popup}>
-            <div className={classes.handle} aria-hidden="true" />
-            <BaseDrawer.Title className={classes.title}>{title}</BaseDrawer.Title>
-            {Match.value(description).pipe(
-              Match.when(undefined, () => null),
-              Match.orElse((text) => (
-                <BaseDrawer.Description className={classes.description}>{text}</BaseDrawer.Description>
-              ))
-            )}
-            <BaseDrawer.Content className={classes.content}>{children}</BaseDrawer.Content>
-            <div className={classes.footer}>
-              {footer}
-              <BaseDrawer.Close className={button.root}>Close</BaseDrawer.Close>
-            </div>
-          </BaseDrawer.Popup>
-        </BaseDrawer.Viewport>
-      </BaseDrawer.Portal>
-    </BaseDrawer.Root>
-  )
-}
+  }) => (
+  <BaseDrawer.Root swipeDirection={getSwipeDirection(side)} {...root}>
+    <Trigger>{trigger}</Trigger>
+    <BaseDrawer.Portal container={container}>
+      <Backdrop />
+      <Viewport>
+        <Popup side={side}>
+          <Handle side={side} aria-hidden="true" />
+          <Title>{title}</Title>
+          {Match.value(description).pipe(
+            Match.when(undefined, () => null),
+            Match.orElse((text) => <Description>{text}</Description>)
+          )}
+          <Content>{children}</Content>
+          <Footer>
+            {footer}
+            <Close>Close</Close>
+          </Footer>
+        </Popup>
+      </Viewport>
+    </BaseDrawer.Portal>
+  </BaseDrawer.Root>
+)

@@ -1,7 +1,11 @@
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card"
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import type { ReactNode } from "react"
 import { PreviewCardWebRecipe } from "./preview-card.component.recipe.web.ts"
+
+const Trigger = ReactStyle.make(PreviewCardWebRecipe, { slot: "trigger" })(BasePreviewCard.Trigger)
+const Positioner = ReactStyle.make(PreviewCardWebRecipe, { slot: "positioner" })(BasePreviewCard.Positioner)
+const Popup = ReactStyle.make(PreviewCardWebRecipe, { slot: "popup" })(BasePreviewCard.Popup)
 
 export const PreviewCardReact = ({
   trigger,
@@ -16,18 +20,13 @@ export const PreviewCardReact = ({
   readonly children: ReactNode
   readonly side?: "top" | "bottom" | "left" | "right" | undefined
   readonly container?: BasePreviewCard.Portal.Props["container"]
-}) => {
-  const classes = getRecipeClasses({ recipe: PreviewCardWebRecipe, props: {} })
-  return (
-    <BasePreviewCard.Root {...root}>
-      <BasePreviewCard.Trigger className={classes.trigger} href={href}>
-        {trigger}
-      </BasePreviewCard.Trigger>
-      <BasePreviewCard.Portal container={container}>
-        <BasePreviewCard.Positioner className={classes.positioner} side={side ?? "bottom"} sideOffset={8}>
-          <BasePreviewCard.Popup className={classes.popup}>{children}</BasePreviewCard.Popup>
-        </BasePreviewCard.Positioner>
-      </BasePreviewCard.Portal>
-    </BasePreviewCard.Root>
-  )
-}
+}) => (
+  <BasePreviewCard.Root {...root}>
+    <Trigger href={href}>{trigger}</Trigger>
+    <BasePreviewCard.Portal container={container}>
+      <Positioner side={side ?? "bottom"} sideOffset={8}>
+        <Popup>{children}</Popup>
+      </Positioner>
+    </BasePreviewCard.Portal>
+  </BasePreviewCard.Root>
+)

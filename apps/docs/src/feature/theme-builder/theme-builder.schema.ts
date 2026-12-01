@@ -1,5 +1,5 @@
 import { UiSchema } from "@effect/ui"
-import { ChoicesSchema } from "@weft/components/CustomizeSchema"
+import { ChoicesSchema } from "@weft/components/customize-schema"
 import { Schema } from "effect"
 import { ModeSchema, VarsSchema } from "../../platform/theme/theme.schema.ts"
 

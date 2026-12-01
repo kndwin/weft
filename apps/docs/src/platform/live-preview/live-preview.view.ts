@@ -1,5 +1,5 @@
 import { Text } from "@weft/components/text"
-import { mapCssColorToHex } from "@weft/design-system/Color"
+import { mapCssColorToHex } from "@weft/design-system/color"
 import { Match, Option } from "effect"
 import * as MockHost from "../mock-host/mock-host.make.ts"
 import { NativeTree, TuiTree } from "../mock-host/mock-host.view.ts"

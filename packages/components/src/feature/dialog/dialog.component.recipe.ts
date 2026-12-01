@@ -1,8 +1,8 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Variant from "@weft/design-system/Variant"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Variant from "@weft/design-system/variant"
 import { ControlSizeSchema } from "../../platform/scale/scales.schema.ts"
 import { DialogParts } from "./dialog.parts.constant.ts"
-import * as Style from "@weft/design-system/Style"
+import * as Style from "@weft/design-system/style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
 export const DialogBaseRecipe = Recipe.make(DialogParts)({

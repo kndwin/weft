@@ -1,4 +1,4 @@
-import type { Look } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
 import { CalendarReactNative } from "./calendar-react-native.component.tsx"
 
 export const RangeCalendarReactNative = ({

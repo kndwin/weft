@@ -1,6 +1,6 @@
 import type * as UiNative from "@effect/ui-native/Native"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { getNativeStyles } from "@weft/engine-native/Styles"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { getNativeStyles } from "@weft/engine-native/styles"
 import { Array, Match, Number } from "effect"
 import { TextNative } from "../../platform/text/text-native.component.ts"
 import { VirtualListNativeRecipe } from "./virtual-list.component.recipe.native.ts"

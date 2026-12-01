@@ -6,6 +6,7 @@ import buttonTuiRecipe from "../../../../../packages/components/src/platform/but
 import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.web.ts?raw"
 import buttonTuiComponent from "../../../../../packages/components/src/platform/button/button-tui.component.ts?raw"
 import selectLoom from "../../../../../packages/components/src/feature/select/select.loom.ts?raw"
+import buttonReactLoom from "../../../../../packages/components/src/platform/button/button-react.loom.tsx?raw"
 import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
 import { effectUiBase, effectUiCommit, weftBase } from "@weft/cli/templates"
 import { Schema } from "effect"
@@ -15,6 +16,7 @@ import {
   DiagramBlockSchema,
   EntriesBlockSchema,
   ImageBlockSchema,
+  LoomBlockSchema,
   CodeBlockSchema,
   type ContentSection,
   NoticeBlockSchema,
@@ -26,38 +28,39 @@ import type { SystemPageId } from "../../platform/content/system.schema.ts"
 
 const text = (value: string) => TextBlockSchema.make({ text: value })
 
-export const modulesList = `@weft/design-system/TokenColor       Color tokens, and makeAlpha
-@weft/design-system/TokenLength      Length tokens, and makeCalc
-@weft/design-system/TokenDuration    Duration tokens
-@weft/design-system/TokenFont        font stack tokens
-@weft/design-system/TokenShadow      box-shadow tokens
-@weft/design-system/TokenWeight      font weight tokens
-@weft/design-system/Token            the Ref, Group and Input types
-@weft/design-system/Kit              Kit.make and Kit.makeSingle: parts and their states
-@weft/design-system/Variant          Variant.make and Variant.makeFlag
-@weft/design-system/Recipe           Recipe.make, Recipe.makeOverride, and Recipe.Props for a component's props
-@weft/design-system/Style            typed values: Style.Display.Flex, Style.Length.Zero, Style.Opacity({ value })
-@weft/design-system/StyleSchema      the Schemas behind those values
-@weft/design-system/Rule             PortableDecl and portableProps: what a recipe may declare
-@weft/design-system/EngineTarget     EngineTarget.make: a target an engine renders, with its own styles and states
-@weft/design-system/Theme            Theme.make
-@weft/design-system/ThemeSchema      the shape of a compiled theme
-@weft/design-system/ThemeSource      mapVarsToThemeSource: a theme written out as source
-@weft/design-system/Manifest         Manifest.make: the contract and recipes as data
+export const modulesList = `@weft/design-system/token-color       Color tokens, and makeAlpha
+@weft/design-system/token-length      Length tokens, and makeCalc
+@weft/design-system/token-duration    Duration tokens
+@weft/design-system/token-font        font stack tokens
+@weft/design-system/token-shadow      box-shadow tokens
+@weft/design-system/token-weight      font weight tokens
+@weft/design-system/token            the Ref, Group and Input types
+@weft/design-system/kit              Kit.make and Kit.makeSingle: parts and their states
+@weft/design-system/variant          Variant.make and Variant.makeFlag
+@weft/design-system/recipe           Recipe.make, Recipe.makeOverride, and Recipe.Props for a component's props
+@weft/design-system/style            typed values: Style.Display.Flex, Style.Length.Zero, Style.Opacity({ value })
+@weft/design-system/style-schema      the Schemas behind those values
+@weft/design-system/rule             PortableDecl and portableProps: what a recipe may declare
+@weft/design-system/engine-target     EngineTarget.make: a target an engine renders, with its own styles and states
+@weft/design-system/theme            Theme.make
+@weft/design-system/theme-schema      the shape of a compiled theme
+@weft/design-system/theme-source      mapVarsToThemeSource: a theme written out as source
+@weft/design-system/manifest         Manifest.make: the contract and recipes as data
 
-@weft/engine-html-css/Web            the web target and its CSS declarations, for Recipe.makeOverride
+@weft/engine-html-css/web            the web target and its CSS declarations, for Recipe.makeOverride
 @weft/engine-html-css/adapter        the adapter the web engine compiles recipes and themes with
-@weft/engine-html-css/Classes        getRecipeClasses: a compiled recipe's class names per slot
-@weft/engine-html-css/Element        Element.make: a styled element with one root
+@weft/engine-html-css/classes        getRecipeClasses: a compiled recipe's class names per slot
+@weft/engine-html-css/effect-ui-style  EffectUIStyle.make: a one-root recipe as an Effect UI element
+@weft/engine-html-css/react-style      ReactStyle.make: a one-root recipe as a React component, variants as props
 @weft/engine-html-css/vite           makePlugin, the compiler's own Vite plugin
 
-@weft/engine-tui/Tui                 the terminal target, borders and attributes
-@weft/engine-tui/Styles              getTuiStyles: a recipe resolved to OpenTUI styles`
+@weft/engine-tui/tui                 the terminal target, borders and attributes
+@weft/engine-tui/styles              getTuiStyles: a recipe resolved to OpenTUI styles`
 
-export const tokensFile = `import * as TokenColor from "@weft/design-system/TokenColor"
-import * as TokenDuration from "@weft/design-system/TokenDuration"
-import * as TokenLength from "@weft/design-system/TokenLength"
-import * as TokenWeight from "@weft/design-system/TokenWeight"
+export const tokensFile = `import * as TokenColor from "@weft/design-system/token-color"
+import * as TokenDuration from "@weft/design-system/token-duration"
+import * as TokenLength from "@weft/design-system/token-length"
+import * as TokenWeight from "@weft/design-system/token-weight"
 
 export const Gray = TokenColor.make("gray", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
 export const Accent = TokenColor.make("accent", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, "contrast"])
@@ -81,7 +84,7 @@ TokenColor.makeAlpha({ color: Tokens.Accent({ value: 9 }), percent: 12 })
 TokenLength.makeCalc\`\${Tokens.Spacing({ value: 4 })} * 2\`
 // "calc(var(--spacing-4) * 2)", a Ref<"Length"> for web overrides only: calc() is CSS`
 
-export const partsFile = `import * as Kit from "@weft/design-system/Kit"
+export const partsFile = `import * as Kit from "@weft/design-system/kit"
 
 const CardDescriptor = Kit.make({
   name: "Card",
@@ -99,8 +102,8 @@ export const CardParts: CardParts = CardDescriptor
 
 export const BadgeParts = Kit.makeSingle("Badge", { active: "[data-active]" })`
 
-export const webRecipeFile = `import * as Recipe from "@weft/design-system/Recipe"
-import * as Web from "@weft/engine-html-css/Web"
+export const webRecipeFile = `import * as Recipe from "@weft/design-system/recipe"
+import * as Web from "@weft/engine-html-css/web"
 import { BadgeBaseRecipe, CardBaseRecipe } from "./card.component.recipe.ts"
 import * as Tokens from "./tokens.ts"
 
@@ -122,10 +125,10 @@ export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
   base: { root: { borderRadius: Tokens.Radius.Full } }
 })`
 
-export const recipeFile = `import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
-import * as TokenColor from "@weft/design-system/TokenColor"
-import * as Variant from "@weft/design-system/Variant"
+export const recipeFile = `import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
+import * as TokenColor from "@weft/design-system/token-color"
+import * as Variant from "@weft/design-system/variant"
 import { Schema } from "effect"
 import { BadgeParts, CardParts } from "./card.parts.constant.ts"
 import * as Tokens from "./tokens.ts"
@@ -182,9 +185,9 @@ states: { open: { … } }                     // Badge has no "open" state
 // and in a web override:
 cursor: "pointer"                           // a CSS string: use Web.Cursor.Pointer`
 
-export const componentFile = `import type * as Recipe from "@weft/design-system/Recipe"
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
-import * as Element from "@weft/engine-html-css/Element"
+export const componentFile = `import type * as Recipe from "@weft/design-system/recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
+import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
 import type { Html } from "@effect/ui/html"
 import { BadgeWebRecipe, CardWebRecipe } from "./card.component.recipe.web.ts"
 
@@ -198,13 +201,28 @@ export const Card = <Msg>(h: Html.H<Msg>, options: CardProps & { readonly title:
   )
 }
 
-export const Badge = Element.make(BadgeWebRecipe)
+export const Badge = EffectUIStyle.make(BadgeWebRecipe)
 `
 
 export const usageExample = `Card(h, { tone: "accent", compact: true, title: "Weft", body: "Styled at build time." })
 Badge(h.span, { class: "extra" }).children("New")`
 
-export const themeFile = `import * as Theme from "@weft/design-system/Theme"
+export const effectUiStyleExample = `import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
+
+export const Badge = EffectUIStyle.make(BadgeWebRecipe)
+
+Badge(h.span, { tone: "accent" }).children("New")
+Badge(h.a.attr("href", "/new"), { tone: "accent", class: "pulse" }).children("New")`
+
+export const reactStyleExample = `import * as ReactStyle from "@weft/engine-html-css/react-style"
+
+export const Badge = ReactStyle.make(BadgeWebRecipe)("span")
+export const BadgeLink = ReactStyle.make(BadgeWebRecipe)("a")
+
+<Badge tone="accent">New</Badge>
+<BadgeLink tone="accent" href="/new">New</BadgeLink>`
+
+export const themeFile = `import * as Theme from "@weft/design-system/theme"
 import { Layer } from "effect"
 import { Tokens } from "./tokens.ts"
 
@@ -302,7 +320,7 @@ export const themeError = `Theme "brand" has invalid token values:
 expected #hex, rgb(), hsl() or oklch()
   at ["Accent"]["9"]`
 
-export const manifestExample = `import * as Manifest from "@weft/design-system/Manifest"
+export const manifestExample = `import * as Manifest from "@weft/design-system/manifest"
 import { CardWebRecipe } from "./card.component.recipe.web.ts"
 import { Tokens } from "./tokens.ts"
 
@@ -358,8 +376,8 @@ badge.component.recipe.web.ts  a small module of class names
                                   ▼  render
 getRecipeClasses(props)        "Badge_root__c3mjl8 Badge_root_tone_accent__bgvbr1 …"`
 
-export const badgeWebRecipeFile = `import * as Recipe from "@weft/design-system/Recipe"
-import * as Web from "@weft/engine-html-css/Web"
+export const badgeWebRecipeFile = `import * as Recipe from "@weft/design-system/recipe"
+import * as Web from "@weft/engine-html-css/web"
 import { BadgeBaseRecipe } from "./badge.component.recipe.ts"
 import * as Tokens from "./tokens.ts"
 
@@ -373,10 +391,10 @@ export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
   }
 })`
 
-export const badgeRecipeFile = `import * as Kit from "@weft/design-system/Kit"
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
-import * as Variant from "@weft/design-system/Variant"
+export const badgeRecipeFile = `import * as Kit from "@weft/design-system/kit"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
+import * as Variant from "@weft/design-system/variant"
 import { Schema } from "effect"
 import * as Tokens from "./tokens.ts"
 
@@ -553,7 +571,7 @@ const loomStepKinds = `scenarios: {
   }
 }`
 
-const loomConfig = `import * as WeftConfig from "@weft/cli/WeftConfig"
+const loomConfig = `import * as WeftConfig from "@weft/cli/weft-config"
 import { brand } from "./src/brand.theme.ts"
 import { dark } from "./src/dark.theme.ts"
 
@@ -570,7 +588,7 @@ const loomAddresses = `/__weft/loom?story=Select&scenario=opens            a sce
 /__weft/loom?story=Pricing&view=full&width=phone   only the story, 390px wide
 /__weft/loom?follow=sketches&view=full             whichever sketch was saved last`
 
-const loomSketch = `import * as Loom from "@weft/loom/Loom"
+const loomSketch = `import * as Loom from "@weft/loom/loom"
 import { Button } from "@/components/ui/button"
 import { HStack, VStack } from "@/components/ui/stack"
 import { Text } from "@/components/ui/text"
@@ -607,7 +625,7 @@ export interface SystemPageContent {
   readonly sections: ReadonlyArray<ContentSection>
 }
 
-const targetTokens = `import * as Style from "@weft/design-system/Style"
+const targetTokens = `import * as Style from "@weft/design-system/style"
 import * as Tokens from "./tokens.ts"
 
 display: Style.Display.InlineFlex,          // a Style value: layout, the same in every theme
@@ -732,7 +750,7 @@ export const nativeOnly = `base: {
   }
 }`
 
-export const engineTargetExample = `import * as EngineTarget from "@weft/design-system/EngineTarget"
+export const engineTargetExample = `import * as EngineTarget from "@weft/design-system/engine-target"
 import { Schema } from "effect"
 
 export const Target = EngineTarget.make("canvas", {
@@ -762,11 +780,11 @@ Recipe.makeOverride(BadgeBaseRecipe, Tui.Target)({
   base: { root: { border: Tui.Border.Rounded } }
 })`
 
-export const packageDesignSystem = `import * as Kit from "@weft/design-system/Kit"
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
-import * as Theme from "@weft/design-system/Theme"
-import * as TokenColor from "@weft/design-system/TokenColor"`
+export const packageDesignSystem = `import * as Kit from "@weft/design-system/kit"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
+import * as Theme from "@weft/design-system/theme"
+import * as TokenColor from "@weft/design-system/token-color"`
 
 export const packageNative = `getNativeStyles({ recipe: ButtonNativeRecipe, theme: shadcn, mode: "dark", props: { tone: "primary" } })`
 
@@ -804,15 +822,15 @@ export const cssVariants = `.Badge_root_tone_accent__bgvbr1{background:var(--acc
 export const cssFlags = `.Badge_root_pill_true__1pwhmcc{padding-inline:var(--spacing-2)}`
 export const cssCompound = `.Badge_root_compound_0__1l4zj2a{font-weight:var(--weight-semibold)}`
 
-export const kitRecipeTokens = `import * as Kit from "@weft/design-system/Kit"
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
-import * as Theme from "@weft/design-system/Theme"
-import * as TokenColor from "@weft/design-system/TokenColor"
-import * as TokenLength from "@weft/design-system/TokenLength"
-import * as Variant from "@weft/design-system/Variant"
-import * as Element from "@weft/engine-html-css/Element"
-import * as Web from "@weft/engine-html-css/Web"
+export const kitRecipeTokens = `import * as Kit from "@weft/design-system/kit"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
+import * as Theme from "@weft/design-system/theme"
+import * as TokenColor from "@weft/design-system/token-color"
+import * as TokenLength from "@weft/design-system/token-length"
+import * as Variant from "@weft/design-system/variant"
+import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
+import * as Web from "@weft/engine-html-css/web"
 import { Layer, Schema } from "effect"
 
 // tokens.ts: the names, and the kind of each. No values.
@@ -862,7 +880,7 @@ export const brand = Theme.make(Tokens, {
 })
 
 // badge.component.ts: props pick a variant, the engine already wrote the CSS.
-export const Badge = Element.make(BadgeWebRecipe)
+export const Badge = EffectUIStyle.make(BadgeWebRecipe)
 Badge(h.span, { tone: "accent" }).attr("data-active", "").children("New")`
 
 const sourcePages = {
@@ -875,7 +893,7 @@ const sourcePages = {
         heading: "One recipe",
         blocks: [
           text(
-            "A recipe says how a component looks using only portable styles: layout, spacing, colour, weight, states. Values are typed, so an engine reads data instead of parsing CSS strings. Keywords and numbers come from @weft/design-system/Style, and tokens are named members or numbered steps: Tokens.Weight.Semibold, Tokens.Spacing({ value: 2 })."
+            "A recipe says how a component looks using only portable styles: layout, spacing, colour, weight, states. Values are typed, so an engine reads data instead of parsing CSS strings. Keywords and numbers come from @weft/design-system/style, and tokens are named members or numbered steps: Tokens.Weight.Semibold, Tokens.Spacing({ value: 2 })."
           ),
           CodeBlockSchema.make({ code: targetTokens }),
           CodeBlockSchema.make({
@@ -928,7 +946,7 @@ const sourcePages = {
         heading: "2. A terminal override",
         blocks: [
           text(
-            "Start from the component's portable recipe and add what only a terminal can do: a border style and text attributes, from @weft/engine-tui/Tui. Tui.Target lists the states a terminal can show, so a hover state here is a type error."
+            "Start from the component's portable recipe and add what only a terminal can do: a border style and text attributes, from @weft/engine-tui/tui. Tui.Target lists the states a terminal can show, so a hover state here is a type error."
           ),
           CodeBlockSchema.make({ code: buttonTuiRecipe, title: "button.component.recipe.tui.ts" })
         ]
@@ -985,7 +1003,7 @@ const sourcePages = {
         heading: "2. A native override",
         blocks: [
           text(
-            "Start from the component's portable recipe and add what only a native view draws, from @weft/engine-native/Native: a corner radius, iOS's continuous corner curve, and how it looks while a finger is on it. Native.Target lists the states a native view can show. There's no hover, so a hover state here is a type error."
+            "Start from the component's portable recipe and add what only a native view draws, from @weft/engine-native/native: a corner radius, iOS's continuous corner curve, and how it looks while a finger is on it. Native.Target lists the states a native view can show. There's no hover, so a hover state here is a type error."
           ),
           CodeBlockSchema.make({ code: buttonNativeRecipe, title: "button.component.recipe.native.ts" })
         ]
@@ -1066,7 +1084,7 @@ const sourcePages = {
         heading: "How a recipe resolves",
         blocks: [
           text(
-            "The engine walks the same order as the web and terminal engines, base, then each variant value, then matching compound rules, then states, later wins, through getSlotDeclarations from @weft/design-system/Resolve, which all the runtime engines share. Token references are read from the theme's values for the mode, so switching mode or theme is just another render."
+            "The engine walks the same order as the web and terminal engines, base, then each variant value, then matching compound rules, then states, later wins, through getSlotDeclarations from @weft/design-system/resolve, which all the runtime engines share. Token references are read from the theme's values for the mode, so switching mode or theme is just another render."
           )
         ]
       }
@@ -1605,7 +1623,7 @@ const sourcePages = {
         heading: "Declarations are typed",
         blocks: [
           text(
-            'A recipe takes only portable properties, and every value is typed. Colours take Color tokens. Spacing, sizes, borders and font size take a Length token, or Style.Length.Zero, Auto, Fill and NoLimit. Keywords are Style values, such as Style.Display.Flex and Style.Align.Center, and opacity, line height and flex factors are Style.Opacity({ value }) and the like, checked when they\'re made. Fonts, weights and durations take their own token kinds. A web override is typed the same way: every web-only value has a constructor in @weft/engine-html-css/Web, such as Web.Cursor.Pointer, Web.OutlineStyle.Solid and Web.TransitionProperty({ value: ["opacity"] }), with structured ones for transforms, grid templates, var() and calc(). So a hard-coded value, a CSS string or a web-only property in a recipe is a type error, and so is a string in a web override:'
+            'A recipe takes only portable properties, and every value is typed. Colours take Color tokens. Spacing, sizes, borders and font size take a Length token, or Style.Length.Zero, Auto, Fill and NoLimit. Keywords are Style values, such as Style.Display.Flex and Style.Align.Center, and opacity, line height and flex factors are Style.Opacity({ value }) and the like, checked when they\'re made. Fonts, weights and durations take their own token kinds. A web override is typed the same way: every web-only value has a constructor in @weft/engine-html-css/web, such as Web.Cursor.Pointer, Web.OutlineStyle.Solid and Web.TransitionProperty({ value: ["opacity"] }), with structured ones for transforms, grid templates, var() and calc(). So a hard-coded value, a CSS string or a web-only property in a recipe is a type error, and so is a string in a web override:'
           ),
           CodeBlockSchema.make({ code: typeErrors })
         ]
@@ -1614,13 +1632,37 @@ const sourcePages = {
         heading: "Using a recipe",
         blocks: [
           text(
-            "Recipe files are named *.component.recipe.ts and *.component.recipe.web.ts, and the build replaces each one with its class names. A web component uses the web override. getRecipeClasses, from @weft/engine-html-css/Classes, gives you a class name per part for the props passed, with defaults filled in and compound rules applied. Recipe.Props is the props type, built from the variants."
+            "Recipe files are named *.component.recipe.ts and *.component.recipe.web.ts, and the build replaces each one with its class names. A web component uses the web override. getRecipeClasses, from @weft/engine-html-css/classes, gives you a class name per part for the props passed, with defaults filled in and compound rules applied. Recipe.Props is the props type, built from the variants."
           ),
           CodeBlockSchema.make({ code: componentFile, title: "card.ts" }),
           text(
-            "For a recipe with only a root part, Element.make turns it into a function that styles any element and adds an optional class. Weft's Text, Stack and Section are made this way."
+            "For a recipe with only a root part, EffectUIStyle.make turns it into a function that styles any element and adds an optional class. Weft's Text, Stack and Section are made this way."
           ),
           CodeBlockSchema.make({ code: usageExample })
+        ]
+      },
+      {
+        heading: "EffectUIStyle and ReactStyle",
+        blocks: [
+          text(
+            "Both turn a one-root recipe into something you use with props, and both put the same compiled class names on it. They differ in when you pick the element, and in whether you can add a class."
+          ),
+          EntriesBlockSchema.make({
+            entries: [
+              {
+                title: "EffectUIStyle.make(recipe)",
+                text: "For Effect UI. Gives a function that styles whichever element you pass where you use it, then hands it back so you keep chaining .attr, .on and .children. Its options are the recipe's variants plus an optional class.",
+                mono: true,
+                code: effectUiStyleExample
+              },
+              {
+                title: "ReactStyle.make(recipe)(Component)",
+                text: "For React. Binds the element or component once and gives a React component. Its props are the wrapped component's own props plus the recipe's variants, typed from the recipe. There is no className: a different look is a new variant in the recipe.",
+                mono: true,
+                code: reactStyleExample
+              }
+            ]
+          })
         ]
       }
     ]
@@ -1895,7 +1937,7 @@ const sourcePages = {
           ),
           CodeBlockSchema.make({ code: badgeRuntimeCalls }),
           text(
-            "getRecipeClasses calls every slot with only the props that are variants, and returns a class per slot. Element.make does the same for a single root. Nothing is injected into the page at runtime and nothing is computed from tokens: the CSS was all written at build time."
+            "getRecipeClasses calls every slot with only the props that are variants, and returns a class per slot. EffectUIStyle.make does the same for a single root. Nothing is injected into the page at runtime and nothing is computed from tokens: the CSS was all written at build time."
           )
         ]
       },
@@ -1979,6 +2021,22 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
     }),
     sections: [
       {
+        heading: "How it works",
+        blocks: [
+          text(
+            "A loom is a file next to a component. Its args are plain data; its render function turns them into the component; its scenarios are named lists of steps. Loom renders the component on a canvas, records every message it handles as a clip on a timeline, and keeps the component's state after each one, so you can step back to any of them."
+          ),
+          text(
+            "The canvas below is the Checkbox loom, live. Click the checkbox, then click a message to see its state after it. Pick a scenario to replay it step by step. Every component page has one."
+          ),
+          LoomBlockSchema.make({
+            title: "Checkbox",
+            renderer: "effect-ui",
+            scenarios: ["checks then unchecks", "checks from mixed", "ignores the enter key", "click while disabled"]
+          })
+        ]
+      },
+      {
         heading: "Open it",
         blocks: [
           text(
@@ -1995,6 +2053,21 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           })
         ]
       },
+      {
+        heading: "Every component has one",
+        blocks: [
+          text(
+            "Each Weft component comes with a loom file, and weft add copies it next to the component, so your copy has a playground and scenarios from the start. Pass --no-loom to leave them out. Each component's page runs its loom live, with the file and the address that opens it."
+          ),
+          text(
+            "pnpm test:loom opens every playground and plays every scenario in a headless browser. It fails on an error, an empty playground, or a scenario that sends fewer messages than it has steps; a scenario marked quiet: true must send none. In this repository it runs in CI before the docs deploy."
+          )
+        ]
+      }
+    ]
+  },
+  "loom-writing": {
+    sections: [
       {
         heading: "Write a loom file",
         blocks: [
@@ -2044,6 +2117,69 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         ]
       },
       {
+        heading: "Try the scenarios",
+        blocks: [
+          text(
+            "These are the Button loom's four scenarios. press while disabled and press while loading are quiet: they click, and the button sends nothing."
+          ),
+          LoomBlockSchema.make({
+            title: "Button",
+            renderer: "effect-ui",
+            scenarios: ["presses", "presses twice", "press while disabled", "press while loading"],
+            scenario: "presses twice"
+          })
+        ]
+      }
+    ]
+  },
+  "loom-react": {
+    sections: [
+      {
+        heading: "LoomReact.make",
+        blocks: [
+          text(
+            "A React component's loom is a *-react.loom.tsx next to it, made with LoomReact.make from @weft/loom/loom-react. It has the same title, args and scenarios. render gets the args and an update function and returns React elements: wire a callback to update(patch), and each call is one message on the timeline."
+          ),
+          CodeBlockSchema.make({ code: buttonReactLoom, title: "button-react.loom.tsx", lineNumbers: true }),
+          LoomBlockSchema.make({
+            title: "Button",
+            renderer: "react",
+            scenarios: ["presses", "presses twice", "press while disabled", "press while loading"]
+          })
+        ]
+      },
+      {
+        heading: "What's different",
+        blocks: [
+          EntriesBlockSchema.make({
+            entries: [
+              {
+                title: "steps",
+                text: "Only function steps. A React component has no messages to send it, so a scenario clicks and types through the rendered root.",
+                mono: true
+              },
+              {
+                title: "the timeline",
+                text: "A clip is an update(patch) call, and the state after it is the args. Scrubbing re-renders with the args at that clip.",
+                mono: true
+              },
+              {
+                title: "the address",
+                text: "Add &renderer=react. When a component has both looms, the canvas header switches between them.",
+                mono: true
+              }
+            ]
+          }),
+          text(
+            "weft add --renderer react copies the React loom next to the React component, and pnpm test:loom plays both."
+          )
+        ]
+      }
+    ]
+  },
+  "loom-timeline": {
+    sections: [
+      {
         heading: "The playground and the timeline",
         blocks: [
           ImageBlockSchema.make({
@@ -2091,7 +2227,11 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             ]
           })
         ]
-      },
+      }
+    ]
+  },
+  "loom-sketches": {
+    sections: [
       {
         heading: "Sketches",
         blocks: [
@@ -2104,7 +2244,11 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           ),
           text("When one is worth keeping, move its render into a component of its own, and delete the sketch.")
         ]
-      },
+      }
+    ]
+  },
+  "loom-setup": {
+    sections: [
       {
         heading: "Configure it",
         blocks: [
@@ -2114,17 +2258,6 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           CodeBlockSchema.make({ code: loomConfig, title: "weft.config.ts" }),
           text("To serve Loom somewhere else, pass route to the Vite plugin."),
           CodeBlockSchema.make({ code: loomRoute, title: "vite.config.ts" })
-        ]
-      },
-      {
-        heading: "Every component has one",
-        blocks: [
-          text(
-            "Each Weft component comes with a loom file, and weft add copies it next to the component, so your copy has a playground and scenarios from the start. Pass --no-loom to leave them out. Each component's page shows its loom file and the address that opens it."
-          ),
-          text(
-            "pnpm test:loom opens every playground and plays every scenario in a headless browser. It fails on an error, an empty playground, or a scenario that sends fewer messages than it has steps; a scenario marked quiet: true must send none. In this repository it runs in CI before the docs deploy."
-          )
         ]
       },
       {

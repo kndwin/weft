@@ -1,6 +1,6 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
-import * as Tui from "@weft/engine-tui/Tui"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
+import * as Tui from "@weft/engine-tui/tui"
 import * as Tokens from "../../platform/token/contract.token.ts"
 import { CodeBlockBaseRecipe } from "./code-block.component.recipe.ts"
 

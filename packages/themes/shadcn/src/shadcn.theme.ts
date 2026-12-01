@@ -1,5 +1,5 @@
 import { Tokens } from "@weft/components/tokens"
-import * as Theme from "@weft/design-system/Theme"
+import * as Theme from "@weft/design-system/theme"
 import { Layer } from "effect"
 
 export const shadcn = Theme.make(Tokens, {

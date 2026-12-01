@@ -27,7 +27,7 @@ describe("mapSourceToRecipe", () => {
     const source = [
       'import { Button } from "@weft/components/button"',
       'import { VStack } from "@weft/components/layout/stack"',
-      'import * as Theme from "@weft/design-system/Theme"'
+      'import * as Theme from "@weft/design-system/theme"'
     ].join("\n")
     // Act
     const recipe = mapSourceToRecipe({ source })
@@ -37,7 +37,7 @@ describe("mapSourceToRecipe", () => {
       [
         'import { Button } from "@/components/ui/button"',
         'import { VStack } from "@/components/ui/stack"',
-        'import * as Theme from "@weft/design-system/Theme"'
+        'import * as Theme from "@weft/design-system/theme"'
       ].join("\n")
     )
   })

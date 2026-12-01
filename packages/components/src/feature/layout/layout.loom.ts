@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutPanel } from "./layout.component.ts"
 
 export const LayoutLoom = Loom.make({

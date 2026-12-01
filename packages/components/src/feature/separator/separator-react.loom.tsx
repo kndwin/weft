@@ -1,4 +1,4 @@
-import * as LoomReact from "@weft/loom/LoomReact"
+import * as LoomReact from "@weft/loom/loom-react"
 import type { CSSProperties } from "react"
 import { SeparatorReact } from "./separator-react.component.tsx"
 

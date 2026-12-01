@@ -1,10 +1,23 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox"
 import { Field as BaseField } from "@base-ui/react/field"
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Array, Option } from "effect"
 import type { ReactNode } from "react"
 import { PopupScrollReact } from "../../platform/popup-scroll/popup-scroll-react.component.tsx"
 import { ComboboxWebRecipe } from "./combobox.component.recipe.web.ts"
+
+const Field = ReactStyle.make(ComboboxWebRecipe)(BaseField.Root)
+const Label = ReactStyle.make(ComboboxWebRecipe, { slot: "label" })(BaseField.Label)
+const Group = ReactStyle.make(ComboboxWebRecipe, { slot: "group" })(BaseCombobox.InputGroup)
+const Input = ReactStyle.make(ComboboxWebRecipe, { slot: "input" })(BaseCombobox.Input)
+const Clear = ReactStyle.make(ComboboxWebRecipe, { slot: "button" })(BaseCombobox.Clear)
+const Trigger = ReactStyle.make(ComboboxWebRecipe, { slot: "button" })(BaseCombobox.Trigger)
+const Positioner = ReactStyle.make(ComboboxWebRecipe, { slot: "positioner" })(BaseCombobox.Positioner)
+const Popup = ReactStyle.make(ComboboxWebRecipe, { slot: "popup" })(BaseCombobox.Popup)
+const Empty = ReactStyle.make(ComboboxWebRecipe, { slot: "empty" })(BaseCombobox.Empty)
+const List = ReactStyle.make(ComboboxWebRecipe, { slot: "list" })(BaseCombobox.List)
+const Item = ReactStyle.make(ComboboxWebRecipe, { slot: "item" })(BaseCombobox.Item)
+const ItemIndicator = ReactStyle.make(ComboboxWebRecipe, { slot: "indicator" })(BaseCombobox.ItemIndicator)
 
 export const ComboboxReact = ({
   label,
@@ -26,7 +39,6 @@ export const ComboboxReact = ({
   readonly placeholder?: string | undefined
   readonly empty?: ReactNode
 }) => {
-  const classes = getRecipeClasses({ recipe: ComboboxWebRecipe, props: {} })
   const getItem = (value: string) => Array.findFirst(items, (item) => item.value === value)
   const getLabel = (value: string) =>
     getItem(value).pipe(
@@ -34,49 +46,46 @@ export const ComboboxReact = ({
       Option.getOrElse(() => value)
     )
   return (
-    <BaseField.Root disabled={disabled} className={classes.root}>
+    <Field disabled={disabled}>
       <BaseCombobox.Root
         {...root}
         disabled={disabled}
         items={items.map((item) => item.value)}
         itemToStringLabel={getLabel}
       >
-        <BaseField.Label className={classes.label}>{label}</BaseField.Label>
-        <BaseCombobox.InputGroup className={classes.group}>
-          <BaseCombobox.Input className={classes.input} placeholder={placeholder} />
-          <BaseCombobox.Clear className={classes.button} aria-label="Clear">
-            ×
-          </BaseCombobox.Clear>
-          <BaseCombobox.Trigger className={classes.button} aria-label="Open popup" aria-labelledby={undefined}>
+        <Label>{label}</Label>
+        <Group>
+          <Input placeholder={placeholder} />
+          <Clear aria-label="Clear">×</Clear>
+          <Trigger aria-label="Open popup" aria-labelledby={undefined}>
             <BaseCombobox.Icon>▾</BaseCombobox.Icon>
-          </BaseCombobox.Trigger>
-        </BaseCombobox.InputGroup>
+          </Trigger>
+        </Group>
         <BaseCombobox.Portal>
-          <BaseCombobox.Positioner className={classes.positioner} sideOffset={4}>
-            <BaseCombobox.Popup className={classes.popup}>
-              <BaseCombobox.Empty className={classes.empty}>{empty ?? "No results"}</BaseCombobox.Empty>
+          <Positioner sideOffset={4}>
+            <Popup>
+              <Empty>{empty ?? "No results"}</Empty>
               <PopupScrollReact>
-                <BaseCombobox.List className={classes.list}>
+                <List>
                   {(value: string) => (
-                    <BaseCombobox.Item
+                    <Item
                       key={value}
                       value={value}
                       disabled={getItem(value).pipe(
                         Option.map((item) => item.disabled === true),
                         Option.getOrElse(() => false)
                       )}
-                      className={classes.item}
                     >
                       {getLabel(value)}
-                      <BaseCombobox.ItemIndicator className={classes.indicator}>✓</BaseCombobox.ItemIndicator>
-                    </BaseCombobox.Item>
+                      <ItemIndicator>✓</ItemIndicator>
+                    </Item>
                   )}
-                </BaseCombobox.List>
+                </List>
               </PopupScrollReact>
-            </BaseCombobox.Popup>
-          </BaseCombobox.Positioner>
+            </Popup>
+          </Positioner>
         </BaseCombobox.Portal>
       </BaseCombobox.Root>
-    </BaseField.Root>
+    </Field>
   )
 }
