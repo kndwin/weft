@@ -9,9 +9,6 @@ const dateOf = (value: unknown) =>
     Match.orElse(() => null)
   )
 
-const button = (name: string | RegExp) => (root: HTMLElement) =>
-  HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name }))
-
 export const CalendarLoom = Loom.make({
   title: "Calendar",
   args: { value: null, month: "2026-11-01", today: "2026-11-29", locale: "en-US", disabled: false },
@@ -27,11 +24,20 @@ export const CalendarLoom = Loom.make({
     }),
 
   scenarios: {
-    "picks a day": [button(/November 12, 2026/)],
+    "picks a day": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 12, 2026/ }))
+    ],
 
-    "picks one day then another": [button(/November 12, 2026/), button(/November 20, 2026/)],
+    "picks one day then another": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 12, 2026/ })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 20, 2026/ }))
+    ],
 
-    "moves to the next month and back": [button("Next month"), button("Next month"), button("Previous month")],
+    "moves to the next month and back": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Next month" })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Next month" })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Previous month" }))
+    ],
 
     "moves with the keyboard": {
       args: { value: "2026-11-12" },
@@ -44,7 +50,10 @@ export const CalendarLoom = Loom.make({
     "click while disabled": {
       args: { disabled: true },
       quiet: true,
-      steps: [button(/November 12, 2026/), button("Next month")]
+      steps: [
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 12, 2026/ })),
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Next month" }))
+      ]
     }
   }
 })

@@ -2,9 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { CheckboxGroup } from "./checkbox-group.component.ts"
 
-const box = (name: string) => (root: HTMLElement) =>
-  HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name }))
-
 export const CheckboxGroupLoom = Loom.make({
   title: "Checkbox Group",
   args: {
@@ -21,15 +18,26 @@ export const CheckboxGroupLoom = Loom.make({
   render: (h, args) => CheckboxGroup(h, { ...args, onUpdate: ({ value }) => ({ value }) }),
 
   scenarios: {
-    "checks write then admin": [box("Write"), box("Admin")],
+    "checks write then admin": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "Write" })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "Admin" }))
+    ],
 
-    "unchecks read": [box("Read")],
+    "unchecks read": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "Read" }))
+    ],
 
-    "checks all with the parent": [box("All permissions")],
+    "checks all with the parent": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "All permissions" }))
+    ],
 
     "cycles the parent": {
       args: { value: ["write"] },
-      steps: [box("All permissions"), box("All permissions"), box("All permissions")]
+      steps: [
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "All permissions" })),
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "All permissions" })),
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "All permissions" }))
+      ]
     }
   }
 })

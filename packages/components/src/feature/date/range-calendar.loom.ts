@@ -9,9 +9,6 @@ const rangeOf = (value: { readonly start: string; readonly end: string } | null)
     Match.orElse(({ start, end }) => ({ start: DateTime.makeUnsafe(start), end: DateTime.makeUnsafe(end) }))
   )
 
-const button = (name: string | RegExp) => (root: HTMLElement) =>
-  HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name }))
-
 export const RangeCalendarLoom = Loom.make({
   title: "Range Calendar",
   args: {
@@ -35,19 +32,32 @@ export const RangeCalendarLoom = Loom.make({
     }),
 
   scenarios: {
-    "selects a range": [button(/November 16, 2026/), button(/November 21, 2026/)],
+    "selects a range": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 16, 2026/ })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 21, 2026/ }))
+    ],
 
     "selects a range backwards": {
       args: { value: null },
-      steps: [button(/November 21, 2026/), button(/November 16, 2026/)]
+      steps: [
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 21, 2026/ })),
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 16, 2026/ }))
+      ]
     },
 
-    "selects a range across months": [button(/November 27, 2026/), button("Next month"), button(/December 3, 2026/)],
+    "selects a range across months": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 27, 2026/ })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Next month" })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /December 3, 2026/ }))
+    ],
 
     "click while disabled": {
       args: { disabled: true },
       quiet: true,
-      steps: [button(/November 16, 2026/), button("Next month")]
+      steps: [
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 16, 2026/ })),
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Next month" }))
+      ]
     }
   }
 })

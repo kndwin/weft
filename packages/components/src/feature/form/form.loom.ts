@@ -2,11 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Form } from "./form.component.ts"
 
-const email = (root: HTMLElement) => HtmlLocator.getByRole(root, "textbox", { name: "Email" })
-
-const pressSubmit = (root: HTMLElement) =>
-  HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Create account" }))
-
 export const FormLoom = Loom.make({
   title: "Form",
   args: {
@@ -30,10 +25,20 @@ export const FormLoom = Loom.make({
     }),
 
   scenarios: {
-    "submits with the button": [pressSubmit],
+    "submits with the button": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Create account" }))
+    ],
 
-    "submits with enter": [(root: HTMLElement) => HtmlLocator.submit(email(root))],
+    "submits with enter": [
+      (root: HTMLElement) => HtmlLocator.submit(HtmlLocator.getByRole(root, "textbox", { name: "Email" }))
+    ],
 
-    "submits a filled email twice": { args: { email: "ada@example.com" }, steps: [pressSubmit, pressSubmit] }
+    "submits a filled email twice": {
+      args: { email: "ada@example.com" },
+      steps: [
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Create account" })),
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Create account" }))
+      ]
+    }
   }
 })

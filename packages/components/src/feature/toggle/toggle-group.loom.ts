@@ -2,10 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { ToggleGroup } from "./toggle-group.component.ts"
 
-const item = (root: HTMLElement, name: string) => HtmlLocator.getByRole(root, "button", { name })
-
-const click = (name: string) => (root: HTMLElement) => HtmlLocator.click(item(root, name))
-
 export const ToggleGroupLoom = Loom.make({
   title: "Toggle Group",
   args: {
@@ -24,11 +20,14 @@ export const ToggleGroupLoom = Loom.make({
   render: (h, args) => ToggleGroup(h, { ...args, onToggle: ({ value }) => ({ value }) }),
 
   scenarios: {
-    "picks center then right": [click("Center"), click("Right")],
+    "picks center then right": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Center" })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Right" }))
+    ],
 
     "moves with the arrow keys": [
-      (root: HTMLElement) => HtmlLocator.keydown(item(root, "Left"), "ArrowRight"),
-      (root: HTMLElement) => HtmlLocator.keydown(item(root, "Center"), "End")
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "button", { name: "Left" }), "ArrowRight"),
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "button", { name: "Center" }), "End")
     ],
 
     "presses several at once": {
@@ -42,7 +41,11 @@ export const ToggleGroupLoom = Loom.make({
         ],
         value: []
       },
-      steps: [click("Bold"), click("Italic"), click("Bold")]
+      steps: [
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Bold" })),
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Italic" })),
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Bold" }))
+      ]
     }
   }
 })

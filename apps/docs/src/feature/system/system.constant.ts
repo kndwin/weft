@@ -2037,6 +2037,9 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           CodeBlockSchema.make({ code: loomStepKinds, title: "select.loom.ts" }),
           text(
             "Message steps test what the component does with a message; function steps test that the DOM produces that message in the first place. Most components want a few of each. Add quiet: true to a scenario that should send nothing, such as a click while disabled."
+          ),
+          text(
+            "Write each function step out where it's used, as in the example above. A top-level helper in a .loom.ts that wraps HtmlLocator or takes the root, such as const box = (name) => (root) => ..., fails the lint rule loom-files/inline-steps. Plain data helpers like dates or styles are fine."
           )
         ]
       },

@@ -2,8 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Toggle } from "./toggle.component.ts"
 
-const press = (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Bold" }))
-
 export const ToggleLoom = Loom.make({
   title: "Toggle",
   args: {
@@ -16,14 +14,17 @@ export const ToggleLoom = Loom.make({
   render: (h, args) => Toggle(h, { ...args, onToggle: ({ pressed }) => ({ pressed }) }),
 
   scenarios: {
-    presses: [press],
+    presses: [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Bold" }))],
 
-    "presses twice": [press, press],
+    "presses twice": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Bold" })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Bold" }))
+    ],
 
     "click while disabled": {
       args: { disabled: true },
       quiet: true,
-      steps: [press]
+      steps: [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Bold" }))]
     }
   }
 })

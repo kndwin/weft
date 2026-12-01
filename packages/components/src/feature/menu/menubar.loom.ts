@@ -3,8 +3,6 @@ import { HtmlLocator } from "@effect/ui/html/testing"
 import { Match } from "effect"
 import { Menubar } from "./menubar.component.ts"
 
-const trigger = (root: HTMLElement, name: string) => HtmlLocator.getByRole(root, "menuitem", { name })
-
 export const MenubarLoom = Loom.make({
   title: "Menubar",
   args: {
@@ -54,16 +52,18 @@ export const MenubarLoom = Loom.make({
     }),
 
   scenarios: {
-    "opens file": [(root: HTMLElement) => HtmlLocator.click(trigger(root, "File"))],
+    "opens file": [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "menuitem", { name: "File" }))],
 
     "picks save": [
-      (root: HTMLElement) => HtmlLocator.click(trigger(root, "File")),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "menuitem", { name: "File" })),
       (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "menuitem", { name: "Save" }))
     ],
 
     "moves along with arrow keys": [
-      (root: HTMLElement) => HtmlLocator.keydown(trigger(root, "File"), "ArrowRight"),
-      (root: HTMLElement) => HtmlLocator.keydown(trigger(root, "Edit"), "ArrowRight")
+      (root: HTMLElement) =>
+        HtmlLocator.keydown(HtmlLocator.getByRole(root, "menuitem", { name: "File" }), "ArrowRight"),
+      (root: HTMLElement) =>
+        HtmlLocator.keydown(HtmlLocator.getByRole(root, "menuitem", { name: "Edit" }), "ArrowRight")
     ]
   }
 })

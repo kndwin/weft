@@ -2,8 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Button } from "./button.component.ts"
 
-const press = (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Save" }))
-
 export const ButtonLoom = Loom.make({
   title: "Button",
   args: {
@@ -25,12 +23,23 @@ export const ButtonLoom = Loom.make({
     }),
 
   scenarios: {
-    presses: [press],
+    presses: [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Save" }))],
 
-    "presses twice": [press, press],
+    "presses twice": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Save" })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Save" }))
+    ],
 
-    "press while disabled": { args: { disabled: true }, quiet: true, steps: [press] },
+    "press while disabled": {
+      args: { disabled: true },
+      quiet: true,
+      steps: [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Save" }))]
+    },
 
-    "press while loading": { args: { loading: true }, quiet: true, steps: [press] }
+    "press while loading": {
+      args: { loading: true },
+      quiet: true,
+      steps: [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Save" }))]
+    }
   }
 })

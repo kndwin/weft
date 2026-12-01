@@ -2,16 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { NumberField } from "./number-field.component.ts"
 
-const control = (root: HTMLElement) => HtmlLocator.getByRole(root, "textbox", { name: "Quantity" })
-
-const press = (key: string) => (root: HTMLElement) => {
-  const input = control(root)
-  input.focus()
-  HtmlLocator.keydown(input, key)
-}
-
-const increase = (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Increase" }))
-
 export const NumberFieldLoom = Loom.make({
   title: "Number Field",
   args: {
@@ -25,26 +15,45 @@ export const NumberFieldLoom = Loom.make({
   render: (h, args) => NumberField(h, { ...args, onUpdate: ({ value }) => ({ value }) }),
 
   scenarios: {
-    "steps up with the keyboard": [press("ArrowUp")],
+    "steps up with the keyboard": [
+      (root: HTMLElement) => {
+        const input = HtmlLocator.getByRole(root, "textbox", { name: "Quantity" })
+        input.focus()
+        HtmlLocator.keydown(input, "ArrowUp")
+      }
+    ],
 
     "types a quantity, then leaves": [
       (root: HTMLElement) => {
-        const input = control(root)
+        const input = HtmlLocator.getByRole(root, "textbox", { name: "Quantity" })
         input.focus()
         HtmlLocator.type(input, "12")
       },
-      (root: HTMLElement) => control(root).blur()
+      (root: HTMLElement) => HtmlLocator.getByRole(root, "textbox", { name: "Quantity" }).blur()
     ],
 
     "focuses, then presses increase": [
       (root: HTMLElement) => {
-        control(root).focus()
-        increase(root)
+        HtmlLocator.getByRole(root, "textbox", { name: "Quantity" }).focus()
+        HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Increase" }))
       }
     ],
 
-    "stops at the maximum": { args: { value: 99 }, steps: [press("ArrowUp")] },
+    "stops at the maximum": {
+      args: { value: 99 },
+      steps: [
+        (root: HTMLElement) => {
+          const input = HtmlLocator.getByRole(root, "textbox", { name: "Quantity" })
+          input.focus()
+          HtmlLocator.keydown(input, "ArrowUp")
+        }
+      ]
+    },
 
-    "press increase while disabled": { args: { disabled: true }, quiet: true, steps: [increase] }
+    "press increase while disabled": {
+      args: { disabled: true },
+      quiet: true,
+      steps: [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Increase" }))]
+    }
   }
 })

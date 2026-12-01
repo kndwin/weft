@@ -2,14 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Field } from "./field.component.ts"
 
-const control = (root: HTMLElement) => HtmlLocator.getByRole(root, "textbox", { name: "Email" })
-
-const typeEmail = (value: string) => (root: HTMLElement) => {
-  const input = control(root)
-  input.focus()
-  HtmlLocator.type(input, value)
-}
-
 export const FieldLoom = Loom.make({
   title: "Field",
   args: {
@@ -25,19 +17,35 @@ export const FieldLoom = Loom.make({
   render: (h, args) => Field(h, { ...args, onUpdate: ({ value }) => ({ value }) }),
 
   scenarios: {
-    "types an email": [typeEmail("ada@example.com")],
+    "types an email": [
+      (root: HTMLElement) => {
+        const input = HtmlLocator.getByRole(root, "textbox", { name: "Email" })
+        input.focus()
+        HtmlLocator.type(input, "ada@example.com")
+      }
+    ],
 
-    "focuses then leaves": [(root: HTMLElement) => control(root).focus(), (root: HTMLElement) => control(root).blur()],
+    "focuses then leaves": [
+      (root: HTMLElement) => HtmlLocator.getByRole(root, "textbox", { name: "Email" }).focus(),
+      (root: HTMLElement) => HtmlLocator.getByRole(root, "textbox", { name: "Email" }).blur()
+    ],
 
     "fixes an invalid email": {
       args: { value: "ada@", invalid: true },
-      steps: [typeEmail("ada@example.com"), (root: HTMLElement) => control(root).blur()]
+      steps: [
+        (root: HTMLElement) => {
+          const input = HtmlLocator.getByRole(root, "textbox", { name: "Email" })
+          input.focus()
+          HtmlLocator.type(input, "ada@example.com")
+        },
+        (root: HTMLElement) => HtmlLocator.getByRole(root, "textbox", { name: "Email" }).blur()
+      ]
     },
 
     "focus while disabled": {
       args: { disabled: true },
       quiet: true,
-      steps: [(root: HTMLElement) => control(root).focus()]
+      steps: [(root: HTMLElement) => HtmlLocator.getByRole(root, "textbox", { name: "Email" }).focus()]
     }
   }
 })

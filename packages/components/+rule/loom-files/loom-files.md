@@ -10,6 +10,9 @@ Loom (`/__weft/loom`, served by `@weft/vite` in dev). It exports each Loom by na
   marks a scenario that should send no messages, such as a click while disabled. A step is a message value
   (`SelectMessageSchema.RequestedOpen()`), sent to the instance whose message Schema accepts it,
   or a function `(root) => void` that drives the DOM with `HtmlLocator`.
+- Each step is written out where it's used, so a scenario reads top to bottom on its own:
+  `(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "Read" }))`.
+  No helper at the top of the file that wraps `HtmlLocator`.
 
 Scenarios only compose messages. Loom shows each one's messages on a timeline you can scrub.
 Loom files are dev-only: they're left out of the package build, but published as source, and
@@ -40,4 +43,21 @@ export const ToggleLoom = Loom.make({
 import * as Loom from "@weft/loom/Loom"
 
 export default Loom.make({ title: "Untitled", args: {}, render: (h) => h.div, scenarios: {} })
+```
+
+## ❌ a helper that wraps HtmlLocator → loom-files/inline-steps
+
+```ts bad path=packages/components/src/feature/__rules__/checkbox.loom.ts
+import * as Loom from "@weft/loom/Loom"
+import { HtmlLocator } from "@effect/ui/html/testing"
+
+const box = (name: string) => (root: HTMLElement) =>
+  HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name }))
+
+export const CheckboxLoom = Loom.make({
+  title: "Checkbox",
+  args: {},
+  render: (h) => h.input,
+  scenarios: { checks: [box("Read")] }
+})
 ```

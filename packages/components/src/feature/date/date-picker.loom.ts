@@ -15,11 +15,6 @@ const isoOf = (date: DateTime.Utc | null) =>
     Match.orElse((day) => DateTime.formatIsoDateUtc(day))
   )
 
-const button = (name: string | RegExp) => (root: HTMLElement) =>
-  HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name, hidden: true }))
-
-const input = (root: HTMLElement) => HtmlLocator.getByRole(root, "textbox", { name: "Departure" })
-
 export const DatePickerLoom = Loom.make({
   title: "Date Picker",
   args: {
@@ -46,17 +41,42 @@ export const DatePickerLoom = Loom.make({
     }),
 
   scenarios: {
-    opens: [button("Choose date")],
-
-    "picks a day": { args: { open: true }, steps: [button(/November 20, 2026/)] },
-
-    "moves to the next month": { args: { open: true }, steps: [button("Next month"), button("Next month")] },
-
-    "types a date": [
-      (root: HTMLElement) => HtmlLocator.type(input(root), "11/20/2026"),
-      (root: HTMLElement) => HtmlLocator.keydown(input(root), "Enter")
+    opens: [
+      (root: HTMLElement) =>
+        HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Choose date", hidden: true }))
     ],
 
-    "click while disabled": { args: { disabled: true }, quiet: true, steps: [button("Choose date")] }
+    "picks a day": {
+      args: { open: true },
+      steps: [
+        (root: HTMLElement) =>
+          HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /November 20, 2026/, hidden: true }))
+      ]
+    },
+
+    "moves to the next month": {
+      args: { open: true },
+      steps: [
+        (root: HTMLElement) =>
+          HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Next month", hidden: true })),
+        (root: HTMLElement) =>
+          HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Next month", hidden: true }))
+      ]
+    },
+
+    "types a date": [
+      (root: HTMLElement) =>
+        HtmlLocator.type(HtmlLocator.getByRole(root, "textbox", { name: "Departure" }), "11/20/2026"),
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "textbox", { name: "Departure" }), "Enter")
+    ],
+
+    "click while disabled": {
+      args: { disabled: true },
+      quiet: true,
+      steps: [
+        (root: HTMLElement) =>
+          HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Choose date", hidden: true }))
+      ]
+    }
   }
 })

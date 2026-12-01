@@ -2,8 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Combobox } from "./combobox.component.ts"
 
-const input = (root: HTMLElement) => HtmlLocator.getByRole(root, "combobox", { name: "Fruit" })
-
 export const ComboboxLoom = Loom.make({
   title: "Combobox",
   args: {
@@ -31,12 +29,15 @@ export const ComboboxLoom = Loom.make({
     }),
 
   scenarios: {
-    "types to filter": [(root: HTMLElement) => HtmlLocator.type(input(root), "an")],
+    "types to filter": [
+      (root: HTMLElement) => HtmlLocator.type(HtmlLocator.getByRole(root, "combobox", { name: "Fruit" }), "an")
+    ],
 
     "picks with the keyboard": [
-      (root: HTMLElement) => HtmlLocator.type(input(root), "ap"),
-      (root: HTMLElement) => HtmlLocator.keydown(input(root), "ArrowDown"),
-      (root: HTMLElement) => HtmlLocator.keydown(input(root), "Enter")
+      (root: HTMLElement) => HtmlLocator.type(HtmlLocator.getByRole(root, "combobox", { name: "Fruit" }), "ap"),
+      (root: HTMLElement) =>
+        HtmlLocator.keydown(HtmlLocator.getByRole(root, "combobox", { name: "Fruit" }), "ArrowDown"),
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "combobox", { name: "Fruit" }), "Enter")
     ],
 
     "opens from the button": [

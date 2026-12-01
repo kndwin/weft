@@ -3,9 +3,6 @@ import { HtmlLocator } from "@effect/ui/html/testing"
 import { Redacted } from "effect"
 import { OtpField } from "./otp-field.component.ts"
 
-const slot = (root: HTMLElement, position: number) =>
-  HtmlLocator.getByRole(root, "textbox", { name: new RegExp(` ${position} of \\d+$`) })
-
 export const OtpFieldLoom = Loom.make({
   title: "OTP Field",
   args: {
@@ -26,27 +23,36 @@ export const OtpFieldLoom = Loom.make({
     }),
 
   scenarios: {
-    "types the first digit": [(root: HTMLElement) => HtmlLocator.type(slot(root, 1), "4")],
+    "types the first digit": [
+      (root: HTMLElement) => HtmlLocator.type(HtmlLocator.getByRole(root, "textbox", { name: / 1 of \d+$/ }), "4")
+    ],
 
-    "fills the whole code": [(root: HTMLElement) => HtmlLocator.type(slot(root, 1), "123456")],
+    "fills the whole code": [
+      (root: HTMLElement) => HtmlLocator.type(HtmlLocator.getByRole(root, "textbox", { name: / 1 of \d+$/ }), "123456")
+    ],
 
     "moves with the arrow keys": {
       args: { code: "12" },
       steps: [
-        (root: HTMLElement) => HtmlLocator.keydown(slot(root, 1), "ArrowRight"),
-        (root: HTMLElement) => HtmlLocator.keydown(slot(root, 2), "ArrowLeft")
+        (root: HTMLElement) =>
+          HtmlLocator.keydown(HtmlLocator.getByRole(root, "textbox", { name: / 1 of \d+$/ }), "ArrowRight"),
+        (root: HTMLElement) =>
+          HtmlLocator.keydown(HtmlLocator.getByRole(root, "textbox", { name: / 2 of \d+$/ }), "ArrowLeft")
       ]
     },
 
     "deletes the last digit": {
       args: { code: "123" },
-      steps: [(root: HTMLElement) => HtmlLocator.keydown(slot(root, 3), "Backspace")]
+      steps: [
+        (root: HTMLElement) =>
+          HtmlLocator.keydown(HtmlLocator.getByRole(root, "textbox", { name: / 3 of \d+$/ }), "Backspace")
+      ]
     },
 
     "focus while disabled": {
       args: { disabled: true },
       quiet: true,
-      steps: [(root: HTMLElement) => slot(root, 1).focus()]
+      steps: [(root: HTMLElement) => HtmlLocator.getByRole(root, "textbox", { name: / 1 of \d+$/ }).focus()]
     }
   }
 })
