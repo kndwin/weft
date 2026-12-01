@@ -31,9 +31,10 @@ import { PlatformMatrix } from "../platforms/matrix.view.ts"
 import { platformEntries } from "../platforms/platforms.constant.ts"
 import { getLlmsIndex, getMarkdownPath, getPageTitle } from "../markdown/markdown.pure.ts"
 import { pages } from "../content/content.constant.ts"
+import { relatedSites } from "../content/site.constant.ts"
 import type { Page } from "../content/content.schema.ts"
 import { type Area, AreaSchema } from "../content/system.schema.ts"
-import { getTheme, getThemeVars } from "../theme/theme.pure.ts"
+import { getMode, getTheme, getThemeVars } from "../theme/theme.pure.ts"
 import { Logo } from "../ui/ui.view.ts"
 import type { Look } from "../theme/theme.schema.ts"
 import { themes } from "../theme/themes.constant.ts"
@@ -44,8 +45,11 @@ import { type AppModel, AppMessageSchema } from "./app.schema.ts"
 
 type H = Html.H<typeof AppMessageSchema.Type>
 
+const getModelMode = (model: AppModel) => getMode({ chosen: model.route.search.mode, system: model.system })
+
 const getLook = (model: AppModel): Look => {
-  const { theme, mode } = model.route.search
+  const { theme } = model.route.search
+  const mode = getModelMode(model)
   const vars = getOverrides({
     choices: model.choices,
     themes,
@@ -88,11 +92,11 @@ const Header = AppDef.fragment((h, model: AppModel) =>
       Button(h, {
         size: "1",
         onPress: AppMessageSchema.PressedMode(),
-        label: Match.value(model.route.search.mode).pipe(
+        label: Match.value(getModelMode(model)).pipe(
           Match.when("light", () => "Dark mode"),
           Match.orElse(() => "Light mode")
         ),
-        children: Match.value(model.route.search.mode).pipe(
+        children: Match.value(getModelMode(model)).pipe(
           Match.when("light", () => "☾"),
           Match.orElse(() => "☀")
         )
@@ -157,7 +161,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
                   key: "theme-builder",
                   props: {
                     theme: model.route.search.theme,
-                    mode: model.route.search.mode,
+                    mode: getModelMode(model),
                     choices: model.choices
                   },
                   onEmit: {
@@ -219,6 +223,12 @@ const Sidebar = AppDef.fragment((h, model: AppModel, current: Page | undefined) 
           .filter((page) => page.section === section)
           .map((page) => PageLink(h, model, page, page.title, page.id === current?.id, true))
       )
+    ),
+    VStack(h.div, { gap: "1" }).children(
+      Text(h.div, { size: "1", weight: "semibold", tone: "muted", caps: true }).children("Related"),
+      ...relatedSites.map((site) =>
+        ButtonLink(h.a.attr("href", site.href), { tone: "ghost", size: "1", fill: true }).children(site.name)
+      )
     )
   )
 })
@@ -247,7 +257,8 @@ const withReactNotice = <A>(h: H, model: AppModel, text: string, content: A) =>
 const ReferenceBody = (h: H, model: AppModel, page: Page) =>
   Match.value(page.id).pipe(
     Match.when("tokens", () => {
-      const { theme, mode } = model.route.search
+      const { theme } = model.route.search
+      const mode = getModelMode(model)
       const base = getTheme({ name: theme })
       return TokensPage(h, {
         ...getThemeVars({ theme: base, mode }),
@@ -308,7 +319,8 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
         )
       ),
     Component: () => {
-      const { theme, mode } = model.route.search
+      const { theme } = model.route.search
+      const mode = getModelMode(model)
       const base = getTheme({ name: theme })
       return ComponentDocsPage(h, page, getLook(model), {
         vars: {
@@ -321,7 +333,8 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
       })
     },
     Template: () => {
-      const { theme, mode } = model.route.search
+      const { theme } = model.route.search
+      const mode = getModelMode(model)
       const base = getTheme({ name: theme })
       return withReactNotice(
         h,
@@ -441,7 +454,7 @@ export const head = ({ model }: { readonly model: AppModel }) => {
     Match.orElse((found) => getPageTitle({ page: found }))
   )
   return [
-    HtmlHead.meta({ name: "color-scheme", content: model.route.search.mode }),
+    HtmlHead.meta({ name: "color-scheme", content: getModelMode(model) }),
     HtmlHead.htmlData(
       "data-menu",
       Match.value(model.menu).pipe(

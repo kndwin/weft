@@ -7,7 +7,7 @@ export type Mode = typeof ModeSchema.Type
 
 export const ThemeSearchSchema = Schema.Struct({
   theme: Schema.String.pipe(Schema.withDecodingDefaultKey(Effect.succeed("shadcn"))),
-  mode: ModeSchema.pipe(Schema.withDecodingDefaultKey(Effect.succeed("light" as const))),
+  mode: Schema.optionalKey(ModeSchema),
   platform: PlatformSchema.pipe(Schema.withDecodingDefaultKey(Effect.succeed("web" as const))),
   renderer: RendererSchema.pipe(Schema.withDecodingDefaultKey(Effect.succeed("effect-ui" as const)))
 })
@@ -28,3 +28,9 @@ export const LookSchema = Schema.Struct({
   style: Schema.optional(Schema.String)
 })
 export type Look = typeof LookSchema.Type
+
+export const GetModeInputSchema = Schema.Struct({ chosen: Schema.optional(ModeSchema), system: ModeSchema })
+export type GetModeInput = typeof GetModeInputSchema.Type
+
+export const GetOtherModeInputSchema = Schema.Struct({ mode: ModeSchema })
+export type GetOtherModeInput = typeof GetOtherModeInputSchema.Type

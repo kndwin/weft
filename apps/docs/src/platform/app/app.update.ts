@@ -6,6 +6,14 @@ import { ClearCopiedPage, CopyPage } from "./app.command.ts"
 import { AppDef } from "./app.define.ts"
 import { getCanonicalRoute, getPage } from "./app.pure.ts"
 import { AppRoute } from "./app.route.ts"
+import { getMode, getOtherMode } from "../theme/theme.pure.ts"
+import type { Mode } from "../theme/theme.schema.ts"
+
+const getChosenMode = (mode: Mode, system: Mode) =>
+  Match.value(mode === system).pipe(
+    Match.when(true, () => undefined),
+    Match.orElse(() => mode)
+  )
 
 export const update = AppDef.update({
   ChangedRoute: ($, { route }) =>
@@ -15,16 +23,20 @@ export const update = AppDef.update({
         $.evolve({ route: canonical, menu: false }).run(Router.replace(AppRoute, canonical).pipe(Command.asNoop))
       )
     ),
+  ChangedSystemMode: ($, { mode }) => $.evolve({ system: mode }),
   PressedMode: ($) =>
     $.run(
       Router.patchSearch(AppRoute, $.model.route, {
-        mode: Match.value($.model.route.search.mode).pipe(
-          Match.when("light", () => "dark" as const),
-          Match.orElse(() => "light" as const)
+        mode: getChosenMode(
+          getOtherMode({ mode: getMode({ chosen: $.model.route.search.mode, system: $.model.system }) }),
+          $.model.system
         )
       }).pipe(Command.asNoop)
     ),
-  PickedMode: ($, { mode }) => $.run(Router.patchSearch(AppRoute, $.model.route, { mode }).pipe(Command.asNoop)),
+  PickedMode: ($, { mode }) =>
+    $.run(
+      Router.patchSearch(AppRoute, $.model.route, { mode: getChosenMode(mode, $.model.system) }).pipe(Command.asNoop)
+    ),
   PickedPlatform: ($, { platform }) =>
     $.run(Router.patchSearch(AppRoute, $.model.route, { platform }).pipe(Command.asNoop)),
   PickedRenderer: ($, { renderer }) =>

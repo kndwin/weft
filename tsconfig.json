@@ -7,7 +7,6 @@
     "packages/*/src",
     "packages/*/test",
     "packages/*/vitest.config.ts",
-    "packages/*/+rule/**/*.lint.ts",
     "packages/themes/*/src",
     "apps/*/src",
     "apps/*/*.build.ts",
@@ -15,7 +14,11 @@
     "apps/*/alchemy.run.ts",
     "apps/*/vitest.config.ts",
     "tools",
-    "+rule/**/*.lint.ts",
+    "+reed/**/*.ts",
+    "packages/*/+reed/**/*.ts",
+    "packages/themes/+reed/**/*.ts",
+    "apps/*/+reed/**/*.ts",
+    "reed.config.ts",
     "oxlint.config.ts"
   ]
 }
