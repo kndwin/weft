@@ -22,7 +22,17 @@ import type { Clip } from "../../feature/timeline/timeline.schema.ts"
 import { LoomCanvas } from "../canvas/canvas.command.ts"
 import { Logo } from "../ui/ui.view.ts"
 import { AppDef } from "./app.define.ts"
-import { type AppModel, AppMessageSchema, type LoomEntry, type Selected, type ThemeEntry } from "./app.schema.ts"
+import {
+  type AppModel,
+  AppMessageSchema,
+  type LoomEntry,
+  type Selected,
+  type ThemeEntry,
+  type ViewModel
+} from "./app.schema.ts"
+import { getLook, getSelected } from "./app.pure.ts"
+import { mapWidthToCss } from "./app.pure.map.ts"
+import { LoomRoute } from "../route/route.route.ts"
 
 type H = Html.H<typeof AppMessageSchema.Type>
 
@@ -39,10 +49,10 @@ const css = (rules: Readonly<Record<string, string | number>>) =>
 const when = <A>(condition: boolean, yes: () => A, no: () => A) =>
   Match.value(condition).pipe(Match.when(true, yes), Match.orElse(no))
 
-const isSelected = (model: AppModel, selected: Selected) =>
+const isSelected = (model: ViewModel, selected: Selected) =>
   model.selected.title === selected.title && model.selected.scenario === selected.scenario
 
-const Entry = (h: H, model: AppModel, selected: Selected, text: string) =>
+const Entry = (h: H, model: ViewModel, selected: Selected, text: string) =>
   Button(h, {
     size: "1",
     tone: when(
@@ -55,27 +65,68 @@ const Entry = (h: H, model: AppModel, selected: Selected, text: string) =>
     children: text
   })
 
-const LoomLinks = (h: H, model: AppModel, loom: LoomEntry) =>
+const LoomLinks = (h: H, model: ViewModel, loom: LoomEntry) =>
   VStack(h.div, { gap: "1", align: "stretch" }).children(
     Text(h.div, { weight: "semibold" }).children(loom.title),
     Entry(h, model, { title: loom.title, scenario: "" }, "◇ Playground"),
-    Text(h.div, { size: "1", tone: "muted", caps: true }).children("Scenarios"),
+    ...when(
+      loom.scenarios.length === 0,
+      () => [],
+      () => [Text(h.div, { size: "1", tone: "muted", caps: true }).children("Scenarios")]
+    ),
     ...loom.scenarios.map((scenario, index) =>
       Entry(h, model, { title: loom.title, scenario }, `${index + 1} · ${scenario}`)
     )
   )
 
-const Sidebar = AppDef.fragment((h, model: AppModel) =>
-  VStack(h.nav, { gap: "6", align: "stretch" }).children(
-    Text(h.div, { size: "1", tone: "muted", caps: true }).children("Components"),
-    ...h.props.looms.map((loom) => LoomLinks(h, model, loom))
+const Group = (h: H, model: ViewModel, heading: string, looms: ReadonlyArray<LoomEntry>) =>
+  when(
+    looms.length === 0,
+    () => [],
+    () => [
+      Text(h.div, { size: "1", tone: "muted", caps: true }).children(heading),
+      ...looms.map((loom) => LoomLinks(h, model, loom))
+    ]
   )
-)
 
-const hasDark = (themes: ReadonlyArray<ThemeEntry>, model: AppModel) =>
+const Sidebar = AppDef.fragment((h, model: ViewModel) => {
+  const sketches = h.props.looms.filter((loom) => loom.sketch)
+  return VStack(h.nav, { gap: "6", align: "stretch" }).children(
+    ...when(
+      sketches.length === 0,
+      () => [],
+      () => [
+        Button(h, {
+          size: "1",
+          tone: when(
+            model.route.search.follow === "sketches",
+            () => "primary" as const,
+            () => "neutral" as const
+          ),
+          fill: true,
+          onPress: AppMessageSchema.PressedFollow(),
+          children: when(
+            model.route.search.follow === "sketches",
+            () => "● Following sketches",
+            () => "○ Follow sketches"
+          )
+        })
+      ]
+    ),
+    ...Group(h, model, "Sketches", sketches.toReversed()),
+    ...Group(
+      h,
+      model,
+      "Components",
+      h.props.looms.filter((loom) => !loom.sketch)
+    )
+  )
+})
+
+const hasDark = (themes: ReadonlyArray<ThemeEntry>, model: ViewModel) =>
   themes.some((theme) => theme.name === model.theme && theme.modes.includes("dark"))
 
-const Header = AppDef.fragment((h, model: AppModel) =>
+const Header = AppDef.fragment((h, model: ViewModel) =>
   LayoutHeader(h.header).children(
     HStack(h.div, { gap: "2" }).children(
       Logo(h, 22),
@@ -115,14 +166,54 @@ const Header = AppDef.fragment((h, model: AppModel) =>
   )
 )
 
-const title = (model: AppModel) =>
+const title = (model: ViewModel) =>
   when(
     model.selected.scenario === "",
     () => `${model.selected.title} · Playground`,
     () => `${model.selected.title} · ${model.selected.scenario}`
   )
 
-const Canvas = AppDef.fragment((h, model: AppModel) =>
+const fullHref = (model: ViewModel) =>
+  LoomRoute.print({
+    ...model.route,
+    search: { ...model.route.search, story: model.selected.title, scenario: model.selected.scenario, view: "full" }
+  })
+
+const Full = AppDef.fragment((h, model: ViewModel) =>
+  h.div
+    .attr(
+      "style",
+      css({
+        "min-height": "100vh",
+        "box-sizing": "border-box",
+        padding: "24px",
+        background: "var(--gray-1)",
+        color: "var(--gray-12)",
+        "font-family": "var(--font-body)",
+        "font-size": "var(--text-2)",
+        "line-height": 1.6
+      })
+    )
+    .children(
+      h.div
+        .attr(
+          "style",
+          css({ width: mapWidthToCss({ width: model.route.search.width }), "max-width": "100%", margin: "0 auto" })
+        )
+        .onMount(
+          LoomCanvas({
+            title: model.selected.title,
+            scenario: model.selected.scenario,
+            run: model.run,
+            seq: null,
+            edit: model.edit,
+            devtools: false
+          }).pipe(Mount.map((recording) => AppMessageSchema.Recorded(recording)))
+        )
+    )
+)
+
+const Canvas = AppDef.fragment((h, model: ViewModel) =>
   h.div
     .attr(
       "style",
@@ -141,6 +232,11 @@ const Canvas = AppDef.fragment((h, model: AppModel) =>
       Text(h.div, { size: "1", tone: "muted", mono: true })
         .attr("style", css({ position: "absolute", top: "12px", left: "16px" }))
         .children(title(model)),
+      Text(h.a, { size: "1", tone: "muted" })
+        .attr("href", fullHref(model))
+        .attr("target", "_blank")
+        .attr("style", css({ position: "absolute", top: "10px", right: "16px" }))
+        .children("Full screen ↗"),
       h.div
         .attr(
           "style",
@@ -155,7 +251,8 @@ const Canvas = AppDef.fragment((h, model: AppModel) =>
               Match.when(null, () => null),
               Match.orElse((at) => getSeqAt({ clips: model.clips, at }))
             ),
-            edit: model.edit
+            edit: model.edit,
+            devtools: true
           }).pipe(Mount.map((recording) => AppMessageSchema.Recorded(recording)))
         )
     )
@@ -268,7 +365,7 @@ const ClipBox = (
     )
 }
 
-const Track = AppDef.fragment((h, model: AppModel) => {
+const Track = AppDef.fragment((h, model: ViewModel) => {
   const clips = model.clips
   const playhead = getPlayhead({ clips, at: model.at })
   const duration = getDuration({ clips })
@@ -336,7 +433,7 @@ const Track = AppDef.fragment((h, model: AppModel) => {
   )
 })
 
-const Transport = AppDef.fragment((h, model: AppModel) =>
+const Transport = AppDef.fragment((h, model: ViewModel) =>
   HStack(h.div, { justify: "between", gap: "3" }).children(
     HStack(h.div, { gap: "2" }).children(
       Text(h.span, { mono: true }).children(
@@ -377,7 +474,7 @@ const Transport = AppDef.fragment((h, model: AppModel) =>
   )
 )
 
-const Timeline = AppDef.fragment((h, model: AppModel) =>
+const Timeline = AppDef.fragment((h, model: ViewModel) =>
   VStack(h.section, { gap: "4", align: "stretch" })
     .attr("style", css({ padding: "12px 16px 28px" }))
     .children(Transport(h, model), Track(h, model))
@@ -460,7 +557,7 @@ const ControlInput = (h: H, control: Control) =>
     )
   )
 
-const Controls = (h: H, model: AppModel) =>
+const Controls = (h: H, model: ViewModel) =>
   VStack(h.div, { gap: "3", align: "stretch" }).children(
     Text(h.div, { size: "1", tone: "muted", caps: true }).children("Controls"),
     ...getControls({ args: model.args }).map((control) =>
@@ -471,9 +568,9 @@ const Controls = (h: H, model: AppModel) =>
     )
   )
 
-const live = (model: AppModel) => model.selected.scenario === "" && model.at === null
+const live = (model: ViewModel) => model.selected.scenario === "" && model.at === null
 
-const Inspector = AppDef.fragment((h, model: AppModel) =>
+const Inspector = AppDef.fragment((h, model: ViewModel) =>
   VStack(h.div, { gap: "6", align: "stretch" }).children(
     ...when(
       live(model),
@@ -507,7 +604,7 @@ const Inspector = AppDef.fragment((h, model: AppModel) =>
   )
 )
 
-export const view = AppDef.view((h, model) =>
+const Main = AppDef.fragment((h, model: ViewModel) =>
   Layout(h.div)
     .attr("data-theme", model.theme)
     .attr(
@@ -530,3 +627,17 @@ export const view = AppDef.view((h, model) =>
       LayoutPanel(h.aside, { side: "end" }).children(Inspector(h, model))
     )
 )
+
+export const view = AppDef.view((h, base: AppModel) => {
+  const model: ViewModel = {
+    ...base,
+    selected: getSelected({ looms: h.props.looms, route: base.route }),
+    ...getLook({ themes: h.props.themes, theme: h.props.theme, route: base.route })
+  }
+  return Match.value(model.route.search.view).pipe(
+    Match.when("full", () =>
+      h.div.attr("data-theme", model.theme).attr("data-mode", model.mode).children(Full(h, model))
+    ),
+    Match.orElse(() => Main(h, model))
+  )
+})
