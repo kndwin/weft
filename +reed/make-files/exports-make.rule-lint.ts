@@ -2,7 +2,7 @@ import * as RuleLint from "@kndwin/reed/RuleLint"
 
 export const ExportsMakeLint = RuleLint.make({
   id: "exports-make",
-  message: "A *.make.ts file exports a `make`.",
+  message: "A *.make.ts exports a `make`.",
   pattern: {
     kind: "program",
     not: {

@@ -8,7 +8,7 @@ const isComponentCall = (node: any): boolean =>
 
 export const NoComponentLint = RuleLint.make({
   id: "no-component",
-  message: "Html.component isn't data. Move it to a *.component.ts file.",
+  message: "A UI component isn't data: define it in a component file, not a data module.",
   check: ({ kind, report }) => {
     if (kind?.pure !== true) {
       return {}

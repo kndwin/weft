@@ -59,7 +59,8 @@ const loaderOf = (env: RunnableDevEnvironment) =>
             Match.orElse((from) => env.pluginContainer.resolveId(id, from))
           )
           const resolved = found?.id ?? id
-          return (await env.runner.import(resolved)) as Record<string, unknown>
+          const module: Readonly<Record<string, unknown>> = await env.runner.import(resolved)
+          return module
         },
         catch: (cause) => new EvaluationError({ file: id, cause })
       })

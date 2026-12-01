@@ -12,7 +12,7 @@ const isTheme = (u: unknown): u is Theme => Predicate.isObject(u) && (u as { "~w
 
 const toRule = (rule: unknown, partStates: Readonly<Record<string, string>>): StyleRule => {
   const { decl, selectors, media } = mapSlotRuleToSelectors({ rule: rule as never, partStates })
-  const css = (d: unknown) => mapDeclToCss({ decl: d as Readonly<Record<string, unknown>> }) as StyleRule
+  const css = (decl: Readonly<Record<string, unknown>>) => mapDeclToCss({ decl }) as StyleRule
   return {
     ...css(decl),
     ...Match.value(Record.isEmptyRecord(selectors)).pipe(
@@ -80,7 +80,7 @@ export const getThemeSelector = ({ name, isDefault, mode }: GetThemeSelectorInpu
 }
 
 const themeOutput = (theme: Theme): Output => ({
-  runtime: theme as unknown as Record<string, unknown>,
+  runtime: { ...theme },
   globals: [
     {
       kind: "global",

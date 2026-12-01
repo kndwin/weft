@@ -25,7 +25,7 @@ const isPropertyName = (node: any): boolean => {
 
 export const NoAmbientLint = RuleLint.make({
   id: "no-ambient",
-  message: "Data files have no side effects: take what you need as a parameter.",
+  message: "Data files don't touch globals: take what you need as a parameter.",
   check: ({ kind, report }) => {
     if (kind?.pure !== true) {
       return {}

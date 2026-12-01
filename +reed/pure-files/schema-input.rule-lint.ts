@@ -3,7 +3,7 @@ import * as RuleLint from "@kndwin/reed/RuleLint"
 const isFunction = (node: any) => node?.type === "ArrowFunctionExpression" || node?.type === "FunctionExpression"
 
 const isSchemaModule = (source: string) =>
-  source.endsWith(".schema.ts") || /^@[\w-]+\/[\w-]+\/(?:[\w-]*-schema|\w*Schema)$/.test(source)
+  source.endsWith(".schema.ts") || /^@[\w-]+\/[\w-]+\/(?:[\w-]*-schema|\w*Schema|schema)$/.test(source)
 
 const getSchemaImports = (program: any): ReadonlySet<string> =>
   new Set(
@@ -27,10 +27,13 @@ const getExportedFunctions = (node: any): ReadonlyArray<{ readonly name: string;
 
 const getTypeName = (param: any): string | undefined => {
   const annotation = param?.typeAnnotation?.typeAnnotation
-  if (annotation?.type !== "TSTypeReference") {
-    return undefined
+  if (annotation?.type === "TSTypeReference") {
+    return annotation.typeName?.name ?? annotation.typeName?.left?.name
   }
-  return annotation.typeName?.name ?? annotation.typeName?.left?.name
+  if (annotation?.type === "TSTypeQuery") {
+    return annotation.exprName?.left?.name
+  }
+  return undefined
 }
 
 export const SchemaInputLint = RuleLint.make({

@@ -2,6 +2,8 @@ import * as Rule from "@kndwin/reed/Rule"
 import * as RuleDescription from "@kndwin/reed/RuleDescription"
 import * as RuleExample from "@kndwin/reed/RuleExample"
 import { PrefixLint } from "./prefix.rule-lint.ts"
+import { MappersInMapFilesLint } from "./mappers-in-map-files.rule-lint.ts"
+import { SchemaSuffixLint } from "./schema-suffix.rule-lint.ts"
 
 export const FunctionNamesRule = Rule.make({
   id: "function-names",
@@ -16,52 +18,29 @@ export const FunctionNamesRule = Rule.make({
         [
           "`*.pure.ts`",
           "`get…` derives or looks up a value; `compose…` builds new data",
-          "`getThemeVars`, `getRecipeClasses`, `composeRecipe`"
+          "`getTotal`, `composeRecipe`"
         ],
-        [
-          "`*.pure.map.ts`",
-          "`mapXToY`: turns one representation into another",
-          "`mapStyleRuleToCssRules`, `mapNameToInitials`"
-        ],
-        [
-          "`*.pure.predicate.ts`",
-          "`is…`, `has…`, `should…`: answers yes or no",
-          "`isStyleDefinition`, `isCustomized`, `isInScope`"
-        ],
-        [
-          "`*.make.ts`",
-          "`make`, or `make…` for another constructor",
-          "`Theme.make`, `Variant.makeFlag`, `Kit.makeSingle`"
-        ],
-        [
-          "`*.build.ts`",
-          "`make`, `load`, `run`, `compile`, `watch` or `scan`, for Effects",
-          "`compileFile`, `loadPlugin`, `makeLayer`, `scan`"
-        ],
-        ["`*.component.ts`", "a PascalCase component, or `on…` for a handler", "`Button`, `HStack`, `onPressed`"],
+        ["`*.pure.map.ts`", "`mapXToY`: turns one representation into another", "`mapNameToInitials`"],
+        ["`*.pure.predicate.ts`", "`is…`, `has…`, `should…`: answers yes or no", "`isInScope`"],
+        ["`*.make.ts`", "`make`, `make…` for another constructor, or `Service` for a class", "`Point.make`"],
+        ["`*.build.ts`", "`make`, `load`, `run`, `compile`, `watch` or `scan`, for Effects", "`loadConfig`"],
         [
           "`*.schema.ts`",
-          "every export is a Schema named `…Schema`; its type drops the suffix",
-          "`PageSchema` and `type Page = typeof PageSchema.Type`"
+          "every exported Schema is named `…Schema`; Schema classes keep their own names",
+          "`PageSchema`"
         ],
-        [
-          "`*.define.ts`, `*.update.ts`, `*.view.ts`, `*.command.ts`, `*.subscription.ts`, `*.route.ts`",
-          "every export, as `component-parts` lists",
-          "`CopyDef`, `update`, `view`, `CopyText`, `subscriptions`, `HomeRoute`"
-        ]
+        ["any other kind", "what its `RuleFileKind` declares in `exports.expected`", ""]
       ]
     },
     points: [
-      "Each file kind declares its naming with `RuleFileKind.make({ exports: { functions, all, expected } })`: `functions` applies to exported functions (and calls that make one, such as `Effect.fn(…)`), `all` to every export. Types are never checked.",
-      "This rule holds no list of suffixes: add a file kind anywhere and its names are checked."
+      "Each file kind declares its naming with `RuleFileKind.make({ exports: { functions, all, expected } })`: `functions` applies to exported functions (an `Effect.fn(…)` counts), `all` to every export. Types are never checked (`prefix`).",
+      "This rule holds no list of suffixes: add a file kind anywhere and its names are checked.",
+      "`get` versus `map`: a mapper only converts its input (a name → initials). A getter derives something using other data, such as a lookup table. When in doubt, if the name reads naturally as `mapXToY`, it's a mapper.",
+      "A `*.make.ts` or `*.service.ts` keeps no mapper of its own (`toUser`, `mapRow`): it imports a `mapXToY` from a `*.pure.map.ts`, where it's tested (`mappers-in-map-files`).",
+      "Exported Schemas in a `*.schema.ts` end in `Schema` (`schema-suffix`). Schema classes (`class NotFound extends Schema.TaggedError…`) keep their own names.",
+      "`Service` follows effect's own idiom (`Context.Service`): a `*.make.ts` may export a `Service` that builds a `Context.Service` class."
     ],
     sections: [
-      {
-        heading: "get versus map",
-        paragraphs: [
-          "A mapper only converts its input (`StyleRule` → CSS text, a name → initials). A getter derives something using other data, such as tokens, themes or a lookup table. When in doubt, if the name reads naturally as `mapXToY`, it's a mapper."
-        ]
-      },
       {
         heading: "The naming cheatsheet",
         paragraphs: [
@@ -72,16 +51,16 @@ export const FunctionNamesRule = Rule.make({
     examples: [
       RuleExample.make({
         title: "a mapper",
-        file: "packages/example/src/feature/initials/initials.pure.map.ts",
+        file: "packages/x/src/feature/initials/initials.pure.map.ts",
         code: `
-          import type { MapNameToInitialsInput } from "./initials.schema.ts"
+          import type { MapNameToInitialsInputSchema } from "./initials.schema.ts"
 
-          export const mapNameToInitials = ({ name }: MapNameToInitialsInput) => name.slice(0, 2)
+          export const mapNameToInitials = ({ name }: typeof MapNameToInitialsInputSchema.Type) => name.slice(0, 2)
         `
       }),
       RuleExample.make({
-        title: "a Schema",
-        file: "packages/example/src/feature/page/page.schema.ts",
+        title: "a Schema and its type",
+        file: "packages/x/src/feature/page/page.schema.ts",
         code: `
           import { Schema } from "effect"
 
@@ -90,28 +69,39 @@ export const FunctionNamesRule = Rule.make({
         `
       }),
       RuleExample.make({
-        title: "a getter in a map file",
-        file: "packages/example/src/feature/name/name.pure.map.ts",
+        title: "an error class",
+        file: "packages/x/src/feature/page/page.schema.ts",
         code: `
-          import type { NameInput } from "./name.schema.ts"
+          import { Schema } from "effect"
 
-          export const getInitials = ({ name }: NameInput) => name.slice(0, 2)
+          export class PageNotFound extends Schema.TaggedError<PageNotFound>()("PageNotFound", {
+            id: Schema.String
+          }) {}
+        `
+      }),
+      RuleExample.make({
+        title: "a getter in a map file",
+        file: "packages/x/src/feature/name/name.pure.map.ts",
+        code: `
+          import type { NameInputSchema } from "./name.schema.ts"
+
+          export const getInitials = ({ name }: typeof NameInputSchema.Type) => name.slice(0, 2)
         `,
         flags: PrefixLint
       }),
       RuleExample.make({
         title: "a mapper in a predicate file",
-        file: "packages/example/src/feature/scope/scope.pure.predicate.ts",
+        file: "packages/x/src/feature/scope/scope.pure.predicate.ts",
         code: `
-          import type { ScopeInput } from "./scope.schema.ts"
+          import type { ScopeInputSchema } from "./scope.schema.ts"
 
-          export const mapPathToScope = ({ path }: ScopeInput) => path.length > 0
+          export const mapPathToScope = ({ path }: typeof ScopeInputSchema.Type) => path.length > 0
         `,
         flags: PrefixLint
       }),
       RuleExample.make({
         title: "a helper in a make file",
-        file: "packages/example/src/feature/point/point.make.ts",
+        file: "packages/x/src/feature/point/point.make.ts",
         code: `
           export const make = (x: number) => ({ x })
           export const flag = () => make(0)
@@ -119,26 +109,38 @@ export const FunctionNamesRule = Rule.make({
         flags: PrefixLint
       }),
       RuleExample.make({
+        title: "an Effect.fn in a build file",
+        file: "packages/x/src/feature/files/files.build.ts",
+        code: `
+          import { Effect } from "effect"
+
+          export const files = Effect.fn("files")(function* () {
+            return yield* Effect.succeed([])
+          })
+        `,
+        flags: PrefixLint
+      }),
+      RuleExample.make({
         title: "a Schema without the suffix",
-        file: "packages/example/src/feature/card/card.schema.ts",
+        file: "packages/x/src/feature/card/card.schema.ts",
         code: `
           import { Schema } from "effect"
 
           export const Page = Schema.Struct({ id: Schema.String })
         `,
-        flags: PrefixLint
+        flags: SchemaSuffixLint
       }),
       RuleExample.make({
-        title: "a definition without the Def suffix",
-        file: "packages/example/src/feature/copy/copy.define.ts",
+        title: "a mapper in a make file",
+        file: "packages/x/src/feature/user/user.make.ts",
         code: `
-          import { Html } from "@effect/ui/html"
+          const toUser = ({ name }: { readonly name: string }) => ({ name })
 
-          export const Copy = Html.component({ name: "Copy" })
+          export const make = () => toUser({ name: "Ada" })
         `,
-        flags: PrefixLint
+        flags: MappersInMapFilesLint
       })
     ]
   }),
-  linting: [PrefixLint]
+  linting: [PrefixLint, MappersInMapFilesLint, SchemaSuffixLint]
 })

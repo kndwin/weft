@@ -5,7 +5,7 @@ const show = (value: unknown) => JSON.stringify(value) ?? "undefined"
 
 const toRecord = (message: unknown): Readonly<Record<string, unknown>> =>
   Match.value(message).pipe(
-    Match.when(Predicate.isObject, (value) => value as Readonly<Record<string, unknown>>),
+    Match.when(Predicate.isObject, (value): Readonly<Record<string, unknown>> => value),
     Match.orElse(() => ({ _tag: show(message) }))
   )
 
