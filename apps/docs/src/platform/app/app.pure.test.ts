@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest"
 import { AppRoute } from "./app.route.ts"
-import { Match } from "effect"
+import { Match, Option } from "effect"
 import { getCanonicalRoute, getPage, getPageArea, getPageRoute } from "./app.pure.ts"
 
 const search = { theme: "astryx", mode: "dark" } as const
@@ -40,7 +40,7 @@ describe("app pages", () => {
       "/system/tokens?theme=astryx&mode=dark",
       "/platforms?theme=astryx&mode=dark",
       "/platforms/web-build?theme=astryx&mode=dark",
-      "/tokens?theme=astryx&mode=dark",
+      "/guide/tokens?theme=astryx&mode=dark",
       "/?theme=astryx&mode=dark"
     ])
   })
@@ -67,9 +67,23 @@ describe("app pages", () => {
       "/platforms/web-build?theme=astryx&mode=dark",
       "/platforms/terminal?theme=astryx&mode=dark",
       "/platforms?theme=astryx&mode=dark",
-      "/tokens?theme=astryx&mode=dark",
+      "/guide/tokens?theme=astryx&mode=dark",
       "/system/recipes?theme=astryx&mode=dark",
       undefined
+    ])
+  })
+
+  it("sends the old top-level guide addresses to /guide, keeping the theme and mode", () => {
+    // Arrange
+    const urls = ["/get-started?theme=astryx&mode=dark", "/theming", "/tokens?mode=nope", "/llms"]
+    // Act
+    const hrefs = urls.map((url) => Option.getOrUndefined(Option.map(AppRoute.parse(url), AppRoute.print)))
+    // Assert
+    assert.deepStrictEqual(hrefs, [
+      "/guide/get-started?theme=astryx&mode=dark",
+      "/guide/theming",
+      "/guide/tokens",
+      "/guide/llms"
     ])
   })
 

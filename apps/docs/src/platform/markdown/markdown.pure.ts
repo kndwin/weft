@@ -125,7 +125,7 @@ export const getPagePath = ({ page }: GetPageMarkdownInput): string =>
     Match.orElse(() =>
       Match.value(page.id).pipe(
         Match.when("introduction", () => "/"),
-        Match.orElse((id) => `/${id}`)
+        Match.orElse((id) => `/guide/${id}`)
       )
     )
   )

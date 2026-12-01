@@ -8,7 +8,7 @@
   A themeable design system for <a href="https://github.com/Effect-TS/ui"><code>@effect/ui-kit</code></a>, styled at build time.
   <br />
   <a href="https://weft-docs.kndwin.workers.dev"><strong>Docs</strong></a> ·
-  <a href="https://weft-docs.kndwin.workers.dev/get-started">Get started</a> ·
+  <a href="https://weft-docs.kndwin.workers.dev/guide/get-started">Get started</a> ·
   <a href="https://weft-docs.kndwin.workers.dev/system">How it works</a>
 </p>
 
@@ -16,6 +16,9 @@ Components are styled against a token contract, and a theme fills that contract 
 you copy the components into your app and own them. A component's look is a recipe of typed,
 portable values that knows no engine: the web engine compiles it to static CSS at build time, and a
 terminal engine renders the same recipe with OpenTUI.
+
+Weft sits beside [Warp](https://github.com/kndwin/warp), an Effect-native sync engine, and
+[Reed](https://github.com/kndwin/rule), conventions as code.
 
 ## Install
 
@@ -27,7 +30,7 @@ pnpm add -D https://pkg.pr.new/kndwin/weft/@weft/cli@<commit>
 pnpm weft install
 ```
 
-[Get started](https://weft-docs.kndwin.workers.dev/get-started) has the command for the latest release. Then copy in components and start a theme:
+[Get started](https://weft-docs.kndwin.workers.dev/guide/get-started) has the command for the latest release. Then copy in components and start a theme:
 
 ```bash
 pnpm weft add button dialog stack
@@ -72,6 +75,7 @@ pnpm ci     # format, lint, typecheck, test and build
 ```
 
 - Conventions are `+rule/<rule>/` folders whose docs run as tests.
+- The docs are laid out like Warp's and Reed's: the introduction is `/`, and every other page is at `/<area>/<page>`. Guide comes first, split into Start, Concepts and Tooling.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/), checked by a pre-push hook.
 - Pushing a `v*` tag deploys the docs to Cloudflare. That needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
 - Pushing a `v*` tag also publishes the packages to pkg.pr.new, installs them into a new app with `.github/scripts/smoke-install.sh`, and adds the install command to the GitHub release.
