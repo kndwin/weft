@@ -30,6 +30,7 @@ describe("loadPaths", () => {
       // Assert
       assert.deepStrictEqual([paths.ui, paths.themes], ["src/components/ui", "src"])
       assert.deepStrictEqual(paths.config.platforms, ["web"])
+      assert.strictEqual(paths.config.renderer, "effect-ui")
     }).pipe(Effect.provide(NodeServices.layer))
   )
 

@@ -4,6 +4,7 @@ import type {
   GetExportOrderInput,
   GetGlobBaseInput,
   GetPageHtmlInput,
+  IsLoomFileInput,
   IsSketchInput
 } from "./vite.schema.ts"
 
@@ -17,9 +18,13 @@ export const getGlobBase = ({ glob }: GetGlobBaseInput) => {
 }
 
 export const getExportOrder = ({ source }: GetExportOrderInput): ReadonlyArray<string> =>
-  [...source.matchAll(/export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*Loom\.make\b/g)].map((match) => match[1] ?? "")
+  [...source.matchAll(/export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:Loom|LoomReact)\.make\b/g)].map(
+    (match) => match[1] ?? ""
+  )
 
-export const getIsSketch = ({ path }: IsSketchInput): boolean => path.endsWith(".sketch.loom.ts")
+export const getIsSketch = ({ path }: IsSketchInput): boolean => /\.sketch\.loom\.tsx?$/.test(path)
+
+export const getIsLoomFile = ({ path }: IsLoomFileInput): boolean => /\.loom\.tsx?$/.test(path)
 
 const configImport = (config: string | null) =>
   Match.value(config).pipe(
@@ -46,13 +51,20 @@ export const getEntrySource = ({ config, files }: GetEntrySourceInput) =>
     `const found = sources.flatMap((source) => {`,
     `  const rank = (name) => (source.order.indexOf(name) + source.order.length + 1) % (source.order.length + 1)`,
     `  return Object.entries(source.module)`,
-    `    .filter(([, value]) => value?.["~weft"] === "Loom")`,
+    `    .filter(([, value]) => value?.["~weft"] === "Loom" || value?.["~weft"] === "LoomReact")`,
     `    .toSorted(([a], [b]) => rank(a) - rank(b))`,
-    `    .map(([, loom]) => ({ loom, file: source.file, sketch: source.sketch, modified: source.modified }))`,
+    `    .map(([, loom]) => ({`,
+    `      loom,`,
+    `      renderer: loom["~weft"] === "LoomReact" ? "react" : "effect-ui",`,
+    `      file: source.file,`,
+    `      sketch: source.sketch,`,
+    `      modified: source.modified`,
+    `    }))`,
     `})`,
     `const looms = found.map((entry) => entry.loom)`,
     `globalThis.__weftLooms = found.map((entry) => ({`,
     `  title: entry.loom.title,`,
+    `  renderer: entry.renderer,`,
     `  scenarios: Object.fromEntries(`,
     `    Object.entries(entry.loom.scenarios).map(([name, scenario]) => [`,
     `      name,`,
@@ -64,6 +76,7 @@ export const getEntrySource = ({ config, files }: GetEntrySourceInput) =>
     `const theme = config.loom?.theme?.name ?? themes[0]?.name ?? ""`,
     `const index = found.map((entry) => ({`,
     `  title: entry.loom.title,`,
+    `  renderer: entry.renderer,`,
     `  scenarios: Object.keys(entry.loom.scenarios),`,
     `  file: entry.file,`,
     `  sketch: entry.sketch,`,

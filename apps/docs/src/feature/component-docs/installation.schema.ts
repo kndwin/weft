@@ -18,6 +18,13 @@ export const GetInstallationInputSchema = Schema.Struct({
 })
 export type GetInstallationInput = typeof GetInstallationInputSchema.Type
 
+export const GetReactInstallationInputSchema = Schema.Struct({
+  id: Schema.String,
+  platform: Schema.Literals(["web", "terminal", "ios", "android"]),
+  specimen: Schema.optionalKey(SpecimenSchema)
+})
+export type GetReactInstallationInput = typeof GetReactInstallationInputSchema.Type
+
 export const InstallationSchema = Schema.Struct({
   command: Schema.String,
   importLine: Schema.String,

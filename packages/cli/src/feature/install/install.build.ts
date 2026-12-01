@@ -3,8 +3,8 @@ import { Array, Console, Data, Effect, FileSystem, Option, Path, Schema } from "
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { configFile } from "../../platform/config/config.constant.ts"
 import { loadPackageRoot, runWriteFile } from "../../platform/recipe/recipe.build.ts"
-import { tsconfig, viteConfig, weftConfig } from "./install.constant.ts"
-import { getInstallCommands, getPackageManager, getRelease } from "./install.pure.ts"
+import { tsconfig, viteConfig } from "./install.constant.ts"
+import { getInstallCommands, getPackageManager, getRelease, getWeftConfig } from "./install.pure.ts"
 import type { InstallOptions } from "./install.schema.ts"
 
 export class UnpublishedCliError extends Data.TaggedError("UnpublishedCliError")<{}> {
@@ -66,13 +66,13 @@ export const runInstall = Effect.fn("cli/install/runInstall")(function* (options
     })
   })
   const release = yield* loadRelease()
-  for (const command of getInstallCommands({ packageManager, release })) {
+  for (const command of getInstallCommands({ packageManager, release, renderer: options.renderer })) {
     yield* Console.log(`$ ${command.join(" ")}`)
     if (!options.dryRun) yield* Effect.scoped(runCommand(command, cwd))
   }
   const files = Array.map(
     [
-      [configFile, weftConfig],
+      [configFile, getWeftConfig({ renderer: options.renderer })],
       ["vite.config.ts", viteConfig],
       ["tsconfig.json", tsconfig]
     ] as const,

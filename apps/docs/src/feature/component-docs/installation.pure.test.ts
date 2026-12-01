@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest"
 import { Option } from "effect"
-import { getInstallation } from "./installation.pure.ts"
+import { getInstallation, getReactInstallation } from "./installation.pure.ts"
 
 const target = { component: "SwitchTui", module: "switch-tui", specimen: { label: "Wi-Fi", checked: true } }
 
@@ -37,5 +37,34 @@ describe("getInstallation", () => {
     const installation = getInstallation(input)
     // Assert
     assert.isTrue(Option.isNone(installation))
+  })
+})
+
+describe("getReactInstallation", () => {
+  it("adds the React web version and mounts it with react-dom", () => {
+    // Arrange
+    const input = { id: "number-field", platform: "web" as const, specimen: { label: "Seats", disabled: true } }
+    // Act
+    const installation = getReactInstallation(input)
+    // Assert
+    assert.strictEqual(installation.command, "pnpm weft add number-field --renderer react")
+    assert.strictEqual(installation.importLine, 'import { NumberField } from "@/components/ui/number-field"')
+    assert.include(installation.usage, 'const App = () => <NumberField label="Seats" disabled />')
+    assert.include(installation.usage, 'createRoot(document.getElementById("root")!).render(<App />)')
+  })
+
+  it("passes the look to the terminal and native versions", () => {
+    // Arrange
+    const platforms = ["terminal", "android"] as const
+    // Act
+    const [terminal, native] = platforms.map((platform) =>
+      getReactInstallation({ id: "switch", platform, specimen: { checked: false } })
+    )
+    // Assert
+    assert.strictEqual(terminal?.command, "pnpm weft add switch --platform terminal --renderer react")
+    assert.include(terminal?.usage, "const App = () => <Switch look={look} checked={false} />")
+    assert.include(terminal?.usage, "createRoot(await createCliRenderer()).render(<App />)")
+    assert.strictEqual(native?.command, "pnpm weft add switch --platform native --renderer react")
+    assert.include(native?.usage, 'AppRegistry.registerComponent("App", () => App)')
   })
 })

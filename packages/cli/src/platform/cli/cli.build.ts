@@ -19,6 +19,11 @@ const ui = Flag.String("ui").pipe(
   Flag.optional
 )
 
+const renderer = Flag.Literals("renderer", ["effect-ui", "react"]).pipe(
+  Flag.withDescription("The renderer your app uses. Defaults to renderer in weft.config.ts, then effect-ui."),
+  Flag.optional
+)
+
 const add = Command.make(
   "add",
   {
@@ -31,6 +36,7 @@ const add = Command.make(
       Flag.withDescription("The platform to add for. Defaults to platforms in weft.config.ts, then web."),
       Flag.optional
     ),
+    renderer,
     overwrite,
     noLoom: Flag.Boolean("no-loom").pipe(
       Flag.withDescription("Skip each component's *.loom.ts, its playground and scenarios in Loom."),
@@ -45,6 +51,7 @@ const add = Command.make(
         dir: paths.ui,
         overwrite: options.overwrite,
         loom: !options.noLoom,
+        renderer: Option.getOrElse(options.renderer, () => paths.config.renderer),
         platforms: Option.match(options.platform, {
           onNone: () => paths.config.platforms,
           onSome: (platform) => [platform]
@@ -100,12 +107,16 @@ const install = Command.make(
     packageManager: Flag.Literals("package-manager", ["pnpm", "npm", "yarn", "bun"]).pipe(
       Flag.withDescription("The package manager to install with. Detected from the lockfile when left out."),
       Flag.optional
+    ),
+    renderer: Flag.Literals("renderer", ["effect-ui", "react"]).pipe(
+      Flag.withDescription("The renderer to set up: effect-ui (the default) or react."),
+      Flag.withDefault("effect-ui")
     )
   },
   (options) => runInstall(options).pipe(Effect.catchTags({ UnpublishedCliError: fail, CommandFailedError: fail }))
 ).pipe(
   Command.withDescription(
-    "Install Effect, @effect/ui and Weft at this CLI's release, and add weft.config.ts, vite.config.ts and tsconfig.json if they're missing."
+    "Install Weft at this CLI's release with Effect UI or React, and add weft.config.ts, vite.config.ts and tsconfig.json if they're missing."
   )
 )
 

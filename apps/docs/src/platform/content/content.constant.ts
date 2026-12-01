@@ -1,7 +1,7 @@
 import contract from "../../../../../packages/components/src/platform/token/contract.token.ts?raw"
 import astryxTheme from "../../../../../packages/themes/astryx/src/astryx.theme.ts?raw"
 import shadcnTheme from "../../../../../packages/themes/shadcn/src/shadcn.theme.ts?raw"
-import { Array, Match, Order } from "effect"
+import { Array, Match, Option, Order } from "effect"
 import { type ComponentId, ComponentIdSchema } from "./component.schema.ts"
 import type { Page } from "./content.schema.ts"
 import { type ComponentGroup, ComponentGroupSchema } from "./system.schema.ts"
@@ -17,6 +17,30 @@ const looms = import.meta.glob<string>("../../../../../packages/components/src/*
   query: "?raw",
   import: "default"
 })
+
+const reactSources = import.meta.glob<string>(
+  "../../../../../packages/components/src/*/*/*-react{,-tui,-native}.{component,loom}.tsx",
+  { eager: true, query: "?raw", import: "default" }
+)
+
+const getReactFields = (base: string): Pick<Page, "react" | "reactTui" | "reactNative" | "reactLoom"> =>
+  Object.fromEntries(
+    Array.getSomes(
+      Array.map(
+        [
+          ["react", `${base}-react.component.tsx`],
+          ["reactTui", `${base}-react-tui.component.tsx`],
+          ["reactNative", `${base}-react-native.component.tsx`],
+          ["reactLoom", `${base}-react.loom.tsx`]
+        ] as const,
+        ([key, file]) =>
+          Option.map(
+            Option.fromNullishOr(reactSources[`../../../../../${file}`]),
+            (source) => [key, { file, source }] as const
+          )
+      )
+    )
+  )
 
 const componentPages: {
   readonly [Id in ComponentId]: {
@@ -363,7 +387,8 @@ const getComponentPage = (id: ComponentId): Page => {
     ...Match.value(loom).pipe(
       Match.when(undefined, () => ({})),
       Match.orElse((source) => ({ loom: source, loomFile }))
-    )
+    ),
+    ...getReactFields(base)
   }
 }
 

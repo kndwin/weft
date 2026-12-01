@@ -30,9 +30,10 @@ import {
   type ThemeEntry,
   type ViewModel
 } from "./app.schema.ts"
-import { getLook, getSelected } from "./app.pure.ts"
+import { getLook, getRenderers, getSelected, getSidebarLooms } from "./app.pure.ts"
 import { mapWidthToCss } from "./app.pure.map.ts"
 import { LoomRoute } from "../route/route.route.ts"
+import type { Renderer } from "../loom/loom.schema.ts"
 
 type H = Html.H<typeof AppMessageSchema.Type>
 
@@ -50,7 +51,9 @@ const when = <A>(condition: boolean, yes: () => A, no: () => A) =>
   Match.value(condition).pipe(Match.when(true, yes), Match.orElse(no))
 
 const isSelected = (model: ViewModel, selected: Selected) =>
-  model.selected.title === selected.title && model.selected.scenario === selected.scenario
+  model.selected.title === selected.title &&
+  model.selected.scenario === selected.scenario &&
+  model.selected.renderer === selected.renderer
 
 const Entry = (h: H, model: ViewModel, selected: Selected, text: string) =>
   Button(h, {
@@ -68,14 +71,14 @@ const Entry = (h: H, model: ViewModel, selected: Selected, text: string) =>
 const LoomLinks = (h: H, model: ViewModel, loom: LoomEntry) =>
   VStack(h.div, { gap: "1", align: "stretch" }).children(
     Text(h.div, { weight: "semibold" }).children(loom.title),
-    Entry(h, model, { title: loom.title, scenario: "" }, "◇ Playground"),
+    Entry(h, model, { title: loom.title, scenario: "", renderer: loom.renderer }, "◇ Playground"),
     ...when(
       loom.scenarios.length === 0,
       () => [],
       () => [Text(h.div, { size: "1", tone: "muted", caps: true }).children("Scenarios")]
     ),
     ...loom.scenarios.map((scenario, index) =>
-      Entry(h, model, { title: loom.title, scenario }, `${index + 1} · ${scenario}`)
+      Entry(h, model, { title: loom.title, scenario, renderer: loom.renderer }, `${index + 1} · ${scenario}`)
     )
   )
 
@@ -85,7 +88,7 @@ const Group = (h: H, model: ViewModel, heading: string, looms: ReadonlyArray<Loo
     () => [],
     () => [
       Text(h.div, { size: "1", tone: "muted", caps: true }).children(heading),
-      ...looms.map((loom) => LoomLinks(h, model, loom))
+      ...getSidebarLooms({ looms, renderer: model.selected.renderer }).map((loom) => LoomLinks(h, model, loom))
     ]
   )
 
@@ -176,7 +179,13 @@ const title = (model: ViewModel) =>
 const fullHref = (model: ViewModel) =>
   LoomRoute.print({
     ...model.route,
-    search: { ...model.route.search, story: model.selected.title, scenario: model.selected.scenario, view: "full" }
+    search: {
+      ...model.route.search,
+      story: model.selected.title,
+      scenario: model.selected.scenario,
+      renderer: model.selected.renderer,
+      view: "full"
+    }
   })
 
 const Full = AppDef.fragment((h, model: ViewModel) =>
@@ -204,6 +213,7 @@ const Full = AppDef.fragment((h, model: ViewModel) =>
           LoomCanvas({
             title: model.selected.title,
             scenario: model.selected.scenario,
+            renderer: model.selected.renderer,
             run: model.run,
             seq: null,
             edit: model.edit,
@@ -212,6 +222,38 @@ const Full = AppDef.fragment((h, model: ViewModel) =>
         )
     )
 )
+
+const rendererLabel = (renderer: Renderer) =>
+  Match.value(renderer).pipe(
+    Match.when("react", () => "React"),
+    Match.orElse(() => "Effect UI")
+  )
+
+const RendererSwitch = AppDef.fragment((h, model: ViewModel) => {
+  const renderers = getRenderers({ looms: h.props.looms, title: model.selected.title })
+  return HStack(h.div, { gap: "1" })
+    .attr("role", "group")
+    .attr("aria-label", "Renderer")
+    .children(
+      ...when(
+        renderers.length < 2 && model.selected.renderer === "effect-ui",
+        () => [],
+        () =>
+          renderers.map((renderer) =>
+            Button(h, {
+              size: "1",
+              tone: when(
+                renderer === model.selected.renderer,
+                () => "neutral" as const,
+                () => "ghost" as const
+              ),
+              onPress: AppMessageSchema.PressedRenderer({ renderer }),
+              children: rendererLabel(renderer)
+            })
+          )
+      )
+    )
+})
 
 const Canvas = AppDef.fragment((h, model: ViewModel) =>
   h.div
@@ -229,9 +271,12 @@ const Canvas = AppDef.fragment((h, model: ViewModel) =>
       })
     )
     .children(
-      Text(h.div, { size: "1", tone: "muted", mono: true })
-        .attr("style", css({ position: "absolute", top: "12px", left: "16px" }))
-        .children(title(model)),
+      HStack(h.div, { gap: "3" })
+        .attr("style", css({ position: "absolute", top: "8px", left: "16px" }))
+        .children(
+          Text(h.div, { size: "1", tone: "muted", mono: true }).children(title(model)),
+          RendererSwitch(h, model)
+        ),
       Text(h.a, { size: "1", tone: "muted" })
         .attr("href", fullHref(model))
         .attr("target", "_blank")
@@ -247,13 +292,14 @@ const Canvas = AppDef.fragment((h, model: ViewModel) =>
           LoomCanvas({
             title: model.selected.title,
             scenario: model.selected.scenario,
+            renderer: model.selected.renderer,
             run: model.run,
             seq: Match.value(model.at).pipe(
               Match.when(null, () => null),
               Match.orElse((at) => getSeqAt({ clips: model.clips, at }))
             ),
             edit: model.edit,
-            devtools: true
+            devtools: model.selected.renderer === "effect-ui"
           }).pipe(Mount.map((recording) => AppMessageSchema.Recorded(recording)))
         )
     )

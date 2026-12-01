@@ -4,7 +4,9 @@ import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
 import type { Input } from "@effect/ui/View"
 import { Blocks } from "../../platform/ui/blocks.view.ts"
-import { getStartedNotice, getStartedSteps } from "./get-started.constant.ts"
+import { getStartedNotice, getStartedSteps, reactGetStartedSteps } from "./get-started.constant.ts"
+import type { Renderer } from "../../platform/platforms/platforms.schema.ts"
+import { Match } from "effect"
 
 const Step = <Msg>(h: Html.H<Msg>, index: number, title: string, children: ReadonlyArray<Input<Msg>>) =>
   HStack(h.section, { gap: "4", align: "start" }).children(
@@ -17,9 +19,12 @@ const Step = <Msg>(h: Html.H<Msg>, index: number, title: string, children: Reado
       .children(Text(h.h2, { size: "4", weight: "semibold" }).children(title), ...children)
   )
 
-export const GetStartedPage = <Msg>(h: Html.H<Msg>) => [
+export const GetStartedPage = <Msg>(h: Html.H<Msg>, renderer: Renderer) => [
   ...Blocks(h, "notice", [getStartedNotice], false),
-  ...getStartedSteps.map((step, index) =>
-    Step(h, index + 1, step.heading, Blocks(h, `step-${index}`, step.blocks, true))
-  )
+  ...Match.value(renderer)
+    .pipe(
+      Match.when("react", () => reactGetStartedSteps),
+      Match.orElse(() => getStartedSteps)
+    )
+    .map((step, index) => Step(h, index + 1, step.heading, Blocks(h, `step-${renderer}-${index}`, step.blocks, true)))
 ]

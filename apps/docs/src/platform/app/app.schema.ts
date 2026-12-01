@@ -2,7 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Schema } from "effect"
 import { ChoicesSchema } from "@weft/components/CustomizeSchema"
 import { ModeSchema } from "../theme/theme.schema.ts"
-import { PlatformSchema } from "../platforms/platforms.schema.ts"
+import { PlatformSchema, RendererSchema } from "../platforms/platforms.schema.ts"
 import { AppRoute } from "./app.route.ts"
 import { PageSchema } from "../content/content.schema.ts"
 
@@ -13,7 +13,8 @@ export const AppModelSchema = Schema.Struct({
   panel: Schema.Boolean,
   choices: ChoicesSchema,
   copied: Schema.Boolean,
-  menu: Schema.Boolean
+  menu: Schema.Boolean,
+  rendererMenu: Schema.Boolean
 })
 export type AppModel = typeof AppModelSchema.Type
 
@@ -25,6 +26,8 @@ export const AppMessageSchema = UiSchema.TaggedEnum({
   PickedTheme: { theme: Schema.String },
   PickedMode: { mode: ModeSchema },
   PickedPlatform: { platform: PlatformSchema },
+  PickedRenderer: { renderer: RendererSchema },
+  ChangedRendererMenu: { open: Schema.Boolean },
   Chose: { choices: ChoicesSchema },
   ResetChoices: {},
   PressedCopyPage: {},

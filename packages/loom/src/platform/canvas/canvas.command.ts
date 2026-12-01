@@ -1,5 +1,6 @@
 import type * as Loom from "../loom/loom.make.ts"
-import type { ScenarioWithArgs } from "../loom/loom.schema.ts"
+import type * as LoomReact from "../loom/loom-react.make.ts"
+import { RendererSchema, type ScenarioWithArgs } from "../loom/loom.schema.ts"
 import type { MessageLog } from "@effect/ui"
 import { Mount } from "@effect/ui"
 import { BrowserHost } from "@effect/ui/html"
@@ -24,8 +25,11 @@ import { MessageLog as Log } from "@effect/ui"
 import type { Recording } from "../../feature/timeline/timeline.schema.ts"
 import { mapMessageToLabel } from "../../feature/timeline/timeline.pure.map.ts"
 import { LoomHost } from "../host/host.component.ts"
+import { ReactCanvas, type ReactCanvasControls } from "./canvas-react.command.ts"
 
-export class LoomRegistry extends Context.Service<LoomRegistry, ReadonlyArray<Loom.Loom>>()("weft/loom/LoomRegistry") {}
+export class LoomRegistry extends Context.Service<LoomRegistry, ReadonlyArray<Loom.Loom | LoomReact.LoomReact>>()(
+  "weft/loom/LoomRegistry"
+) {}
 
 const stepGap = 400
 const firstStep = 300
@@ -107,7 +111,7 @@ const stateAt = (entries: ReadonlyArray<MessageLog.Entry>, seq: number) => (path
     onSome: (model) => ({ model, props: Option.getOrUndefined(propsAt(entries, path, seq)) })
   })
 
-const scenarioOf = (loom: Loom.Loom, name: string) =>
+const scenarioOf = (loom: Loom.Loom | LoomReact.LoomReact, name: string) =>
   Option.fromNullishOr(loom.scenarios[name]).pipe(
     Option.map((scenario) =>
       Match.value(scenario).pipe(
@@ -154,12 +158,213 @@ const dispatchTo = (root: BrowserHost.Controllable, entries: ReadonlyArray<Messa
   )
 }
 
+type SessionControls = Omit<ReactCanvasControls, "markFrom">
+
+const noControls: SessionControls = { scrub: () => Effect.void, edit: () => Effect.void }
+
+const delayOf = (index: number) =>
+  Duration.millis(
+    Match.value(index).pipe(
+      Match.when(0, () => firstStep),
+      Match.orElse(() => stepGap)
+    )
+  )
+
+const runSteps = (
+  steps: ReadonlyArray<Loom.Step>,
+  container: HTMLElement,
+  onFirst: Effect.Effect<void>,
+  dispatch: (message: unknown) => Effect.Effect<void>
+) =>
+  Effect.forEach(
+    steps,
+    (step, index) =>
+      Effect.sleep(delayOf(index)).pipe(
+        Effect.andThen(
+          Match.value(index).pipe(
+            Match.when(0, () => onFirst),
+            Match.orElse(() => Effect.void)
+          )
+        ),
+        Effect.andThen(
+          Match.value(step).pipe(
+            Match.when(Predicate.isFunction, (act) =>
+              Effect.sync(() => (act as (root: HTMLElement) => void)(container))
+            ),
+            Match.orElse(dispatch)
+          )
+        )
+      ),
+    { discard: true }
+  )
+
+const scrubEffectUi = (
+  node: HTMLElement,
+  entries: ReadonlyArray<MessageLog.Entry>,
+  root: Ref.Ref<Option.Option<BrowserHost.Controllable>>,
+  paused: Ref.Ref<number | null>,
+  seq: number | null
+) =>
+  Effect.gen(function* () {
+    const was = yield* Ref.get(paused)
+    const controllable = yield* Ref.get(root)
+    yield* Match.value(Option.isSome(controllable) && was !== seq).pipe(
+      Match.when(false, () => Effect.void),
+      Match.orElse(() =>
+        Effect.gen(function* () {
+          const found = Option.getOrThrow(controllable)
+          yield* Ref.set(paused, seq)
+          yield* Match.value(seq).pipe(
+            Match.when(null, () => found.resume),
+            Match.orElse((at) => found.pause(stateAt(entries, at)).pipe(Effect.andThen(anchorPopups(node))))
+          )
+        })
+      )
+    )
+  })
+
+const editEffectUi = (
+  entries: ReadonlyArray<MessageLog.Entry>,
+  root: Ref.Ref<Option.Option<BrowserHost.Controllable>>,
+  patch: string
+) =>
+  Ref.get(root).pipe(
+    Effect.flatMap((controllable) =>
+      Option.match(
+        Option.flatMap(
+          Option.zipWith(controllable, hostInstance(entries), (c, n) => c.instance(n)),
+          Option.fromNullishOr
+        ),
+        {
+          onNone: () => Effect.void,
+          onSome: (instance) => Effect.asVoid(instance.dispatch(JSON.parse(patch)))
+        }
+      )
+    )
+  )
+
+const mountEffectUi = (input: {
+  readonly loom: Loom.Loom
+  readonly name: string
+  readonly from: number
+  readonly node: HTMLElement
+  readonly container: HTMLElement
+  readonly scope: Scope.Scope
+  readonly devtools: boolean
+  readonly emit: (recording: Recording) => void
+}) =>
+  Effect.gen(function* () {
+    const { container, scope } = input
+    const entries: Array<MessageLog.Entry> = []
+    const root = yield* Ref.make(Option.none<BrowserHost.Controllable>())
+    const paused = yield* Ref.make<number | null>(null)
+    const last = { key: "" }
+    const from = { seq: input.from }
+    const devtools = yield* Match.value(input.devtools).pipe(
+      Match.when(true, () =>
+        Layer.build(DevTools.layer({ position: "BottomLeft" })).pipe(
+          Scope.provide(scope),
+          Effect.map((context) => ({
+            controllables: Context.get(context, BrowserHost.Controllables),
+            logs: [Context.get(context, Log.MessageLog)]
+          }))
+        )
+      ),
+      Match.orElse(() =>
+        Effect.succeed({
+          controllables: { register: () => () => {} } satisfies BrowserHost.Controllables,
+          logs: []
+        })
+      )
+    )
+    const log = Log.fanoutAll([
+      ...devtools.logs,
+      {
+        enabled: true,
+        record: (entry) => {
+          entries.push(entry)
+          const recording = recordingOf(entries, from.seq)
+          const key = JSON.stringify(recording)
+          if (key === last.key) return
+          last.key = key
+          input.emit(recording)
+        }
+      }
+    ])
+    const controllables: BrowserHost.Controllables = {
+      register: (controllable) => {
+        Effect.runSync(Ref.set(root, Option.some(controllable)))
+        return devtools.controllables.register(controllable)
+      }
+    }
+    const scenario = scenarioOf(input.loom, input.name)
+    yield* BrowserHost.mountEffect(LoomHost, { loom: input.loom, args: scenario.args }, container).pipe(
+      Effect.provideService(Log.MessageLog, log),
+      Effect.provideService(BrowserHost.Controllables, controllables),
+      Scope.provide(scope)
+    )
+    yield* runSteps(
+      scenario.steps,
+      container,
+      Effect.sync(() => {
+        from.seq = entries.at(-1)?.seq ?? 0
+        input.emit(recordingOf(entries, from.seq))
+      }),
+      (message) =>
+        Ref.get(root).pipe(
+          Effect.flatMap(
+            Option.match({
+              onNone: () => Effect.void,
+              onSome: (controllable) => dispatchTo(controllable, entries, message)
+            })
+          )
+        )
+    ).pipe(Effect.forkIn(scope))
+    return {
+      scrub: (seq: number | null) => scrubEffectUi(input.node, entries, root, paused, seq),
+      edit: (patch: string) => editEffectUi(entries, root, patch)
+    } satisfies SessionControls
+  })
+
+const mountReact = (input: {
+  readonly loom: LoomReact.LoomReact
+  readonly name: string
+  readonly from: number
+  readonly container: HTMLElement
+  readonly scope: Scope.Scope
+  readonly emit: (recording: Recording) => void
+}) =>
+  Effect.gen(function* () {
+    const scenario = scenarioOf(input.loom, input.name)
+    const controls = yield* ReactCanvas({ ...input, args: scenario.args })
+    yield* runSteps(scenario.steps, input.container, controls.markFrom, () => Effect.void).pipe(
+      Effect.forkIn(input.scope)
+    )
+    return { scrub: controls.scrub, edit: controls.edit } satisfies SessionControls
+  })
+
+const findLoom = (
+  looms: ReadonlyArray<Loom.Loom | LoomReact.LoomReact>,
+  title: string,
+  renderer: typeof RendererSchema.Type
+) =>
+  Array.findFirst(
+    looms,
+    (loom) =>
+      loom.title === title &&
+      Match.value(loom["~weft"]).pipe(
+        Match.when("LoomReact", () => renderer === "react"),
+        Match.orElse(() => renderer === "effect-ui")
+      )
+  )
+
 export const LoomCanvas = Mount.makeStream(
   "weft/loom/Canvas",
   {
     args: {
       title: Schema.String,
       scenario: Schema.String,
+      renderer: RendererSchema,
       run: Schema.Number,
       seq: Schema.NullOr(Schema.Number),
       edit: Schema.Struct({ count: Schema.Number, patch: Schema.String }),
@@ -175,182 +380,76 @@ export const LoomCanvas = Mount.makeStream(
           Option.none<{
             readonly key: string
             readonly scope: Scope.Closeable
-            readonly entries: Array<MessageLog.Entry>
-            readonly root: Ref.Ref<Option.Option<BrowserHost.Controllable>>
-            readonly paused: Ref.Ref<number | null>
             readonly edits: Ref.Ref<number>
+            readonly controls: SessionControls
           }>()
         )
+        const emit = (recording: Recording) => {
+          Queue.offerUnsafe(out, recording)
+        }
 
-        const start = (title: string, name: string, key: string, edits: number, withDevtools: boolean) =>
+        const start = (
+          title: string,
+          renderer: typeof RendererSchema.Type,
+          name: string,
+          key: string,
+          edits: number,
+          withDevtools: boolean
+        ) =>
           Effect.gen(function* () {
-            yield* Ref.get(session).pipe(
+            yield* Ref.getAndSet(session, Option.none()).pipe(
               Effect.flatMap(
                 Option.match({ onNone: () => Effect.void, onSome: (s) => Scope.close(s.scope, Exit.void) })
               )
             )
             node.replaceChildren()
             const container = node.appendChild(document.createElement("div"))
-            const loom = Array.findFirst(looms, (l) => l.title === title)
             const scope = yield* Scope.make()
-            const entries: Array<MessageLog.Entry> = []
-            const root = yield* Ref.make(Option.none<BrowserHost.Controllable>())
-            const paused = yield* Ref.make<number | null>(null)
             const editCount = yield* Ref.make(edits)
-            const last = { key: "" }
-            yield* Ref.set(session, Option.some({ key, scope, entries, root, paused, edits: editCount }))
-            const from = {
-              seq: Match.value(name).pipe(
-                Match.when("", () => 0),
-                Match.orElse(() => Number.MAX_SAFE_INTEGER)
-              )
-            }
-            yield* Queue.offer(out, { clips: [], args: "", from: from.seq })
-            const devtools = yield* Match.value(withDevtools).pipe(
-              Match.when(true, () =>
-                Layer.build(DevTools.layer({ position: "BottomLeft" })).pipe(
-                  Scope.provide(scope),
-                  Effect.map((context) => ({
-                    controllables: Context.get(context, BrowserHost.Controllables),
-                    logs: [Context.get(context, Log.MessageLog)]
-                  }))
-                )
-              ),
-              Match.orElse(() =>
-                Effect.succeed({
-                  controllables: { register: () => () => {} } satisfies BrowserHost.Controllables,
-                  logs: []
-                })
-              )
+            const from = Match.value(name).pipe(
+              Match.when("", () => 0),
+              Match.orElse(() => Number.MAX_SAFE_INTEGER)
             )
-            const devtoolsControllables = devtools.controllables
-            const log = Log.fanoutAll([
-              ...devtools.logs,
-              {
-                enabled: true,
-                record: (entry) => {
-                  entries.push(entry)
-                  const recording = recordingOf(entries, from.seq)
-                  const key = JSON.stringify(recording)
-                  if (key === last.key) return
-                  last.key = key
-                  Queue.offerUnsafe(out, recording)
-                }
-              }
-            ])
-            const controllables: BrowserHost.Controllables = {
-              register: (controllable) => {
-                Effect.runSync(Ref.set(root, Option.some(controllable)))
-                return devtoolsControllables.register(controllable)
-              }
-            }
-            yield* Option.match(loom, {
-              onNone: () => Effect.void,
-              onSome: (found) => {
-                const scenario = scenarioOf(found, name)
-                return BrowserHost.mountEffect(LoomHost, { loom: found, args: scenario.args }, container).pipe(
-                  Effect.provideService(Log.MessageLog, log),
-                  Effect.provideService(BrowserHost.Controllables, controllables),
-                  Scope.provide(scope),
-                  Effect.andThen(
-                    Effect.forEach(
-                      scenario.steps,
-                      (step, index) =>
-                        Effect.sleep(
-                          Duration.millis(
-                            Match.value(index).pipe(
-                              Match.when(0, () => firstStep),
-                              Match.orElse(() => stepGap)
-                            )
-                          )
-                        ).pipe(
-                          Effect.tap(() =>
-                            Effect.sync(() => {
-                              if (index !== 0) return
-                              from.seq = entries.at(-1)?.seq ?? 0
-                              Queue.offerUnsafe(out, recordingOf(entries, from.seq))
-                            })
-                          ),
-                          Effect.andThen(
-                            Match.value(step).pipe(
-                              Match.when(Predicate.isFunction, (act) =>
-                                Effect.sync(() => (act as (root: HTMLElement) => void)(container))
-                              ),
-                              Match.orElse((message) =>
-                                Ref.get(root).pipe(
-                                  Effect.flatMap(
-                                    Option.match({
-                                      onNone: () => Effect.void,
-                                      onSome: (controllable) => dispatchTo(controllable, entries, message)
-                                    })
-                                  )
-                                )
-                              )
-                            )
-                          )
-                        ),
-                      { discard: true }
-                    ).pipe(Effect.forkIn(scope))
+            yield* Queue.offer(out, { clips: [], args: "", from })
+            const controls = yield* Option.match(findLoom(looms, title, renderer), {
+              onNone: () => Effect.succeed(noControls),
+              onSome: (found) =>
+                Match.value(found).pipe(
+                  Match.when({ "~weft": "LoomReact" }, (loom) =>
+                    mountReact({ loom: loom as LoomReact.LoomReact, name, from, container, scope, emit })
+                  ),
+                  Match.orElse((loom) =>
+                    mountEffectUi({
+                      loom: loom as Loom.Loom,
+                      name,
+                      from,
+                      node,
+                      container,
+                      scope,
+                      devtools: withDevtools,
+                      emit
+                    })
                   )
                 )
-              }
             })
+            yield* Ref.set(session, Option.some({ key, scope, edits: editCount, controls }))
           })
 
-        const scrub = (seq: number | null) =>
+        const update = (count: number, patch: string, seq: number | null) =>
           Ref.get(session).pipe(
             Effect.flatMap(
               Option.match({
                 onNone: () => Effect.void,
                 onSome: (s) =>
-                  Effect.gen(function* () {
-                    const was = yield* Ref.get(s.paused)
-                    const controllable = yield* Ref.get(s.root)
-                    yield* Match.value(Option.isSome(controllable) && was !== seq).pipe(
-                      Match.when(false, () => Effect.void),
-                      Match.orElse(() =>
-                        Effect.gen(function* () {
-                          const root = Option.getOrThrow(controllable)
-                          yield* Ref.set(s.paused, seq)
-                          yield* Match.value(seq).pipe(
-                            Match.when(null, () => root.resume),
-                            Match.orElse((at) =>
-                              root.pause(stateAt(s.entries, at)).pipe(Effect.andThen(anchorPopups(node)))
-                            )
-                          )
-                        })
+                  Ref.getAndSet(s.edits, count).pipe(
+                    Effect.flatMap((was) =>
+                      Match.value(was !== count && patch !== "").pipe(
+                        Match.when(false, () => Effect.void),
+                        Match.orElse(() => s.controls.edit(patch))
                       )
-                    )
-                  })
-              })
-            )
-          )
-
-        const edit = (count: number, patch: string) =>
-          Ref.get(session).pipe(
-            Effect.flatMap(
-              Option.match({
-                onNone: () => Effect.void,
-                onSome: (s) =>
-                  Effect.gen(function* () {
-                    const was = yield* Ref.getAndSet(s.edits, count)
-                    const controllable = yield* Ref.get(s.root)
-                    yield* Match.value(was !== count && patch !== "").pipe(
-                      Match.when(false, () => Effect.void),
-                      Match.orElse(() =>
-                        Option.match(
-                          Option.flatMap(
-                            Option.zipWith(controllable, hostInstance(s.entries), (c, n) => c.instance(n)),
-                            Option.fromNullishOr
-                          ),
-                          {
-                            onNone: () => Effect.void,
-                            onSome: (instance) => Effect.asVoid(instance.dispatch(JSON.parse(patch)))
-                          }
-                        )
-                      )
-                    )
-                  })
+                    ),
+                    Effect.andThen(s.controls.scrub(seq))
+                  )
               })
             )
           )
@@ -358,11 +457,11 @@ export const LoomCanvas = Mount.makeStream(
         yield* changes.pipe(
           Stream.runForEach((args) =>
             Effect.gen(function* () {
-              const key = `${args.title}/${args.scenario}/${args.run}/${args.devtools}`
+              const key = `${args.title}/${args.renderer}/${args.scenario}/${args.run}/${args.devtools}`
               const current = yield* Ref.get(session)
               yield* Match.value(Option.exists(current, (s) => s.key === key)).pipe(
-                Match.when(true, () => Effect.andThen(edit(args.edit.count, args.edit.patch), scrub(args.seq))),
-                Match.orElse(() => start(args.title, args.scenario, key, args.edit.count, args.devtools))
+                Match.when(true, () => update(args.edit.count, args.edit.patch, args.seq)),
+                Match.orElse(() => start(args.title, args.renderer, args.scenario, key, args.edit.count, args.devtools))
               )
             })
           ),

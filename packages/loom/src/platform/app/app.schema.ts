@@ -2,10 +2,12 @@ import { UiSchema } from "@effect/ui"
 import { Schema } from "effect"
 import { ControlKindSchema } from "../../feature/controls/controls.schema.ts"
 import { ClipSchema, StepDirectionSchema } from "../../feature/timeline/timeline.schema.ts"
+import { RendererSchema } from "../loom/loom.schema.ts"
 import { LoomRoute } from "../route/route.route.ts"
 
 export const LoomEntrySchema = Schema.Struct({
   title: Schema.String,
+  renderer: RendererSchema,
   scenarios: Schema.Array(Schema.String),
   file: Schema.String,
   sketch: Schema.Boolean,
@@ -16,7 +18,7 @@ export type LoomEntry = typeof LoomEntrySchema.Type
 export const ModeSchema = Schema.Literals(["light", "dark"])
 export type Mode = typeof ModeSchema.Type
 
-export const SelectedSchema = Schema.Struct({ title: Schema.String, scenario: Schema.String })
+export const SelectedSchema = Schema.Struct({ title: Schema.String, scenario: Schema.String, renderer: RendererSchema })
 export type Selected = typeof SelectedSchema.Type
 
 export const ThemeEntrySchema = Schema.Struct({ name: Schema.String, modes: Schema.Array(Schema.String) })
@@ -53,6 +55,7 @@ export type ViewModel = typeof ViewModelSchema.Type
 export const AppMessageSchema = UiSchema.TaggedEnum({
   ChangedRoute: { route: LoomRoute },
   PressedScenario: { selected: SelectedSchema },
+  PressedRenderer: { renderer: RendererSchema },
   PressedFollow: {},
   PressedRun: {},
   PressedStep: { direction: StepDirectionSchema },
@@ -65,6 +68,15 @@ export const AppMessageSchema = UiSchema.TaggedEnum({
 
 export const GetSelectedInputSchema = Schema.Struct({ looms: Schema.Array(LoomEntrySchema), route: LoomRoute })
 export type GetSelectedInput = typeof GetSelectedInputSchema.Type
+
+export const GetSidebarLoomsInputSchema = Schema.Struct({
+  looms: Schema.Array(LoomEntrySchema),
+  renderer: RendererSchema
+})
+export type GetSidebarLoomsInput = typeof GetSidebarLoomsInputSchema.Type
+
+export const GetRenderersInputSchema = Schema.Struct({ looms: Schema.Array(LoomEntrySchema), title: Schema.String })
+export type GetRenderersInput = typeof GetRenderersInputSchema.Type
 
 export const GetLookInputSchema = Schema.Struct({
   themes: Schema.Array(ThemeEntrySchema),

@@ -14,6 +14,13 @@ Each `v*` tag is published to pkg.pr.new and deploys the docs. Releases, with in
 - feat: a loom file for every component, copied by `weft add` (`--no-loom` skips it), and shown on each component's page
 - feat(cli): `weft install` adds `@weft/loom`, which copied loom files import
 - ci: `pnpm test:loom` plays every playground and scenario in a browser before the docs deploy
+- feat: React as a second renderer. Every component has a React version styled by the same recipes and themes: web components wrap Base UI, terminal ones use OpenTUI's React renderer, and native ones use React Native
+- feat(cli): `renderer: "react"` in `weft.config.ts`, and `--renderer react` on `weft add` and `weft install`
+- feat(loom): React looms (`*-react.loom.tsx`, `LoomReact.make`) with an Effect UI | React switch
+- docs: an Effect UI | React switch on component pages, and "Use React instead" in Get started
+- fix: Effect UI moves to `3fa1e84`, which stops a click in a Loom playground from reaching the component twice
+- fix(menu): menus sit at their offset instead of 4px off
+- fix(lint): a rule file that won't load fails the lint instead of reporting nothing
 
 ## v0.0.18
 

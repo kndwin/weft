@@ -1,6 +1,6 @@
 import { Array, Match, Option, Order } from "effect"
 import { mapPathToRecipeFile, mapSourcesToRenames } from "../../platform/recipe/recipe.pure.map.ts"
-import { platformPackages, platformSuffixes } from "./add.constant.ts"
+import { platformPackages, variants } from "./add.constant.ts"
 import type {
   GetComponentNamesInput,
   GetComponentPathInput,
@@ -10,43 +10,49 @@ import type {
   GetLoomPathInput
 } from "./add.schema.ts"
 
-const variantSuffixes = [platformSuffixes.terminal, platformSuffixes.native]
-
 const exportedComponent = /export const ([A-Z]\w*)/g
 
-const isComponent = ([, path]: readonly [string, string]) => path.endsWith(".component.ts")
-
-const isVariant = (name: string) => Array.some(variantSuffixes, (suffix) => name.endsWith(suffix))
+const isComponent = ([, path]: readonly [string, string]) => /\.component\.tsx?$/.test(path)
 
 const mapKeyToName = (key: string) => key.split("/").at(-1) ?? key
 
-const getNames = (exports: GetComponentNamesInput["exports"]) =>
-  Array.map(Array.filter(Object.entries(exports), isComponent), ([key]) => mapKeyToName(key))
-
-export const getComponentNames = ({ exports, platform }: GetComponentNamesInput): ReadonlyArray<string> => {
-  const suffix = platformSuffixes[platform]
-  const names = Match.value(platform).pipe(
-    Match.when("web", () => Array.filter(getNames(exports), (name) => !isVariant(name))),
-    Match.orElse(() =>
-      Array.map(
-        Array.filter(getNames(exports), (name) => name.endsWith(suffix)),
-        (name) => name.slice(0, -suffix.length)
-      )
-    )
-  )
-  return Array.sort(names, Order.String)
-}
-
-export const getComponentPath = ({ exports, name, platform }: GetComponentPathInput): Option.Option<string> => {
-  const suffix = platformSuffixes[platform]
-  return Option.map(
-    Array.findFirst(
-      Array.filter(Object.entries(exports), isComponent),
-      ([key]) => key === `./${name}${suffix}` || mapKeyToName(key) === `${mapKeyToName(name)}${suffix}`
+const mapNameToVariant = (name: string) =>
+  Option.getOrElse(
+    Option.map(
+      Array.findFirst(variants, (variant) => name.endsWith(variant.suffix)),
+      (variant) => ({
+        renderer: variant.renderer,
+        platform: variant.platform,
+        base: name.slice(0, -variant.suffix.length)
+      })
     ),
-    ([, path]) => path.replace(/^\.\//, "")
+    () => ({ renderer: "effect-ui" as const, platform: "web" as const, base: name })
   )
-}
+
+const getVariantEntries = ({ exports, platform, renderer }: GetComponentNamesInput) =>
+  Array.filter(
+    Array.map(Array.filter(Object.entries(exports), isComponent), ([key, path]) => ({
+      key,
+      path,
+      ...mapNameToVariant(mapKeyToName(key))
+    })),
+    (entry) => entry.renderer === renderer && entry.platform === platform
+  )
+
+export const getComponentNames = ({ exports, platform, renderer }: GetComponentNamesInput): ReadonlyArray<string> =>
+  Array.sort(
+    Array.map(getVariantEntries({ exports, platform, renderer }), (entry) => entry.base),
+    Order.String
+  )
+
+export const getComponentPath = ({ exports, name, platform, renderer }: GetComponentPathInput): Option.Option<string> =>
+  Option.map(
+    Array.findFirst(
+      getVariantEntries({ exports, platform, renderer }),
+      (entry) => entry.base === mapKeyToName(name) || entry.key === `./${name}`
+    ),
+    (entry) => entry.path.replace(/^\.\//, "")
+  )
 
 export const getImportLine = ({ dir, path, source }: GetImportLineInput): string => {
   const renames = mapSourcesToRenames({ sources: { [path]: source } })
@@ -57,7 +63,7 @@ export const getImportLine = ({ dir, path, source }: GetImportLineInput): string
     ),
     (name) => renames[name] ?? name
   )
-  const module = mapPathToRecipeFile({ path }).replace(/\.ts$/, "")
+  const module = mapPathToRecipeFile({ path }).replace(/\.tsx?$/, "")
   const folder = dir.replace(/\/+$/, "")
   const specifier = Match.value(folder).pipe(
     Match.when(
@@ -69,8 +75,8 @@ export const getImportLine = ({ dir, path, source }: GetImportLineInput): string
   return `import { ${names.join(", ")} } from "${specifier}"`
 }
 
-export const getPlatformPackages = ({ platform }: GetPlatformPackagesInput): ReadonlyArray<string> =>
-  platformPackages[platform]
+export const getPlatformPackages = ({ platform, renderer }: GetPlatformPackagesInput): ReadonlyArray<string> =>
+  platformPackages[renderer][platform]
 
 export const getPlatformDir = ({ dir, platform, platforms }: GetPlatformDirInput): string =>
   Match.value(platforms.length > 1 && platform !== "web").pipe(
@@ -78,4 +84,4 @@ export const getPlatformDir = ({ dir, platform, platforms }: GetPlatformDirInput
     Match.orElse(() => dir)
   )
 
-export const getLoomPath = ({ path }: GetLoomPathInput): string => path.replace(/\.component\.ts$/, ".loom.ts")
+export const getLoomPath = ({ path }: GetLoomPathInput): string => path.replace(/\.component\.(tsx?)$/, ".loom.$1")

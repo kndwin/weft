@@ -6,7 +6,7 @@ const typeAssertion = /^\s*@ts-expect-error\b/
 const arrangeActAssert = /^ (Arrange|Act|Assert)$/
 
 const allowed = (filename: string) => (comment: { value: string }) =>
-  typeAssertion.test(comment.value) || (filename.endsWith(".test.ts") && arrangeActAssert.test(comment.value))
+  typeAssertion.test(comment.value) || (/\.test\.tsx?$/.test(filename) && arrangeActAssert.test(comment.value))
 
 export default RuleModule.make(import.meta.url, {
   "any-comment": Rule.define({
