@@ -2,9 +2,6 @@ import * as Rule from "@kndwin/reed/Rule"
 import * as RuleDescription from "@kndwin/reed/RuleDescription"
 import * as RuleExample from "@kndwin/reed/RuleExample"
 import { TestFileKind } from "./test.rule-file-kind.ts"
-import { PureTestFileKind } from "./pure-test.rule-file-kind.ts"
-import { PureMapTestFileKind } from "./pure-map-test.rule-file-kind.ts"
-import { PurePredicateTestFileKind } from "./pure-predicate-test.rule-file-kind.ts"
 import { ArrangeActAssertLint } from "./arrange-act-assert.rule-lint.ts"
 import { ImportsLint } from "./imports.rule-lint.ts"
 import { NoConstantTestsLint } from "./no-constant-tests.rule-lint.ts"
@@ -12,18 +9,19 @@ import { NoConstantTestsLint } from "./no-constant-tests.rule-lint.ts"
 export const TestFilesRule = Rule.make({
   id: "test-files",
   description: RuleDescription.make({
-    title: "Tests",
+    title: "Test files",
     category: "File kinds",
     summary: "Every test is written in three marked steps, in this order: `// Arrange`, `// Act`, `// Assert`.",
     points: [
-      "Tests import `describe`, `it`, `assert` and `layer` from `@effect/vitest`, never `vitest`. Use `it.effect` for anything that runs an Effect, `layer(...)` to share services across tests, and `assert` over `expect`.",
+      "Tests import `describe`, `it`, `assert` and `layer` from `@effect/vitest`, never `vitest` (`imports`). Use `it.effect` for anything that runs an Effect (`it.live` when it needs real time), `layer(...)` to share services across tests, and `assert` over `expect`.",
       "These three comments are the only comments allowed outside `@ts-expect-error` (`no-comments`), and only in `*.test.ts` files.",
-      "Every `*.pure.ts` has a `*.pure.test.ts` next to it (`pure-files`). Other tests live in the package's `test/` folder (`allowed-file-kinds`), which Reed doesn't check.",
+      "Every pure file has its test next to it: `x.pure.ts` → `x.pure.test.ts` (`pure-files`). Other tests live in the package's `test/` folder (`allowed-file-kinds`).",
       "One behaviour per test. If the Act step does two things, split the test.",
-      "Constants and Schemas are never tested: they hold no logic. A test imports values from `*.pure.ts`, `*.make.ts` and components, never from a `*.constant.ts` or `*.schema.ts` (`import type` is fine). Write the data a test needs inline, and test the functions that use constants and Schemas instead."
+      "Constants and Schemas are never tested: they hold no logic. A test imports values from pure files, make files and the code under test, never from a `*.constant.ts` or `*.schema.ts` (`import type` is fine; `no-constant-tests`). Write the data a test needs inline, and test the functions that use constants and Schemas instead."
     ],
     examples: [
       RuleExample.make({
+        file: "packages/x/src/feature/add/add.pure.test.ts",
         code: `
           import { assert, it } from "@effect/vitest"
 
@@ -39,6 +37,7 @@ export const TestFilesRule = Rule.make({
       }),
       RuleExample.make({
         title: "an Effect",
+        file: "packages/x/src/feature/add/add.pure.test.ts",
         code: `
           import { assert, it } from "@effect/vitest"
           import { Effect } from "effect"
@@ -57,6 +56,7 @@ export const TestFilesRule = Rule.make({
       }),
       RuleExample.make({
         title: "imports vitest",
+        file: "packages/x/src/feature/add/add.pure.test.ts",
         code: `
           import { assert, it } from "vitest"
 
@@ -73,6 +73,7 @@ export const TestFilesRule = Rule.make({
       }),
       RuleExample.make({
         title: "no steps",
+        file: "packages/x/src/feature/add/add.pure.test.ts",
         code: `
           import { assert, it } from "@effect/vitest"
 
@@ -84,6 +85,7 @@ export const TestFilesRule = Rule.make({
       }),
       RuleExample.make({
         title: "steps out of order",
+        file: "packages/x/src/feature/add/add.pure.test.ts",
         code: `
           import { assert, it } from "@effect/vitest"
 
@@ -99,9 +101,10 @@ export const TestFilesRule = Rule.make({
       }),
       RuleExample.make({
         title: "tests a constant",
+        file: "packages/x/src/feature/breakpoints/breakpoints.pure.test.ts",
         code: `
           import { assert, it } from "@effect/vitest"
-          import { breakpoints } from "./rule.constant.ts"
+          import { breakpoints } from "./breakpoints.constant.ts"
 
           it("defines narrow", () => {
             // Arrange
@@ -116,7 +119,7 @@ export const TestFilesRule = Rule.make({
       })
     ]
   }),
-  fileKinds: [TestFileKind, PureTestFileKind, PureMapTestFileKind, PurePredicateTestFileKind],
-  appliesTo: [TestFileKind, PureTestFileKind, PureMapTestFileKind, PurePredicateTestFileKind],
+  fileKinds: [TestFileKind],
+  appliesTo: [TestFileKind],
   linting: [ArrangeActAssertLint, ImportsLint, NoConstantTestsLint]
 })

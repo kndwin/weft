@@ -4,7 +4,7 @@ const isFunction = (node: any) => node?.type === "ArrowFunctionExpression" || no
 
 export const NoFunctionsLint = RuleLint.make({
   id: "no-functions",
-  message: "A *.constant.ts exports values, not functions: move this to a *.pure.ts.",
+  message: "A *.constant.ts exports values, not functions or classes: move this to a *.pure.ts.",
   check: ({ report }) => ({
     ExportNamedDeclaration: (node) => {
       const d = node.declaration

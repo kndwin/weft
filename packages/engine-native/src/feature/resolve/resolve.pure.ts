@@ -308,7 +308,7 @@ const toSlotStyle = (flat: FlatStyle): SlotStyle => ({
   view: Record.filter(flat.view, (v) => v !== undefined),
   text: Record.filter(
     {
-      ...(flat.text as Readonly<Record<string, unknown>>),
+      ...flat.text,
       ...Match.value(flat.lineHeightScale).pipe(
         Match.when(undefined, (): Readonly<Record<string, unknown>> => ({})),
         Match.orElse((scale) => ({

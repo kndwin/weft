@@ -93,9 +93,8 @@ const getChildRenderers = (
       (v: unknown) => Array.isArray(v),
       (items) => (items as ReadonlyArray<unknown>).flatMap((item) => getChildRenderers(item, renderers))
     ),
-    Match.when(
-      (v: unknown) => typeof v === "object" && v !== null,
-      (object) => Object.values(object as Record<string, unknown>).flatMap((item) => getChildRenderers(item, renderers))
+    Match.when(Predicate.isObject, (object) =>
+      Object.values(object).flatMap((item) => getChildRenderers(item, renderers))
     ),
     Match.orElse(() => [])
   )
@@ -124,25 +123,27 @@ export const mapValueToSource = ({ value, renderers = {}, indent = "" }: MapValu
       (items) =>
         `[${(items as ReadonlyArray<unknown>).map((item) => mapValueToSource({ value: item, renderers, indent })).join(", ")}]`
     ),
-    Match.when(
-      (v: unknown) =>
-        typeof v === "object" && v !== null && Object.values(v).some((entry) => hasNamedChild(entry, renderers)),
-      (object) =>
-        `{\n${Object.entries(object as Record<string, unknown>)
-          .filter(([, entry]) => entry !== undefined)
-          .map(
-            ([key, entry]) =>
-              `${indent}  ${key}: ${mapValueToSource({ value: entry, renderers, indent: `${indent}  ` })}`
-          )
-          .join(",\n")}\n${indent}}`
-    ),
-    Match.when(
-      (v: unknown) => typeof v === "object" && v !== null,
-      (object) =>
-        `{ ${Object.entries(object as Record<string, unknown>)
-          .filter(([, entry]) => entry !== undefined)
-          .map(([key, entry]) => `${key}: ${mapValueToSource({ value: entry, renderers, indent })}`)
-          .join(", ")} }`
+    Match.when(Predicate.isObject, (object) =>
+      Match.value(Object.values(object).some((entry) => hasNamedChild(entry, renderers))).pipe(
+        Match.when(
+          true,
+          () =>
+            `{\n${Object.entries(object)
+              .filter(([, entry]) => entry !== undefined)
+              .map(
+                ([key, entry]) =>
+                  `${indent}  ${key}: ${mapValueToSource({ value: entry, renderers, indent: `${indent}  ` })}`
+              )
+              .join(",\n")}\n${indent}}`
+        ),
+        Match.orElse(
+          () =>
+            `{ ${Object.entries(object)
+              .filter(([, entry]) => entry !== undefined)
+              .map(([key, entry]) => `${key}: ${mapValueToSource({ value: entry, renderers, indent })}`)
+              .join(", ")} }`
+        )
+      )
     ),
     Match.orElse((other) => String(other))
   )
@@ -167,6 +168,12 @@ export const mapScreenSourceToCode = ({ source }: MapScreenSourceToCodeInput): s
     )
     .replaceAll(/"@weft\/components\/(?:layout\/)?([a-z-]+?)(?:-tui|-native)?"/g, '"@/components/ui/$1"')
 
+const getEntries = (value: unknown): ReadonlyArray<readonly [string, unknown]> =>
+  Match.value(value).pipe(
+    Match.when(Predicate.isObject, (object) => Object.entries(object)),
+    Match.orElse(() => [])
+  )
+
 const mapCallToSource = (
   call: string,
   value: unknown,
@@ -178,7 +185,7 @@ const mapCallToSource = (
     Match.when(true, () =>
       [
         `${indent}${call}(h, look, {`,
-        ...Object.entries(value as Record<string, unknown>)
+        ...getEntries(value)
           .filter(([, entry]) => entry !== undefined)
           .map(
             ([key, entry]) =>

@@ -23,7 +23,7 @@ export const make =
     const forwarded = new Set<string>(options.forward ?? [])
     const slot = options.slot ?? ("root" as Slot)
     const render = ({ as, ...props }: Props<C, P>) => {
-      const entries = Object.entries(props as Readonly<Record<string, unknown>>)
+      const entries = Object.entries(props)
       const rest = Object.fromEntries(entries.filter(([key]) => !variants.has(key) || forwarded.has(key)))
       const picked = Object.fromEntries(entries.filter(([key]) => variants.has(key)))
       return createElement(as ?? component, {

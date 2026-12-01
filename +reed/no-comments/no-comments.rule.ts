@@ -2,7 +2,7 @@ import * as Rule from "@kndwin/reed/Rule"
 import * as RuleDescription from "@kndwin/reed/RuleDescription"
 import * as RuleExample from "@kndwin/reed/RuleExample"
 import { AnyCommentLint } from "./any-comment.rule-lint.ts"
-import { StepsOnlyInTestsLint } from "./steps-only-in-tests.rule-lint.ts"
+import { TestStepsLint } from "./test-steps.rule-lint.ts"
 
 export const NoCommentsRule = Rule.make({
   id: "no-comments",
@@ -12,10 +12,17 @@ export const NoCommentsRule = Rule.make({
     summary: "Source files have no comments: not `//`, not `/* */`, not JSDoc.",
     points: [
       "Explain with names: a well-named function or type says what a comment would.",
-      "The why of a convention belongs in its rule in `+reed/<rule>/`. Design notes belong in the README.",
+      "The why of a convention belongs in its rule in `+reed/`, where it is documented and enforced. Design notes belong in the README.",
       "This covers lint-disable comments too, so a check can't be switched off in place.",
-      "Two exceptions: `// @ts-expect-error` in type tests, where the comment is the assertion; and `// Arrange`, `// Act`, `// Assert` in `*.test.ts` files (`test-files`).",
-      "`any-comment` runs in `reed check`, which an `oxlint-disable` comment can't silence, and the disable comment is itself a comment."
+      "Two exceptions: `// @ts-expect-error` in type tests, where the comment is the assertion; and `// Arrange`, `// Act`, `// Assert` in `*.test.ts` files (`test-files`)."
+    ],
+    sections: [
+      {
+        heading: "Checked twice",
+        paragraphs: [
+          "`any-comment` is an ast-grep pattern, run by `reed check`, so an `oxlint-disable` comment can't silence it, and it is itself a comment. `test-steps` runs in oxlint too, and keeps the test-step comments inside tests."
+        ]
+      }
     ],
     examples: [
       RuleExample.make({ code: `export const double = (n: number) => n * 2` }),
@@ -28,17 +35,17 @@ export const NoCommentsRule = Rule.make({
       }),
       RuleExample.make({
         title: "test steps in a test",
-        file: "packages/example/src/platform/double/double.pure.test.ts",
+        file: "packages/x/src/feature/add/add.pure.test.ts",
         code: `
           import { assert, it } from "@effect/vitest"
 
-          it("doubles", () => {
+          it("adds", () => {
             // Arrange
-            const n = 2
+            const a = 1
             // Act
-            const result = n * 2
+            const sum = a + 1
             // Assert
-            assert.strictEqual(result, 4)
+            assert.strictEqual(sum, 2)
           })
         `
       }),
@@ -48,7 +55,7 @@ export const NoCommentsRule = Rule.make({
           // Arrange
           export const n = 1
         `,
-        flags: StepsOnlyInTestsLint
+        flags: TestStepsLint
       }),
       RuleExample.make({
         title: "line comment",
@@ -68,5 +75,5 @@ export const NoCommentsRule = Rule.make({
       })
     ]
   }),
-  linting: [AnyCommentLint, StepsOnlyInTestsLint]
+  linting: [AnyCommentLint, TestStepsLint]
 })
