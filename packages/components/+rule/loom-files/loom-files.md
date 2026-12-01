@@ -25,7 +25,7 @@ Effect UI loom, and Loom shows it under the React renderer.
 Scenarios only compose messages. Loom shows each one's messages on a timeline you can scrub.
 Loom files are dev-only: they're left out of the package build, but published as source, and
 `weft add` copies a component's loom file next to it (`--no-loom` skips it). So a loom imports
-only its own component and the files next to it, plus `@weft/loom/Loom` and
+only its own component and the files next to it, plus `@weft/loom/Loom` (or `@weft/loom/LoomReact`) and
 `@effect/ui/html/testing`.
 
 Every component has one. `pnpm test:loom` opens each playground and plays each scenario in a

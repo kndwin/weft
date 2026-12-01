@@ -10,14 +10,16 @@ export const update = AppDef.update({
   ChangedRoute: ($, { route }) => {
     const was = getSelected({ looms: $.props.looms, route: $.model.route })
     const now = getSelected({ looms: $.props.looms, route })
-    return Match.value(was.title === now.title && was.scenario === now.scenario).pipe(
+    return Match.value(was.title === now.title && was.scenario === now.scenario && was.renderer === now.renderer).pipe(
       Match.when(true, () => ({ ...$.model, route })),
       Match.orElse(() => ({ ...$.model, route, clips: [], at: null, run: $.model.run + 1 }))
     )
   },
   PressedScenario: ($, { selected }) =>
     Match.value(
-      selected.title === $.model.route.search.story && selected.scenario === $.model.route.search.scenario
+      selected.title === $.model.route.search.story &&
+        selected.scenario === $.model.route.search.scenario &&
+        selected.renderer === $.model.route.search.renderer
     ).pipe(
       Match.when(true, () => ({ ...$.model, clips: [], at: null, run: $.model.run + 1 })),
       Match.orElse(() =>
@@ -25,12 +27,23 @@ export const update = AppDef.update({
           Router.patchSearch(
             LoomRoute,
             $.model.route,
-            { story: selected.title, scenario: selected.scenario, follow: "off" },
+            { story: selected.title, scenario: selected.scenario, renderer: selected.renderer, follow: "off" },
             { history: "push" }
           ).pipe(Command.asNoop)
         )
       )
     ),
+  PressedRenderer: ($, { renderer }) => {
+    const selected = getSelected({ looms: $.props.looms, route: $.model.route })
+    return $.run(
+      Router.patchSearch(
+        LoomRoute,
+        $.model.route,
+        { story: selected.title, scenario: selected.scenario, renderer, follow: "off" },
+        { history: "push" }
+      ).pipe(Command.asNoop)
+    )
+  },
   PressedFollow: ($) =>
     $.run(
       Router.patchSearch(LoomRoute, $.model.route, {

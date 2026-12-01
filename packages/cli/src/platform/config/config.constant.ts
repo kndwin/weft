@@ -10,4 +10,4 @@ export const defaultRenderer: Renderer = "effect-ui"
 
 export const defaultThemes = "src"
 
-export const defaultLoomInclude: ReadonlyArray<string> = ["src/**/*.loom.ts"]
+export const defaultLoomInclude: ReadonlyArray<string> = ["src/**/*.loom.ts", "src/**/*.loom.tsx"]

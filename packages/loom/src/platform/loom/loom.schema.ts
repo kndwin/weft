@@ -9,3 +9,6 @@ export const ScenarioWithArgsSchema = Schema.Struct({
   quiet: Schema.optionalKey(Schema.Boolean)
 })
 export type ScenarioWithArgs = typeof ScenarioWithArgsSchema.Type
+
+export const RendererSchema = Schema.Literals(["effect-ui", "react"])
+export type Renderer = typeof RendererSchema.Type

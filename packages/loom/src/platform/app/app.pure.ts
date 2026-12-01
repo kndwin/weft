@@ -1,5 +1,14 @@
 import { Array, Match, Option } from "effect"
-import type { GetLookInput, GetSelectedInput, Look, Selected } from "./app.schema.ts"
+import type { Renderer } from "../loom/loom.schema.ts"
+import type {
+  GetLookInput,
+  GetRenderersInput,
+  GetSelectedInput,
+  GetSidebarLoomsInput,
+  Look,
+  LoomEntry,
+  Selected
+} from "./app.schema.ts"
 
 const getNewestSketch = ({ looms }: GetSelectedInput): Option.Option<Selected> =>
   Array.reduce(
@@ -14,12 +23,14 @@ const getNewestSketch = ({ looms }: GetSelectedInput): Option.Option<Selected> =
             Match.orElse(() => newest)
           )
       })
-  ).pipe(Option.map((loom) => ({ title: loom.title, scenario: "" })))
+  ).pipe(Option.map((loom) => ({ title: loom.title, scenario: "", renderer: loom.renderer })))
 
 const getRequested = ({ looms, route }: GetSelectedInput): Option.Option<Selected> =>
-  Array.findFirst(looms, (loom) => loom.title === route.search.story).pipe(
+  Array.findFirst(looms, (loom) => loom.title === route.search.story && loom.renderer === route.search.renderer).pipe(
+    Option.orElse(() => Array.findFirst(looms, (loom) => loom.title === route.search.story)),
     Option.map((loom) => ({
       title: loom.title,
+      renderer: loom.renderer,
       scenario: Match.value(loom.scenarios.includes(route.search.scenario)).pipe(
         Match.when(true, () => route.search.scenario),
         Match.orElse(() => "")
@@ -27,10 +38,10 @@ const getRequested = ({ looms, route }: GetSelectedInput): Option.Option<Selecte
     }))
   )
 
-const getFirst = ({ looms }: GetSelectedInput): Selected =>
-  Option.match(Array.head(looms), {
-    onNone: () => ({ title: "", scenario: "" }),
-    onSome: (loom) => ({ title: loom.title, scenario: "" })
+const getFirst = ({ looms, route }: GetSelectedInput): Selected =>
+  Option.match(Array.head(getSidebarLooms({ looms, renderer: route.search.renderer })), {
+    onNone: () => ({ title: "", scenario: "", renderer: "effect-ui" as const }),
+    onSome: (loom) => ({ title: loom.title, scenario: "", renderer: loom.renderer })
   })
 
 export const getSelected = ({ looms, route }: GetSelectedInput): Selected =>
@@ -58,3 +69,14 @@ export const getLook = ({ themes, theme, route }: GetLookInput): Look => {
     )
   }
 }
+
+export const getSidebarLooms = ({ looms, renderer }: GetSidebarLoomsInput): ReadonlyArray<LoomEntry> =>
+  Array.dedupeWith(looms, (a, b) => a.title === b.title).map((first) =>
+    Option.getOrElse(
+      Array.findFirst(looms, (loom) => loom.title === first.title && loom.renderer === renderer),
+      () => first
+    )
+  )
+
+export const getRenderers = ({ looms, title }: GetRenderersInput): ReadonlyArray<Renderer> =>
+  Array.dedupe(looms.filter((loom) => loom.title === title).map((loom) => loom.renderer)).toSorted()

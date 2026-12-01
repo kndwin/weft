@@ -1,23 +1,38 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
+import { createRequire } from "node:module"
+import { Match } from "effect"
 import { join, relative, resolve } from "node:path"
-import type { Plugin, ViteDevServer } from "vite"
+import { type Plugin, runnerImport, type ViteDevServer } from "vite"
 import { mapGlobToRegExp } from "./vite.pure.map.ts"
-import { getEntrySource, getExportOrder, getGlobBase, getPageHtml, getIsSketch } from "./vite.pure.ts"
+import { getEntrySource, getExportOrder, getGlobBase, getIsLoomFile, getIsSketch, getPageHtml } from "./vite.pure.ts"
 
 const virtualId = "virtual:weft/loom"
 const resolvedId = `\u0000${virtualId}`
-const defaultInclude = ["src/**/*.loom.ts"]
+const defaultInclude = ["src/**/*.loom.ts", "src/**/*.loom.tsx"]
+const reactDeps = ["react", "react/jsx-runtime", "react/jsx-dev-runtime", "react-dom", "react-dom/client"]
+
+const isResolvable = (root: string, id: string) => {
+  try {
+    createRequire(join(root, "package.json")).resolve(id)
+    return true
+  } catch {
+    return false
+  }
+}
 
 const scanFiles = (root: string, include: ReadonlyArray<string>) =>
-  include.flatMap((glob) => {
-    const base = resolve(root, getGlobBase({ glob }))
-    const pattern = mapGlobToRegExp({ glob: relative(root, resolve(root, glob)) })
-    if (!existsSync(base)) return []
-    return readdirSync(base, { recursive: true, encoding: "utf8" })
-      .map((file) => join(base, file))
-      .filter((file) => pattern.test(relative(root, file)))
-      .toSorted()
-  })
+  [
+    ...new Set(
+      include.flatMap((glob) => {
+        const base = resolve(root, getGlobBase({ glob }))
+        const pattern = mapGlobToRegExp({ glob: relative(root, resolve(root, glob)) })
+        if (!existsSync(base)) return []
+        return readdirSync(base, { recursive: true, encoding: "utf8" })
+          .map((file) => join(base, file))
+          .filter((file) => pattern.test(relative(root, file)))
+      })
+    )
+  ].toSorted()
 
 const loadInclude = async (server: ViteDevServer, config: string | null): Promise<ReadonlyArray<string>> => {
   if (config === null) return defaultInclude
@@ -27,17 +42,45 @@ const loadInclude = async (server: ViteDevServer, config: string | null): Promis
   return module.default?.loom?.include ?? defaultInclude
 }
 
+const loadIncludeAt = async (path: string | null): Promise<ReadonlyArray<string>> => {
+  if (path === null) return defaultInclude
+  try {
+    const { module } = await runnerImport<{
+      readonly default?: { readonly loom?: { readonly include?: ReadonlyArray<string> } }
+    }>(path)
+    return module.default?.loom?.include ?? defaultInclude
+  } catch {
+    return defaultInclude
+  }
+}
+
+const findConfig = (root: string, config: string | undefined) => {
+  const path = resolve(root, config ?? "weft.config.ts")
+  if (!existsSync(path)) return null
+  return path
+}
+
 export const makePlugin = (options: { readonly config?: string; readonly route?: string } = {}): Plugin => {
   const route = options.route ?? "/__weft/loom"
   const state: { root: string; server: ViteDevServer | undefined } = { root: process.cwd(), server: undefined }
-  const configPath = () => {
-    const path = resolve(state.root, options.config ?? "weft.config.ts")
-    if (!existsSync(path)) return null
-    return path
-  }
+  const configPath = () => findConfig(state.root, options.config)
   return {
     name: "weft-loom",
     apply: "serve",
+    config: async (config) => {
+      const root = resolve(config.root ?? process.cwd())
+      const include = await loadIncludeAt(findConfig(root, options.config))
+      const html = Match.value(config.optimizeDeps?.entries).pipe(
+        Match.when(undefined, () => ["**/*.html"]),
+        Match.orElse(() => [])
+      )
+      return {
+        optimizeDeps: {
+          include: reactDeps.filter((id) => isResolvable(root, id)),
+          entries: [...html, ...include]
+        }
+      }
+    },
     configResolved: (config) => {
       state.root = config.root
     },
@@ -52,7 +95,7 @@ export const makePlugin = (options: { readonly config?: string; readonly route?:
         }, next)
       })
       const refresh = (file: string) => {
-        if (!file.endsWith(".loom.ts")) return
+        if (!getIsLoomFile({ path: file })) return
         const module = server.moduleGraph.getModuleById(resolvedId)
         if (module !== undefined) server.moduleGraph.invalidateModule(module)
         server.ws.send({ type: "full-reload" })
