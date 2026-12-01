@@ -2,7 +2,7 @@
   "name": "@weft/design-system",
   "version": "0.1.0",
   "description": "Token kinds, Theme, Variant, Recipe and typed Style values for Weft. It knows no engine: engines read recipes and render them.",
-  "homepage": "https://weft-docs.kndwin.workers.dev",
+  "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
   "repository": {
     "type": "git",

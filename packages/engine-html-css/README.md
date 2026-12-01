@@ -7,6 +7,6 @@ import * as Element from "@weft/engine-html-css/Element"
 import * as Web from "@weft/engine-html-css/Web"
 ```
 
-Weft isn't on npm yet. Each release is published to [pkg.pr.new](https://pkg.pr.new), addressed by its commit: `https://pkg.pr.new/kndwin/weft/@weft/engine-html-css@<commit>`. [Get started](https://weft-docs.kndwin.workers.dev/guide/get-started) has the latest commit.
+Weft isn't on npm yet. Each release is published to [pkg.pr.new](https://pkg.pr.new), addressed by its commit: `https://pkg.pr.new/kndwin/weft/@weft/engine-html-css@<commit>`. [Get started](https://weft.kndwin.dev/guide/get-started) has the latest commit.
 
-[Docs](https://weft-docs.kndwin.workers.dev) · [Source](https://github.com/kndwin/weft/tree/main/packages/engine-html-css) · MIT
+[Docs](https://weft.kndwin.dev) · [Source](https://github.com/kndwin/weft/tree/main/packages/engine-html-css) · MIT

@@ -2,7 +2,7 @@
   "name": "@weft/engine-tui",
   "version": "0.1.0",
   "description": "The Weft terminal engine: resolves recipes to OpenTUI styles at runtime.",
-  "homepage": "https://weft-docs.kndwin.workers.dev",
+  "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
   "repository": {
     "type": "git",

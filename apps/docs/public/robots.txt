@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://weft-docs.kndwin.workers.dev/sitemap.xml
+Sitemap: https://weft.kndwin.dev/sitemap.xml

@@ -10,6 +10,7 @@ export default Alchemy.Stack(
       name: "weft-docs",
       command: "pnpm run build",
       outdir: "dist",
+      domain: "weft.kndwin.dev",
       assets: { notFoundHandling: "single-page-application" },
       memo: {
         include: ["**/*", "../../packages/*/src/**", "../../vendor/effect-ui/packages/*/src/**"],

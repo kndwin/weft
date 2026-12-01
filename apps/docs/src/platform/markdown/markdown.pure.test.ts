@@ -52,8 +52,8 @@ describe("getLlmsIndex", () => {
     // Act
     const index = getLlmsIndex({ pages })
     // Assert
-    assert.include(index, "## Start\n- [Introduction](https://weft-docs.kndwin.workers.dev/index.md): Hi.")
-    assert.include(index, "## Actions\n- [Button](https://weft-docs.kndwin.workers.dev/components/button.md)")
+    assert.include(index, "## Start\n- [Introduction](https://weft.kndwin.dev/index.md): Hi.")
+    assert.include(index, "## Actions\n- [Button](https://weft.kndwin.dev/components/button.md)")
   })
 })
 
@@ -68,9 +68,9 @@ describe("getShellFiles", () => {
       files.map((file) => file.path),
       ["/sitemap.xml", "/components/button.html", "/index.html"]
     )
-    assert.include(files[0]?.content, "<loc>https://weft-docs.kndwin.workers.dev/components/button</loc>")
+    assert.include(files[0]?.content, "<loc>https://weft.kndwin.dev/components/button</loc>")
     assert.include(files[1]?.content, "<title>Button · weft</title>")
-    assert.include(files[1]?.content, 'href="https://weft-docs.kndwin.workers.dev/components/button"')
+    assert.include(files[1]?.content, 'href="https://weft.kndwin.dev/components/button"')
     assert.include(files[1]?.content, '<meta property="og:title" content="Button · weft" />')
   })
 })

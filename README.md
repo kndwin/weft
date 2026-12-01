@@ -7,9 +7,9 @@
 <p align="center">
   A themeable design system for <a href="https://github.com/Effect-TS/ui"><code>@effect/ui-kit</code></a>, styled at build time.
   <br />
-  <a href="https://weft-docs.kndwin.workers.dev"><strong>Docs</strong></a> ·
-  <a href="https://weft-docs.kndwin.workers.dev/guide/get-started">Get started</a> ·
-  <a href="https://weft-docs.kndwin.workers.dev/system">How it works</a>
+  <a href="https://weft.kndwin.dev"><strong>Docs</strong></a> ·
+  <a href="https://weft.kndwin.dev/guide/get-started">Get started</a> ·
+  <a href="https://weft.kndwin.dev/system">How it works</a>
 </p>
 
 Components are styled against a token contract, and a theme fills that contract in. Like shadcn,
@@ -30,14 +30,14 @@ pnpm add -D https://pkg.pr.new/kndwin/weft/@weft/cli@<commit>
 pnpm weft install
 ```
 
-[Get started](https://weft-docs.kndwin.workers.dev/guide/get-started) has the command for the latest release. Then copy in components and start a theme:
+[Get started](https://weft.kndwin.dev/guide/get-started) has the command for the latest release. Then copy in components and start a theme:
 
 ```bash
 pnpm weft add button dialog stack
 pnpm weft theme shadcn --name brand
 ```
 
-`weft.config.ts` sets where components and themes go, and which themes Loom shows. In dev, the Vite plugin serves Loom at `/__weft/loom`: a playground and message scenarios for each component's `*.loom.ts`. For coding agents, the docs serve [`llms.txt`](https://weft-docs.kndwin.workers.dev/llms.txt), and every page is available as Markdown.
+`weft.config.ts` sets where components and themes go, and which themes Loom shows. In dev, the Vite plugin serves Loom at `/__weft/loom`: a playground and message scenarios for each component's `*.loom.ts`. For coding agents, the docs serve [`llms.txt`](https://weft.kndwin.dev/llms.txt), and every page is available as Markdown.
 
 ## Size
 
