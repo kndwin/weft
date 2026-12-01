@@ -9,19 +9,15 @@ import type { IntroductionLinks } from "./introduction.schema.ts"
 
 const Hero = <Msg>(h: Html.H<Msg>, links: IntroductionLinks) =>
   VStack(h.header, { gap: "4", align: "center" })
-    .attr("style", "text-align:center;padding-block:clamp(1rem,6vh,4rem) 1rem")
+    .attr("style", "padding:48px 0 8px;text-align:center")
     .children(
       Logo(h, 72),
-      Text(h.h1, { size: "6", weight: "semibold" })
-        .attr("style", "font-size:clamp(2.5rem,7vw,3.5rem);letter-spacing:-0.03em;line-height:1.1")
-        .children(heroTitle),
-      Text(h.p, { size: "4", weight: "medium" }).children(heroTagline),
-      HStack(h.div, { gap: "2", justify: "center", wrap: true })
-        .attr("style", "padding-top:0.5rem")
-        .children(
-          ButtonLink(h.a.attr("href", links.start), { tone: "primary" }).children("Get started"),
-          ButtonLink(h.a.attr("href", links.example), { tone: "neutral" }).children("See the templates")
-        )
+      Text(h.h1, { size: "6", weight: "semibold" }).attr("style", "font-size:3rem;line-height:1").children(heroTitle),
+      Text(h.p, { size: "5", weight: "medium" }).children(heroTagline),
+      HStack(h.div, { gap: "2", justify: "center", wrap: true }).children(
+        ButtonLink(h.a.attr("href", links.start), { tone: "primary" }).children("Get started"),
+        ButtonLink(h.a.attr("href", links.example), { tone: "neutral" }).children("See the templates")
+      )
     )
 
 export const IntroductionPage = <Msg>(h: Html.H<Msg>, links: IntroductionLinks) => [
