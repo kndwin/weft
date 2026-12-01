@@ -14,6 +14,14 @@ Loom (`/__weft/loom`, served by `@weft/vite` in dev). It exports each Loom by na
   `(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "Read" }))`.
   No helper at the top of the file that wraps `HtmlLocator`.
 
+A React component's loom is a `*-react.loom.tsx` next to it, `export const CheckboxReactLoom =
+LoomReact.make({ title, args, render, scenarios })` from `@weft/loom/LoomReact`. It uses the same title as the
+Effect UI loom, and Loom shows it under the React renderer.
+
+- `render(args, update)` returns React elements. `update(patch)` merges a partial args object into the args,
+  and each call is one message on the timeline.
+- Its steps are only `(root) => void` functions, written out the same way.
+
 Scenarios only compose messages. Loom shows each one's messages on a timeline you can scrub.
 Loom files are dev-only: they're left out of the package build, but published as source, and
 `weft add` copies a component's loom file next to it (`--no-loom` skips it). So a loom imports

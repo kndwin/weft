@@ -1,6 +1,6 @@
 # rule: library component files
 
-A `*.component.ts` file **exports UI**, as either:
+A `*.component.ts` (or `*.component.tsx`) file **exports UI**, as either:
 
 - an `Html.component({...}).make({...})`, which is stateful: a Model, messages and Commands; or
 - a view function, `(h, options) => …` or `(element, options) => …`, that returns elements; or
@@ -19,6 +19,30 @@ Conventions:
 - Effects run as `Command`s from `update`, never at import time.
 - Helpers that aren't UI go in a `*.pure.ts`, constants in a `*.constant.ts`, Schemas in a
   `*.schema.ts`.
+
+## React components
+
+Every component also has a React version next to it. It shares the parts and recipe files and only
+swaps the renderer.
+
+| Renderer | Web | Terminal | Native |
+|---|---|---|---|
+| Effect UI | `checkbox.component.ts` exports `Checkbox` | `checkbox-tui.component.ts`, `CheckboxTui` | `checkbox-native.component.ts`, `CheckboxNative` |
+| React | `checkbox-react.component.tsx`, `CheckboxReact` | `checkbox-react-tui.component.tsx`, `CheckboxReactTui` | `checkbox-react-native.component.tsx`, `CheckboxReactNative` |
+
+`weft add --renderer react` copies the React file as `checkbox.tsx` and drops the suffix from its exports, so
+apps import `Checkbox`.
+
+- A React web component wraps the matching Base UI parts (`@base-ui/react/<name>`) and puts the web recipe's
+  classes on them with `getRecipeClasses` and `composeClassName` from `@weft/engine-html-css/Classes`. The
+  recipes' state selectors (`[data-checked]`, `[data-active]`, …) are Base UI's own data attributes.
+- It takes the Base UI root's props, minus `className` and `render`, plus Weft's options from the Effect UI
+  version, renamed to React's conventions: `class` becomes `className`, content is a `ReactNode`, and
+  callbacks are Base UI's (`onCheckedChange(checked)`, `onValueChange(value)`, `onOpenChange(open)`).
+- When Base UI has no such part, the component holds its own state with hooks, and still only styles through
+  the recipe.
+- A React file imports React, Base UI, the recipe and `effect`, never `@effect/ui`.
+- Its loom is `checkbox-react.loom.tsx`, made with `LoomReact.make` (see `+rule/loom-files`).
 
 ## ✅ view function
 
