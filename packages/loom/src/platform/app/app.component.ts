@@ -10,6 +10,7 @@ export const App = AppDef.make({
     clips: [],
     at: null,
     args: "",
+    from: 0,
     edit: { count: 0, patch: "" }
   }),
   update,

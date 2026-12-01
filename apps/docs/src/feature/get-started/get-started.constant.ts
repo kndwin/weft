@@ -33,6 +33,7 @@ export const uiTree = `src/components/ui/
   button.component.recipe.ts      its portable look, as typed data
   button.component.recipe.web.ts  what only the web does, merged in
   button.parts.constant.ts        ui-kit parts and states it styles
+  button.loom.ts                  its playground and scenarios in Loom
   text.ts  stack.ts  layout.ts  …`
 
 export const terminalCommand = `pnpm add @opentui/core ${effectUiBase}/ui-opentui@${effectUiCommit} ${weftBase}/engine-tui@${release}
@@ -128,7 +129,7 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
       ),
       CodeBlockSchema.make({ code: pnpmWorkspace, title: "pnpm-workspace.yaml", language: "plain" }),
       text(
-        "Add the CLI and let it install Effect, @effect/ui, the design system, the web engine, the Vite plugin and TypeScript, pinned to one release. Add --dry-run to preview."
+        "Add the CLI and let it install Effect, @effect/ui, the design system, the web engine, the Vite plugin, Loom and TypeScript, pinned to one release. Add --dry-run to preview."
       ),
       CodeBlockSchema.make({ code: cliCommand, language: "shell" }),
       text(
@@ -147,6 +148,9 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
       ),
       CodeBlockSchema.make({ code: addCommand, language: "shell" }),
       CodeBlockSchema.make({ code: uiTree, language: "plain" }),
+      text(
+        "Each component's loom file comes too: in pnpm dev, open /__weft/loom to try it with live props and replay its scenarios. Pass --no-loom to skip them."
+      ),
       CodeBlockSchema.make({ code: listCommand, language: "shell" })
     ]
   },

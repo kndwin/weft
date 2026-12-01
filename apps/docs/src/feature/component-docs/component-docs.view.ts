@@ -11,7 +11,7 @@ import { Text } from "@weft/components/text"
 import { Array, Match, Option } from "effect"
 import { Blocks } from "../../platform/ui/blocks.view.ts"
 import { Heading } from "../../platform/ui/ui.view.ts"
-import { getInstallationSection } from "./component-docs.pure.ts"
+import { getInstallationSection, getLoomSection } from "./component-docs.pure.ts"
 
 export const ComponentDocsPage = <Msg>(
   h: Html.H<Msg>,
@@ -67,6 +67,17 @@ export const ComponentDocsPage = <Msg>(
           ...listed.map((e) => ExampleBlock(h, { id: e.id, ...look, platform, vars: options.vars }))
         )
       ])
+    ),
+    ...Match.value(platform).pipe(
+      Match.when("web", () =>
+        getLoomSection({ page }).map((section) =>
+          VStack(h.section, { gap: "3" }).children(
+            Heading(h, section.heading),
+            ...Blocks(h, `loom-${page.id}`, section.blocks, false)
+          )
+        )
+      ),
+      Match.orElse(() => [])
     ),
     ...RecipeSection(h, { platform, recipe: entry?.recipe ?? recipeAliases[page.id] ?? page.id })
   ]

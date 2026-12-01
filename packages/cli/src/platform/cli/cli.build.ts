@@ -31,7 +31,11 @@ const add = Command.make(
       Flag.withDescription("The platform to add for. Defaults to platforms in weft.config.ts, then web."),
       Flag.optional
     ),
-    overwrite
+    overwrite,
+    noLoom: Flag.Boolean("no-loom").pipe(
+      Flag.withDescription("Skip each component's *.loom.ts, its playground and scenarios in Loom."),
+      Flag.withDefault(false)
+    )
   },
   (options) =>
     Effect.gen(function* () {
@@ -40,6 +44,7 @@ const add = Command.make(
         names: options.names,
         dir: paths.ui,
         overwrite: options.overwrite,
+        loom: !options.noLoom,
         platforms: Option.match(options.platform, {
           onNone: () => paths.config.platforms,
           onSome: (platform) => [platform]

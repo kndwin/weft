@@ -1,6 +1,13 @@
 import { assert, describe, it } from "@effect/vitest"
 import { Option } from "effect"
-import { getComponentNames, getComponentPath, getImportLine, getPlatformDir, getPlatformPackages } from "./add.pure.ts"
+import {
+  getComponentNames,
+  getComponentPath,
+  getImportLine,
+  getLoomPath,
+  getPlatformDir,
+  getPlatformPackages
+} from "./add.pure.ts"
 
 const exports = {
   "./button": "./src/platform/button/button.component.ts",
@@ -137,5 +144,16 @@ describe("getPlatformPackages", () => {
       ["@effect/ui-opentui", "@opentui/core", "@weft/engine-tui", "@weft/theme-shadcn"],
       ["@effect/ui-native", "react-native", "@weft/engine-native"]
     ])
+  })
+})
+
+describe("getLoomPath", () => {
+  it("is the component's sibling .loom.ts", () => {
+    // Arrange
+    const path = "./src/feature/select/select.component.ts"
+    // Act
+    const loom = getLoomPath({ path })
+    // Assert
+    assert.strictEqual(loom, "./src/feature/select/select.loom.ts")
   })
 })

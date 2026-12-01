@@ -1,5 +1,5 @@
 import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import type { Content } from "@effect/ui/View"
 import type { Args, ScenarioWithArgs } from "./loom.schema.ts"
 
 export type Step = unknown
@@ -10,7 +10,7 @@ export interface Loom<A extends Args = Args> {
   readonly "~weft": "Loom"
   readonly title: string
   readonly args: A
-  readonly render: (h: Html.H<Args>, args: A) => Child<Args>
+  readonly render: (h: Html.H<Args>, args: A) => Content<Args, any>
   readonly scenarios: Readonly<Record<string, Scenario>>
 }
 

@@ -40,12 +40,6 @@ const isStateEntry = (entry: MessageLog.Entry) =>
 const instanceEntries = (entries: ReadonlyArray<MessageLog.Entry>) =>
   entries.filter((entry): entry is MessageLog.InstanceEntry => "path" in entry)
 
-const displayedPath = (entries: ReadonlyArray<MessageLog.Entry>) =>
-  Array.findFirst(
-    instanceEntries(entries),
-    (entry) => Predicate.isTagged(entry, "Mounted") && depthOf(entry.path) === 2
-  ).pipe(Option.map((entry) => entry.path))
-
 const hostPath = (entries: ReadonlyArray<MessageLog.Entry>) =>
   Array.findFirst(
     instanceEntries(entries),
@@ -71,37 +65,34 @@ const show = (value: Option.Option<unknown>) =>
   Option.match(value, { onNone: () => "", onSome: (v) => JSON.stringify(v, null, 2) ?? "" })
 
 const clipsOf = (entries: ReadonlyArray<MessageLog.Entry>) =>
-  Option.match(displayedPath(entries), {
-    onNone: () => [],
-    onSome: (path) =>
-      instanceEntries(entries)
-        .filter((entry): entry is MessageLog.Update => Predicate.isTagged(entry, "Update") && entry.path === path)
-        .map((entry, index, updates) => ({
-          seq: entry.seq,
-          at: entry.at,
-          ...mapMessageToLabel({ message: entry.message }),
-          model: show(Option.some(entry.model)),
-          args: show(
-            Option.flatMap(hostPath(entries), (host) =>
-              modelAt(
-                entries,
-                host,
-                Option.match(Array.get(updates, index + 1), {
-                  onNone: () => Number.MAX_SAFE_INTEGER,
-                  onSome: (next) => next.seq - 1
-                })
-              )
-            )
+  instanceEntries(entries)
+    .filter((entry): entry is MessageLog.Update => Predicate.isTagged(entry, "Update"))
+    .map((entry, index, updates) => ({
+      seq: entry.seq,
+      at: entry.at,
+      ...mapMessageToLabel({ message: entry.message }),
+      model: show(Option.some(entry.model)),
+      args: show(
+        Option.flatMap(hostPath(entries), (host) =>
+          modelAt(
+            entries,
+            host,
+            Option.match(Array.get(updates, index + 1), {
+              onNone: () => Number.MAX_SAFE_INTEGER,
+              onSome: (next) => next.seq - 1
+            })
           )
-        }))
-  })
+        )
+      )
+    }))
 
 const latestArgs = (entries: ReadonlyArray<MessageLog.Entry>) =>
   show(Option.flatMap(hostPath(entries), (host) => modelAt(entries, host, Number.MAX_SAFE_INTEGER)))
 
-const recordingOf = (entries: ReadonlyArray<MessageLog.Entry>): Recording => ({
+const recordingOf = (entries: ReadonlyArray<MessageLog.Entry>, from: number): Recording => ({
   clips: clipsOf(entries),
-  args: latestArgs(entries)
+  args: latestArgs(entries),
+  from
 })
 
 const hostInstance = (entries: ReadonlyArray<MessageLog.Entry>) =>
@@ -208,7 +199,13 @@ export const LoomCanvas = Mount.makeStream(
             const editCount = yield* Ref.make(edits)
             const last = { key: "" }
             yield* Ref.set(session, Option.some({ key, scope, entries, root, paused, edits: editCount }))
-            yield* Queue.offer(out, { clips: [], args: "" })
+            const from = {
+              seq: Match.value(name).pipe(
+                Match.when("", () => 0),
+                Match.orElse(() => Number.MAX_SAFE_INTEGER)
+              )
+            }
+            yield* Queue.offer(out, { clips: [], args: "", from: from.seq })
             const devtools = yield* Match.value(withDevtools).pipe(
               Match.when(true, () =>
                 Layer.build(DevTools.layer({ position: "BottomLeft" })).pipe(
@@ -233,7 +230,7 @@ export const LoomCanvas = Mount.makeStream(
                 enabled: true,
                 record: (entry) => {
                   entries.push(entry)
-                  const recording = recordingOf(entries)
+                  const recording = recordingOf(entries, from.seq)
                   const key = JSON.stringify(recording)
                   if (key === last.key) return
                   last.key = key
@@ -267,6 +264,13 @@ export const LoomCanvas = Mount.makeStream(
                             )
                           )
                         ).pipe(
+                          Effect.tap(() =>
+                            Effect.sync(() => {
+                              if (index !== 0) return
+                              from.seq = entries.at(-1)?.seq ?? 0
+                              Queue.offerUnsafe(out, recordingOf(entries, from.seq))
+                            })
+                          ),
                           Effect.andThen(
                             Match.value(step).pipe(
                               Match.when(Predicate.isFunction, (act) =>

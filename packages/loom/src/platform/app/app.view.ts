@@ -242,6 +242,7 @@ const Canvas = AppDef.fragment((h, model: ViewModel) =>
           "style",
           css({ width: "fit-content", "min-width": "280px", "max-width": "90%", "padding-bottom": "120px" })
         )
+        .attr("data-loom-canvas", "")
         .onMount(
           LoomCanvas({
             title: model.selected.title,
@@ -443,7 +444,9 @@ const Transport = AppDef.fragment((h, model: ViewModel) =>
           () => model.selected.scenario
         )
       ),
-      Text(h.span, { tone: "muted" }).children(`· ${model.clips.length} messages`)
+      Text(h.span, { tone: "muted" })
+        .attr("data-loom-messages", String(model.clips.filter((clip) => clip.seq > model.from).length))
+        .children(`· ${model.clips.length} messages`)
     ),
     HStack(h.div, { gap: "2" }).children(
       Button(h, {

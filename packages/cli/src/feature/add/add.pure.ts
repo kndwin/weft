@@ -6,7 +6,8 @@ import type {
   GetComponentPathInput,
   GetImportLineInput,
   GetPlatformDirInput,
-  GetPlatformPackagesInput
+  GetPlatformPackagesInput,
+  GetLoomPathInput
 } from "./add.schema.ts"
 
 const variantSuffixes = [platformSuffixes.terminal, platformSuffixes.native]
@@ -76,3 +77,5 @@ export const getPlatformDir = ({ dir, platform, platforms }: GetPlatformDirInput
     Match.when(true, () => `${dir.replace(/\/+$/, "")}/${platform}`),
     Match.orElse(() => dir)
   )
+
+export const getLoomPath = ({ path }: GetLoomPathInput): string => path.replace(/\.component\.ts$/, ".loom.ts")

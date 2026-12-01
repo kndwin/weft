@@ -12,9 +12,10 @@
     "loom": "pnpm --filter docs dev",
     "build": "pnpm --filter docs build",
     "build:packages": "pnpm --filter './packages/**' run build",
-    "ci": "pnpm fmt:check && pnpm lint && pnpm check && pnpm test && pnpm test:rules && pnpm build",
+    "ci": "pnpm fmt:check && pnpm lint && pnpm check && pnpm test && pnpm test:rules && pnpm test:loom && pnpm build",
     "test:rules": "bun --bun x vitest run --config tools/lint/vitest.config.ts",
-    "prepare": "git config core.hooksPath .githooks"
+    "prepare": "git config core.hooksPath .githooks",
+    "test:loom": "pnpm --filter docs test:loom"
   },
   "dependencies": {
     "@effect/ui": "link:vendor/effect-ui/packages/ui",

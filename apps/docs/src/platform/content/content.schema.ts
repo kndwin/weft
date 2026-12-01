@@ -12,6 +12,8 @@ export const PageSchema = Schema.Struct({
   recipeFile: Schema.optionalKey(Schema.String),
   webRecipe: Schema.optionalKey(Schema.String),
   webRecipeFile: Schema.optionalKey(Schema.String),
+  loom: Schema.optionalKey(Schema.String),
+  loomFile: Schema.optionalKey(Schema.String),
   system: Schema.optionalKey(SystemPageIdSchema)
 })
 export type Page = typeof PageSchema.Type

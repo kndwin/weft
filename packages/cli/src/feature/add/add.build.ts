@@ -1,6 +1,13 @@
 import { Array, Console, Data, Effect, FileSystem, Option, Path } from "effect"
 import { loadComponentsRoot, loadExports, runWriteRecipes } from "../../platform/recipe/recipe.build.ts"
-import { getComponentNames, getComponentPath, getImportLine, getPlatformDir, getPlatformPackages } from "./add.pure.ts"
+import {
+  getComponentNames,
+  getComponentPath,
+  getImportLine,
+  getLoomPath,
+  getPlatformDir,
+  getPlatformPackages
+} from "./add.pure.ts"
 import type { AddOptions } from "./add.schema.ts"
 
 export class UnknownComponentError extends Data.TaggedError("UnknownComponentError")<{
@@ -44,7 +51,14 @@ export const runAdd = Effect.fn("cli/add/runAdd")(function* (options: AddOptions
     const paths = Array.getSomes(Array.map(entries, (entry) => entry.path))
     if (paths.length === 0) continue
     const dir = getPlatformDir({ dir: options.dir, platform, platforms: options.platforms })
-    const targets = yield* runWriteRecipes(root, paths, { dir, overwrite: options.overwrite })
+    const looms: Array<string> = []
+    if (options.loom && platform === "web") {
+      for (const file of paths) {
+        const loom = getLoomPath({ path: file })
+        if (loom !== file && (yield* fs.exists(path.join(root, loom)))) looms.push(loom)
+      }
+    }
+    const targets = yield* runWriteRecipes(root, [...paths, ...looms], { dir, overwrite: options.overwrite })
     written.push(...Array.map(targets, (target) => path.relative(options.dir, path.join(dir, target))))
     for (const file of paths) {
       const source = yield* fs.readFileString(path.join(root, file))

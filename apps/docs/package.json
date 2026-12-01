@@ -8,7 +8,8 @@
     "build": "NODE_ENV=production bun docs.build.ts build",
     "preview": "bun docs.build.ts preview",
     "test": "bun --bun x vitest run",
-    "deploy": "bun alchemy deploy --stage prod --yes"
+    "deploy": "bun alchemy deploy --stage prod --yes",
+    "test:loom": "bun loom-check.build.ts"
   },
   "dependencies": {
     "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
@@ -33,6 +34,7 @@
     "@weft/engine-tui": "workspace:*",
     "@weft/loom": "workspace:*",
     "alchemy": "2.0.0-beta.87",
+    "playwright": "1.63.0",
     "vite": "8.3.8",
     "vitest": "5.1.1"
   }

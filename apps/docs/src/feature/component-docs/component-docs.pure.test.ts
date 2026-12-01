@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { getInstallationSection } from "./component-docs.pure.ts"
+import { getInstallationSection, getLoomSection } from "./component-docs.pure.ts"
 
 describe("getInstallationSection", () => {
   it("installs with weft add and shows the recipe and its web override as they land in your app", () => {
@@ -51,5 +51,38 @@ describe("getInstallationSection", () => {
     const section = getInstallationSection({ page, platform: "ios" })
     // Assert
     assert.deepStrictEqual(section.blocks, [{ _tag: "Text", text: "Not available on this platform yet." }])
+  })
+})
+
+describe("getLoomSection", () => {
+  it("shows the loom file as it lands in your app, with the address that opens it", () => {
+    // Arrange
+    const page = {
+      id: "number-field",
+      area: "Components" as const,
+      section: "Forms",
+      title: "Number Field",
+      lead: "A number input.",
+      loom: 'export const NumberFieldLoom = Loom.make({ title: "Number Field" })',
+      loomFile: "packages/components/src/feature/number-field/number-field.loom.ts"
+    }
+    // Act
+    const [section] = getLoomSection({ page })
+    // Assert
+    assert.strictEqual(section?.heading, "Loom")
+    assert.deepInclude(section?.blocks, { _tag: "Code", code: "/__weft/loom?story=Number%20Field", language: "plain" })
+    assert.include(
+      section?.blocks.map((block) => ("title" in block && block.title) || ""),
+      "src/components/ui/number-field.loom.ts"
+    )
+  })
+
+  it("is empty for a component without a loom file", () => {
+    // Arrange
+    const page = { id: "x", area: "Components" as const, section: "Forms", title: "X", lead: "" }
+    // Act
+    const sections = getLoomSection({ page })
+    // Assert
+    assert.deepStrictEqual(sections, [])
   })
 })

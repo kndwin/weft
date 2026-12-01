@@ -12,6 +12,12 @@ const recipes = import.meta.glob<string>("../../../../../packages/components/src
   import: "default"
 })
 
+const looms = import.meta.glob<string>("../../../../../packages/components/src/*/*/*.loom.ts", {
+  eager: true,
+  query: "?raw",
+  import: "default"
+})
+
 const componentPages: {
   readonly [Id in ComponentId]: {
     readonly title: string
@@ -341,6 +347,8 @@ const getComponentPage = (id: ComponentId): Page => {
   const recipeFile = `${base}.component.recipe.ts`
   const webRecipeFile = `${base}.component.recipe.web.ts`
   const webRecipe = recipes[`../../../../../${webRecipeFile}`] as string | undefined
+  const loomFile = `${base}.loom.ts`
+  const loom = looms[`../../../../../${loomFile}`] as string | undefined
   return {
     id,
     area: "Components",
@@ -351,6 +359,10 @@ const getComponentPage = (id: ComponentId): Page => {
     ...Match.value(webRecipe).pipe(
       Match.when(undefined, () => ({})),
       Match.orElse((source) => ({ webRecipe: source, webRecipeFile }))
+    ),
+    ...Match.value(loom).pipe(
+      Match.when(undefined, () => ({})),
+      Match.orElse((source) => ({ loom: source, loomFile }))
     )
   }
 }

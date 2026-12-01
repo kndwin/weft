@@ -37,6 +37,7 @@ export const AppModelSchema = Schema.Struct({
   clips: Schema.Array(ClipSchema),
   at: Schema.NullOr(Schema.Number),
   args: Schema.String,
+  from: Schema.Number,
   edit: EditSchema
 })
 export type AppModel = typeof AppModelSchema.Type
@@ -59,7 +60,7 @@ export const AppMessageSchema = UiSchema.TaggedEnum({
   PressedMode: {},
   PressedTheme: { theme: Schema.String },
   EditedArg: { name: Schema.String, kind: ControlKindSchema, value: Schema.String },
-  Recorded: { clips: Schema.Array(ClipSchema), args: Schema.String }
+  Recorded: { clips: Schema.Array(ClipSchema), args: Schema.String, from: Schema.Number }
 })
 
 export const GetSelectedInputSchema = Schema.Struct({ looms: Schema.Array(LoomEntrySchema), route: LoomRoute })
