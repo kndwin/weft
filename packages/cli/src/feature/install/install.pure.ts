@@ -57,6 +57,7 @@ export const getInstallCommands = ({
       "typescript",
       `${effectUiBase}/ui-devtools@${effectUiCommit}`,
       `${weftBase}/vite@${release}`,
+      `${weftBase}/loom@${release}`,
       `${weftBase}/cli@${release}`
     ]
   ]

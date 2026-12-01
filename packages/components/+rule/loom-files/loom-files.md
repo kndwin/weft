@@ -6,12 +6,20 @@ Loom (`/__weft/loom`, served by `@weft/vite` in dev). It exports each Loom by na
 - `args` are the props the playground starts from.
 - `render(h, args)` draws the component. A handler returns a partial args object, which Loom
   merges into the args, as a parent would.
-- `scenarios` maps a name to a list of steps, or to `{ args, steps }`. A step is a message value
+- `scenarios` maps a name to a list of steps, or to `{ args, steps, quiet? }`. `quiet: true`
+  marks a scenario that should send no messages, such as a click while disabled. A step is a message value
   (`SelectMessageSchema.RequestedOpen()`), sent to the instance whose message Schema accepts it,
   or a function `(root) => void` that drives the DOM with `HtmlLocator`.
 
 Scenarios only compose messages. Loom shows each one's messages on a timeline you can scrub.
-Loom files are dev-only: they're left out of the package build and `weft add` doesn't copy them.
+Loom files are dev-only: they're left out of the package build, but published as source, and
+`weft add` copies a component's loom file next to it (`--no-loom` skips it). So a loom imports
+only its own component and the files next to it, plus `@weft/loom/Loom` and
+`@effect/ui/html/testing`.
+
+Every component has one. `pnpm test:loom` opens each playground and plays each scenario in a
+browser, and fails on an error, an empty playground, or a scenario that sends fewer messages
+than it has steps.
 
 ## ✅
 

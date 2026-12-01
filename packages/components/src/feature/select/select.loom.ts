@@ -35,6 +35,7 @@ export const SelectLoom = Loom.make({
 
     "click while disabled": {
       args: { disabled: true },
+      quiet: true,
       steps: [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "combobox", { name: "Fruit" }))]
     }
   }

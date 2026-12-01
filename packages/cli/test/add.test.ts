@@ -12,7 +12,7 @@ describe("runAdd", () => {
       // Arrange
       const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
       // Act
-      yield* runAdd({ names: ["dialog"], dir, overwrite: false, platforms: ["web"] })
+      yield* runAdd({ names: ["dialog"], dir, overwrite: false, loom: false, platforms: ["web"] })
       // Assert
       const files = readdirSync(dir)
       assert.includeMembers(files, [
@@ -27,13 +27,37 @@ describe("runAdd", () => {
     }).pipe(Effect.provide(NodeServices.layer))
   )
 
+  it.effect("copies the component's loom file, pointed at the copied component", () =>
+    Effect.gen(function* () {
+      // Arrange
+      const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
+      // Act
+      yield* runAdd({ names: ["select"], dir, overwrite: false, loom: true, platforms: ["web"] })
+      // Assert
+      const loom = readFileSync(join(dir, "select.loom.ts"), "utf8")
+      assert.include(loom, 'from "./select.ts"')
+      assert.notMatch(loom, /from "\.\.\//)
+    }).pipe(Effect.provide(NodeServices.layer))
+  )
+
+  it.effect("leaves the loom file out with loom: false", () =>
+    Effect.gen(function* () {
+      // Arrange
+      const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
+      // Act
+      yield* runAdd({ names: ["select"], dir, overwrite: false, loom: false, platforms: ["web"] })
+      // Assert
+      assert.notInclude(readdirSync(dir), "select.loom.ts")
+    }).pipe(Effect.provide(NodeServices.layer))
+  )
+
   it.effect("keeps files that are already there", () =>
     Effect.gen(function* () {
       // Arrange
       const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
-      yield* runAdd({ names: ["button"], dir, overwrite: false, platforms: ["web"] })
+      yield* runAdd({ names: ["button"], dir, overwrite: false, loom: false, platforms: ["web"] })
       // Act
-      const written = yield* runAdd({ names: ["button"], dir, overwrite: false, platforms: ["web"] })
+      const written = yield* runAdd({ names: ["button"], dir, overwrite: false, loom: false, platforms: ["web"] })
       // Assert
       assert.deepStrictEqual(written, [])
     }).pipe(Effect.provide(NodeServices.layer))
@@ -44,7 +68,7 @@ describe("runAdd", () => {
       // Arrange
       const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
       // Act
-      yield* runAdd({ names: ["switch"], dir, overwrite: false, platforms: ["terminal"] })
+      yield* runAdd({ names: ["switch"], dir, overwrite: false, loom: false, platforms: ["terminal"] })
       // Assert
       const files = readdirSync(dir)
       assert.includeMembers(files, ["switch.ts", "switch.component.recipe.ts", "switch.component.recipe.tui.ts"])
@@ -58,7 +82,7 @@ describe("runAdd", () => {
       // Arrange
       const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
       // Act
-      yield* runAdd({ names: ["switch"], dir, overwrite: false, platforms: ["native"] })
+      yield* runAdd({ names: ["switch"], dir, overwrite: false, loom: false, platforms: ["native"] })
       // Assert
       const files = readdirSync(dir)
       assert.includeMembers(files, ["switch.ts", "switch.component.recipe.ts", "switch.component.recipe.native.ts"])
@@ -71,7 +95,7 @@ describe("runAdd", () => {
       // Arrange
       const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
       // Act
-      yield* runAdd({ names: ["dialog"], dir, overwrite: false, platforms: ["terminal"] })
+      yield* runAdd({ names: ["dialog"], dir, overwrite: false, loom: false, platforms: ["terminal"] })
       // Assert
       const files = readdirSync(dir)
       assert.includeMembers(files, ["dialog.ts", "button.ts"])
@@ -89,7 +113,13 @@ describe("runAdd", () => {
       // Arrange
       const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
       // Act
-      const written = yield* runAdd({ names: ["button"], dir, overwrite: false, platforms: ["web", "terminal"] })
+      const written = yield* runAdd({
+        names: ["button"],
+        dir,
+        overwrite: false,
+        loom: false,
+        platforms: ["web", "terminal"]
+      })
       // Assert
       assert.includeMembers(written, ["button.ts", "terminal/button.ts"])
       assert.match(readFileSync(join(dir, "button.ts"), "utf8"), /export const Button = /)
@@ -102,7 +132,9 @@ describe("runAdd", () => {
       // Arrange
       const dir = mkdtempSync(join(tmpdir(), "weft-add-"))
       // Act
-      const error = yield* Effect.flip(runAdd({ names: ["nope"], dir, overwrite: false, platforms: ["terminal"] }))
+      const error = yield* Effect.flip(
+        runAdd({ names: ["nope"], dir, overwrite: false, loom: false, platforms: ["terminal"] })
+      )
       // Assert
       assert.instanceOf(error, UnknownComponentError)
     }).pipe(Effect.provide(NodeServices.layer))

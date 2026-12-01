@@ -33,6 +33,10 @@ export const AddOptionsSchema = Schema.Struct({
   names: Schema.Array(Schema.String),
   dir: Schema.String,
   overwrite: Schema.Boolean,
+  loom: Schema.Boolean,
   platforms: Schema.Array(PlatformSchema)
 })
 export type AddOptions = typeof AddOptionsSchema.Type
+
+export const GetLoomPathInputSchema = Schema.Struct({ path: Schema.String })
+export type GetLoomPathInput = typeof GetLoomPathInputSchema.Type
