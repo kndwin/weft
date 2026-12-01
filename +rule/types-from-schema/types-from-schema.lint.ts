@@ -4,7 +4,7 @@ import { Rule, RuleContext } from "effect-oxlint"
 import * as RuleModule from "../../tools/lint/src/platform/rule-module/rule-module.make.ts"
 import { isGoverned } from "../../tools/lint/src/platform/kind/kinds.pure.predicate.ts"
 
-const exempt = /\.(schema|test|test-d|d)\.ts$/
+const exempt = /\.(schema\.ts|test\.tsx?|test-d\.ts|d\.ts)$/
 
 const isFunctionMember = (member: any) =>
   member.type === "TSMethodSignature" ||

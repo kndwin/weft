@@ -8,7 +8,6 @@ import { Context, Effect, Match, Schema } from "effect"
 import { Fragment, type ReactNode } from "react"
 import { renderToString } from "react-dom/server"
 import * as RN from "react-native"
-import { vi } from "vitest"
 import { AccordionReactNative } from "../../../packages/components/src/feature/accordion/accordion-react-native.component.tsx"
 import { AvatarReactNative } from "../../../packages/components/src/feature/avatar/avatar-react-native.component.tsx"
 import { CheckboxReactNative } from "../../../packages/components/src/feature/checkbox/checkbox-react-native.component.tsx"
@@ -62,22 +61,6 @@ import { TextNative } from "../../../packages/components/src/platform/text/text-
 import { getChildSpecimens } from "../src/platform/platforms/platforms.pure.ts"
 import type { PlatformEntry, Specimen } from "../src/platform/platforms/platforms.schema.ts"
 import { collectVisibleLabels, entries } from "./platforms.fixture.ts"
-
-vi.mock("react-native", async () => {
-  const web = await vi.importActual<Record<string, unknown>>("react-native")
-  const { createElement } = await import("react")
-  const aria = (props: Record<string, unknown>) => {
-    const { accessibilityState, accessibilityValue, ...rest } = props as {
-      readonly accessibilityState?: Record<string, unknown>
-      readonly accessibilityValue?: Record<string, unknown>
-    }
-    const state = Object.entries(accessibilityState ?? {}).map(([key, flag]) => [`aria-${key}`, flag])
-    const range = Object.entries(accessibilityValue ?? {}).map(([key, amount]) => [`aria-value${key}`, amount])
-    return { ...rest, ...Object.fromEntries([...state, ...range].filter(([, v]) => v !== undefined)) }
-  }
-  const wrap = (name: string) => (props: Record<string, unknown>) => createElement(web[name] as never, aria(props))
-  return { ...web, View: wrap("View"), Text: wrap("Text"), Pressable: wrap("Pressable"), Image: wrap("Image") }
-})
 
 type Look = { readonly theme: typeof shadcn; readonly mode: string }
 type Render = (look: Look, specimen: Specimen) => ReactNode
