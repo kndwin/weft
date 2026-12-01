@@ -1,9 +1,6 @@
 import * as Loom from "@weft/loom/Loom"
 import { ScrollArea } from "./scroll-area.component.ts"
 
-const scrollTo = (top: number) => (root: HTMLElement) =>
-  root.querySelector<HTMLElement>('[aria-label="Releases"]')?.scrollTo({ top })
-
 export const ScrollAreaLoom = Loom.make({
   title: "Scroll Area",
   args: { label: "Releases", maxHeight: "12rem", bare: false, count: 30 },
@@ -17,7 +14,12 @@ export const ScrollAreaLoom = Loom.make({
       )
     }),
   scenarios: {
-    "scrolls down": [scrollTo(240)],
-    "scrolls to the end and back": [scrollTo(100000), scrollTo(0)]
+    "scrolls down": [
+      (root: HTMLElement) => root.querySelector<HTMLElement>('[aria-label="Releases"]')?.scrollTo({ top: 240 })
+    ],
+    "scrolls to the end and back": [
+      (root: HTMLElement) => root.querySelector<HTMLElement>('[aria-label="Releases"]')?.scrollTo({ top: 100000 }),
+      (root: HTMLElement) => root.querySelector<HTMLElement>('[aria-label="Releases"]')?.scrollTo({ top: 0 })
+    ]
   }
 })

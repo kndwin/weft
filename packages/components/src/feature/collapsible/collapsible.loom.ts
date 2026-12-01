@@ -2,8 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Collapsible } from "./collapsible.component.ts"
 
-const trigger = (root: HTMLElement) => HtmlLocator.getByRole(root, "button", { name: /Shipping details/ })
-
 export const CollapsibleLoom = Loom.make({
   title: "Collapsible",
   args: {
@@ -20,17 +18,21 @@ export const CollapsibleLoom = Loom.make({
     }),
 
   scenarios: {
-    opens: [(root: HTMLElement) => HtmlLocator.click(trigger(root))],
+    opens: [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /Shipping details/ }))
+    ],
 
     "opens then closes": [
-      (root: HTMLElement) => HtmlLocator.click(trigger(root)),
-      (root: HTMLElement) => HtmlLocator.click(trigger(root))
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /Shipping details/ })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /Shipping details/ }))
     ],
 
     "click while disabled": {
       args: { disabled: true },
       quiet: true,
-      steps: [(root: HTMLElement) => HtmlLocator.click(trigger(root))]
+      steps: [
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: /Shipping details/ }))
+      ]
     }
   }
 })

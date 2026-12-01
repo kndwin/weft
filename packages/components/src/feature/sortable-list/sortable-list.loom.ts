@@ -2,9 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { SortableList } from "./sortable-list.component.ts"
 
-const handle = (root: HTMLElement) =>
-  HtmlLocator.getByRole(root, "button", { name: "Reorder Design the token contract" })
-
 export const SortableListLoom = Loom.make({
   title: "Sortable List",
   args: {
@@ -37,21 +34,39 @@ export const SortableListLoom = Loom.make({
     ],
 
     "moves with the keyboard": [
-      (root: HTMLElement) => HtmlLocator.click(handle(root)),
-      (root: HTMLElement) => HtmlLocator.keydown(handle(root), "ArrowDown"),
-      (root: HTMLElement) => HtmlLocator.keydown(handle(root), "ArrowDown"),
-      (root: HTMLElement) => HtmlLocator.click(handle(root))
+      (root: HTMLElement) =>
+        HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Reorder Design the token contract" })),
+      (root: HTMLElement) =>
+        HtmlLocator.keydown(
+          HtmlLocator.getByRole(root, "button", { name: "Reorder Design the token contract" }),
+          "ArrowDown"
+        ),
+      (root: HTMLElement) =>
+        HtmlLocator.keydown(
+          HtmlLocator.getByRole(root, "button", { name: "Reorder Design the token contract" }),
+          "ArrowDown"
+        ),
+      (root: HTMLElement) =>
+        HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Reorder Design the token contract" }))
     ],
 
     "picks up, then cancels with Escape": [
-      (root: HTMLElement) => HtmlLocator.click(handle(root)),
-      (root: HTMLElement) => HtmlLocator.keydown(handle(root), "Escape")
+      (root: HTMLElement) =>
+        HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Reorder Design the token contract" })),
+      (root: HTMLElement) =>
+        HtmlLocator.keydown(
+          HtmlLocator.getByRole(root, "button", { name: "Reorder Design the token contract" }),
+          "Escape"
+        )
     ],
 
     "click while disabled": {
       args: { disabled: true },
       quiet: true,
-      steps: [(root: HTMLElement) => HtmlLocator.click(handle(root))]
+      steps: [
+        (root: HTMLElement) =>
+          HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Reorder Design the token contract" }))
+      ]
     }
   }
 })

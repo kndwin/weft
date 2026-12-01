@@ -2,13 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { ContextMenu } from "./context-menu.component.ts"
 
-const rightClick = (root: HTMLElement) =>
-  root
-    .querySelectorAll("[data-menu-context]")
-    .forEach((area) =>
-      area.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 20 }))
-    )
-
 export const ContextMenuLoom = Loom.make({
   title: "Context Menu",
   args: {
@@ -30,10 +23,26 @@ export const ContextMenuLoom = Loom.make({
     }),
 
   scenarios: {
-    "opens on right click": [rightClick],
+    "opens on right click": [
+      (root: HTMLElement) =>
+        root
+          .querySelectorAll("[data-menu-context]")
+          .forEach((area) =>
+            area.dispatchEvent(
+              new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 20 })
+            )
+          )
+    ],
 
     "picks rename": [
-      rightClick,
+      (root: HTMLElement) =>
+        root
+          .querySelectorAll("[data-menu-context]")
+          .forEach((area) =>
+            area.dispatchEvent(
+              new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 20 })
+            )
+          ),
       (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "menuitem", { name: "Rename" }))
     ],
 

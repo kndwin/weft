@@ -2,8 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Fieldset } from "./fieldset.component.ts"
 
-const save = (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Save" }))
-
 export const FieldsetLoom = Loom.make({
   title: "Fieldset",
   args: {
@@ -33,8 +31,12 @@ export const FieldsetLoom = Loom.make({
       (root: HTMLElement) => HtmlLocator.type(HtmlLocator.getByRole(root, "textbox", { name: "Company" }), "Weft Ltd")
     ],
 
-    "presses save": [save],
+    "presses save": [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Save" }))],
 
-    "press save while disabled": { args: { disabled: true }, quiet: true, steps: [save] }
+    "press save while disabled": {
+      args: { disabled: true },
+      quiet: true,
+      steps: [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Save" }))]
+    }
   }
 })

@@ -2,8 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Accordion } from "./accordion.component.ts"
 
-const question = (root: HTMLElement, name: string) => HtmlLocator.getByRole(root, "button", { name })
-
 export const AccordionLoom = Loom.make({
   title: "Accordion",
   args: {
@@ -36,16 +34,22 @@ export const AccordionLoom = Loom.make({
 
   scenarios: {
     "opens the second question": [
-      (root: HTMLElement) => HtmlLocator.click(question(root, "Does it need a runtime stylesheet?"))
+      (root: HTMLElement) =>
+        HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Does it need a runtime stylesheet?" }))
     ],
 
-    "closes the open question": [(root: HTMLElement) => HtmlLocator.click(question(root, "Can I write my own theme?"))],
+    "closes the open question": [
+      (root: HTMLElement) =>
+        HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Can I write my own theme?" }))
+    ],
 
     "opens two at once": {
       args: { multiple: true },
       steps: [
-        (root: HTMLElement) => HtmlLocator.click(question(root, "Does it need a runtime stylesheet?")),
-        (root: HTMLElement) => HtmlLocator.click(question(root, "Which components does it cover?"))
+        (root: HTMLElement) =>
+          HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Does it need a runtime stylesheet?" })),
+        (root: HTMLElement) =>
+          HtmlLocator.click(HtmlLocator.getByRole(root, "button", { name: "Which components does it cover?" }))
       ]
     }
   }

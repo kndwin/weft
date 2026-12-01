@@ -2,8 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Tabs } from "./tabs.component.ts"
 
-const tab = (root: HTMLElement, name: string) => HtmlLocator.getByRole(root, "tab", { name })
-
 export const TabsLoom = Loom.make({
   title: "Tabs",
   args: {
@@ -24,18 +22,22 @@ export const TabsLoom = Loom.make({
     }),
 
   scenarios: {
-    "switches to security": [(root: HTMLElement) => HtmlLocator.click(tab(root, "Security"))],
+    "switches to security": [
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "tab", { name: "Security" }))
+    ],
 
     "switches to billing then back": [
-      (root: HTMLElement) => HtmlLocator.click(tab(root, "Billing")),
-      (root: HTMLElement) => HtmlLocator.click(tab(root, "Profile"))
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "tab", { name: "Billing" })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "tab", { name: "Profile" }))
     ],
 
     "moves with arrow keys": [
-      (root: HTMLElement) => HtmlLocator.keydown(tab(root, "Profile"), "ArrowRight"),
-      (root: HTMLElement) => HtmlLocator.keydown(tab(root, "Security"), "ArrowRight")
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "tab", { name: "Profile" }), "ArrowRight"),
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "tab", { name: "Security" }), "ArrowRight")
     ],
 
-    "jumps to the last tab": [(root: HTMLElement) => HtmlLocator.keydown(tab(root, "Profile"), "End")]
+    "jumps to the last tab": [
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "tab", { name: "Profile" }), "End")
+    ]
   }
 })

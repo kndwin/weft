@@ -2,15 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { FileDrop } from "./file-drop.component.ts"
 
-const zone = (root: HTMLElement) =>
-  HtmlLocator.getByRole(root, "button", { name: "Choose photos" }).parentElement ?? root
-
-const drag = (type: string, names: ReadonlyArray<string>) => (root: HTMLElement) => {
-  const data = new DataTransfer()
-  names.forEach((name) => data.items.add(new File(["x"], name, { type: "image/png" })))
-  zone(root).dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: data }))
-}
-
 export const FileDropLoom = Loom.make({
   title: "File Drop",
   args: {
@@ -36,13 +27,42 @@ export const FileDropLoom = Loom.make({
     }),
 
   scenarios: {
-    "drops one photo": [drag("drop", ["beach.png"])],
+    "drops one photo": [
+      (root: HTMLElement) => {
+        const data = new DataTransfer()
+        data.items.add(new File(["x"], "beach.png", { type: "image/png" }))
+        const zone = HtmlLocator.getByRole(root, "button", { name: "Choose photos" }).parentElement ?? root
+        zone.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: data }))
+      }
+    ],
 
-    "drops two photos": [drag("dragenter", ["beach.png"]), drag("drop", ["beach.png", "dunes.png"])],
+    "drops two photos": [
+      (root: HTMLElement) => {
+        const data = new DataTransfer()
+        data.items.add(new File(["x"], "beach.png", { type: "image/png" }))
+        const zone = HtmlLocator.getByRole(root, "button", { name: "Choose photos" }).parentElement ?? root
+        zone.dispatchEvent(new DragEvent("dragenter", { bubbles: true, cancelable: true, dataTransfer: data }))
+      },
+      (root: HTMLElement) => {
+        const data = new DataTransfer()
+        data.items.add(new File(["x"], "beach.png", { type: "image/png" }))
+        data.items.add(new File(["x"], "dunes.png", { type: "image/png" }))
+        const zone = HtmlLocator.getByRole(root, "button", { name: "Choose photos" }).parentElement ?? root
+        zone.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: data }))
+      }
+    ],
 
     "rejects two files when single": {
       args: { multiple: false },
-      steps: [drag("drop", ["beach.png", "dunes.png"])]
+      steps: [
+        (root: HTMLElement) => {
+          const data = new DataTransfer()
+          data.items.add(new File(["x"], "beach.png", { type: "image/png" }))
+          data.items.add(new File(["x"], "dunes.png", { type: "image/png" }))
+          const zone = HtmlLocator.getByRole(root, "button", { name: "Choose photos" }).parentElement ?? root
+          zone.dispatchEvent(new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: data }))
+        }
+      ]
     },
 
     "click while disabled": {

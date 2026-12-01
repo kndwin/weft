@@ -2,8 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Checkbox } from "./checkbox.component.ts"
 
-const box = (root: HTMLElement) => HtmlLocator.getByRole(root, "checkbox", { name: "Accept the terms" })
-
 export const CheckboxLoom = Loom.make({
   title: "Checkbox",
   args: {
@@ -16,21 +14,28 @@ export const CheckboxLoom = Loom.make({
 
   scenarios: {
     "checks then unchecks": [
-      (root: HTMLElement) => HtmlLocator.click(box(root)),
-      (root: HTMLElement) => HtmlLocator.click(box(root))
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "Accept the terms" })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "Accept the terms" }))
     ],
 
     "checks from mixed": {
       args: { checked: false, indeterminate: true },
-      steps: [(root: HTMLElement) => HtmlLocator.click(box(root))]
+      steps: [
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "Accept the terms" }))
+      ]
     },
 
-    "ignores the enter key": [(root: HTMLElement) => HtmlLocator.keydown(box(root), "Enter")],
+    "ignores the enter key": [
+      (root: HTMLElement) =>
+        HtmlLocator.keydown(HtmlLocator.getByRole(root, "checkbox", { name: "Accept the terms" }), "Enter")
+    ],
 
     "click while disabled": {
       args: { disabled: true },
       quiet: true,
-      steps: [(root: HTMLElement) => HtmlLocator.click(box(root))]
+      steps: [
+        (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name: "Accept the terms" }))
+      ]
     }
   }
 })

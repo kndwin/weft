@@ -2,8 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { Autocomplete } from "./autocomplete.component.ts"
 
-const input = (root: HTMLElement) => HtmlLocator.getByRole(root, "combobox", { name: "Tag" })
-
 export const AutocompleteLoom = Loom.make({
   title: "Autocomplete",
   args: {
@@ -29,12 +27,14 @@ export const AutocompleteLoom = Loom.make({
     }),
 
   scenarios: {
-    "types a tag": [(root: HTMLElement) => HtmlLocator.type(input(root), "sc")],
+    "types a tag": [
+      (root: HTMLElement) => HtmlLocator.type(HtmlLocator.getByRole(root, "combobox", { name: "Tag" }), "sc")
+    ],
 
     "picks a suggestion with the keyboard": [
-      (root: HTMLElement) => HtmlLocator.type(input(root), "s"),
-      (root: HTMLElement) => HtmlLocator.keydown(input(root), "ArrowDown"),
-      (root: HTMLElement) => HtmlLocator.keydown(input(root), "Enter")
+      (root: HTMLElement) => HtmlLocator.type(HtmlLocator.getByRole(root, "combobox", { name: "Tag" }), "s"),
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "combobox", { name: "Tag" }), "ArrowDown"),
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "combobox", { name: "Tag" }), "Enter")
     ],
 
     "picks a suggestion with a click": {

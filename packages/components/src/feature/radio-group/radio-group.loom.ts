@@ -2,8 +2,6 @@ import * as Loom from "@weft/loom/Loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { RadioGroup } from "./radio-group.component.ts"
 
-const radio = (root: HTMLElement, name: string) => HtmlLocator.getByRole(root, "radio", { name })
-
 export const RadioGroupLoom = Loom.make({
   title: "Radio Group",
   args: {
@@ -22,23 +20,25 @@ export const RadioGroupLoom = Loom.make({
 
   scenarios: {
     "picks team then hobby": [
-      (root: HTMLElement) => HtmlLocator.click(radio(root, "Team")),
-      (root: HTMLElement) => HtmlLocator.click(radio(root, "Hobby"))
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "radio", { name: "Team" })),
+      (root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "radio", { name: "Hobby" }))
     ],
 
     "moves with the arrow keys": [
-      (root: HTMLElement) => HtmlLocator.keydown(radio(root, "Pro"), "ArrowDown"),
-      (root: HTMLElement) => HtmlLocator.keydown(radio(root, "Team"), "ArrowUp")
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "radio", { name: "Pro" }), "ArrowDown"),
+      (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "radio", { name: "Team" }), "ArrowUp")
     ],
 
     "skips the disabled plan": {
       args: { value: "team" },
-      steps: [(root: HTMLElement) => HtmlLocator.keydown(radio(root, "Team"), "ArrowDown")]
+      steps: [
+        (root: HTMLElement) => HtmlLocator.keydown(HtmlLocator.getByRole(root, "radio", { name: "Team" }), "ArrowDown")
+      ]
     },
 
     "starts with nothing picked": {
       args: { value: null, orientation: "horizontal" },
-      steps: [(root: HTMLElement) => HtmlLocator.click(radio(root, "Hobby"))]
+      steps: [(root: HTMLElement) => HtmlLocator.click(HtmlLocator.getByRole(root, "radio", { name: "Hobby" }))]
     }
   }
 })
