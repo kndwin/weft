@@ -445,7 +445,7 @@ const Transport = AppDef.fragment((h, model: ViewModel) =>
         )
       ),
       Text(h.span, { tone: "muted" })
-        .attr("data-loom-messages", String(model.clips.length))
+        .attr("data-loom-messages", String(model.clips.filter((clip) => clip.seq > model.from).length))
         .children(`· ${model.clips.length} messages`)
     ),
     HStack(h.div, { gap: "2" }).children(

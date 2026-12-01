@@ -10,7 +10,11 @@ export const ClipSchema = Schema.Struct({
 })
 export type Clip = typeof ClipSchema.Type
 
-export const RecordingSchema = Schema.Struct({ clips: Schema.Array(ClipSchema), args: Schema.String })
+export const RecordingSchema = Schema.Struct({
+  clips: Schema.Array(ClipSchema),
+  args: Schema.String,
+  from: Schema.Number
+})
 export type Recording = typeof RecordingSchema.Type
 
 export const ClipsInputSchema = Schema.Struct({ clips: Schema.Array(ClipSchema) })

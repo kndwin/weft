@@ -64,5 +64,5 @@ export const update = AppDef.update({
     at: null,
     edit: { count: $.model.edit.count + 1, patch: composePatch({ name, kind, value }) }
   }),
-  Recorded: ($, { clips, args }) => ({ ...$.model, clips, args })
+  Recorded: ($, { clips, args, from }) => ({ ...$.model, clips, args, from })
 })
