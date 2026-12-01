@@ -2,6 +2,13 @@
 
 Each `v*` tag is published to pkg.pr.new and deploys the docs. Releases, with install commands, are on [GitHub](https://github.com/kndwin/weft/releases).
 
+## Unreleased
+
+- ci: format, lint, typecheck, tests, the loom check and the docs build run on every pull request and push to `main`
+- docs: light or dark follows the system until you pick one
+- docs: links to Warp and Reed in the sidebar
+- docs: the introduction is laid out like Reed's and Warp's, and the docs move to [weft.kndwin.dev](https://weft.kndwin.dev)
+
 ## v0.0.19
 
 - fix: pnpm 11 needs `blockExoticSubdeps: false` to install from pkg.pr.new, now in Get started, the README and the release notes
