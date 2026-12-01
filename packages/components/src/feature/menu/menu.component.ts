@@ -2,7 +2,7 @@ import { Button } from "../../platform/button/button.component.ts"
 import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Menu as KitMenu } from "@effect/ui-kit/Menu"
 import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import type { Child, Input } from "@effect/ui/View"
 import { Html as H } from "@effect/ui/html"
 import { Array, Match } from "effect"
 import { MenuWebRecipe } from "./menu.component.recipe.web.ts"
@@ -14,7 +14,8 @@ export const Menu = <Msg>(
     readonly open: boolean
     readonly onOpenChange: (event: { readonly open: boolean }) => NoInfer<Msg> | undefined
     readonly onPick: (event: { readonly value: string }) => NoInfer<Msg> | undefined
-    readonly trigger: string
+    readonly trigger: string | ReadonlyArray<Input<Msg, unknown>>
+    readonly icon?: ((value: string) => Input<Msg, unknown>) | undefined
     readonly items: ReadonlyArray<MenuItem | "separator">
     readonly size?: "1" | "2" | undefined
     readonly key?: string | undefined
@@ -46,7 +47,13 @@ export const Menu = <Msg>(
         Button(h, {
           element: menu.trigger({ element: h.button }),
           size: options.size,
-          children: [options.trigger, " ▾"]
+          children: [
+            ...Match.value(options.trigger).pipe(
+              Match.when(Match.string, (text) => [text]),
+              Match.orElse((inputs) => inputs)
+            ),
+            " ▾"
+          ]
         }),
         menu.positioner(h.div.class(classes.positioner)).children(
           menu.popup(h.div.class(classes.popup)).children(
@@ -59,7 +66,13 @@ export const Menu = <Msg>(
                       element: h.div.class(H.classNames(classes.item, danger === true && classes.dangerItem)),
                       value
                     })
-                    .children(label)
+                    .children(
+                      ...Match.value(options.icon).pipe(
+                        Match.when(undefined, () => []),
+                        Match.orElse((icon) => [icon(value)])
+                      ),
+                      label
+                    )
                 )
               )
             )

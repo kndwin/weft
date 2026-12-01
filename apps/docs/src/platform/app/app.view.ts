@@ -10,6 +10,10 @@ import { Head } from "@effect/ui"
 import { type Html, HtmlHead } from "@effect/ui/html"
 import { Array, Match, Option, Schema } from "effect"
 import { RendererSchema } from "../platforms/platforms.schema.ts"
+import { Blocks } from "../ui/blocks.view.ts"
+import { NoticeBlockSchema } from "../content/block.schema.ts"
+import { loomReactNotice, referenceReactNotice, templateReactNotice } from "./renderer-notice.constant.ts"
+import { AstryxMark, EffectMark, ReactMark, ShadcnMark } from "../ui/brand.view.ts"
 import { ComponentDocsPage } from "../../feature/component-docs/component-docs.view.ts"
 import { GetStartedPage } from "../../feature/get-started/get-started.view.ts"
 import { IntroductionPage } from "../../feature/introduction/introduction.view.ts"
@@ -105,9 +109,16 @@ const Header = AppDef.fragment((h, model: AppModel) =>
             )
           ),
         trigger: Match.value(model.route.search.renderer).pipe(
-          Match.when("react", () => "Renderer: React"),
-          Match.orElse(() => "Renderer: Effect UI")
+          Match.when("react", () => [ReactMark(h), "React"]),
+          Match.orElse(() => [EffectMark(h), "Effect UI"])
         ),
+        icon: (value) =>
+          Match.value(value)
+            .pipe(
+              Match.when("react", () => ReactMark(h)),
+              Match.orElse(() => EffectMark(h))
+            )
+            .attr("style", "flex:none;vertical-align:-0.15em;margin-inline-end:0.5em"),
         items: [
           { value: "effect-ui", label: "Effect UI" },
           { value: "react", label: "React" }
@@ -126,7 +137,13 @@ const Header = AppDef.fragment((h, model: AppModel) =>
         onOpenChange: ({ open }) => AppMessageSchema.ChangedPanel({ open }),
         trigger: Match.value(isCustomized({ choices: model.choices })).pipe(
           Match.when(true, () => "Theme: custom"),
-          Match.orElse(() => `Theme: ${model.route.search.theme}`)
+          Match.orElse(() => [
+            Match.value(model.route.search.theme).pipe(
+              Match.when("astryx", () => AstryxMark(h)),
+              Match.orElse(() => ShadcnMark(h))
+            ),
+            `Theme: ${model.route.search.theme}`
+          ])
         ),
         children: [
           ScrollArea(h, {
@@ -221,6 +238,12 @@ const Pager = AppDef.fragment((h, model: AppModel, page: Page) => {
   )
 })
 
+const withReactNotice = <A>(h: H, model: AppModel, text: string, content: A) =>
+  Match.value(model.route.search.renderer).pipe(
+    Match.when("react", () => [...Blocks(h, "react-notice", [NoticeBlockSchema.make({ text })], false), content]),
+    Match.orElse(() => [content])
+  )
+
 const ReferenceBody = (h: H, model: AppModel, page: Page) =>
   Match.value(page.id).pipe(
     Match.when("tokens", () => {
@@ -250,30 +273,39 @@ const ReferenceBody = (h: H, model: AppModel, page: Page) =>
 const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
   AppRoute.match(model.route, {
     Introduction: () =>
-      IntroductionPage(h, {
-        start: AppRoute.print(getPageRoute({ id: "get-started", route: model.route })),
-        example: AppRoute.print(getPageRoute({ id: "dashboard", route: model.route }))
-      }),
-    GetStarted: () => GetStartedPage(h),
-    Theming: () =>
-      ThemingPage(
+      IntroductionPage(
         h,
         {
-          theme: model.route.search.theme,
-          customized: isCustomized({ choices: model.choices }),
-          custom: getCustomThemeSource({
-            choices: model.choices,
-            themes,
-            theme: getTheme({ name: model.route.search.theme }),
-            name: "custom",
-            tokensImport: "./components/ui/tokens.ts"
-          }),
-          command: getCustomThemeCommand({
-            theme: model.route.search.theme,
-            choices: model.choices
-          })
+          start: AppRoute.print(getPageRoute({ id: "get-started", route: model.route })),
+          example: AppRoute.print(getPageRoute({ id: "dashboard", route: model.route }))
         },
-        AppMessageSchema.ChangedPanel({ open: true })
+        model.route.search.renderer
+      ),
+    GetStarted: () => GetStartedPage(h, model.route.search.renderer),
+    Theming: () =>
+      withReactNotice(
+        h,
+        model,
+        referenceReactNotice,
+        ThemingPage(
+          h,
+          {
+            theme: model.route.search.theme,
+            customized: isCustomized({ choices: model.choices }),
+            custom: getCustomThemeSource({
+              choices: model.choices,
+              themes,
+              theme: getTheme({ name: model.route.search.theme }),
+              name: "custom",
+              tokensImport: "./components/ui/tokens.ts"
+            }),
+            command: getCustomThemeCommand({
+              theme: model.route.search.theme,
+              choices: model.choices
+            })
+          },
+          AppMessageSchema.ChangedPanel({ open: true })
+        )
       ),
     Component: () => {
       const { theme, mode } = model.route.search
@@ -291,23 +323,37 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
     Template: () => {
       const { theme, mode } = model.route.search
       const base = getTheme({ name: theme })
-      return TemplatePage(h, page, getLook(model), {
-        vars: {
-          ...getThemeVars({ theme: base, mode }),
-          ...getOverrides({ choices: model.choices, themes, theme: base, mode })
-        },
-        platform: model.route.search.platform,
-        onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
-      })
+      return withReactNotice(
+        h,
+        model,
+        templateReactNotice,
+        TemplatePage(h, page, getLook(model), {
+          vars: {
+            ...getThemeVars({ theme: base, mode }),
+            ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+          },
+          platform: model.route.search.platform,
+          onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
+        })
+      )
     },
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),
-    Tokens: () => ReferenceBody(h, model, page),
-    Platforms: () => ReferenceBody(h, model, page),
-    PlatformPage: () => ReferenceBody(h, model, page),
-    System: () => ReferenceBody(h, model, page),
-    SystemPage: () => ReferenceBody(h, model, page),
-    Engines: () => ReferenceBody(h, model, page),
-    EnginePage: () => ReferenceBody(h, model, page),
+    Tokens: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
+    Platforms: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
+    PlatformPage: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
+    System: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
+    SystemPage: () =>
+      withReactNotice(
+        h,
+        model,
+        Match.value(page.system).pipe(
+          Match.when("loom", () => loomReactNotice),
+          Match.orElse(() => referenceReactNotice)
+        ),
+        ReferenceBody(h, model, page)
+      ),
+    Engines: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
+    EnginePage: () => withReactNotice(h, model, referenceReactNotice, ReferenceBody(h, model, page)),
     NotFound: () => []
   })
 )
