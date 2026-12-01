@@ -23,7 +23,7 @@ import { TokensPage } from "../../feature/tokens/tokens.view.ts"
 import { SystemPage } from "../../feature/system/system.view.ts"
 import { PlatformMatrix } from "../platforms/matrix.view.ts"
 import { platformEntries } from "../platforms/platforms.constant.ts"
-import { getLlmsIndex, getMarkdownPath } from "../markdown/markdown.pure.ts"
+import { getLlmsIndex, getMarkdownPath, getPageTitle } from "../markdown/markdown.pure.ts"
 import { pages } from "../content/content.constant.ts"
 import type { Page } from "../content/content.schema.ts"
 import { type Area, AreaSchema } from "../content/system.schema.ts"
@@ -376,7 +376,7 @@ export const head = ({ model }: { readonly model: AppModel }) => {
   const page = getPage({ route: model.route })
   const title = Match.value(page).pipe(
     Match.when(undefined, () => "Not found · weft"),
-    Match.orElse((found) => `${found.title} · weft`)
+    Match.orElse((found) => getPageTitle({ page: found }))
   )
   return [
     HtmlHead.meta({ name: "color-scheme", content: model.route.search.mode }),
