@@ -108,7 +108,7 @@ const getReactLoomSection = (page: Page): ReadonlyArray<ContentSection> =>
           heading: "Loom",
           blocks: [
             TextBlockSchema.make({
-              text: "The canvas above is its loom, live. Play with it, pick a scenario to replay it, and click a message to see the state after it. weft add copies the loom file too: run pnpm dev and open it at this address, or pass --no-loom to skip it."
+              text: "The canvas above is its loom, live. Play with it, pick an example to replay it, and drag the timeline to see the state after any message. weft add copies the loom file too: run pnpm dev and open it at this address, or pass --no-loom to skip it."
             }),
             CodeBlockSchema.make({
               code: `/__weft/loom?story=${encodeURIComponent(getLoomTitle(loom.source, page.title))}&renderer=react`,
@@ -206,7 +206,7 @@ export const getLoomSection = ({ page }: GetLoomSectionInput): ReadonlyArray<Con
         heading: "Loom",
         blocks: [
           TextBlockSchema.make({
-            text: "The canvas above is its loom, live. Play with it, pick a scenario to replay it, and click a message to see the state after it. weft add copies the loom file too: run pnpm dev and open it at this address, or pass --no-loom to skip it."
+            text: "The canvas above is its loom, live. Play with it, pick an example to replay it, and drag the timeline to see the state after any message. weft add copies the loom file too: run pnpm dev and open it at this address, or pass --no-loom to skip it."
           }),
           CodeBlockSchema.make({
             code: `/__weft/loom?story=${encodeURIComponent(getLoomTitle(loom, page.title))}`,

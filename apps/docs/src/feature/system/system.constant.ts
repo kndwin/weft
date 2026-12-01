@@ -2027,7 +2027,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             "A loom is a file next to a component. Its args are plain data; its render function turns them into the component; its scenarios are named lists of steps. Loom renders the component on a canvas, records every message it handles as a clip on a timeline, and keeps the component's state after each one, so you can step back to any of them."
           ),
           text(
-            "The canvas below is the Checkbox loom, live. Click the checkbox, then click a message to see its state after it. Pick a scenario to replay it step by step. Every component page has one."
+            "The canvas below is the Checkbox loom, live. Click the checkbox and each message lands on the timeline; drag the playhead to see the state after any of them. Pick an example to replay it step by step. Every component page has one."
           ),
           LoomBlockSchema.make({
             title: "Checkbox",
