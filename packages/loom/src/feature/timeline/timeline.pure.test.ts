@@ -1,6 +1,15 @@
 import { assert, describe, it } from "@effect/vitest"
 import { Option } from "effect"
-import { getClipRows, getCurrentClip, getDuration, getSeqAt, getSteppedAt, getTicks } from "./timeline.pure.ts"
+import {
+  getAtForIndex,
+  getClipRows,
+  getCurrentClip,
+  getCurrentIndex,
+  getDuration,
+  getSeqAt,
+  getSteppedAt,
+  getTicks
+} from "./timeline.pure.ts"
 
 const clip = (seq: number, at: number) => ({ seq, at, tag: "Tag", payload: "", model: "{}", args: "{}" })
 const clips = [clip(41, 1000), clip(42, 1400), clip(44, 1800)]
@@ -101,5 +110,54 @@ describe("getClipRows", () => {
     const rows = getClipRows({ clips: together })
     // Assert
     assert.deepStrictEqual(rows, [0, 0, 1, 0])
+  })
+})
+
+describe("getCurrentIndex", () => {
+  it("is the last message at or before the playhead", () => {
+    // Arrange
+    const at = 500
+    // Act
+    const index = getCurrentIndex({ clips, at })
+    // Assert
+    assert.strictEqual(index, 1)
+  })
+
+  it("is the last message when nothing is paused", () => {
+    // Arrange
+    const at = null
+    // Act
+    const index = getCurrentIndex({ clips, at })
+    // Assert
+    assert.strictEqual(index, 2)
+  })
+
+  it("is -1 before the first message", () => {
+    // Arrange
+    const at = -1
+    // Act
+    const index = getCurrentIndex({ clips, at })
+    // Assert
+    assert.strictEqual(index, -1)
+  })
+})
+
+describe("getAtForIndex", () => {
+  it("is the time of that message from the first", () => {
+    // Arrange
+    const index = 2
+    // Act
+    const at = getAtForIndex({ clips, index })
+    // Assert
+    assert.strictEqual(at, 800)
+  })
+
+  it("is before the first message for -1", () => {
+    // Arrange
+    const index = -1
+    // Act
+    const at = getAtForIndex({ clips, index })
+    // Assert
+    assert.strictEqual(at, -1)
   })
 })

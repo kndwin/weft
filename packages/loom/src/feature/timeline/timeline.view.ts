@@ -2,17 +2,10 @@ import { Button } from "@weft/components/button"
 import { HStack, VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
-import { Match, Option } from "effect"
-import {
-  getClipRows,
-  getCurrentClip,
-  getDuration,
-  getOffset,
-  getPercent,
-  getPlayhead,
-  getTicks
-} from "./timeline.pure.ts"
+import { Match } from "effect"
+import { getAtForIndex, getCurrentIndex, getOffset, getPlayhead } from "./timeline.pure.ts"
 import { mapTimeToLabel } from "./timeline.pure.map.ts"
+import { FollowPlayhead } from "./timeline.command.ts"
 import type { Clip, StepDirection } from "./timeline.schema.ts"
 
 export interface TimelineInput<Msg> {
@@ -28,8 +21,10 @@ export interface TimelineInput<Msg> {
 
 const lane = 96
 const clipWidth = 160
-const defaultGap = 400
-const minClipWidth = 120
+const gap = 12
+const slot = clipWidth + gap
+const rulerHeight = 26
+const clipHeight = 52
 
 const css = (rules: Readonly<Record<string, string | number>>) =>
   Object.entries(rules)
@@ -39,83 +34,33 @@ const css = (rules: Readonly<Record<string, string | number>>) =>
 const when = <A>(condition: boolean, yes: () => A, no: () => A) =>
   Match.value(condition).pipe(Match.when(true, yes), Match.orElse(no))
 
-const Ruler = <Msg>(h: Html.H<Msg>, clips: ReadonlyArray<Clip>) => {
-  const duration = getDuration({ clips })
-  return h.div
-    .attr("style", css({ position: "relative", height: "26px", "border-bottom": "1px solid var(--gray-6)" }))
-    .children(
-      ...getTicks({ duration }).map((tick) =>
-        h.div
-          .attr(
-            "style",
-            css({
-              position: "absolute",
-              bottom: 0,
-              left: `${getPercent({ clips, at: tick.at })}%`,
-              height: when(
-                tick.major,
-                () => "10px",
-                () => "5px"
-              ),
-              "border-left": "1px solid var(--gray-6)"
-            })
-          )
-          .children(
-            ...when(
-              tick.major,
-              () => [
-                Text(h.span, { size: "1", tone: "muted", mono: true })
-                  .attr("style", css({ position: "absolute", bottom: "12px", left: "-18px" }))
-                  .children(mapTimeToLabel({ at: tick.at }))
-              ],
-              () => []
-            )
-          )
-      )
-    )
-}
-
-const ClipBox = <Msg>(
-  h: Html.H<Msg>,
-  clips: ReadonlyArray<Clip>,
-  clip: Clip,
-  index: number,
-  row: number,
-  playhead: number,
-  current: number
-) => {
-  const offset = getOffset({ clips, at: clip.at })
-  const next = Option.match(Option.fromNullishOr(clips[index + 1]), {
-    onNone: () => offset + defaultGap,
-    onSome: (after) => getOffset({ clips, at: after.at })
-  })
-  const active = clip.seq === current
-  return h.div
+const ClipBox = <Msg>(h: Html.H<Msg>, clip: Clip, index: number, current: number) =>
+  h.div
     .attr(
       "style",
       css({
         position: "absolute",
-        top: `${8 + row * 44}px`,
-        left: `${getPercent({ clips, at: offset })}%`,
-        width: `max(${minClipWidth}px, calc(${getPercent({ clips, at: next - offset })}% - 4px))`,
-        "max-width": `${clipWidth}px`,
+        top: `${rulerHeight + 8}px`,
+        left: `${index * slot}px`,
+        width: `${clipWidth}px`,
+        height: `${clipHeight}px`,
         overflow: "hidden",
         "box-sizing": "border-box",
         padding: "4px 8px",
         "border-radius": "6px",
         border: "1px solid var(--accent-9)",
         background: when(
-          active,
+          index === current,
           () => "var(--accent-9)",
           () => "color-mix(in oklch, var(--accent-9) 8%, var(--gray-1))"
         ),
         color: when(
-          active,
+          index === current,
           () => "var(--accent-contrast)",
           () => "inherit"
         ),
         opacity: when(
-          offset > playhead,
+          index > current,
           () => 0.35,
           () => 1
         ),
@@ -126,7 +71,14 @@ const ClipBox = <Msg>(
       h.div
         .attr(
           "style",
-          css({ "font-size": "11px", "font-weight": 600, "white-space": "nowrap", "font-family": "var(--font-mono)" })
+          css({
+            "font-size": "11px",
+            "font-weight": 600,
+            "white-space": "nowrap",
+            overflow: "hidden",
+            "text-overflow": "ellipsis",
+            "font-family": "var(--font-mono)"
+          })
         )
         .children(clip.tag),
       h.div
@@ -142,75 +94,93 @@ const ClipBox = <Msg>(
             "font-family": "var(--font-mono)"
           })
         )
-        .children(h.span(clip.payload || " "), h.span(`#${clip.seq}`))
+        .children(
+          h.span.attr("style", css({ overflow: "hidden", "text-overflow": "ellipsis" })).children(clip.payload || " "),
+          h.span(`#${clip.seq}`)
+        )
     )
-}
+
+const Stamp = <Msg>(h: Html.H<Msg>, clips: ReadonlyArray<Clip>, clip: Clip, index: number) =>
+  Text(h.span, { size: "1", tone: "muted", mono: true })
+    .attr("style", css({ position: "absolute", top: "4px", left: `${index * slot}px`, "white-space": "nowrap" }))
+    .children(mapTimeToLabel({ at: getOffset({ clips, at: clip.at }) }))
 
 const Track = <Msg>(h: Html.H<Msg>, input: TimelineInput<Msg>) => {
   const clips = input.clips
-  const playhead = getPlayhead({ clips, at: input.at })
-  const duration = getDuration({ clips })
-  const rows = getClipRows({ clips })
-  const current = Option.match(getCurrentClip({ clips, at: input.at }), { onNone: () => -1, onSome: (c) => c.seq })
-  return h.div.attr("style", css({ position: "relative", "padding-left": `${lane}px` })).children(
-    Ruler(h, clips),
+  const current = getCurrentIndex({ clips, at: input.at })
+  const width = Math.max(clips.length, 1) * slot
+  const playhead = Math.max(0, (current + 1) * slot - gap / 2)
+  return h.div.attr("style", css({ display: "flex", "align-items": "stretch" })).children(
+    Text(h.div, { size: "1", tone: "muted", mono: true })
+      .attr(
+        "style",
+        css({
+          flex: `0 0 ${lane}px`,
+          "padding-top": `${rulerHeight + 8 + clipHeight / 2 - 8}px`,
+          overflow: "hidden",
+          "text-overflow": "ellipsis"
+        })
+      )
+      .children(input.title),
     h.div
-      .attr("style", css({ position: "relative", height: "98px", "border-bottom": "1px solid var(--gray-6)" }))
+      .attr("data-loom-track", "")
+      .attr("style", css({ flex: "1 1 0", "min-width": 0, "overflow-x": "auto", "padding-bottom": "4px" }))
+      .onMount(
+        FollowPlayhead({
+          left: Math.max(0, current) * slot,
+          right: (Math.max(0, current) + 1) * slot
+        })
+      )
       .children(
-        Text(h.div, { size: "1", tone: "muted", mono: true })
-          .attr("style", css({ position: "absolute", left: `-${lane - 12}px`, top: "40px" }))
-          .children(input.title),
-        ...clips.map((clip, index) => ClipBox(h, clips, clip, index, rows[index] ?? 0, playhead, current))
-      ),
-    h.div.attr(
-      "style",
-      css({
-        position: "absolute",
-        top: 0,
-        bottom: "-12px",
-        left: `calc(${lane}px + (100% - ${lane}px) * ${getPercent({ clips, at: playhead }) / 100})`,
-        width: "2px",
-        background: "var(--accent-9)",
-        "pointer-events": "none"
-      })
-    ),
-    Text(h.div, { size: "1", mono: true })
-      .attr(
-        "style",
-        css({
-          position: "absolute",
-          top: "-4px",
-          left: `calc(${lane}px + (100% - ${lane}px) * ${getPercent({ clips, at: playhead }) / 100})`,
-          transform: "translateX(-50%)",
-          padding: "1px 6px",
-          "border-radius": "4px",
-          background: "var(--accent-9)",
-          color: "var(--accent-contrast)",
-          "pointer-events": "none"
-        })
+        h.div
+          .attr(
+            "style",
+            css({
+              position: "relative",
+              width: `${width}px`,
+              "min-width": "100%",
+              height: `${rulerHeight + 8 + clipHeight + 12}px`,
+              "border-bottom": "1px solid var(--gray-6)"
+            })
+          )
+          .children(
+            ...clips.map((clip, index) => Stamp(h, clips, clip, index)),
+            ...clips.map((clip, index) => ClipBox(h, clip, index, current)),
+            h.div.attr(
+              "style",
+              css({
+                position: "absolute",
+                top: 0,
+                bottom: 0,
+                left: `${playhead}px`,
+                width: "2px",
+                background: "var(--accent-9)",
+                "pointer-events": "none"
+              })
+            ),
+            h.input
+              .attr("type", "range")
+              .attr("aria-label", "Playhead")
+              .attr("min", "-1")
+              .attr("max", String(clips.length - 1))
+              .attr("step", "1")
+              .attr(
+                "style",
+                css({
+                  position: "absolute",
+                  top: 0,
+                  left: `${-slot / 2}px`,
+                  width: `${width}px`,
+                  height: "100%",
+                  margin: 0,
+                  opacity: 0,
+                  cursor: "ew-resize"
+                })
+              )
+              .value(String(current))
+              .on("input", ({ value }) => input.onScrub(getAtForIndex({ clips, index: Number(value) })))
+          )
       )
-      .children(mapTimeToLabel({ at: playhead })),
-    h.input
-      .attr("type", "range")
-      .attr("aria-label", "Playhead")
-      .attr("min", "-1")
-      .attr("max", String(duration))
-      .attr("step", "1")
-      .attr(
-        "style",
-        css({
-          position: "absolute",
-          inset: 0,
-          left: `${lane}px`,
-          width: `calc(100% - ${lane}px)`,
-          height: "100%",
-          margin: 0,
-          opacity: 0,
-          cursor: "ew-resize"
-        })
-      )
-      .value(String(playhead))
-      .on("input", ({ value }) => input.onScrub(Number(value)))
   )
 }
 

@@ -53,3 +53,6 @@ export type Label = typeof LabelSchema.Type
 
 export const MapTimeToLabelInputSchema = Schema.Struct({ at: Schema.Number })
 export type MapTimeToLabelInput = typeof MapTimeToLabelInputSchema.Type
+
+export const GetAtForIndexInputSchema = Schema.Struct({ clips: Schema.Array(ClipSchema), index: Schema.Number })
+export type GetAtForIndexInput = typeof GetAtForIndexInputSchema.Type
