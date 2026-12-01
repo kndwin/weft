@@ -1,4 +1,4 @@
-import type * as Theme from "@weft/design-system/Theme"
+import type * as Theme from "@weft/design-system/theme"
 import { defaultLoomInclude, defaultPlatforms, defaultRenderer, defaultThemes, defaultUi } from "./config.constant.ts"
 import type { ConfigPaths, Platform, Renderer } from "./config.schema.ts"
 

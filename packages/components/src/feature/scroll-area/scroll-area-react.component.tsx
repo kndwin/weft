@@ -1,45 +1,44 @@
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area"
-import type * as Recipe from "@weft/design-system/Recipe"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import type { CSSProperties, ReactNode } from "react"
 import { ScrollAreaWebRecipe } from "./scroll-area.component.recipe.web.ts"
 
+const Root = ReactStyle.make(ScrollAreaWebRecipe)(BaseScrollArea.Root)
+const Viewport = ReactStyle.make(ScrollAreaWebRecipe, { slot: "viewport" })(BaseScrollArea.Viewport)
+const Content = ReactStyle.make(ScrollAreaWebRecipe, { slot: "content" })(BaseScrollArea.Content)
+const Scrollbar = ReactStyle.make(ScrollAreaWebRecipe, { slot: "scrollbar" })(BaseScrollArea.Scrollbar)
+const Thumb = ReactStyle.make(ScrollAreaWebRecipe, { slot: "thumb" })(BaseScrollArea.Thumb)
+
 export const ScrollAreaReact = ({
   children,
   label,
-  className,
   maxHeight,
   bare,
   style,
   ...root
-}: Omit<BaseScrollArea.Root.Props, "className" | "render" | "children" | "style"> &
-  Recipe.Props<typeof ScrollAreaWebRecipe> & {
-    readonly children: ReactNode
-    readonly label?: string | undefined
-    readonly className?: string | undefined
-    readonly maxHeight?: string | undefined
-    readonly style?: CSSProperties | undefined
-  }) => {
-  const classes = getRecipeClasses({ recipe: ScrollAreaWebRecipe, props: { bare } })
-  return (
-    <BaseScrollArea.Root
-      {...root}
-      className={composeClassName({ parts: [classes.root, className] })}
-      style={Match.value(maxHeight).pipe(
-        Match.when(undefined, () => style),
-        Match.orElse((height) => ({ ...style, "--scroll-area-max-height": height }) as CSSProperties)
-      )}
-    >
-      <BaseScrollArea.Viewport className={classes.viewport} aria-label={label}>
-        <BaseScrollArea.Content className={classes.content}>{children}</BaseScrollArea.Content>
-      </BaseScrollArea.Viewport>
-      <BaseScrollArea.Scrollbar className={classes.scrollbar}>
-        <BaseScrollArea.Thumb className={classes.thumb} />
-      </BaseScrollArea.Scrollbar>
-      <BaseScrollArea.Scrollbar className={classes.scrollbar} orientation="horizontal">
-        <BaseScrollArea.Thumb className={classes.thumb} />
-      </BaseScrollArea.Scrollbar>
-    </BaseScrollArea.Root>
-  )
-}
+}: Omit<ReactStyle.PropsOf<typeof Root>, "render" | "children" | "style" | "as"> & {
+  readonly children: ReactNode
+  readonly label?: string | undefined
+  readonly maxHeight?: string | undefined
+  readonly style?: CSSProperties | undefined
+}) => (
+  <Root
+    {...root}
+    bare={bare}
+    style={Match.value(maxHeight).pipe(
+      Match.when(undefined, () => style),
+      Match.orElse((height) => ({ ...style, "--scroll-area-max-height": height }) as CSSProperties)
+    )}
+  >
+    <Viewport bare={bare} aria-label={label}>
+      <Content bare={bare}>{children}</Content>
+    </Viewport>
+    <Scrollbar bare={bare}>
+      <Thumb bare={bare} />
+    </Scrollbar>
+    <Scrollbar bare={bare} orientation="horizontal">
+      <Thumb bare={bare} />
+    </Scrollbar>
+  </Root>
+)

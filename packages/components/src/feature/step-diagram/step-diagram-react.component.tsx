@@ -1,6 +1,6 @@
 import { Button as BaseButton } from "@base-ui/react/button"
-import type * as Recipe from "@weft/design-system/Recipe"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import type * as Recipe from "@weft/design-system/recipe"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import { useState } from "react"
 import { ButtonWebRecipe } from "../../platform/button/button.component.recipe.web.ts"
@@ -17,6 +17,22 @@ const flag = (on: boolean) =>
 
 const percent = (value: number, total: number) => `${Math.round((value / total) * 10000) / 100}%`
 
+const Root = ReactStyle.make(StepDiagramWebRecipe)("figure")
+const Header = ReactStyle.make(StepDiagramWebRecipe, { slot: "header" })("div")
+const Title = ReactStyle.make(StepDiagramWebRecipe, { slot: "title" })("figcaption")
+const Counter = ReactStyle.make(StepDiagramWebRecipe, { slot: "counter" })("span")
+const Canvas = ReactStyle.make(StepDiagramWebRecipe, { slot: "canvas" })("div")
+const Edges = ReactStyle.make(StepDiagramWebRecipe, { slot: "edges" })("svg")
+const Node = ReactStyle.make(StepDiagramWebRecipe, { slot: "node" })("div")
+const NodeLabel = ReactStyle.make(StepDiagramWebRecipe, { slot: "nodeLabel" })("span")
+const NodeCaption = ReactStyle.make(StepDiagramWebRecipe, { slot: "nodeCaption" })("span")
+const Track = ReactStyle.make(StepDiagramWebRecipe, { slot: "track" })("div")
+const Segment = ReactStyle.make(StepDiagramWebRecipe, { slot: "segment" })("button")
+const Footer = ReactStyle.make(StepDiagramWebRecipe, { slot: "footer" })("div")
+const Caption = ReactStyle.make(StepDiagramWebRecipe, { slot: "caption" })("p")
+const Controls = ReactStyle.make(StepDiagramWebRecipe, { slot: "controls" })("div")
+const ControlButton = ReactStyle.make(ButtonWebRecipe)(BaseButton)
+
 export const StepDiagramReact = ({
   title,
   idle,
@@ -28,7 +44,6 @@ export const StepDiagramReact = ({
   step: controlledStep,
   defaultStep = 0,
   onStepChange,
-  className,
   ...props
 }: Recipe.Props<typeof StepDiagramWebRecipe> & {
   readonly title: string
@@ -41,10 +56,7 @@ export const StepDiagramReact = ({
   readonly step?: number | undefined
   readonly defaultStep?: number | undefined
   readonly onStepChange?: ((step: number) => void) | undefined
-  readonly className?: string | undefined
 }) => {
-  const classes = getRecipeClasses({ recipe: StepDiagramWebRecipe, props })
-  const button = getRecipeClasses({ recipe: ButtonWebRecipe, props: { tone: "ghost", size: "1" } })
   const [uncontrolledStep, setUncontrolledStep] = useState(defaultStep)
   const step = controlledStep ?? uncontrolledStep
   const goTo = (next: number) => {
@@ -57,13 +69,13 @@ export const StepDiagramReact = ({
   const activeEdges = current?.edges ?? []
   const byId = new Map(nodes.map((node) => [node.id, node] as const))
   return (
-    <figure className={composeClassName({ parts: [classes.root, className] })} style={{ margin: 0 }}>
-      <div className={classes.header}>
-        <figcaption className={classes.title}>{title}</figcaption>
-        <span className={classes.counter} aria-live="polite">{`${step}/${steps.length}`}</span>
-      </div>
-      <div className={classes.canvas} style={{ aspectRatio: `${width} / ${height}` }}>
-        <svg className={classes.edges} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true">
+    <Root {...props} style={{ margin: 0 }}>
+      <Header>
+        <Title>{title}</Title>
+        <Counter aria-live="polite">{`${step}/${steps.length}`}</Counter>
+      </Header>
+      <Canvas style={{ aspectRatio: `${width} / ${height}` }}>
+        <Edges viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true">
           {edges.flatMap((edge) => {
             const from = byId.get(edge.from)
             const to = byId.get(edge.to)
@@ -95,29 +107,27 @@ export const StepDiagramReact = ({
               />
             ]
           })}
-        </svg>
+        </Edges>
         {nodes.map((node) => (
-          <div
+          <Node
             key={node.id}
-            className={classes.node}
             data-active={flag(activeNodes.includes(node.id))}
             data-muted={flag(node.muted === true)}
             style={{ left: percent(node.x, width), top: percent(node.y, height) }}
           >
-            <span className={classes.nodeLabel}>{node.label}</span>
+            <NodeLabel>{node.label}</NodeLabel>
             {Match.value(node.caption).pipe(
               Match.when(undefined, () => null),
-              Match.orElse((caption) => <span className={classes.nodeCaption}>{caption}</span>)
+              Match.orElse((caption) => <NodeCaption>{caption}</NodeCaption>)
             )}
-          </div>
+          </Node>
         ))}
-      </div>
-      <div className={classes.track} role="group" aria-label="Steps">
+      </Canvas>
+      <Track role="group" aria-label="Steps">
         {steps.map((_, index) => (
-          <button
+          <Segment
             key={index}
             type="button"
-            className={classes.segment}
             aria-label={`Step ${index + 1}`}
             aria-current={Match.value(index + 1 === step).pipe(
               Match.when(true, () => "step" as const),
@@ -127,30 +137,30 @@ export const StepDiagramReact = ({
             onClick={() => goTo(index + 1)}
           />
         ))}
-      </div>
-      <div className={classes.footer}>
-        <p className={classes.caption} aria-live="polite">
-          {current?.caption ?? idle}
-        </p>
-        <div className={classes.controls}>
-          <BaseButton
-            className={button.root}
+      </Track>
+      <Footer>
+        <Caption aria-live="polite">{current?.caption ?? idle}</Caption>
+        <Controls>
+          <ControlButton
+            tone="ghost"
+            size="1"
             disabled={step === 0}
             aria-label="Previous step"
             onClick={() => goTo(step - 1)}
           >
             ←
-          </BaseButton>
-          <BaseButton
-            className={button.root}
+          </ControlButton>
+          <ControlButton
+            tone="ghost"
+            size="1"
             disabled={step === steps.length}
             aria-label="Next step"
             onClick={() => goTo(step + 1)}
           >
             →
-          </BaseButton>
-        </div>
-      </div>
-    </figure>
+          </ControlButton>
+        </Controls>
+      </Footer>
+    </Root>
   )
 }

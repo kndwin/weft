@@ -1,5 +1,5 @@
 import type * as UiNative from "@effect/ui-native/Native"
-import type { Look } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
 import { ComboboxNative } from "./combobox-native.component.ts"
 
 export const AutocompleteNative = <Msg>(

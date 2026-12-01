@@ -3,12 +3,15 @@ import { CodeBlockSchema, type ContentSection, TextBlockSchema } from "../../pla
 import { mapSourceToRecipe } from "../../platform/example/example.pure.map.ts"
 import type {
   GetInstallationSectionInput,
+  GetLoomEmbedInput,
+  LoomEmbed,
   GetLoomSectionInput,
   GetReactSectionInput,
   SourceFile
 } from "./component-docs.schema.ts"
 import { getInstallation, getReactInstallation } from "./installation.pure.ts"
-import { mapPathToRecipeFile, mapSourcesToRenames, mapSourceToRecipeSource } from "@weft/cli/RecipeMap"
+import { reactWebUsage } from "./installation.constant.ts"
+import { mapPathToRecipeFile, mapSourcesToRenames, mapSourceToRecipeSource } from "@weft/cli/recipe-map"
 import type { Page } from "../../platform/content/content.schema.ts"
 import type { Platform } from "../../platform/platforms/platforms.schema.ts"
 import type { GetInstallationInput } from "./installation.schema.ts"
@@ -105,7 +108,7 @@ const getReactLoomSection = (page: Page): ReadonlyArray<ContentSection> =>
           heading: "Loom",
           blocks: [
             TextBlockSchema.make({
-              text: "weft add also copies the React loom file: a playground and scenarios for it in Loom. Run pnpm dev and open it at this address, or pass --no-loom to skip it."
+              text: "The canvas above is its loom, live. Play with it, pick a scenario to replay it, and click a message to see the state after it. weft add copies the loom file too: run pnpm dev and open it at this address, or pass --no-loom to skip it."
             }),
             CodeBlockSchema.make({
               code: `/__weft/loom?story=${encodeURIComponent(getLoomTitle(loom.source, page.title))}&renderer=react`,
@@ -133,7 +136,18 @@ export const getReactSections = ({
     onSome: (react) => {
       const installation = getReactInstallation({ id: page.id, platform, specimen })
       const copied = getCopiedFile(react)
+      const usage = Match.value(platform).pipe(
+        Match.when("web", () => Option.toArray(Option.fromNullishOr(reactWebUsage[page.id]))),
+        Match.orElse(() => [])
+      )
       return [
+        ...usage.map((code): ContentSection => ({
+          heading: "Usage",
+          blocks: [
+            TextBlockSchema.make({ text: "Plain props, typed from the recipe. There is no className to reach for." }),
+            CodeBlockSchema.make({ code, title: "src/toolbar.tsx", lineNumbers: true })
+          ]
+        })),
         {
           heading: "Installation",
           blocks: [
@@ -192,7 +206,7 @@ export const getLoomSection = ({ page }: GetLoomSectionInput): ReadonlyArray<Con
         heading: "Loom",
         blocks: [
           TextBlockSchema.make({
-            text: "weft add also copies the component's loom file: a playground and scenarios for it in Loom. Run pnpm dev and open it at this address, or pass --no-loom to skip it."
+            text: "The canvas above is its loom, live. Play with it, pick a scenario to replay it, and click a message to see the state after it. weft add copies the loom file too: run pnpm dev and open it at this address, or pass --no-loom to skip it."
           }),
           CodeBlockSchema.make({
             code: `/__weft/loom?story=${encodeURIComponent(getLoomTitle(loom, page.title))}`,
@@ -206,4 +220,20 @@ export const getLoomSection = ({ page }: GetLoomSectionInput): ReadonlyArray<Con
         ]
       }
     ])
+  )
+
+const getScenarioNames = (source: string): ReadonlyArray<string> =>
+  [
+    ...source.slice(Math.max(0, source.indexOf("\n  scenarios:"))).matchAll(/^ {4}(?:"([^"]+)"|([A-Za-z_$][\w$]*)):/gm)
+  ].map((match) => match[1] ?? match[2] ?? "")
+
+export const getLoomEmbed = ({ page, renderer }: GetLoomEmbedInput): Option.Option<LoomEmbed> =>
+  Option.map(
+    Option.fromNullishOr(
+      Match.value(renderer).pipe(
+        Match.when("react", () => page.reactLoom?.source),
+        Match.orElse(() => page.loom)
+      )
+    ),
+    (source) => ({ title: getLoomTitle(source, page.title), scenarios: getScenarioNames(source) })
   )

@@ -4,8 +4,8 @@ import * as OpenTuiSubscription from "@effect/ui-opentui/OpenTuiSubscription"
 import { MenuPopupTui } from "@weft/components/menu-tui"
 import { SortableListTui } from "@weft/components/sortable-list-tui"
 import { TextTui } from "@weft/components/text-tui"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Array, Match, Schema } from "effect"
 
 const Msg = UiSchema.TaggedEnum({

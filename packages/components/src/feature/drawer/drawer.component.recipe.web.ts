@@ -1,7 +1,7 @@
 import { themedScrollbar } from "../../platform/scrollbar/scrollbar.constant.ts"
-import * as Style from "@weft/design-system/Style"
-import * as Web from "@weft/engine-html-css/Web"
-import * as Recipe from "@weft/design-system/Recipe"
+import * as Style from "@weft/design-system/style"
+import * as Web from "@weft/engine-html-css/web"
+import * as Recipe from "@weft/design-system/recipe"
 
 const swipe = Web.Translate({
   x: Web.Var({ name: "drawer-swipe-movement-x", fallback: Style.Length.Percent({ value: 0 }) }),

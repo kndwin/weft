@@ -1,5 +1,5 @@
-import * as Web from "@weft/engine-html-css/Web"
-import * as Recipe from "@weft/design-system/Recipe"
+import * as Web from "@weft/engine-html-css/web"
+import * as Recipe from "@weft/design-system/recipe"
 import { CenterBaseRecipe } from "./center.component.recipe.ts"
 
 export const CenterWebRecipe = Recipe.makeOverride(

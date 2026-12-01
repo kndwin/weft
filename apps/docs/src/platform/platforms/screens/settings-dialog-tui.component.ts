@@ -7,8 +7,8 @@ import { SectionTui } from "@weft/components/section-tui"
 import { SeparatorTui } from "@weft/components/separator-tui"
 import { SwitchTui } from "@weft/components/switch-tui"
 import { TextTui } from "@weft/components/text-tui"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Match, Schema } from "effect"
 
 const sections = [

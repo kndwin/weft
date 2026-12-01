@@ -1,11 +1,18 @@
 import { Popover as BasePopover } from "@base-ui/react/popover"
-import type * as Recipe from "@weft/design-system/Recipe"
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import type * as Recipe from "@weft/design-system/recipe"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import type { ReactNode } from "react"
 import { ButtonWebRecipe } from "../../platform/button/button.component.recipe.web.ts"
 import type { ToneSchema } from "../../platform/scale/scales.schema.ts"
 import { PopoverWebRecipe } from "./popover.component.recipe.web.ts"
+
+const Trigger = ReactStyle.make(ButtonWebRecipe)(BasePopover.Trigger)
+const Positioner = ReactStyle.make(PopoverWebRecipe, { slot: "positioner" })(BasePopover.Positioner)
+const Popup = ReactStyle.make(PopoverWebRecipe, { slot: "popup" })(BasePopover.Popup)
+const Title = ReactStyle.make(PopoverWebRecipe, { slot: "title" })(BasePopover.Title)
+const Description = ReactStyle.make(PopoverWebRecipe, { slot: "description" })(BasePopover.Description)
+const Body = ReactStyle.make(PopoverWebRecipe, { slot: "body" })("div")
 
 export const PopoverReact = ({
   trigger,
@@ -29,29 +36,25 @@ export const PopoverReact = ({
     readonly children?: ReactNode
     readonly side?: "top" | "bottom" | "left" | "right" | undefined
     readonly container?: BasePopover.Portal.Props["container"]
-  }) => {
-  const classes = getRecipeClasses({ recipe: PopoverWebRecipe, props: { wide, flush } })
-  const button = getRecipeClasses({ recipe: ButtonWebRecipe, props: { tone, size } })
-  return (
-    <BasePopover.Root {...root}>
-      <BasePopover.Trigger className={button.root}>{trigger}</BasePopover.Trigger>
-      <BasePopover.Portal container={container}>
-        <BasePopover.Positioner className={classes.positioner} side={side ?? "bottom"} sideOffset={8}>
-          <BasePopover.Popup className={classes.popup}>
-            {Match.value(title).pipe(
-              Match.when(undefined, () => null),
-              Match.orElse((text) => <BasePopover.Title className={classes.title}>{text}</BasePopover.Title>)
-            )}
-            {Match.value(description).pipe(
-              Match.when(undefined, () => null),
-              Match.orElse((text) => (
-                <BasePopover.Description className={classes.description}>{text}</BasePopover.Description>
-              ))
-            )}
-            <div className={classes.body}>{children}</div>
-          </BasePopover.Popup>
-        </BasePopover.Positioner>
-      </BasePopover.Portal>
-    </BasePopover.Root>
-  )
-}
+  }) => (
+  <BasePopover.Root {...root}>
+    <Trigger tone={tone} size={size}>
+      {trigger}
+    </Trigger>
+    <BasePopover.Portal container={container}>
+      <Positioner side={side ?? "bottom"} sideOffset={8}>
+        <Popup wide={wide} flush={flush}>
+          {Match.value(title).pipe(
+            Match.when(undefined, () => null),
+            Match.orElse((text) => <Title>{text}</Title>)
+          )}
+          {Match.value(description).pipe(
+            Match.when(undefined, () => null),
+            Match.orElse((text) => <Description>{text}</Description>)
+          )}
+          <Body>{children}</Body>
+        </Popup>
+      </Positioner>
+    </BasePopover.Portal>
+  </BasePopover.Root>
+)

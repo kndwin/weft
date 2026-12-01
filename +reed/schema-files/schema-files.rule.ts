@@ -15,7 +15,7 @@ export const SchemaFilesRule = Rule.make({
     points: [
       "Exports are Schemas, named `…Schema`, and their types, named without the suffix (`function-names`).",
       "Exports are Schemas and types only. A function goes in a `*.pure.ts`; a plain value in a `*.constant.ts`.",
-      "Imports come from `effect`, `@effect/ui`, another `*.schema.ts`, or a package export of one, named `…Schema` (`@weft/design-system/ThemeSchema`). A schema never pulls in UI or build code.",
+      "Imports come from `effect`, `@effect/ui`, another `*.schema.ts`, or a package export of one, named `…Schema` (`@weft/design-system/theme-schema`). A schema never pulls in UI or build code.",
       "Exported functions in a `*.pure.ts` take their input as one of these Schema types (`pure-files`).",
       "It is a data module, so `pure-files` applies. It has no logic of its own, so it needs no test; the code that decodes with it is tested."
     ],

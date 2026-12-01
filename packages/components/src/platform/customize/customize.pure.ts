@@ -2,8 +2,8 @@ import { Accent, Font, Gray, Radius, Size, Spacing, Text, Tokens } from "../toke
 import { defaultBackgrounds, grayScaleNames, radixAccentNames } from "../scale-generator/scale-generator.constant.ts"
 import { getContrastColor, getGeneratedScales, getRadixScale } from "../scale-generator/scale-generator.pure.ts"
 import { isHexColor } from "./customize.pure.predicate.ts"
-import { mapVarsToThemeSource } from "@weft/design-system/ThemeSource"
-import type { ThemeData } from "@weft/design-system/ThemeSchema"
+import { mapVarsToThemeSource } from "@weft/design-system/theme-source"
+import type { ThemeData } from "@weft/design-system/theme-schema"
 import { Array, Match, Order, Predicate, Record } from "effect"
 import type {
   Choices,

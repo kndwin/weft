@@ -1,5 +1,5 @@
-import type { PortableDecl } from "@weft/design-system/Rule"
-import * as Style from "@weft/design-system/Style"
+import type { PortableDecl } from "@weft/design-system/rule"
+import * as Style from "@weft/design-system/style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 import type { ComposeSpaceVariantsInput } from "./space.schema.ts"
 

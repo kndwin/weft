@@ -11,6 +11,17 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 - docs: light or dark follows the system until you pick one
 - docs: links to Warp and Reed in the sidebar
 - docs: the introduction is laid out like Reed's and Warp's, and the docs move to [weft.kndwin.dev](https://weft.kndwin.dev)
+- feat(engine-html-css): `ReactStyle.make(recipe)(Component)` from `@weft/engine-html-css/react-style` turns a recipe into a React component whose variants are typed props, with no `className`
+- refactor(engine-html-css): `Element` is now `EffectUIStyle` (`@weft/engine-html-css/effect-ui-style`, `EffectUIStyle.make`). `@weft/engine-html-css/Element` still works as an alias
+- refactor: every package import path is kebab-case (`@weft/design-system/token-color`, `@weft/loom/loom-react`, `@weft/cli/weft-config`, …). The PascalCase paths still work as aliases
+- feat: every React web component is props only, styled part by part with `ReactStyle.make(recipe, { slot })`. None of them takes `className`
+- feat(engine-html-css): `ReactStyle.make` takes `{ slot, forward }` and an `as` prop
+- docs: EffectUIStyle and ReactStyle side by side on the Recipes page
+- feat: the React Button is built with it: `<Button tone="primary" loading>Save</Button>`, and `ButtonLink` for links
+- feat(loom): `@weft/loom/Embed`, a compact live loom (canvas, scenarios, messages, controls and state) for any page, and an optional `LoomLoader` that loads looms on demand
+- docs: every component page runs its loom live, for Effect UI and React
+- docs: a Loom tab: Overview, Writing a loom, React looms, Playground and timeline, Sketches, Setup and CI. `/system/loom` redirects to `/loom`
+- docs: React component pages start with prop-only usage
 
 ## v0.0.19
 

@@ -1,5 +1,5 @@
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { getNativeStyles } from "@weft/engine-native/Styles"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { getNativeStyles } from "@weft/engine-native/styles"
 import { Match } from "effect"
 import * as RN from "react-native"
 import { ContextMenuNativeRecipe } from "./context-menu.component.recipe.native.ts"

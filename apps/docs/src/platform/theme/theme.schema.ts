@@ -1,4 +1,4 @@
-import { ThemeDataSchema } from "@weft/design-system/ThemeSchema"
+import { ThemeDataSchema } from "@weft/design-system/theme-schema"
 import { PlatformSchema, RendererSchema } from "../platforms/platforms.schema.ts"
 import { Effect, Schema } from "effect"
 

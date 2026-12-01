@@ -5,6 +5,8 @@ import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
 import { Match } from "effect"
+import { Embed } from "@weft/loom/embed"
+import type { Child } from "@effect/ui/View"
 import type { Block, TerminalFrame } from "../content/block.schema.ts"
 import { mapTerminalTextToRuns } from "./terminal.pure.map.ts"
 
@@ -76,6 +78,10 @@ export const Blocks = <Msg>(h: Html.H<Msg>, key: string, blocks: ReadonlyArray<B
             )
           )
         )
+      ),
+      Match.tag(
+        "Loom",
+        ({ _tag, ...props }) => Embed(h, { key: `${key}-${index}-${props.title}`, props }) as Child<Msg>
       ),
       Match.tag("Diagram", (diagram) => StepDiagram(h, { ...diagram, key: `${key}-${index}` })),
       Match.tag("Image", ({ src, alt, width, height, caption }) =>

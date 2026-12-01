@@ -1,4 +1,4 @@
-import * as LoomReact from "@weft/loom/LoomReact"
+import * as LoomReact from "@weft/loom/loom-react"
 import { CenterReact } from "./center-react.component.tsx"
 
 export const CenterReactLoom = LoomReact.make({

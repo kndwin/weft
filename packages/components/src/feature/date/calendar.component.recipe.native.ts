@@ -1,7 +1,7 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
-import * as TokenColor from "@weft/design-system/TokenColor"
-import * as Native from "@weft/engine-native/Native"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
+import * as TokenColor from "@weft/design-system/token-color"
+import * as Native from "@weft/engine-native/native"
 import * as Tokens from "../../platform/token/contract.token.ts"
 import { CalendarBaseRecipe } from "./calendar.component.recipe.ts"
 

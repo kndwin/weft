@@ -7,8 +7,8 @@ import { SectionTui } from "@weft/components/section-tui"
 import { SelectTui } from "@weft/components/select-tui"
 import { TextTui } from "@weft/components/text-tui"
 import { ToggleGroupTui } from "@weft/components/toggle-group-tui"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Array, Match, Order, Schema } from "effect"
 
 const categories = [

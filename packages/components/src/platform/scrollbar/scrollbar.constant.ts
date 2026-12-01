@@ -1,5 +1,5 @@
-import * as TokenColor from "@weft/design-system/TokenColor"
-import * as Web from "@weft/engine-html-css/Web"
+import * as TokenColor from "@weft/design-system/token-color"
+import * as Web from "@weft/engine-html-css/web"
 import * as Tokens from "../token/contract.token.ts"
 
 export const themedScrollbar = {

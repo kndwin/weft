@@ -7,7 +7,7 @@ export const terminalInstallation = {
     'import * as OpenTui from "@effect/ui-opentui/OpenTui"',
     'import * as OpenTuiHost from "@effect/ui-opentui/OpenTuiHost"',
     'import { shadcnTui } from "@weft/theme-shadcn/tui"',
-    'import { LookSchema } from "@weft/design-system/ResolveSchema"',
+    'import { LookSchema } from "@weft/design-system/resolve-schema"',
     'import { Effect, Schema } from "effect"'
   ],
   theme: "shadcnTui",
@@ -22,7 +22,7 @@ export const nativeInstallation = {
     'import * as Native from "@effect/ui-native/Native"',
     'import * as NativeApp from "@effect/ui-native/NativeApp"',
     'import { shadcn } from "@weft/theme-shadcn"',
-    'import { LookSchema } from "@weft/design-system/ResolveSchema"',
+    'import { LookSchema } from "@weft/design-system/resolve-schema"',
     'import { Schema } from "effect"'
   ],
   theme: "shadcn",
@@ -56,3 +56,22 @@ export const reactNativeInstallation = {
   look: 'const look = { theme: shadcn, mode: "dark" } as const',
   mount: ['AppRegistry.registerComponent("App", () => App)']
 } as const
+
+export const reactWebUsage: Readonly<Record<string, string>> = {
+  button: `import { Button, ButtonLink } from "@/components/ui/button"
+
+export const Toolbar = ({ saving, onSave }: { saving: boolean; onSave: () => void }) => (
+  <div>
+    <Button tone="primary" loading={saving} onClick={onSave}>
+      Save
+    </Button>
+    <Button tone="neutral">Cancel</Button>
+    <Button tone="ghost" size="1" label="More actions">
+      ⋯
+    </Button>
+    <ButtonLink tone="ghost" href="/help">
+      Help
+    </ButtonLink>
+  </div>
+)`
+}

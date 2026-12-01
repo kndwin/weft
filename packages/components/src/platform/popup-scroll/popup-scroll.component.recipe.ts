@@ -1,5 +1,5 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
 import * as Tokens from "../token/contract.token.ts"
 import { PopupScrollParts } from "./popup-scroll.parts.constant.ts"
 

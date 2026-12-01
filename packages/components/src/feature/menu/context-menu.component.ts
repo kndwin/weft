@@ -1,4 +1,4 @@
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { ContextMenu as KitContextMenu } from "@effect/ui-kit/ContextMenu"
 import { Html as H } from "@effect/ui/html"
 import type { Html } from "@effect/ui/html"

@@ -1,7 +1,7 @@
 import { Pressable } from "@effect/ui-native/kit/Pressable"
 import type * as UiNative from "@effect/ui-native/Native"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { getNativeStyles } from "@weft/engine-native/Styles"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { getNativeStyles } from "@weft/engine-native/styles"
 import { Array, Match } from "effect"
 import { FileDropNativeRecipe } from "./file-drop.component.recipe.native.ts"
 

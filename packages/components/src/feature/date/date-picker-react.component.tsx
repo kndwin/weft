@@ -1,5 +1,5 @@
 import { Popover as BasePopover } from "@base-ui/react/popover"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import { useMemo, useRef, useState } from "react"
 import { CalendarReact } from "./calendar-react.component.tsx"
@@ -23,6 +23,14 @@ const getLocalToday = () => {
   ].join("-")
 }
 
+const Root = ReactStyle.make(DateFieldWebRecipe)("div")
+const Label = ReactStyle.make(DateFieldWebRecipe, { slot: "label" })("span")
+const Group = ReactStyle.make(DateFieldWebRecipe, { slot: "group" })("div")
+const Input = ReactStyle.make(DateFieldWebRecipe, { slot: "input" })("input")
+const Trigger = ReactStyle.make(DateFieldWebRecipe, { slot: "trigger" })(BasePopover.Trigger)
+const Positioner = ReactStyle.make(DateFieldWebRecipe, { slot: "positioner" })(BasePopover.Positioner)
+const Popup = ReactStyle.make(DateFieldWebRecipe, { slot: "popup" })(BasePopover.Popup)
+
 export const DatePickerReact = ({
   label,
   value,
@@ -42,8 +50,7 @@ export const DatePickerReact = ({
   locale,
   name,
   disabled = false,
-  readOnly = false,
-  className
+  readOnly = false
 }: {
   readonly label: string
   readonly value?: string | null | undefined
@@ -64,9 +71,7 @@ export const DatePickerReact = ({
   readonly name?: string | undefined
   readonly disabled?: boolean | undefined
   readonly readOnly?: boolean | undefined
-  readonly className?: string | undefined
 }) => {
-  const classes = getRecipeClasses({ recipe: DateFieldWebRecipe, props: {} })
   const [container, setContainer] = useState<HTMLDivElement | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const popupRef = useRef<HTMLDivElement | null>(null)
@@ -135,19 +140,12 @@ export const DatePickerReact = ({
   )
   return (
     <BasePopover.Root open={isOpen} onOpenChange={(next) => changeOpen(next)}>
-      <div
-        ref={setContainer}
-        className={composeClassName({ parts: [classes.root, className] })}
-        data-disabled={flagOf(disabled)}
-      >
-        <span className={classes.label} aria-hidden="true">
-          {label}
-        </span>
-        <div className={classes.group}>
-          <input
+      <Root ref={setContainer} data-disabled={flagOf(disabled)}>
+        <Label aria-hidden="true">{label}</Label>
+        <Group>
+          <Input
             ref={inputRef}
             type="text"
-            className={classes.input}
             aria-label={label}
             placeholder={format.pattern}
             value={text}
@@ -186,29 +184,21 @@ export const DatePickerReact = ({
               )
             }
           />
-          <BasePopover.Trigger
-            className={classes.trigger}
+          <Trigger
             aria-label="Choose date"
             disabled={disabled}
             data-disabled={flagOf(disabled)}
             data-readonly={flagOf(readOnly)}
           >
             ▦
-          </BasePopover.Trigger>
-        </div>
+          </Trigger>
+        </Group>
         {name !== undefined && <input type="hidden" name={name} value={current ?? ""} disabled={disabled} />}
         {container !== null && (
           <BasePopover.Portal container={container} style={{ display: "contents" }}>
-            <BasePopover.Positioner
-              className={classes.positioner}
-              anchor={inputRef}
-              side="bottom"
-              align="start"
-              sideOffset={4}
-            >
-              <BasePopover.Popup
+            <Positioner anchor={inputRef} side="bottom" align="start" sideOffset={4}>
+              <Popup
                 ref={popupRef}
-                className={classes.popup}
                 aria-label={label}
                 initialFocus={() => popupRef.current?.querySelector<HTMLElement>('table button[tabindex="0"]') ?? true}
               >
@@ -227,11 +217,11 @@ export const DatePickerReact = ({
                     changeOpen(false)
                   }}
                 />
-              </BasePopover.Popup>
-            </BasePopover.Positioner>
+              </Popup>
+            </Positioner>
           </BasePopover.Portal>
         )}
-      </div>
+      </Root>
     </BasePopover.Root>
   )
 }

@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { Toaster } from "./toast.component.ts"
 
 const saved = { id: "saved", title: "Saved", description: "Your changes are live.", type: "success" }

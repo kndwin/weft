@@ -1,4 +1,4 @@
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { Menu as KitMenu } from "@effect/ui-kit/Menu"
 import { Menubar as KitMenubar } from "@effect/ui-kit/Menubar"
 import { Html as H } from "@effect/ui/html"

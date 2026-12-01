@@ -1,4 +1,4 @@
-import type { Theme } from "@weft/design-system/Theme"
+import type { Theme } from "@weft/design-system/theme"
 import { Match } from "effect"
 import { themes } from "./themes.constant.ts"
 import type { GetModeInput, GetOtherModeInput, GetThemeInput, GetThemeVarsInput, Mode, Vars } from "./theme.schema.ts"

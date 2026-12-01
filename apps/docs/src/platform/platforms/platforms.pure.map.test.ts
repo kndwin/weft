@@ -51,7 +51,7 @@ describe("mapSpecimensToSource", () => {
       [
         'import * as OpenTui from "@effect/ui-opentui/OpenTui"',
         'import { Button } from "@/components/ui/button"',
-        'import { LookSchema } from "@weft/design-system/ResolveSchema"',
+        'import { LookSchema } from "@weft/design-system/resolve-schema"',
         'import { Schema } from "effect"',
         "",
         "export default OpenTui.component({",

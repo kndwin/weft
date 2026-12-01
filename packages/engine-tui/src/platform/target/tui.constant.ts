@@ -1,4 +1,4 @@
-import * as EngineTarget from "@weft/design-system/EngineTarget"
+import * as EngineTarget from "@weft/design-system/engine-target"
 import { ExtensionsSchema } from "./tui.schema.ts"
 
 export const Target = EngineTarget.make("tui", {

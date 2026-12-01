@@ -1,23 +1,12 @@
 import { Input as BaseInput } from "@base-ui/react/input"
-import type * as Recipe from "@weft/design-system/Recipe"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { InputWebRecipe } from "./input.component.recipe.web.ts"
 
+const Root = ReactStyle.make(InputWebRecipe)(BaseInput)
+
 export const InputReact = ({
-  size,
   label,
-  className,
   ...root
-}: Omit<BaseInput.Props, "className" | "render" | "size"> &
-  Recipe.Props<typeof InputWebRecipe> & {
-    readonly label?: string | undefined
-    readonly className?: string | undefined
-  }) => (
-  <BaseInput
-    {...root}
-    aria-label={label}
-    className={composeClassName({
-      parts: [getRecipeClasses({ recipe: InputWebRecipe, props: { size } }).root, className]
-    })}
-  />
+}: Omit<ReactStyle.PropsOf<typeof Root>, "render" | "as"> & { readonly label?: string | undefined }) => (
+  <Root {...root} aria-label={label} />
 )

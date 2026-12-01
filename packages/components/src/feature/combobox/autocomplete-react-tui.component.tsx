@@ -1,4 +1,4 @@
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { ComboboxReactTui } from "./combobox-react-tui.component.tsx"
 
 export const AutocompleteReactTui = (options: {

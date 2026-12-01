@@ -1,5 +1,5 @@
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { getNativeStyles } from "@weft/engine-native/Styles"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { getNativeStyles } from "@weft/engine-native/styles"
 import { Match } from "effect"
 import { Children, type ReactNode } from "react"
 import * as RN from "react-native"

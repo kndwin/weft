@@ -1,14 +1,19 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import type { ReactNode } from "react"
 import { TabsWebRecipe } from "./tabs.component.recipe.web.ts"
+
+const Root = ReactStyle.make(TabsWebRecipe)(BaseTabs.Root)
+const List = ReactStyle.make(TabsWebRecipe, { slot: "list" })(BaseTabs.List)
+const Tab = ReactStyle.make(TabsWebRecipe, { slot: "tab" })(BaseTabs.Tab)
+const Indicator = ReactStyle.make(TabsWebRecipe, { slot: "indicator" })(BaseTabs.Indicator)
+const Panel = ReactStyle.make(TabsWebRecipe, { slot: "panel" })(BaseTabs.Panel)
 
 export const TabsReact = ({
   tabs,
   label,
-  className,
   ...root
-}: Omit<BaseTabs.Root.Props, "className" | "render" | "children"> & {
+}: Omit<ReactStyle.PropsOf<typeof Root>, "render" | "children" | "as"> & {
   readonly tabs: ReadonlyArray<{
     readonly value: string
     readonly label: ReactNode
@@ -16,24 +21,20 @@ export const TabsReact = ({
     readonly content: ReactNode
   }>
   readonly label?: string | undefined
-  readonly className?: string | undefined
-}) => {
-  const classes = getRecipeClasses({ recipe: TabsWebRecipe, props: {} })
-  return (
-    <BaseTabs.Root {...root} className={composeClassName({ parts: [classes.root, className] })}>
-      <BaseTabs.List className={classes.list} aria-label={label} activateOnFocus>
-        {tabs.map((tab) => (
-          <BaseTabs.Tab key={tab.value} value={tab.value} disabled={tab.disabled} className={classes.tab}>
-            {tab.label}
-          </BaseTabs.Tab>
-        ))}
-        <BaseTabs.Indicator className={classes.indicator} />
-      </BaseTabs.List>
+}) => (
+  <Root {...root}>
+    <List aria-label={label} activateOnFocus>
       {tabs.map((tab) => (
-        <BaseTabs.Panel key={tab.value} value={tab.value} className={classes.panel}>
-          {tab.content}
-        </BaseTabs.Panel>
+        <Tab key={tab.value} value={tab.value} disabled={tab.disabled}>
+          {tab.label}
+        </Tab>
       ))}
-    </BaseTabs.Root>
-  )
-}
+      <Indicator />
+    </List>
+    {tabs.map((tab) => (
+      <Panel key={tab.value} value={tab.value}>
+        {tab.content}
+      </Panel>
+    ))}
+  </Root>
+)

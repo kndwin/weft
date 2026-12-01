@@ -1,4 +1,8 @@
-import { StepDiagramEdgeSchema, StepDiagramNodeSchema, StepDiagramStepSchema } from "@weft/components/StepDiagramSchema"
+import {
+  StepDiagramEdgeSchema,
+  StepDiagramNodeSchema,
+  StepDiagramStepSchema
+} from "@weft/components/step-diagram-schema"
 import { Schema } from "effect"
 
 export const LanguageSchema = Schema.Literals(["ts", "shell", "plain"])
@@ -65,7 +69,15 @@ export const ImageBlockSchema = Schema.TaggedStruct("Image", {
   caption: Schema.optionalKey(Schema.String)
 })
 
+export const LoomBlockSchema = Schema.TaggedStruct("Loom", {
+  title: Schema.String,
+  renderer: Schema.Literals(["effect-ui", "react"]),
+  scenarios: Schema.Array(Schema.String),
+  scenario: Schema.optionalKey(Schema.String)
+})
+
 export const BlockSchema = Schema.Union([
+  LoomBlockSchema,
   TextBlockSchema,
   NoticeBlockSchema,
   CodeBlockSchema,

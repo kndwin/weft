@@ -1,5 +1,5 @@
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { getNativeStyles } from "@weft/engine-native/Styles"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { getNativeStyles } from "@weft/engine-native/styles"
 import * as RN from "react-native"
 import { TabsNativeRecipe } from "./tabs.component.recipe.native.ts"
 

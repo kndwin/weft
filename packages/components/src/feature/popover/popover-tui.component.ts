@@ -1,6 +1,6 @@
 import type { OpenTui } from "@effect/ui-opentui"
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import { getTuiStyles } from "@weft/engine-tui/styles"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { Match } from "effect"
 import { ButtonTui, type ButtonTuiOptions } from "../../platform/button/button-tui.component.ts"
 import { PopoverTuiRecipe } from "./popover.component.recipe.tui.ts"

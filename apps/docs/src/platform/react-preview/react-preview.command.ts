@@ -1,5 +1,5 @@
 import { Component, Mount } from "@effect/ui"
-import type * as LoomReact from "@weft/loom/LoomReact"
+import type * as LoomReact from "@weft/loom/loom-react"
 import { Array, Effect, Option, Predicate, Schema } from "effect"
 
 const loomModules = import.meta.glob<Readonly<Record<string, unknown>>>(

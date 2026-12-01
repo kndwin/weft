@@ -1,4 +1,4 @@
-import * as Element from "@weft/engine-html-css/Element"
+import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
 import { SectionWebRecipe } from "./section.component.recipe.web.ts"
 
-export const Section = Element.make(SectionWebRecipe)
+export const Section = EffectUIStyle.make(SectionWebRecipe)

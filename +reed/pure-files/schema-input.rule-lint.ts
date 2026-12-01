@@ -2,7 +2,8 @@ import * as RuleLint from "@kndwin/reed/RuleLint"
 
 const isFunction = (node: any) => node?.type === "ArrowFunctionExpression" || node?.type === "FunctionExpression"
 
-const isSchemaModule = (source: string) => source.endsWith(".schema.ts") || /^@[\w-]+\/[\w-]+\/\w*Schema$/.test(source)
+const isSchemaModule = (source: string) =>
+  source.endsWith(".schema.ts") || /^@[\w-]+\/[\w-]+\/(?:[\w-]*-schema|\w*Schema)$/.test(source)
 
 const getSchemaImports = (program: any): ReadonlySet<string> =>
   new Set(

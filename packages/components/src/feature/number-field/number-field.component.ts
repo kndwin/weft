@@ -1,4 +1,4 @@
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { Field as KitField } from "@effect/ui-kit/Field"
 import { NumberField as KitNumberField } from "@effect/ui-kit/NumberField"
 import type { Html } from "@effect/ui/html"

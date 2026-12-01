@@ -23,7 +23,7 @@ export const LoomFilesRule = Rule.make({
       {
         heading: "React looms",
         paragraphs: [
-          "A React component's loom is a `*-react.loom.tsx` next to it, `export const CheckboxReactLoom = LoomReact.make({ title, args, render, scenarios })` from `@weft/loom/LoomReact`. It uses the same title as the Effect UI loom, and Loom shows it under the React renderer.",
+          "A React component's loom is a `*-react.loom.tsx` next to it, `export const CheckboxReactLoom = LoomReact.make({ title, args, render, scenarios })` from `@weft/loom/loom-react`. It uses the same title as the Effect UI loom, and Loom shows it under the React renderer.",
           "`render(args, update)` returns React elements. `update(patch)` merges a partial args object into the args, and each call is one message on the timeline.",
           "Its steps are only `(root) => void` functions, written out the same way."
         ]
@@ -31,7 +31,7 @@ export const LoomFilesRule = Rule.make({
       {
         heading: "Scenarios",
         paragraphs: [
-          "Scenarios only compose messages. Loom shows each one's messages on a timeline you can scrub. Loom files are dev-only: they're left out of the package build, but published as source, and `weft add` copies a component's loom file next to it (`--no-loom` skips it). So a loom imports only its own component and the files next to it, plus `@weft/loom/Loom` (or `@weft/loom/LoomReact`) and `@effect/ui/html/testing`.",
+          "Scenarios only compose messages. Loom shows each one's messages on a timeline you can scrub. Loom files are dev-only: they're left out of the package build, but published as source, and `weft add` copies a component's loom file next to it (`--no-loom` skips it). So a loom imports only its own component and the files next to it, plus `@weft/loom/loom` (or `@weft/loom/loom-react`) and `@effect/ui/html/testing`.",
           "Every component has one. `pnpm test:loom` opens each playground and plays each scenario in a browser, and fails on an error, an empty playground, or a scenario that sends fewer messages than it has steps."
         ]
       }
@@ -40,7 +40,7 @@ export const LoomFilesRule = Rule.make({
       RuleExample.make({
         file: "packages/components/src/feature/toggle/toggle.loom.ts",
         code: `
-          import * as Loom from "@weft/loom/Loom"
+          import * as Loom from "@weft/loom/loom"
 
           export const ToggleLoom = Loom.make({
             title: "Toggle",
@@ -54,7 +54,7 @@ export const LoomFilesRule = Rule.make({
         title: "a default export",
         file: "packages/components/src/feature/untitled/untitled.loom.ts",
         code: `
-          import * as Loom from "@weft/loom/Loom"
+          import * as Loom from "@weft/loom/loom"
 
           export default Loom.make({ title: "Untitled", args: {}, render: (h) => h.div, scenarios: {} })
         `,
@@ -64,7 +64,7 @@ export const LoomFilesRule = Rule.make({
         title: "a helper that wraps HtmlLocator",
         file: "packages/components/src/feature/checkbox/checkbox.loom.ts",
         code: `
-          import * as Loom from "@weft/loom/Loom"
+          import * as Loom from "@weft/loom/loom"
           import { HtmlLocator } from "@effect/ui/html/testing"
 
           const box = (name: string) => (root: HTMLElement) =>

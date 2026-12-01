@@ -1,4 +1,4 @@
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { CalendarReactTui } from "./calendar-react-tui.component.tsx"
 
 export const RangeCalendarReactTui = (props: {

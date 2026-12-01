@@ -72,7 +72,7 @@ export const mapVarsToThemeSource = ({
   )
   return [
     `import { Tokens } from ${JSON.stringify(tokensImport)}`,
-    'import * as Theme from "@weft/design-system/Theme"',
+    'import * as Theme from "@weft/design-system/theme"',
     'import { Layer } from "effect"',
     "",
     `export const ${getIdentifier(name)} = Theme.make(Tokens, {`,

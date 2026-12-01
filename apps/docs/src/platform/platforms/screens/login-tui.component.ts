@@ -6,7 +6,7 @@ import { CheckboxTui } from "@weft/components/checkbox-tui"
 import { FieldTui } from "@weft/components/field-tui"
 import { SectionTui } from "@weft/components/section-tui"
 import { TextTui } from "@weft/components/text-tui"
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Match, Schema } from "effect"
 
 const fields = ["email", "password", "remember", "submit"] as const

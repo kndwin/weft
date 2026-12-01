@@ -1,6 +1,6 @@
 import { UiSchema } from "@effect/ui"
 import { Schema } from "effect"
-import { ChoicesSchema } from "@weft/components/CustomizeSchema"
+import { ChoicesSchema } from "@weft/components/customize-schema"
 import { ModeSchema } from "../theme/theme.schema.ts"
 import { PlatformSchema, RendererSchema } from "../platforms/platforms.schema.ts"
 import { AppRoute } from "./app.route.ts"

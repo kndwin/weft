@@ -8,7 +8,7 @@ import { SeparatorNative } from "@weft/components/separator-native"
 import { TabsNative } from "@weft/components/tabs-native"
 import { TextNative } from "@weft/components/text-native"
 import { ToggleGroupNative } from "@weft/components/toggle-group-native"
-import { type Look, LookSchema } from "@weft/design-system/ResolveSchema"
+import { type Look, LookSchema } from "@weft/design-system/resolve-schema"
 import { Match, Schema } from "effect"
 
 const ranges = ["7d", "30d", "90d"] as const

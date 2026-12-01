@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { Grid, GridSpan } from "./grid.component.ts"
 
 const cell = "padding:12px;border-radius:6px;background:rgba(127,127,127,0.18)"

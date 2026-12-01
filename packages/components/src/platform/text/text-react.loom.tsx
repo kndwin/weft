@@ -1,4 +1,4 @@
-import * as LoomReact from "@weft/loom/LoomReact"
+import * as LoomReact from "@weft/loom/loom-react"
 import type { ComponentProps } from "react"
 import { TextReact } from "./text-react.component.tsx"
 

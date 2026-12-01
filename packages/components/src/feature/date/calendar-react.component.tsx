@@ -1,4 +1,4 @@
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { DateTime, Match } from "effect"
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { getCalendarMoveTarget, getCalendarTabStop, getMonthStart, getShiftedMonth } from "./calendar-grid.pure.ts"
@@ -35,6 +35,15 @@ const getLocalToday = () => {
 
 const noDayState = { selected: false, cellSelected: false, rangeStart: false, rangeEnd: false, inRange: false }
 
+const Root = ReactStyle.make(CalendarWebRecipe)("div")
+const Header = ReactStyle.make(CalendarWebRecipe, { slot: "header" })("div")
+const Nav = ReactStyle.make(CalendarWebRecipe, { slot: "nav" })("button")
+const Heading = ReactStyle.make(CalendarWebRecipe, { slot: "heading" })("h2")
+const Grid = ReactStyle.make(CalendarWebRecipe, { slot: "grid" })("table")
+const Weekday = ReactStyle.make(CalendarWebRecipe, { slot: "weekday" })("th")
+const Cell = ReactStyle.make(CalendarWebRecipe, { slot: "cell" })("td")
+const Day = ReactStyle.make(CalendarWebRecipe, { slot: "day" })("button")
+
 export const CalendarGridReact = ({
   month,
   onMonthChange,
@@ -49,8 +58,7 @@ export const CalendarGridReact = ({
   getDayState,
   onDayPress,
   onDayPreview,
-  onEscape,
-  className
+  onEscape
 }: {
   readonly month: string
   readonly onMonthChange: (month: string) => void
@@ -66,9 +74,7 @@ export const CalendarGridReact = ({
   readonly onDayPress: (date: string) => void
   readonly onDayPreview?: ((date: string) => void) | undefined
   readonly onEscape?: (() => void) | undefined
-  readonly className?: string | undefined
 }) => {
-  const classes = getRecipeClasses({ recipe: CalendarWebRecipe, props: {} })
   const headingId = useId()
   const [focusedDate, setFocusedDate] = useState<string | null>(null)
   const [hasFocus, setHasFocus] = useState(false)
@@ -144,11 +150,10 @@ export const CalendarGridReact = ({
   const state = { "data-disabled": flagOf(disabled), "data-readonly": flagOf(readOnly) }
 
   return (
-    <div className={composeClassName({ parts: [classes.root, className] })} tabIndex={-1} {...state}>
-      <div className={classes.header}>
-        <button
+    <Root tabIndex={-1} {...state}>
+      <Header>
+        <Nav
           type="button"
-          className={classes.nav}
           aria-label="Previous month"
           disabled={previousDisabled}
           data-disabled={flagOf(previousDisabled)}
@@ -158,13 +163,12 @@ export const CalendarGridReact = ({
           }}
         >
           ‹
-        </button>
-        <h2 className={classes.heading} id={headingId} aria-live="polite" {...state}>
+        </Nav>
+        <Heading id={headingId} aria-live="polite" {...state}>
           {formats.title.format(dateOf(monthStart))}
-        </h2>
-        <button
+        </Heading>
+        <Nav
           type="button"
-          className={classes.nav}
           aria-label="Next month"
           disabled={nextDisabled}
           data-disabled={flagOf(nextDisabled)}
@@ -174,10 +178,9 @@ export const CalendarGridReact = ({
           }}
         >
           ›
-        </button>
-      </div>
-      <table
-        className={classes.grid}
+        </Nav>
+      </Header>
+      <Grid
         role="grid"
         aria-labelledby={headingId}
         aria-disabled={trueOf(disabled)}
@@ -188,9 +191,9 @@ export const CalendarGridReact = ({
         <thead>
           <tr>
             {(grid.weeks[0] ?? []).map((day) => (
-              <th key={day.iso} className={classes.weekday} scope="col" abbr={formats.long.format(dateOf(day.iso))}>
+              <Weekday key={day.iso} scope="col" abbr={formats.long.format(dateOf(day.iso))}>
                 {formats.short.format(dateOf(day.iso))}
-              </th>
+              </Weekday>
             ))}
           </tr>
         </thead>
@@ -202,8 +205,8 @@ export const CalendarGridReact = ({
                 const dayDisabled = disabled || isDateOutOfRange({ date: day.iso, min, max })
                 const isTabStop = !dayDisabled && day.iso === tabStop
                 return (
-                  <td key={day.iso} className={classes.cell} role="gridcell" aria-selected={dayState.cellSelected}>
-                    <button
+                  <Cell key={day.iso} role="gridcell" aria-selected={dayState.cellSelected}>
+                    <Day
                       ref={(node) => {
                         Match.value(node).pipe(
                           Match.when(null, () => undefined),
@@ -214,7 +217,6 @@ export const CalendarGridReact = ({
                         }
                       }}
                       type="button"
-                      className={classes.day}
                       tabIndex={Match.value(isTabStop).pipe(
                         Match.when(true, () => 0),
                         Match.orElse(() => -1)
@@ -254,15 +256,15 @@ export const CalendarGridReact = ({
                       onKeyDown={(event) => onKeyDown(day.iso, event)}
                     >
                       {day.label}
-                    </button>
-                  </td>
+                    </Day>
+                  </Cell>
                 )
               })}
             </tr>
           ))}
         </tbody>
-      </table>
-    </div>
+      </Grid>
+    </Root>
   )
 }
 
@@ -288,7 +290,6 @@ export const CalendarReact = ({
   readonly locale?: string | undefined
   readonly disabled?: boolean | undefined
   readonly readOnly?: boolean | undefined
-  readonly className?: string | undefined
 }) => {
   const [localToday] = useState(getLocalToday)
   const day = today ?? localToday

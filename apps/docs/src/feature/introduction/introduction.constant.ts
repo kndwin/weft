@@ -5,10 +5,10 @@ export const heroTagline = "A themeable design system for Effect UI."
 export const heroReactTagline = "A themeable design system for Effect UI, with every component in React too."
 
 export const heroCode = `// badge.component.recipe.ts: the look, as typed data that knows no engine
-import * as Kit from "@weft/design-system/Kit"
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
-import * as Variant from "@weft/design-system/Variant"
+import * as Kit from "@weft/design-system/kit"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
+import * as Variant from "@weft/design-system/variant"
 import { Schema } from "effect"
 import * as Tokens from "./tokens.ts"
 
@@ -41,8 +41,8 @@ export const BadgeBaseRecipe = Recipe.make(BadgeParts)({
 })
 
 // badge.component.recipe.web.ts: what only the web does, compiled to static CSS
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Web from "@weft/engine-html-css/Web"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Web from "@weft/engine-html-css/web"
 import { BadgeBaseRecipe } from "./badge.component.recipe.ts"
 import * as Tokens from "./tokens.ts"
 
@@ -56,10 +56,10 @@ export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
 })
 
 // badge.ts: the component, typed by the recipe's variants
-import * as Element from "@weft/engine-html-css/Element"
+import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
 import { BadgeWebRecipe } from "./badge.component.recipe.web.ts"
 
-export const Badge = Element.make(BadgeWebRecipe)
+export const Badge = EffectUIStyle.make(BadgeWebRecipe)
 
 // app.component.ts: use it in an @effect/ui view
 import { Badge } from "@/components/ui/badge"
@@ -86,10 +86,10 @@ export const App = Html.component({
 })`
 
 export const heroReactCode = `// badge.component.recipe.ts: the look, as typed data that knows no engine
-import * as Kit from "@weft/design-system/Kit"
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
-import * as Variant from "@weft/design-system/Variant"
+import * as Kit from "@weft/design-system/kit"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
+import * as Variant from "@weft/design-system/variant"
 import { Schema } from "effect"
 import * as Tokens from "./tokens.ts"
 
@@ -122,8 +122,8 @@ export const BadgeBaseRecipe = Recipe.make(BadgeParts)({
 })
 
 // badge.component.recipe.web.ts: what only the web does, compiled to static CSS
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Web from "@weft/engine-html-css/Web"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Web from "@weft/engine-html-css/web"
 import { BadgeBaseRecipe } from "./badge.component.recipe.ts"
 import * as Tokens from "./tokens.ts"
 
@@ -137,15 +137,10 @@ export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
 })
 
 // badge.tsx: the component, typed by the recipe's variants
-import type * as Recipe from "@weft/design-system/Recipe"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
-import type { ComponentProps } from "react"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { BadgeWebRecipe } from "./badge.component.recipe.web.ts"
 
-export const Badge = ({ tone, className, ...props }: ComponentProps<"span"> & Recipe.Props<typeof BadgeWebRecipe>) => {
-  const classes = getRecipeClasses({ recipe: BadgeWebRecipe, props: { tone } })
-  return <span {...props} className={composeClassName({ parts: [classes.root, className] })} />
-}
+export const Badge = ReactStyle.make(BadgeWebRecipe)("span")
 
 // app.tsx: use it in a React app
 import { Badge } from "@/components/ui/badge"

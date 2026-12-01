@@ -1,5 +1,5 @@
-import type { Recipe } from "@weft/design-system/Recipe"
-import { isRecipeDefinition } from "@weft/design-system/RecipePredicate"
+import type { Recipe } from "@weft/design-system/recipe"
+import { isRecipeDefinition } from "@weft/design-system/recipe-predicate"
 import { Array, Record } from "effect"
 import type { ComposeClassNameInput } from "./classes.schema.ts"
 import * as Uncompiled from "./uncompiled.make.ts"

@@ -1,5 +1,5 @@
 import { Button } from "../../platform/button/button.component.ts"
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { Menu as KitMenu } from "@effect/ui-kit/Menu"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"

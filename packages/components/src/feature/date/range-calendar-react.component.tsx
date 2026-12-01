@@ -40,7 +40,6 @@ export const RangeCalendarReact = ({
   readonly locale?: string | undefined
   readonly disabled?: boolean | undefined
   readonly readOnly?: boolean | undefined
-  readonly className?: string | undefined
 }) => {
   const [localToday] = useState(getLocalToday)
   const day = today ?? localToday
