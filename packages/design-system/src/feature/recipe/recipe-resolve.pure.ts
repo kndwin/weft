@@ -47,7 +47,7 @@ export const getSlotDeclarations = <Slot extends string, P>({
   readonly props?: NoInfer<P>
 }): { readonly [S in Slot]: ReadonlyArray<Declaration> } => {
   const definition = recipe as unknown as Definition
-  const given = (props ?? {}) as Readonly<Record<string, unknown>>
+  const given: Readonly<Record<string, unknown>> = Object.fromEntries(Object.entries(props ?? {}))
   const active = states ?? {}
   return Record.fromEntries(
     definition.slots.map((slot) => [

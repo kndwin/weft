@@ -20,65 +20,73 @@ export const PureFilesRule = Rule.make({
     title: "Pure files",
     category: "File kinds",
     summary:
-      "A `*.pure.ts`, `*.pure.map.ts` or `*.pure.predicate.ts` file holds pure functions: importing it does nothing, and its functions give the same output for the same input.",
+      "A `*.pure.ts`, `*.pure.map.ts` or `*.pure.predicate.ts` holds pure functions: importing it does nothing, and its functions give the same output for the same input.",
     table: {
-      head: ["file", "holds", "names"],
+      head: ["file", "holds", "named"],
       rows: [
         ["`*.pure.ts`", "getters and composers", "`get…`, `compose…`"],
-        ["`*.pure.map.ts`", "mappers", "`mapXToY`"],
+        ["`*.pure.map.ts`", "mappers: conversions from one representation to another", "`mapXToY`"],
         ["`*.pure.predicate.ts`", "predicates", "`is…`, `has…`, `should…`"]
       ]
     },
     points: [
-      "The other data kinds follow the same no-effects rule: every kind declared with `pure: true` (`*.make.ts`, `*.schema.ts`, `*.constant.ts`, `*.update.ts`, `*.view.ts`, `*.route.ts`, `*.component.recipe*.ts`, `*.token.ts` and `*.theme.ts`).",
-      "A `*.pure.ts` exports functions and types only. Plain values go in a `*.constant.ts` (`constant-files`), and Schemas in a `*.schema.ts` (`schema-files`).",
-      "Every pure file has a test next to it, named after it: `x.pure.map.ts` → `x.pure.map.test.ts` (`test-files`). Naming is checked by `function-names`.",
+      "Every file kind declared with `pure: true` is a data module and follows the same no-effects lints: here, `*.make.ts`, `*.schema.ts`, `*.constant.ts`, and any kind a local rule declares pure. A `*.make.ts` may return an Effect, a Stream or a Layer; it never runs one.",
+      "A pure file exports functions and types only. Plain values go in a `*.constant.ts` (`constant-files`), and Schemas in a `*.schema.ts` (`schema-files`).",
+      "Every pure file has a colocated test named after it: `x.pure.ts` → `x.pure.test.ts`, `x.pure.map.ts` → `x.pure.map.test.ts` (`test-files`). Naming is checked by `function-names`.",
       "Allowed: exported `const` functions and types; private constants and helpers; imports of other data modules and `effect`.",
-      "Not allowed: ambient effects (`window`, `document`, `navigator`, `localStorage`, `sessionStorage`, `fetch`, `console`, `process`, `globalThis`); non-determinism (`Math.random()`, `Date.now()`, `new Date()`); module state (top-level `let` or `var`); statements that run on import; `Html.component(...)`, since UI goes in a `*.component.ts`.",
-      "Effects belong in a `*.component.ts` (as `Command`s run from `update`) or in `apps/*/src/main.ts`."
+      "Not allowed in a data module: ambient globals (`window`, `document`, `navigator`, `localStorage`, `sessionStorage`, `fetch`, `console`, `process`, `globalThis`; `no-ambient`); non-determinism (`Math.random()`, `Date.now()`, `new Date()`; `no-nondeterminism`); module state (a top-level `let` or `var`; `no-module-state`); statements that run on import (`no-top-level-statements`); a UI component definition such as `Html.component({ … })` (`no-component`).",
+      "Effects run in a `*.build.ts`, in a service, in the Effects a `*.make.ts` returns, or in an app's `main.ts`."
     ],
     sections: [
       {
         heading: "Inputs: one object, typed by a Schema",
         paragraphs: [
-          'Every exported function takes one object parameter, and its type is a Schema type declared in a `*.schema.ts` (or a package\'s `…Schema` export): `export const mapCodeToHighlightTokens = ({ code, language = "ts" }: MapCodeToHighlightTokensInput) => …`.',
+          "Every exported function takes one object parameter (`object-input`), and its type comes from a Schema in a `*.schema.ts` or a package's schema export (`schema-input`): either `typeof XSchema.Type`, or a type alias the schema module exports.",
           "The Schema is the input's type; nothing is decoded per call. Code at a boundary can decode with it.",
-          "A generic function (`<A>({ values }: { readonly values: ReadonlyArray<A> })`) can't have a Schema input, so it only needs the single object parameter.",
-          "Private helpers and callbacks inside the file are exempt."
+          "A generic function (`<A>({ values }: { readonly values: ReadonlyArray<A> })`) can't have a Schema input, so it only needs the single object parameter. Private helpers and callbacks inside the file are exempt."
         ]
       }
     ],
     examples: [
       RuleExample.make({
-        file: "packages/example/src/feature/double/double.pure.ts",
+        file: "packages/x/src/feature/double/double.pure.ts",
         code: `
-          import type { GetDoubleInput } from "./double.schema.ts"
+          import type { GetDoubleInputSchema } from "./double.schema.ts"
 
           const factor = 2
-          export const getDouble = ({ value }: GetDoubleInput) => value * factor
+          export const getDouble = ({ value }: typeof GetDoubleInputSchema.Type) => value * factor
           export const getFirst = <A>({ values }: { readonly values: ReadonlyArray<A> }) => values[0]
         `
       }),
       RuleExample.make({
-        title: "positional parameters",
-        file: "packages/example/src/feature/sum/sum.pure.ts",
+        title: "an input type aliased in the schema file",
+        file: "packages/x/src/feature/double/double.pure.ts",
         code: `
-          import type { GetSumInput } from "./sum.schema.ts"
+          import type { GetDoubleInput } from "./double.schema.ts"
+
+          export const getDouble = ({ value }: GetDoubleInput) => value * 2
+        `
+      }),
+      RuleExample.make({
+        title: "positional parameters",
+        file: "packages/x/src/feature/sum/sum.pure.ts",
+        code: `
+          import type { GetSumInputSchema } from "./sum.schema.ts"
 
           export const getSum = (a: number, b: number) => a + b
-          export const getTotal = ({ values }: GetSumInput) => values.length
+          export const getTotal = ({ values }: typeof GetSumInputSchema.Type) => values.length
         `,
         flags: ObjectInputLint
       }),
       RuleExample.make({
         title: "an inline input type",
-        file: "packages/example/src/feature/double/double.pure.ts",
+        file: "packages/x/src/feature/double/double.pure.ts",
         code: `export const getDouble = ({ value }: { readonly value: number }) => value * 2`,
         flags: SchemaInputLint
       }),
       RuleExample.make({
         title: "exports a value",
-        file: "packages/example/src/feature/sizes/sizes.pure.ts",
+        file: "packages/x/src/feature/size/size.pure.ts",
         code: `
           export const sizes = ["sm", "md"] as const
           export const getFirst = () => sizes[0]
@@ -86,24 +94,30 @@ export const PureFilesRule = Rule.make({
         flags: OnlyFunctionsLint
       }),
       RuleExample.make({
-        title: "ambient effect",
-        file: "packages/example/src/feature/log/log.pure.ts",
+        title: "reads a global",
+        file: "packages/x/src/feature/log/log.pure.ts",
         code: `
-          import type { GetLogInput } from "./log.schema.ts"
+          import type { GetLogInputSchema } from "./log.schema.ts"
 
-          export const getLog = ({ text }: GetLogInput) => console.log(text)
+          export const getLog = ({ text }: typeof GetLogInputSchema.Type) => console.log(text)
         `,
         flags: NoAmbientLint
       }),
       RuleExample.make({
         title: "non-determinism",
-        file: "packages/example/src/feature/stamp/stamp.pure.ts",
+        file: "packages/x/src/feature/stamp/stamp.pure.ts",
         code: `export const getStamp = () => Date.now()`,
         flags: NoNondeterminismLint
       }),
       RuleExample.make({
+        title: "non-determinism in a make file",
+        file: "packages/x/src/feature/clock/clock.make.ts",
+        code: `export const make = () => new Date()`,
+        flags: NoNondeterminismLint
+      }),
+      RuleExample.make({
         title: "module state",
-        file: "packages/example/src/feature/count/count.pure.ts",
+        file: "packages/x/src/feature/count/count.pure.ts",
         code: `
           let count = 0
           export const getNext = () => count + 1
@@ -112,29 +126,30 @@ export const PureFilesRule = Rule.make({
       }),
       RuleExample.make({
         title: "a statement that runs on import",
-        file: "packages/example/src/feature/sizes/sizes.constant.ts",
+        file: "packages/x/src/feature/size/size.constant.ts",
         code: `
-          export const sizes = ["sm", "md"]
-          sizes.push("lg")
+          export const sizes: Array<string> = []
+          sizes.push("sm")
         `,
         flags: NoTopLevelStatementsLint
       }),
       RuleExample.make({
         title: "a component",
-        file: "packages/example/src/feature/card/card.pure.ts",
+        file: "packages/x/src/feature/card/card.pure.ts",
         code: `
           import { Html } from "@effect/ui/html"
+
           export const Card = Html.component({ name: "Card" })
         `,
         flags: NoComponentLint
       }),
       RuleExample.make({
         title: "tested",
-        files: ["packages/example/src/feature/half/half.pure.ts", "packages/example/src/feature/half/half.pure.test.ts"]
+        files: ["packages/x/src/feature/half/half.pure.ts", "packages/x/src/feature/half/half.pure.test.ts"]
       }),
       RuleExample.make({
         title: "no test next to it",
-        files: ["packages/example/src/feature/half/half.pure.ts"],
+        files: ["packages/x/src/feature/half/half.pure.ts"],
         flags: ColocatedTestLint
       })
     ]

@@ -76,7 +76,7 @@ So Weft adds about 7 kB of JS (under 3 kB gzipped): recipes become static CSS at
 ```bash
 git clone --recurse-submodules https://github.com/kndwin/weft
 pnpm install
-pnpm docs            # the docs, with Loom at /__weft/loom
+pnpm docs            # the docs, at http://localhost:5180, with Loom at /__weft/loom
 pnpm reed dev        # browse the rules, where they apply and what they find
 pnpm run ci          # format, lint, typecheck, tests, rule tests, looms and build
 ```
@@ -89,10 +89,13 @@ pnpm run ci          # format, lint, typecheck, tests, rule tests, looms and bui
   `/<area>/<page>`. Guide comes first, split into Start, Concepts and Tooling.
 - Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/), checked by a pre-push
   hook and in CI.
-- Pushing a `v*` tag runs CI and deploys the docs to Cloudflare with Alchemy. That needs the `CLOUDFLARE_API_TOKEN`
+- To release, set every package's `version`, then push a `v<version>` tag; the release fails if they don't match.
+  The tag runs CI and deploys the docs to Cloudflare with Alchemy. That needs the `CLOUDFLARE_API_TOKEN`
   and `CLOUDFLARE_ACCOUNT_ID` secrets, and the `kndwin.dev` zone in that account.
 - Pushing a `v*` tag also publishes the packages to pkg.pr.new, installs them into a new app with
   `.github/scripts/smoke-install.sh`, and adds the install command to the GitHub release.
+- [Renovate](https://docs.renovatebot.com) opens grouped dependency updates on Mondays (`.github/renovate.json`).
+- [AGENTS.md](AGENTS.md) sums up the layout and conventions for coding agents.
 - [CHANGELOG.md](CHANGELOG.md) lists every release.
 
 ## License

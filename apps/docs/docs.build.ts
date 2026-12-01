@@ -8,7 +8,7 @@ import { build, createServer, type InlineConfig, type Plugin, preview, type Vite
 
 const root = import.meta.dirname
 
-const portFlag = Flag.Int("port").pipe(Flag.withDefault(5173))
+const portFlag = Flag.Int("port").pipe(Flag.withDefault(5180))
 
 interface MarkdownModule {
   readonly getMarkdownFiles: (input: {

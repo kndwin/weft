@@ -9,16 +9,15 @@ export const BuildFilesRule = Rule.make({
     title: "Build files",
     category: "File kinds",
     summary:
-      "A `*.build.ts` file is build-time Node code: the Vite plugin and the Effect program that compiles style data into CSS. It never ships to the browser.",
+      "A `*.build.ts` is where side effects live: the file system, child processes, the network, a CLI, a dev-server plugin.",
     points: [
-      "It may use `node:*`, the file system and Vite's server APIs.",
-      "It stays generic: no tokens, kits or Effect UI. Those arrive through the adapter, a module whose `compile(value, exportName)` returns an `Output` (`src/rules.pure.ts`). The design system's adapter is `@weft/engine-html-css/adapter`.",
-      "Logic that can be pure goes in a `*.pure.ts` with its test: serialising rules (`css.pure.ts`), class names (`hash.pure.ts`), recipes (`recipe.pure.ts`), the browser runtime (`runtime.pure.ts`) and code generation (`codegen.pure.ts`). The `.build.ts` files only load modules and wire Vite.",
-      "Its exported functions say what kind of effect they have: `make…`, `load…`, `run…`, `compile…`, `watch…` or `scan…` (`function-names`)."
+      "It may use `node:*`, the file system, child processes and the network.",
+      "Its exported functions say what kind of effect they have: `make…`, `load…`, `run…`, `compile…`, `watch…` or `scan…` (`function-names`).",
+      "Logic that can be pure moves into a `*.pure.ts` with its test, where it runs without a disk. The `.build.ts` files only load inputs, run programs and report."
     ],
     examples: [
       RuleExample.make({
-        file: "packages/example/src/platform/config/config.build.ts",
+        file: "packages/x/src/feature/config/config.build.ts",
         code: `
           import { readFileSync } from "node:fs"
 

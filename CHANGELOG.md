@@ -4,6 +4,9 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- build: a `v*` tag must match every package's `version`, or the release stops before publishing
+- build: Renovate config with grouped updates, and an `AGENTS.md` (read by `CLAUDE.md`) for coding agents
+- docs: `pnpm docs` serves at :5180, like Warp's and Reed's, and the icon is `logo.svg`
 - build: Effect 4.1.7, Vite 8.4, Vitest 5.1.2 and oxlint 1.96, the same versions as Warp and Reed, and every `if` takes braces
 - build: the docs app is `@weft/docs`
 - docs: unknown addresses get a real 404 page, old addresses redirect with a 301, and the home page's title is `weft · a themeable design system`
