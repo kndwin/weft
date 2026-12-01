@@ -11,6 +11,9 @@ Each `v*` tag is published to pkg.pr.new and deploys the docs. Releases, with in
 - feat(loom): the story, scenario, theme, mode and view live in the address, with back and forward
 - feat(loom): `view=full` shows only the story, at an optional `width`
 - feat(loom): `*.sketch.loom.ts` sketches, and `follow=sketches` to show the newest as files change
+- feat: a loom file for every component, copied by `weft add` (`--no-loom` skips it), and shown on each component's page
+- feat(cli): `weft install` adds `@weft/loom`, which copied loom files import
+- ci: `pnpm test:loom` plays every playground and scenario in a browser before the docs deploy
 
 ## v0.0.18
 

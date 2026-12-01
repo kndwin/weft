@@ -2036,7 +2036,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           ),
           CodeBlockSchema.make({ code: loomStepKinds, title: "select.loom.ts" }),
           text(
-            "Message steps test what the component does with a message; function steps test that the DOM produces that message in the first place. Most components want a few of each."
+            "Message steps test what the component does with a message; function steps test that the DOM produces that message in the first place. Most components want a few of each. Add quiet: true to a scenario that should send nothing, such as a click while disabled."
           )
         ]
       },
@@ -2114,10 +2114,21 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         ]
       },
       {
+        heading: "Every component has one",
+        blocks: [
+          text(
+            "Each Weft component comes with a loom file, and weft add copies it next to the component, so your copy has a playground and scenarios from the start. Pass --no-loom to leave them out. Each component's page shows its loom file and the address that opens it."
+          ),
+          text(
+            "pnpm test:loom opens every playground and plays every scenario in a headless browser. It fails on an error, an empty playground, or a scenario that sends fewer messages than it has steps; a scenario marked quiet: true must send none. In this repository it runs in CI before the docs deploy."
+          )
+        ]
+      },
+      {
         heading: "What it doesn't do yet",
         blocks: [
           text(
-            "Loom renders the web version of a component only, so terminal and phone versions are checked in the docs previews instead. weft add doesn't copy a component's loom file into your app, and scenarios don't run as tests: they're for looking at, not for CI."
+            "Loom renders the web version of a component only, so terminal and phone versions are checked in the docs previews instead. pnpm test:loom is part of Weft's own repository, not something weft install adds to your app."
           )
         ]
       }

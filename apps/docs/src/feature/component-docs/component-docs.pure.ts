@@ -1,7 +1,7 @@
 import { Match, Option } from "effect"
 import { CodeBlockSchema, type ContentSection, TextBlockSchema } from "../../platform/content/block.schema.ts"
 import { mapSourceToRecipe } from "../../platform/example/example.pure.map.ts"
-import type { GetInstallationSectionInput } from "./component-docs.schema.ts"
+import type { GetInstallationSectionInput, GetLoomSectionInput } from "./component-docs.schema.ts"
 import { getInstallation } from "./installation.pure.ts"
 import type { GetInstallationInput } from "./installation.schema.ts"
 
@@ -76,4 +76,31 @@ export const getInstallationSection = ({
   Match.value(platform).pipe(
     Match.when("web", () => getWebSection(page, recipes)),
     Match.orElse((other) => getPlatformSection({ id: page.id, platform: other, ...(target && { target }) }))
+  )
+
+const getLoomTitle = (source: string, fallback: string) => /title:\s*"([^"]+)"/.exec(source)?.[1] ?? fallback
+
+export const getLoomSection = ({ page }: GetLoomSectionInput): ReadonlyArray<ContentSection> =>
+  Match.value(page.loom).pipe(
+    Match.when(undefined, () => []),
+    Match.orElse((loom) => [
+      {
+        heading: "Loom",
+        blocks: [
+          TextBlockSchema.make({
+            text: "weft add also copies the component's loom file: a playground and scenarios for it in Loom. Run pnpm dev and open it at this address, or pass --no-loom to skip it."
+          }),
+          CodeBlockSchema.make({
+            code: `/__weft/loom?story=${encodeURIComponent(getLoomTitle(loom, page.title))}`,
+            language: "plain"
+          }),
+          CodeBlockSchema.make({
+            code: loom,
+            title: `src/components/ui/${page.loomFile?.split("/").at(-1) ?? ""}`,
+            lineNumbers: true,
+            collapsible: true
+          })
+        ]
+      }
+    ])
   )

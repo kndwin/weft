@@ -10,3 +10,6 @@ export const GetInstallationSectionInputSchema = Schema.Struct({
   recipes: Schema.optionalKey(Schema.Boolean)
 })
 export type GetInstallationSectionInput = typeof GetInstallationSectionInputSchema.Type
+
+export const GetLoomSectionInputSchema = Schema.Struct({ page: PageSchema })
+export type GetLoomSectionInput = typeof GetLoomSectionInputSchema.Type
