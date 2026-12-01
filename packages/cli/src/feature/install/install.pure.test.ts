@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest"
 import { Option } from "effect"
-import { getInstallCommands, getPackageManager, getRelease } from "./install.pure.ts"
+import { getInstallCommands, getWeftConfig, getPackageManager, getRelease } from "./install.pure.ts"
 
 describe("getPackageManager", () => {
   it("prefers --package-manager, then the lockfile, then the user agent", () => {
@@ -32,7 +32,7 @@ describe("getRelease", () => {
 describe("getInstallCommands", () => {
   it("adds the runtime and dev packages pinned to one release", () => {
     // Arrange
-    const input = { packageManager: "npm" as const, release: "a1b2c3d" }
+    const input = { packageManager: "npm" as const, release: "a1b2c3d", renderer: "effect-ui" as const }
     // Act
     const [runtime, dev] = getInstallCommands(input)
     // Assert
@@ -41,5 +41,30 @@ describe("getInstallCommands", () => {
     assert.include(runtime?.at(-1), "/@weft/engine-html-css@a1b2c3d")
     assert.deepStrictEqual(dev?.slice(0, 3), ["npm", "install", "-D"])
     assert.include(dev?.at(-1), "/@weft/cli@a1b2c3d")
+  })
+})
+
+describe("getInstallCommands for React", () => {
+  it("adds React and Base UI instead of the Effect UI kit", () => {
+    // Arrange
+    const input = { packageManager: "pnpm" as const, release: "a1b2c3d", renderer: "react" as const }
+    // Act
+    const [runtime, dev] = getInstallCommands(input)
+    // Assert
+    assert.includeMembers([...(runtime ?? [])], ["react@^19.2", "react-dom@^19.2", "@base-ui/react@^1.9"])
+    assert.isFalse((runtime ?? []).some((name) => name.includes("ui-kit")))
+    assert.includeMembers([...(dev ?? [])], ["@types/react@^19", "@types/react-dom@^19"])
+    assert.include(dev?.at(-1), "/@weft/cli@a1b2c3d")
+  })
+})
+
+describe("getWeftConfig", () => {
+  it("writes the renderer next to the platforms", () => {
+    // Arrange
+    const input = { renderer: "react" as const }
+    // Act
+    const config = getWeftConfig(input)
+    // Assert
+    assert.include(config, 'platforms: ["web"],\n  renderer: "react"')
   })
 })

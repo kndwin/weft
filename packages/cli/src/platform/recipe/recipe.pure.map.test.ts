@@ -37,6 +37,22 @@ describe("mapPathToRecipeFile", () => {
   })
 })
 
+describe("mapPathToRecipeFile for React", () => {
+  it("names React components and looms like the Effect UI web ones, as .tsx", () => {
+    // Arrange
+    const paths = [
+      "src/feature/checkbox/checkbox-react.component.tsx",
+      "src/feature/checkbox/checkbox-react-tui.component.tsx",
+      "src/feature/checkbox/checkbox-react-native.component.tsx",
+      "src/feature/checkbox/checkbox-react.loom.tsx"
+    ]
+    // Act
+    const files = paths.map((path) => mapPathToRecipeFile({ path }))
+    // Assert
+    assert.deepStrictEqual(files, ["checkbox.tsx", "checkbox.tsx", "checkbox.tsx", "checkbox.loom.tsx"])
+  })
+})
+
 describe("mapSourcesToRenames", () => {
   it("drops the platform suffix from a variant's components and options", () => {
     // Arrange
@@ -56,6 +72,27 @@ describe("mapSourcesToRenames", () => {
       ButtonTuiOptions: "ButtonOptions",
       ButtonTui: "Button",
       MenuPopupNative: "MenuPopup"
+    })
+  })
+})
+
+describe("mapSourcesToRenames for React", () => {
+  it("drops the React suffixes from components and looms", () => {
+    // Arrange
+    const sources = {
+      "src/feature/checkbox/checkbox-react.component.tsx": "export const CheckboxReact = () => null",
+      "src/feature/checkbox/checkbox-react-tui.component.tsx": "export const CheckboxReactTui = () => null",
+      "src/feature/menu/menu-react-native.component.tsx": "export const MenuPopupReactNative = () => null",
+      "src/feature/checkbox/checkbox-react.loom.tsx": "export const CheckboxReactLoom = {}"
+    }
+    // Act
+    const renames = mapSourcesToRenames({ sources })
+    // Assert
+    assert.deepStrictEqual(renames, {
+      CheckboxReact: "Checkbox",
+      CheckboxReactTui: "Checkbox",
+      MenuPopupReactNative: "MenuPopup",
+      CheckboxReactLoom: "CheckboxLoom"
     })
   })
 })

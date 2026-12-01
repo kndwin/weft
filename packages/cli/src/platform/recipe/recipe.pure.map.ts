@@ -9,9 +9,14 @@ import type {
 
 const relativeImport = /(from\s+)"(\.{1,2}\/[^"]+)"/g
 
-const variantComponent = /-(?:tui|native)\.component\.ts$/
+const variantFile = /-(?:react-tui|react-native|react|tui|native)\.(?:component|loom)\.tsx?$/
 
-const variantExport = /export\s+(?:const|type|interface|function|class)\s+(([A-Z]\w*?)(?:Tui|Native)(Options)?)\b/g
+const variantComponent = /-(?:react-tui|react-native|react|tui|native)\.component\.(tsx?)$/
+
+const variantLoom = /-react\.loom\.tsx$/
+
+const variantExport =
+  /export\s+(?:const|type|interface|function|class)\s+(([A-Z]\w*?)(?:ReactTui|ReactNative|React|Tui|Native)(Options|Props|Loom)?)\b/g
 
 const mapSegmentsToPath = (segments: ReadonlyArray<string>) =>
   Array.reduce(segments, [] as ReadonlyArray<string>, (resolved, segment) =>
@@ -32,11 +37,15 @@ export const mapPathToRecipeFile = ({ path }: MapPathToRecipeFileInput): string 
     Match.when("scales.schema.ts", () => "scales.ts"),
     Match.when(
       (name: string) => variantComponent.test(name),
-      (name) => name.replace(variantComponent, ".ts")
+      (name) => name.replace(variantComponent, ".$1")
     ),
     Match.when(
-      (name: string) => name.endsWith(".component.ts"),
-      (name) => name.replace(/\.component\.ts$/, ".ts")
+      (name: string) => variantLoom.test(name),
+      (name) => name.replace(variantLoom, ".loom.tsx")
+    ),
+    Match.when(
+      (name: string) => /\.component\.tsx?$/.test(name),
+      (name) => name.replace(/\.component\.(tsx?)$/, ".$1")
     ),
     Match.orElse((name) => name)
   )
@@ -53,7 +62,7 @@ const mapSourceToRenamedSource = (source: string, renames: Renames) =>
 export const mapSourcesToRenames = ({ sources }: MapSourcesToRenamesInput): Renames =>
   Object.fromEntries(
     Array.flatMap(
-      Array.filter(Object.entries(sources), ([path]) => variantComponent.test(path)),
+      Array.filter(Object.entries(sources), ([path]) => variantFile.test(path)),
       ([, source]) =>
         Array.map(
           [...source.matchAll(variantExport)],

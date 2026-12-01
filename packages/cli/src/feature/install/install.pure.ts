@@ -1,7 +1,20 @@
 import { Array, Match, Option } from "effect"
 import type { PackageManager } from "../../platform/config/config.schema.ts"
-import { effectUiBase, effectUiCommit, effectVersion, weftBase } from "./install.constant.ts"
-import type { GetInstallCommandsInput, GetPackageManagerInput, GetReleaseInput } from "./install.schema.ts"
+import {
+  effectUiBase,
+  effectUiCommit,
+  effectVersion,
+  reactPackages,
+  reactTypes,
+  weftBase,
+  weftConfig
+} from "./install.constant.ts"
+import type {
+  GetInstallCommandsInput,
+  GetPackageManagerInput,
+  GetReleaseInput,
+  GetWeftConfigInput
+} from "./install.schema.ts"
 
 const lockfiles: ReadonlyArray<readonly [string, PackageManager]> = [
   ["pnpm-lock.yaml", "pnpm"],
@@ -35,30 +48,38 @@ export const getRelease = ({ componentsSpecifier }: GetReleaseInput): Option.Opt
 
 export const getInstallCommands = ({
   packageManager,
-  release
+  release,
+  renderer
 }: GetInstallCommandsInput): ReadonlyArray<ReadonlyArray<string>> => {
   const add = Match.value(packageManager).pipe(
     Match.when("npm", () => ["npm", "install"]),
     Match.orElse((manager) => [manager, "add"])
   )
-  return [
-    [
-      ...add,
-      `effect@${effectVersion}`,
-      `${effectUiBase}/ui@${effectUiCommit}`,
-      `${effectUiBase}/ui-kit@${effectUiCommit}`,
-      `${weftBase}/design-system@${release}`,
-      `${weftBase}/engine-html-css@${release}`
-    ],
-    [
-      ...add,
-      "-D",
-      "vite@^8",
-      "typescript",
-      `${effectUiBase}/ui-devtools@${effectUiCommit}`,
-      `${weftBase}/vite@${release}`,
-      `${weftBase}/loom@${release}`,
-      `${weftBase}/cli@${release}`
-    ]
+  const weft = [`${weftBase}/design-system@${release}`, `${weftBase}/engine-html-css@${release}`]
+  const tools = [
+    "vite@^8",
+    "typescript",
+    `${weftBase}/vite@${release}`,
+    `${weftBase}/loom@${release}`,
+    `${weftBase}/cli@${release}`
   ]
+  return Match.value(renderer).pipe(
+    Match.when("react", () => [
+      [...add, `effect@${effectVersion}`, ...reactPackages, ...weft],
+      [...add, "-D", ...reactTypes, `${effectUiBase}/ui@${effectUiCommit}`, ...tools]
+    ]),
+    Match.orElse(() => [
+      [
+        ...add,
+        `effect@${effectVersion}`,
+        `${effectUiBase}/ui@${effectUiCommit}`,
+        `${effectUiBase}/ui-kit@${effectUiCommit}`,
+        ...weft
+      ],
+      [...add, "-D", `${effectUiBase}/ui-devtools@${effectUiCommit}`, ...tools]
+    ])
+  )
 }
+
+export const getWeftConfig = ({ renderer }: GetWeftConfigInput): string =>
+  weftConfig.replace('platforms: ["web"]', `platforms: ["web"],\n  renderer: "${renderer}"`)

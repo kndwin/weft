@@ -178,7 +178,8 @@
     "./sortable-list-tui": "./src/feature/sortable-list/sortable-list-tui.component.ts",
     "./sortable-list-native": "./src/feature/sortable-list/sortable-list-native.component.ts",
     "./virtual-list-tui": "./src/feature/virtual-list/virtual-list-tui.component.ts",
-    "./virtual-list-native": "./src/feature/virtual-list/virtual-list-native.component.ts"
+    "./virtual-list-native": "./src/feature/virtual-list/virtual-list-native.component.ts",
+    "./checkbox-react": "./src/feature/checkbox/checkbox-react.component.tsx"
   },
   "publishConfig": {
     "exports": {
@@ -343,7 +344,8 @@
       "./sortable-list-tui": "./dist/feature/sortable-list/sortable-list-tui.component.js",
       "./sortable-list-native": "./dist/feature/sortable-list/sortable-list-native.component.js",
       "./virtual-list-tui": "./dist/feature/virtual-list/virtual-list-tui.component.js",
-      "./virtual-list-native": "./dist/feature/virtual-list/virtual-list-native.component.js"
+      "./virtual-list-native": "./dist/feature/virtual-list/virtual-list-native.component.js",
+      "./checkbox-react": "./dist/feature/checkbox/checkbox-react.component.js"
     }
   },
   "scripts": {

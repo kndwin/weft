@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url"
-import { Console, Data, Effect, FileSystem, Path, Record, Schema } from "effect"
+import { Console, Data, Effect, FileSystem, Match, Path, Record, Schema } from "effect"
 import { getRecipeCollisions } from "./recipe.pure.ts"
 import {
   mapPathToRecipeFile,
@@ -43,7 +43,15 @@ export const loadExports = Effect.fn("cli/recipe/loadExports")(function* (root: 
   const path = yield* Path.Path
   const text = yield* fs.readFileString(path.join(root, "package.json"))
   const { exports } = yield* Schema.decodeUnknownEffect(Schema.fromJsonString(ComponentPackageSchema))(text)
-  return Record.map(exports, (file) => `./${mapPathToSourcePath({ path: file.replace(/^\.\//, "") })}`)
+  const sources = Record.map(exports, (file) => mapPathToSourcePath({ path: file.replace(/^\.\//, "") }))
+  return yield* Effect.forEach(Object.entries(sources), ([key, source]) =>
+    Effect.map(fs.exists(path.join(root, source)), (found) =>
+      Match.value(found || !source.endsWith(".ts")).pipe(
+        Match.when(true, () => [key, `./${source}`] as const),
+        Match.orElse(() => [key, `./${source}x`] as const)
+      )
+    )
+  ).pipe(Effect.map((entries) => Object.fromEntries(entries)))
 })
 
 export const scanRecipeFiles = Effect.fn("cli/recipe/scanRecipeFiles")(function* (
