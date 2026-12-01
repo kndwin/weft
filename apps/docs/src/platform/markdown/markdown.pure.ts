@@ -3,7 +3,13 @@ import { Array, Match, Record } from "effect"
 import { getInstallationSection, getLoomSection } from "../../feature/component-docs/component-docs.pure.ts"
 import { getStartedNotice, getStartedSteps } from "../../feature/get-started/get-started.constant.ts"
 import { systemPages } from "../../feature/system/system.constant.ts"
-import { introductionSections } from "../../feature/introduction/introduction.constant.ts"
+import {
+  heroCards,
+  heroCode,
+  heroTagline,
+  heroText,
+  introductionSections
+} from "../../feature/introduction/introduction.constant.ts"
 import { llmsSections } from "../../feature/llms/llms.constant.ts"
 import { themesIntro, themingSections } from "../../feature/theming/theming.constant.ts"
 import { CodeBlockSchema, type ContentSection } from "../content/block.schema.ts"
@@ -63,7 +69,15 @@ const getSystemMarkdown = (page: Page): ReadonlyArray<string> => {
 
 const getBodyMarkdown = (page: Page): ReadonlyArray<string> =>
   Match.value(page.id).pipe(
-    Match.when("introduction", () => introductionSections.map((section) => getSectionMarkdown(section))),
+    Match.when("introduction", () => [
+      `**${heroTagline}** ${heroText}`,
+      [
+        "## Three things you own",
+        ...heroCards.map((card) => `- **${card.title}** (\`${card.label}\`): ${card.text}`),
+        mapBlockToMarkdown({ block: CodeBlockSchema.make({ code: heroCode, language: "ts" }) })
+      ].join("\n\n"),
+      ...introductionSections.map((section) => getSectionMarkdown(section))
+    ]),
     Match.when("get-started", () => [
       mapBlockToMarkdown({ block: getStartedNotice }),
       ...getStartedSteps.map((step, index) =>
