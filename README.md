@@ -18,7 +18,7 @@ portable values that knows no engine: the web engine compiles it to static CSS a
 terminal engine renders the same recipe with OpenTUI.
 
 Weft sits beside [Warp](https://github.com/kndwin/warp), an Effect-native sync engine, and
-[Reed](https://github.com/kndwin/rule), conventions as code.
+[Reed](https://github.com/kndwin/reed), conventions as code.
 
 ## Install
 
