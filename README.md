@@ -74,7 +74,7 @@ pnpm docs   # the docs app, with Loom at /__weft/loom
 pnpm ci     # format, lint, typecheck, test and build
 ```
 
-- Conventions are [Reed](https://github.com/kndwin/reed) rules: `+reed/<rule>/` folders whose examples run as tests (`pnpm test:rules`). `pnpm reed docs` serves them as a handbook.
+- Conventions are [Reed](https://github.com/kndwin/reed) rules: `+reed/<rule>/` folders whose examples run as tests (`pnpm test:rules`, which is `reed test`). Reed checks each package's `src/` only. `pnpm reed docs` serves them as a handbook.
 - The docs are laid out like Warp's and Reed's: the introduction is `/`, and every other page is at `/<area>/<page>`. Guide comes first, split into Start, Concepts and Tooling.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/), checked by a pre-push hook.
 - Pushing a `v*` tag deploys the docs to Cloudflare. That needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.

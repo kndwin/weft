@@ -11,7 +11,7 @@ export const TypesFromSchemaRule = Rule.make({
     summary:
       "A data shape is declared once, as a Schema, and its type is derived from it: `export const Page = Schema.Struct({ … })`, `export type Page = typeof Page.Type`.",
     points: [
-      "So in `src/` and `test/` of every package and app, outside `*.schema.ts`, there are no plain `interface X { … }` or `type X = { … }` object shapes. Declare the Schema in a `*.schema.ts` (`schema-files`) and import its type.",
+      "So in `src/` of every package and app, outside `*.schema.ts`, there are no plain `interface X { … }` or `type X = { … }` object shapes. Declare the Schema in a `*.schema.ts` (`schema-files`) and import its type.",
       "Unions of literals are Schemas too (`Schema.Literals([...])`); the rule doesn't check them, but the code follows it."
     ],
     sections: [

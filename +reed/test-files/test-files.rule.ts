@@ -5,7 +5,6 @@ import { TestFileKind } from "./test.rule-file-kind.ts"
 import { PureTestFileKind } from "./pure-test.rule-file-kind.ts"
 import { PureMapTestFileKind } from "./pure-map-test.rule-file-kind.ts"
 import { PurePredicateTestFileKind } from "./pure-predicate-test.rule-file-kind.ts"
-import { TsxTestFileKind } from "../allowed-file-kinds/test.rule-file-kind.ts"
 import { ArrangeActAssertLint } from "./arrange-act-assert.rule-lint.ts"
 import { ImportsLint } from "./imports.rule-lint.ts"
 import { NoConstantTestsLint } from "./no-constant-tests.rule-lint.ts"
@@ -19,7 +18,7 @@ export const TestFilesRule = Rule.make({
     points: [
       "Tests import `describe`, `it`, `assert` and `layer` from `@effect/vitest`, never `vitest`. Use `it.effect` for anything that runs an Effect, `layer(...)` to share services across tests, and `assert` over `expect`.",
       "These three comments are the only comments allowed outside `@ts-expect-error` (`no-comments`), and only in `*.test.ts` files.",
-      "Every `*.pure.ts` has a `*.pure.test.ts` next to it (`pure-files`). Other tests live in the package's `test/` folder (`allowed-file-kinds`).",
+      "Every `*.pure.ts` has a `*.pure.test.ts` next to it (`pure-files`). Other tests live in the package's `test/` folder (`allowed-file-kinds`), which Reed doesn't check.",
       "One behaviour per test. If the Act step does two things, split the test.",
       "Constants and Schemas are never tested: they hold no logic. A test imports values from `*.pure.ts`, `*.make.ts` and components, never from a `*.constant.ts` or `*.schema.ts` (`import type` is fine). Write the data a test needs inline, and test the functions that use constants and Schemas instead."
     ],
@@ -118,6 +117,6 @@ export const TestFilesRule = Rule.make({
     ]
   }),
   fileKinds: [TestFileKind, PureTestFileKind, PureMapTestFileKind, PurePredicateTestFileKind],
-  appliesTo: [TestFileKind, PureTestFileKind, PureMapTestFileKind, PurePredicateTestFileKind, TsxTestFileKind],
+  appliesTo: [TestFileKind, PureTestFileKind, PureMapTestFileKind, PurePredicateTestFileKind],
   linting: [ArrangeActAssertLint, ImportsLint, NoConstantTestsLint]
 })

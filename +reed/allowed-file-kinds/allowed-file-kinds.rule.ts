@@ -2,9 +2,6 @@ import * as Rule from "@kndwin/reed/Rule"
 import * as RuleDescription from "@kndwin/reed/RuleDescription"
 import * as RuleExample from "@kndwin/reed/RuleExample"
 import { DeclarationFileKind } from "./d.rule-file-kind.ts"
-import { TypeTestFileKind } from "./test-d.rule-file-kind.ts"
-import { FixtureFileKind } from "./fixture.rule-file-kind.ts"
-import { TsxTestFileKind } from "./test.rule-file-kind.ts"
 import { NoBarrelsLint } from "./no-barrels.rule-lint.ts"
 import { NoReexportsLint } from "./no-reexports.rule-lint.ts"
 import { TestPlacementLint } from "./test-placement.rule-lint.ts"
@@ -52,18 +49,13 @@ export const AllowedFileKindsRule = Rule.make({
         ],
         ["`*.build.ts`", "build-time Node code (the CSS engine)", "`build-files`"],
         ["`*.d.ts`", "type declarations", "this rule"],
-        [
-          "`test/*.test.ts`, `test/*.test.tsx`, `test/*.test-d.ts`, `test/**/*.fixture.ts`",
-          "tests and their inputs",
-          "`test-files`, this rule"
-        ],
         ["`main.ts`", "an app's entry (`apps/*` only)", "`reed.config.ts`, this rule"]
       ]
     },
     points: [
       'No barrels. No `index.ts`, and no `export … from "…"`. Packages list each module in `package.json` `exports`.',
       "kebab-case. Every folder and file name is lowercase words joined by `-`: `feature/code-block/code-block.parts.constant.ts`, `catalog/introduction/profile-card.component.ts`. Checked by `config/naming`.",
-      "Tests live in `test/`, except a pure file's test, which sits next to it. `test/` holds only tests and fixtures.",
+      "Reed checks `src/` only. The only tests in `src/` are `*.pure.test.ts` files, each next to the `*.pure.ts` it tests (`test-placement`); every other test lives in the package's `test/` folder.",
       "`main.ts` is an app's entry, so it only appears under `apps/*`."
     ],
     sections: [
@@ -87,13 +79,10 @@ export const AllowedFileKindsRule = Rule.make({
         flags: NoReexportsLint
       }),
       RuleExample.make({
-        title: "tests in test/, a pure test next to its file",
+        title: "a pure test next to its file",
         files: [
           "packages/example/src/platform/sizes/sizes.pure.ts",
           "packages/example/src/platform/sizes/sizes.pure.test.ts",
-          "packages/example/test/render.test.ts",
-          "packages/example/test/types.test-d.ts",
-          "packages/example/test/fixtures/card.fixture.ts",
           "apps/example/src/main.ts"
         ]
       }),
@@ -108,22 +97,12 @@ export const AllowedFileKindsRule = Rule.make({
         flags: TestPlacementLint
       }),
       RuleExample.make({
-        title: "a pure test in test/",
-        files: ["packages/example/src/platform/sizes/sizes.pure.ts", "packages/example/test/sizes.pure.test.ts"],
-        flags: TestPlacementLint
-      }),
-      RuleExample.make({
-        title: "a source file in test/",
-        files: ["packages/example/test/sizes.constant.ts"],
-        flags: TestPlacementLint
-      }),
-      RuleExample.make({
         title: "main.ts in a package",
         files: ["packages/example/src/main.ts"],
         flags: MainInAppsLint
       })
     ]
   }),
-  fileKinds: [DeclarationFileKind, TypeTestFileKind, FixtureFileKind, TsxTestFileKind],
+  fileKinds: [DeclarationFileKind],
   linting: [NoBarrelsLint, NoReexportsLint, TestPlacementLint, MainInAppsLint]
 })

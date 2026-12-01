@@ -28,7 +28,7 @@ export const NoCommentsRule = Rule.make({
       }),
       RuleExample.make({
         title: "test steps in a test",
-        file: "packages/example/test/double.test.ts",
+        file: "packages/example/src/platform/double/double.pure.test.ts",
         code: `
           import { assert, it } from "@effect/vitest"
 
