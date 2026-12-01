@@ -22,7 +22,8 @@
   "exports": {
     "./add": "./src/feature/add/add.build.ts",
     "./templates": "./src/feature/install/install.constant.ts",
-    "./WeftConfig": "./src/platform/config/weft-config.make.ts"
+    "./WeftConfig": "./src/platform/config/weft-config.make.ts",
+    "./RecipeMap": "./src/platform/recipe/recipe.pure.map.ts"
   },
   "publishConfig": {
     "bin": {
@@ -31,7 +32,8 @@
     "exports": {
       "./add": "./dist/feature/add/add.build.js",
       "./templates": "./dist/feature/install/install.constant.js",
-      "./WeftConfig": "./dist/platform/config/weft-config.make.js"
+      "./WeftConfig": "./dist/platform/config/weft-config.make.js",
+      "./RecipeMap": "./dist/platform/recipe/recipe.pure.map.js"
     }
   },
   "scripts": {

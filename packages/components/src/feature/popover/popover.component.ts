@@ -15,7 +15,7 @@ export const Popover = <Msg>(
   options: PopoverProps & {
     readonly open: boolean
     readonly onOpenChange: (event: { readonly open: boolean }) => NoInfer<Msg> | undefined
-    readonly trigger: string
+    readonly trigger: string | ReadonlyArray<Input<Msg, unknown>>
     readonly tone?: typeof ToneSchema.Type | undefined
     readonly size?: "1" | "2" | undefined
     readonly title?: string | undefined

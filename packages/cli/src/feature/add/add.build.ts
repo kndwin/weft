@@ -26,12 +26,18 @@ export const runAdd = Effect.fn("cli/add/runAdd")(function* (options: AddOptions
   const exports = yield* loadExports(root)
   if (options.names.length === 0) {
     for (const platform of options.platforms) {
-      yield* Console.log(`Components (${platform}): ${getComponentNames({ exports, platform }).join(", ")}`)
+      yield* Console.log(
+        `Components (${options.renderer}, ${platform}): ${getComponentNames({ exports, platform, renderer: options.renderer }).join(", ")}`
+      )
     }
     return []
   }
   const found = Array.flatMap(options.platforms, (platform) =>
-    Array.map(options.names, (name) => ({ name, platform, path: getComponentPath({ exports, name, platform }) }))
+    Array.map(options.names, (name) => ({
+      name,
+      platform,
+      path: getComponentPath({ exports, name, platform, renderer: options.renderer })
+    }))
   )
   const unknown = Array.filter(options.names, (name) =>
     Array.every(found, (entry) => entry.name !== name || Option.isNone(entry.path))
@@ -39,7 +45,11 @@ export const runAdd = Effect.fn("cli/add/runAdd")(function* (options: AddOptions
   if (unknown.length > 0) {
     return yield* new UnknownComponentError({
       names: unknown,
-      available: Array.dedupe(Array.flatMap(options.platforms, (platform) => getComponentNames({ exports, platform })))
+      available: Array.dedupe(
+        Array.flatMap(options.platforms, (platform) =>
+          getComponentNames({ exports, platform, renderer: options.renderer })
+        )
+      )
     })
   }
   const written: Array<string> = []
@@ -64,7 +74,7 @@ export const runAdd = Effect.fn("cli/add/runAdd")(function* (options: AddOptions
       const source = yield* fs.readFileString(path.join(root, file))
       yield* Console.log(getImportLine({ dir, path: file, source }))
     }
-    const packages = getPlatformPackages({ platform })
+    const packages = getPlatformPackages({ platform, renderer: options.renderer })
     if (packages.length > 0) yield* Console.log(`  needs   ${packages.join(" ")}`)
   }
   return written

@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { PackageManagerSchema } from "../../platform/config/config.schema.ts"
+import { PackageManagerSchema, RendererSchema } from "../../platform/config/config.schema.ts"
 
 export const GetPackageManagerInputSchema = Schema.Struct({
   configured: Schema.optionalKey(PackageManagerSchema),
@@ -13,12 +13,17 @@ export type GetReleaseInput = typeof GetReleaseInputSchema.Type
 
 export const GetInstallCommandsInputSchema = Schema.Struct({
   packageManager: PackageManagerSchema,
-  release: Schema.String
+  release: Schema.String,
+  renderer: RendererSchema
 })
 export type GetInstallCommandsInput = typeof GetInstallCommandsInputSchema.Type
 
 export const InstallOptionsSchema = Schema.Struct({
   dryRun: Schema.Boolean,
-  packageManager: Schema.Option(PackageManagerSchema)
+  packageManager: Schema.Option(PackageManagerSchema),
+  renderer: RendererSchema
 })
+
+export const GetWeftConfigInputSchema = Schema.Struct({ renderer: RendererSchema })
+export type GetWeftConfigInput = typeof GetWeftConfigInputSchema.Type
 export type InstallOptions = typeof InstallOptionsSchema.Type

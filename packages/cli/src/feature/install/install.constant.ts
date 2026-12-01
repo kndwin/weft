@@ -1,10 +1,14 @@
 export const effectVersion = "4.1.6"
 
-export const effectUiCommit = "1b89db4"
+export const effectUiCommit = "3fa1e84"
 
 export const effectUiBase = "https://pkg.pr.new/Effect-TS/ui/@effect"
 
 export const weftBase = "https://pkg.pr.new/kndwin/weft/@weft"
+
+export const reactPackages = ["react@^19.2", "react-dom@^19.2", "@base-ui/react@^1.9"]
+
+export const reactTypes = ["@types/react@^19", "@types/react-dom@^19"]
 
 export const viteConfig = `import { makePlugin } from "@weft/vite"
 import { fileURLToPath } from "node:url"
@@ -21,6 +25,7 @@ export const tsconfig = `{
     "target": "ES2023",
     "module": "Preserve",
     "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,

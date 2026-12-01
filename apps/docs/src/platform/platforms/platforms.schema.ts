@@ -8,6 +8,9 @@ export type MapNativeStyleToCssInput = typeof MapNativeStyleToCssInputSchema.Typ
 export const PlatformSchema = Schema.Literals(["web", "terminal", "ios", "android"])
 export type Platform = typeof PlatformSchema.Type
 
+export const RendererSchema = Schema.Literals(["effect-ui", "react"])
+export type Renderer = typeof RendererSchema.Type
+
 export const SpecimenSchema = Schema.Record(Schema.String, Schema.Unknown)
 export type Specimen = typeof SpecimenSchema.Type
 

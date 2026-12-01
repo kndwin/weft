@@ -11,13 +11,17 @@ const stepGap = 400
 const settle = 900
 const workers = 4
 
+type Renderer = "effect-ui" | "react"
+
 interface LoomIndex {
   readonly title: string
+  readonly renderer: Renderer
   readonly scenarios: Readonly<Record<string, { readonly steps: number; readonly quiet: boolean }>>
 }
 
 interface Check {
   readonly title: string
+  readonly renderer: Renderer
   readonly scenario: string
   readonly steps: number
   readonly quiet: boolean
@@ -46,6 +50,7 @@ const startServer = () => {
 const address = (check: Check) => {
   const search = new URLSearchParams({ story: check.title })
   if (check.scenario !== "") search.set("scenario", check.scenario)
+  if (check.renderer === "react") search.set("renderer", "react")
   return `${base}?${search.toString()}`
 }
 
@@ -62,14 +67,21 @@ const toChecks = (index: ReadonlyArray<LoomIndex>): ReadonlyArray<Check> =>
   index
     .filter((loom) => only.length === 0 || only.some((name) => loom.title.toLowerCase() === name.toLowerCase()))
     .flatMap((loom) => [
-      { title: loom.title, scenario: "", steps: 0, quiet: false },
+      { title: loom.title, renderer: loom.renderer, scenario: "", steps: 0, quiet: false },
       ...Object.entries(loom.scenarios).map(([scenario, { steps, quiet }]) => ({
         title: loom.title,
+        renderer: loom.renderer,
         scenario,
         steps,
         quiet
       }))
     ])
+
+const labelOf = (check: Check) =>
+  `${check.title}${Match.value(check.renderer).pipe(
+    Match.when("react", () => " [React]"),
+    Match.orElse(() => "")
+  )} · ${check.scenario || "Playground"}`
 
 const runCheck = async (page: Page, check: Check): Promise<ReadonlyArray<string>> => {
   const errors: Array<string> = []
@@ -115,7 +127,7 @@ const run = async () => {
         const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
         for (let check = queue.shift(); check !== undefined; check = queue.shift()) {
           const problems = await runCheck(page, check)
-          const label = `${check.title} · ${check.scenario || "Playground"}`
+          const label = labelOf(check)
           const verdict = Match.value(problems.length).pipe(
             Match.when(0, () => "ok  "),
             Match.orElse(() => "FAIL")
@@ -127,8 +139,7 @@ const run = async () => {
       })
     )
     await browser.close()
-    for (const failure of failures)
-      console.log(`\n${failure.check.title} · ${failure.check.scenario || "Playground"}\n  ${failure.reason}`)
+    for (const failure of failures) console.log(`\n${labelOf(failure.check)}\n  ${failure.reason}`)
     console.log(`\n${checks.length - new Set(failures.map((f) => address(f.check))).size}/${checks.length} passed`)
     process.exitCode = Math.min(failures.length, 1)
   } finally {

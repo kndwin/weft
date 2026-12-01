@@ -13,6 +13,10 @@ const exports = {
   "./button": "./src/platform/button/button.component.ts",
   "./button-tui": "./src/platform/button/button-tui.component.ts",
   "./button-native": "./src/platform/button/button-native.component.ts",
+  "./button-react": "./src/platform/button/button-react.component.tsx",
+  "./button-react-tui": "./src/platform/button/button-react-tui.component.tsx",
+  "./button-react-native": "./src/platform/button/button-react-native.component.tsx",
+  "./stack-react": "./src/feature/layout/stack-react.component.tsx",
   "./layout/stack": "./src/feature/layout/stack.component.ts",
   "./stack-tui": "./src/feature/layout/stack-tui.component.ts",
   "./tokens": "./src/platform/token/contract.token.ts"
@@ -21,7 +25,7 @@ const exports = {
 describe("getComponentNames", () => {
   it("lists web components by their short names, sorted", () => {
     // Arrange
-    const input = { exports, platform: "web" as const }
+    const input = { exports, platform: "web" as const, renderer: "effect-ui" as const }
     // Act
     const names = getComponentNames(input)
     // Assert
@@ -32,9 +36,20 @@ describe("getComponentNames", () => {
     // Arrange
     const platforms = ["terminal", "native"] as const
     // Act
-    const names = platforms.map((platform) => getComponentNames({ exports, platform }))
+    const names = platforms.map((platform) => getComponentNames({ exports, platform, renderer: "effect-ui" }))
     // Assert
     assert.deepStrictEqual(names, [["button", "stack"], ["button"]])
+  })
+})
+
+describe("getComponentNames for React", () => {
+  it("lists each platform's React components, apart from the Effect UI ones", () => {
+    // Arrange
+    const platforms = ["web", "terminal", "native"] as const
+    // Act
+    const names = platforms.map((platform) => getComponentNames({ exports, platform, renderer: "react" }))
+    // Assert
+    assert.deepStrictEqual(names, [["button", "stack"], ["button"], ["button"]])
   })
 })
 
@@ -43,7 +58,7 @@ describe("getComponentPath", () => {
     // Arrange
     const names = ["stack", "layout/stack"]
     // Act
-    const paths = names.map((name) => getComponentPath({ exports, name, platform: "web" }))
+    const paths = names.map((name) => getComponentPath({ exports, name, platform: "web", renderer: "effect-ui" }))
     // Assert
     assert.deepStrictEqual(paths, [
       Option.some("src/feature/layout/stack.component.ts"),
@@ -55,7 +70,9 @@ describe("getComponentPath", () => {
     // Arrange
     const platforms = ["terminal", "native"] as const
     // Act
-    const paths = platforms.map((platform) => getComponentPath({ exports, name: "button", platform }))
+    const paths = platforms.map((platform) =>
+      getComponentPath({ exports, name: "button", platform, renderer: "effect-ui" })
+    )
     // Assert
     assert.deepStrictEqual(paths, [
       Option.some("src/platform/button/button-tui.component.ts"),
@@ -65,7 +82,7 @@ describe("getComponentPath", () => {
 
   it("finds nothing for a platform the component has no version for", () => {
     // Arrange
-    const input = { exports, name: "layout/stack", platform: "native" as const }
+    const input = { exports, name: "layout/stack", platform: "native" as const, renderer: "effect-ui" as const }
     // Act
     const path = getComponentPath(input)
     // Assert
@@ -76,7 +93,7 @@ describe("getComponentPath", () => {
     // Arrange
     const name = "tokens"
     // Act
-    const path = getComponentPath({ exports, name, platform: "web" })
+    const path = getComponentPath({ exports, name, platform: "web", renderer: "effect-ui" })
     // Assert
     assert.deepStrictEqual(path, Option.none())
   })
@@ -132,12 +149,40 @@ describe("getPlatformDir", () => {
   })
 })
 
+describe("getComponentPath for React", () => {
+  it("finds a component's React version on each platform", () => {
+    // Arrange
+    const platforms = ["web", "terminal", "native"] as const
+    // Act
+    const paths = platforms.map((platform) =>
+      getComponentPath({ exports, name: "button", platform, renderer: "react" })
+    )
+    // Assert
+    assert.deepStrictEqual(paths, [
+      Option.some("src/platform/button/button-react.component.tsx"),
+      Option.some("src/platform/button/button-react-tui.component.tsx"),
+      Option.some("src/platform/button/button-react-native.component.tsx")
+    ])
+  })
+})
+
+describe("getLoomPath for React", () => {
+  it("points a React component at its .loom.tsx", () => {
+    // Arrange
+    const path = "src/feature/checkbox/checkbox-react.component.tsx"
+    // Act
+    const loom = getLoomPath({ path })
+    // Assert
+    assert.strictEqual(loom, "src/feature/checkbox/checkbox-react.loom.tsx")
+  })
+})
+
 describe("getPlatformPackages", () => {
   it("names each platform's runtime packages", () => {
     // Arrange
     const platforms = ["web", "terminal", "native"] as const
     // Act
-    const packages = platforms.map((platform) => getPlatformPackages({ platform }))
+    const packages = platforms.map((platform) => getPlatformPackages({ platform, renderer: "effect-ui" }))
     // Assert
     assert.deepStrictEqual(packages, [
       [],

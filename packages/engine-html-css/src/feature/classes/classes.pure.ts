@@ -1,6 +1,7 @@
 import type { Recipe } from "@weft/design-system/Recipe"
 import { isRecipeDefinition } from "@weft/design-system/RecipePredicate"
 import { Array, Record } from "effect"
+import type { ComposeClassNameInput } from "./classes.schema.ts"
 import * as Uncompiled from "./uncompiled.make.ts"
 
 export const getRecipeClasses = <Slot extends string, P>({
@@ -20,3 +21,6 @@ export const getRecipeClasses = <Slot extends string, P>({
     readonly [S in Slot]: string
   }
 }
+
+export const composeClassName = ({ parts }: ComposeClassNameInput): string =>
+  Array.filter(parts, (part): part is string => part !== undefined && part !== "").join(" ")

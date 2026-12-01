@@ -14,6 +14,10 @@ export const PageSchema = Schema.Struct({
   webRecipeFile: Schema.optionalKey(Schema.String),
   loom: Schema.optionalKey(Schema.String),
   loomFile: Schema.optionalKey(Schema.String),
+  react: Schema.optionalKey(Schema.Struct({ file: Schema.String, source: Schema.String })),
+  reactTui: Schema.optionalKey(Schema.Struct({ file: Schema.String, source: Schema.String })),
+  reactNative: Schema.optionalKey(Schema.Struct({ file: Schema.String, source: Schema.String })),
+  reactLoom: Schema.optionalKey(Schema.Struct({ file: Schema.String, source: Schema.String })),
   system: Schema.optionalKey(SystemPageIdSchema)
 })
 export type Page = typeof PageSchema.Type

@@ -29,3 +29,6 @@ export type GetExportOrderInput = typeof GetExportOrderInputSchema.Type
 
 export const IsSketchInputSchema = Schema.Struct({ path: Schema.String })
 export type IsSketchInput = typeof IsSketchInputSchema.Type
+
+export const IsLoomFileInputSchema = Schema.Struct({ path: Schema.String })
+export type IsLoomFileInput = typeof IsLoomFileInputSchema.Type

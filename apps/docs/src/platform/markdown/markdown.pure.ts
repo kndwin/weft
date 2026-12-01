@@ -1,6 +1,10 @@
 import { manifest } from "@weft/components/manifest"
 import { Array, Match, Record } from "effect"
-import { getInstallationSection, getLoomSection } from "../../feature/component-docs/component-docs.pure.ts"
+import {
+  getInstallationSection,
+  getLoomSection,
+  getReactSections
+} from "../../feature/component-docs/component-docs.pure.ts"
 import { getStartedNotice, getStartedSteps } from "../../feature/get-started/get-started.constant.ts"
 import { systemPages } from "../../feature/system/system.constant.ts"
 import { heroCode, heroTagline } from "../../feature/introduction/introduction.constant.ts"
@@ -97,7 +101,11 @@ const getBodyMarkdown = (page: Page): ReadonlyArray<string> =>
         Match.when("Components", () => [
           ["## Examples", ...getExamplesMarkdown(page)].join("\n\n"),
           getSectionMarkdown(getInstallationSection({ page })),
-          ...getLoomSection({ page }).map((section) => getSectionMarkdown(section))
+          ...getLoomSection({ page }).map((section) => getSectionMarkdown(section)),
+          getSectionMarkdown({
+            heading: "React",
+            blocks: getReactSections({ page }).flatMap((section) => section.blocks)
+          })
         ]),
         Match.orElse(() => [["## Examples", ...getExamplesMarkdown(page)].join("\n\n")])
       )

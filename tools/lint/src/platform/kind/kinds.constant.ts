@@ -1,9 +1,9 @@
 import { Match } from "effect"
 export const kinds: Readonly<Record<string, ReadonlyArray<string>>> = {
-  "allowed-file-kinds": [".ts"],
-  "no-comments": [".ts"],
-  "no-ternary": [".ts"],
-  "types-from-schema": [".ts"],
+  "allowed-file-kinds": [".ts", ".tsx"],
+  "no-comments": [".ts", ".tsx"],
+  "no-ternary": [".ts", ".tsx"],
+  "types-from-schema": [".ts", ".tsx"],
   "function-names": [
     ".pure.ts",
     ".pure.map.ts",
@@ -11,6 +11,7 @@ export const kinds: Readonly<Record<string, ReadonlyArray<string>>> = {
     ".make.ts",
     ".build.ts",
     ".component.ts",
+    ".component.tsx",
     ".schema.ts",
     ".define.ts",
     ".update.ts",
@@ -26,9 +27,10 @@ export const kinds: Readonly<Record<string, ReadonlyArray<string>>> = {
     ".command.ts",
     ".subscription.ts",
     ".route.ts",
-    ".component.ts"
+    ".component.ts",
+    ".component.tsx"
   ],
-  "feature-folders": [".ts"],
+  "feature-folders": [".ts", ".tsx"],
   "pure-files": [
     ".pure.ts",
     ".pure.map.ts",
@@ -47,11 +49,11 @@ export const kinds: Readonly<Record<string, ReadonlyArray<string>>> = {
     ".theme.ts"
   ],
   "make-files": [".make.ts"],
-  "loom-files": [".loom.ts"],
+  "loom-files": [".loom.ts", ".loom.tsx"],
   "schema-files": [".schema.ts"],
   "constant-files": [".constant.ts"],
-  "test-files": [".test.ts"],
-  "component-files": [".component.ts"],
+  "test-files": [".test.ts", ".test.tsx"],
+  "component-files": [".component.ts", ".component.tsx"],
   "component-recipe-files": [
     ".component.recipe.ts",
     ".component.recipe.web.ts",
@@ -69,6 +71,7 @@ export const fileKinds = [
   { suffix: ".component.recipe.native.ts", doc: "component-recipe-files" },
   { suffix: ".component.recipe.ts", doc: "component-recipe-files" },
   { suffix: ".component.ts", doc: "component-files" },
+  { suffix: ".component.tsx", doc: "component-files" },
   { suffix: ".define.ts", doc: "component-parts" },
   { suffix: ".update.ts", doc: "component-parts" },
   { suffix: ".view.ts", doc: "component-parts" },
@@ -79,6 +82,7 @@ export const fileKinds = [
   { suffix: ".theme.ts", doc: "theme-files" },
   { suffix: ".make.ts", doc: "make-files" },
   { suffix: ".loom.ts", doc: "loom-files" },
+  { suffix: ".loom.tsx", doc: "loom-files" },
   { suffix: ".schema.ts", doc: "schema-files" },
   { suffix: ".constant.ts", doc: "constant-files" },
   { suffix: ".pure.map.test.ts", doc: "test-files", colocated: true },
@@ -90,6 +94,7 @@ export const fileKinds = [
   { suffix: ".build.ts", doc: "build-files" },
   { suffix: ".d.ts" },
   { suffix: ".test.ts", doc: "test-files", test: true },
+  { suffix: ".test.tsx", doc: "test-files", test: true },
   { suffix: ".test-d.ts", test: true },
   { suffix: ".fixture.ts", test: true },
   { name: "main.ts" }

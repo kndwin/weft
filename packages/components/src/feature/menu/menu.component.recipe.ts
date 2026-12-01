@@ -8,6 +8,7 @@ export const MenuBaseRecipe = Recipe.make(MenuParts, { extend: ["dangerItem"] })
   base: {
     positioner: {
       margin: Style.Length.Zero,
+      padding: Style.Length.Zero,
       borderWidth: Style.Length.Zero,
       background: TokenColor.makeAlpha({ color: Tokens.Gray({ value: 1 }), percent: 0 }),
       overflow: Style.Overflow.Visible

@@ -12,4 +12,13 @@ describe("mapGlobToRegExp", () => {
     // Assert
     assert.deepStrictEqual(matches, [true, true, false])
   })
+
+  it("tells .loom.tsx files from .loom.ts ones", () => {
+    // Arrange
+    const pattern = mapGlobToRegExp({ glob: "src/**/*.loom.tsx" })
+    // Act
+    const matches = ["src/select-react.loom.tsx", "src/select.loom.ts"].map((path) => pattern.test(path))
+    // Assert
+    assert.deepStrictEqual(matches, [true, false])
+  })
 })
