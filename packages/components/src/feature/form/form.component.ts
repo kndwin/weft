@@ -1,4 +1,4 @@
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { Form as KitForm } from "@effect/ui-kit/Form"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"

@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { ToggleGroup } from "./toggle-group.component.ts"
 

@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { Separator } from "./separator.component.ts"
 
 const layouts = {

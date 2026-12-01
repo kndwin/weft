@@ -222,7 +222,7 @@ export const mapSpecimensToSource = ({
     ...[{ component, module }, ...getChildRenderers(specimens, renderers)]
       .filter((renderer, index, all) => all.findIndex((other) => other.component === renderer.component) === index)
       .map((renderer) => `import { ${renderer.component} } from "@/components/ui/${renderer.module}"`),
-    'import { LookSchema } from "@weft/design-system/ResolveSchema"',
+    'import { LookSchema } from "@weft/design-system/resolve-schema"',
     'import { Schema } from "effect"',
     "",
     `export default ${host.define}({`,

@@ -1,6 +1,6 @@
-import type * as Recipe from "@weft/design-system/Recipe"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { getNativeStyles } from "@weft/engine-native/Styles"
+import type * as Recipe from "@weft/design-system/recipe"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { getNativeStyles } from "@weft/engine-native/styles"
 import * as RN from "react-native"
 import { NavigationMenuNativeRecipe } from "./navigation-menu.component.recipe.native.ts"
 

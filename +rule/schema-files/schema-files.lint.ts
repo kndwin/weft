@@ -17,7 +17,7 @@ const allowedImport = (source: string) =>
   source === "effect" ||
   source === "@effect/ui" ||
   (source.startsWith(".") && (source.endsWith(".schema.ts") || source.endsWith(".route.ts"))) ||
-  /^@[\w-]+\/[\w-]+\/\w*Schema$/.test(source)
+  /^@[\w-]+\/[\w-]+\/(?:[\w-]*-schema|\w*Schema)$/.test(source)
 
 export default RuleModule.make(import.meta.url, {
   "only-schemas": Rule.define({

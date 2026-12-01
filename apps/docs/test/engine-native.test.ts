@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { getNativeStyles } from "@weft/engine-native/Styles"
+import { getNativeStyles } from "@weft/engine-native/styles"
 import { shadcn } from "@weft/theme-shadcn"
 import { ButtonNativeRecipe } from "../../../packages/components/src/platform/button/button.component.recipe.native.ts"
 

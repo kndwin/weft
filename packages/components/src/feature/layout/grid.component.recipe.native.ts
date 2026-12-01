@@ -1,6 +1,6 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
-import * as Native from "@weft/engine-native/Native"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
+import * as Native from "@weft/engine-native/native"
 import { GridBaseRecipe } from "./grid.component.recipe.ts"
 
 export const GridNativeRecipe = Recipe.makeOverride(

@@ -1,5 +1,5 @@
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import { getTuiStyles } from "@weft/engine-tui/styles"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { Match, Number } from "effect"
 import { TuiBox, TuiText } from "../../platform/opentui-react/opentui-react.component.tsx"
 import { ProgressTuiRecipe } from "./progress.component.recipe.tui.ts"

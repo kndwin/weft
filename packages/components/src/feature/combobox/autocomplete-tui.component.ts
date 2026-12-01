@@ -1,5 +1,5 @@
 import type { OpenTui } from "@effect/ui-opentui"
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { ComboboxTui } from "./combobox-tui.component.ts"
 
 export const AutocompleteTui = <Msg>(

@@ -15,7 +15,7 @@ import { Array, Match, Option } from "effect"
 import { Blocks } from "../../platform/ui/blocks.view.ts"
 import { Heading } from "../../platform/ui/ui.view.ts"
 import { getInstallationSection, getLoomEmbed, getLoomSection, getReactSections } from "./component-docs.pure.ts"
-import { Embed } from "@weft/loom/Embed"
+import { Embed } from "@weft/loom/embed"
 import type { ContentSection } from "../../platform/content/block.schema.ts"
 import type { Child } from "@effect/ui/View"
 

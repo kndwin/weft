@@ -1,7 +1,7 @@
 id: component-files/exports-ui
 language: TypeScript
 severity: error
-message: A *.component.ts file exports UI, an Html.component, a view function or EffectUIStyle.make(Style). See +rule/component-files/component-files.md.
+message: A *.component.ts file exports UI, an Html.component, a view function, EffectUIStyle.make(Style) or ReactStyle.make(Style)(Part). See +rule/component-files/component-files.md.
 rule:
   kind: program
   not:
@@ -10,6 +10,7 @@ rule:
       any:
         - pattern: $HTML.component({ $$$ })
         - pattern: EffectUIStyle.make($STYLE)
+        - pattern: ReactStyle.make($$$ARGS)($PART)
         - kind: export_statement
           has:
             stopBy: end

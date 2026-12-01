@@ -9,7 +9,7 @@ import { ProgressTui } from "@weft/components/progress-tui"
 import { SectionTui } from "@weft/components/section-tui"
 import { TabsTui } from "@weft/components/tabs-tui"
 import { TextTui } from "@weft/components/text-tui"
-import { type Look, LookSchema } from "@weft/design-system/ResolveSchema"
+import { type Look, LookSchema } from "@weft/design-system/resolve-schema"
 import { Match, Schema } from "effect"
 
 const ranges = ["7d", "30d", "90d"] as const

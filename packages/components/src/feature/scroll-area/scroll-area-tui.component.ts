@@ -1,6 +1,6 @@
 import type { OpenTui } from "@effect/ui-opentui"
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import { getTuiStyles } from "@weft/engine-tui/styles"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { Array, Match, Number } from "effect"
 import { TextTui } from "../../platform/text/text-tui.component.ts"
 import { ScrollAreaTuiRecipe } from "./scroll-area.component.recipe.tui.ts"

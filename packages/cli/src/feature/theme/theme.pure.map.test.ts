@@ -3,7 +3,7 @@ import { mapNameToIdentifier, mapThemeToRecipeSource } from "./theme.pure.map.ts
 
 const source = [
   'import { Tokens } from "@weft/components/tokens"',
-  'import * as Theme from "@weft/design-system/Theme"',
+  'import * as Theme from "@weft/design-system/theme"',
   "",
   "export const astryx = Theme.make(Tokens, {",
   '  name: "astryx",',
@@ -33,7 +33,7 @@ describe("mapThemeToRecipeSource", () => {
       recipe,
       [
         'import { Tokens } from "./components/ui/tokens.ts"',
-        'import * as Theme from "@weft/design-system/Theme"',
+        'import * as Theme from "@weft/design-system/theme"',
         "",
         "export const brand = Theme.make(Tokens, {",
         '  name: "brand",',

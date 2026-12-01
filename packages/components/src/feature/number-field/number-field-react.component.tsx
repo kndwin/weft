@@ -1,33 +1,29 @@
 import { Field as BaseField } from "@base-ui/react/field"
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field"
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import type { ReactNode } from "react"
 import { NumberFieldWebRecipe } from "./number-field.component.recipe.web.ts"
+
+const Root = ReactStyle.make(NumberFieldWebRecipe)(BaseField.Root)
+const Label = ReactStyle.make(NumberFieldWebRecipe, { slot: "label" })(BaseField.Label)
+const Group = ReactStyle.make(NumberFieldWebRecipe, { slot: "group" })(BaseNumberField.Group)
+const Decrement = ReactStyle.make(NumberFieldWebRecipe, { slot: "step" })(BaseNumberField.Decrement)
+const Input = ReactStyle.make(NumberFieldWebRecipe, { slot: "input" })(BaseNumberField.Input)
+const Increment = ReactStyle.make(NumberFieldWebRecipe, { slot: "step" })(BaseNumberField.Increment)
 
 export const NumberFieldReact = ({
   label,
   disabled,
   ...root
-}: Omit<BaseNumberField.Root.Props, "className" | "render" | "children"> & { readonly label: ReactNode }) => {
-  const classes = getRecipeClasses({ recipe: NumberFieldWebRecipe, props: {} })
-  return (
-    <BaseField.Root
-      disabled={disabled}
-      className={classes.root}
-      render={<BaseNumberField.Root {...root} disabled={disabled} />}
-    >
-      <BaseNumberField.ScrubArea>
-        <BaseField.Label className={classes.label}>{label}</BaseField.Label>
-      </BaseNumberField.ScrubArea>
-      <BaseNumberField.Group className={classes.group}>
-        <BaseNumberField.Decrement className={classes.step} aria-label="Decrease">
-          −
-        </BaseNumberField.Decrement>
-        <BaseNumberField.Input className={classes.input} />
-        <BaseNumberField.Increment className={classes.step} aria-label="Increase">
-          +
-        </BaseNumberField.Increment>
-      </BaseNumberField.Group>
-    </BaseField.Root>
-  )
-}
+}: Omit<BaseNumberField.Root.Props, "className" | "render" | "children"> & { readonly label: ReactNode }) => (
+  <Root disabled={disabled} render={<BaseNumberField.Root {...root} disabled={disabled} />}>
+    <BaseNumberField.ScrubArea>
+      <Label>{label}</Label>
+    </BaseNumberField.ScrubArea>
+    <Group>
+      <Decrement aria-label="Decrease">−</Decrement>
+      <Input />
+      <Increment aria-label="Increase">+</Increment>
+    </Group>
+  </Root>
+)

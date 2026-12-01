@@ -1,52 +1,60 @@
-import type * as Recipe from "@weft/design-system/Recipe"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import type * as Recipe from "@weft/design-system/recipe"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import type { ReactNode } from "react"
 import { DeviceFrameWebRecipe } from "./device-frame.component.recipe.web.ts"
+
+const Root = ReactStyle.make(DeviceFrameWebRecipe)("figure")
+const Frame = ReactStyle.make(DeviceFrameWebRecipe, { slot: "frame" })("div")
+const Chrome = ReactStyle.make(DeviceFrameWebRecipe, { slot: "chrome" })("div")
+const Dot = ReactStyle.make(DeviceFrameWebRecipe, { slot: "dot" })("span")
+const Address = ReactStyle.make(DeviceFrameWebRecipe, { slot: "address" })("span")
+const Notch = ReactStyle.make(DeviceFrameWebRecipe, { slot: "notch" })("span")
+const Status = ReactStyle.make(DeviceFrameWebRecipe, { slot: "status" })("div")
+const Screen = ReactStyle.make(DeviceFrameWebRecipe, { slot: "screen" })("div")
+const Bar = ReactStyle.make(DeviceFrameWebRecipe, { slot: "bar" })("span")
+const Caption = ReactStyle.make(DeviceFrameWebRecipe, { slot: "caption" })("figcaption")
 
 export const DeviceFrameReact = ({
   label,
   caption,
   address,
   children,
-  className,
-  ...props
+  device
 }: Recipe.Props<typeof DeviceFrameWebRecipe> & {
   readonly label: string
   readonly caption?: ReactNode
   readonly address?: string | undefined
   readonly children?: ReactNode
-  readonly className?: string | undefined
 }) => {
-  const classes = getRecipeClasses({ recipe: DeviceFrameWebRecipe, props })
-  const time = Match.value(props.device).pipe(
+  const time = Match.value(device).pipe(
     Match.when("android", () => "12:30"),
     Match.orElse(() => "9:41")
   )
   return (
-    <figure className={composeClassName({ parts: [classes.root, className] })}>
-      <div className={classes.frame} role="group" aria-label={label}>
-        <div className={classes.chrome} aria-hidden="true">
-          <span className={classes.dot} />
-          <span className={classes.dot} />
-          <span className={classes.dot} />
+    <Root device={device}>
+      <Frame device={device} role="group" aria-label={label}>
+        <Chrome device={device} aria-hidden="true">
+          <Dot device={device} />
+          <Dot device={device} />
+          <Dot device={device} />
           {Match.value(address).pipe(
             Match.when(undefined, () => null),
-            Match.orElse((text) => <span className={classes.address}>{text}</span>)
+            Match.orElse((text) => <Address device={device}>{text}</Address>)
           )}
-        </div>
-        <span className={classes.notch} aria-hidden="true" />
-        <div className={classes.status} aria-hidden="true">
+        </Chrome>
+        <Notch device={device} aria-hidden="true" />
+        <Status device={device} aria-hidden="true">
           <span>{time}</span>
           <span>●●● ▮</span>
-        </div>
-        <div className={classes.screen}>{children}</div>
-        <span className={classes.bar} aria-hidden="true" />
-      </div>
+        </Status>
+        <Screen device={device}>{children}</Screen>
+        <Bar device={device} aria-hidden="true" />
+      </Frame>
       {Match.value(caption).pipe(
         Match.when(undefined, () => null),
-        Match.orElse((text) => <figcaption className={classes.caption}>{text}</figcaption>)
+        Match.orElse((text) => <Caption device={device}>{text}</Caption>)
       )}
-    </figure>
+    </Root>
   )
 }

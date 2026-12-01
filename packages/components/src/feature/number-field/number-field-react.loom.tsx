@@ -1,4 +1,4 @@
-import * as LoomReact from "@weft/loom/LoomReact"
+import * as LoomReact from "@weft/loom/loom-react"
 import { HtmlLocator } from "@effect/ui/html/testing"
 import { NumberFieldReact } from "./number-field-react.component.tsx"
 

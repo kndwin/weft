@@ -7,7 +7,7 @@ import { SectionNative } from "@weft/components/section-native"
 import { SelectNative } from "@weft/components/select-native"
 import { SeparatorNative } from "@weft/components/separator-native"
 import { TextNative } from "@weft/components/text-native"
-import { type Look, LookSchema } from "@weft/design-system/ResolveSchema"
+import { type Look, LookSchema } from "@weft/design-system/resolve-schema"
 import { Match, Schema } from "effect"
 
 type Children<Msg> = ReadonlyArray<Native.NoTextInput<Msg, unknown>>

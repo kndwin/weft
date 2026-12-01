@@ -1,7 +1,7 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as TokenColor from "@weft/design-system/TokenColor"
+import * as Recipe from "@weft/design-system/recipe"
+import * as TokenColor from "@weft/design-system/token-color"
 import { AccordionParts } from "./accordion.parts.constant.ts"
-import * as Style from "@weft/design-system/Style"
+import * as Style from "@weft/design-system/style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
 export const AccordionBaseRecipe = Recipe.make(AccordionParts)({

@@ -1,4 +1,4 @@
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { DialogReactTui } from "./dialog-react-tui.component.tsx"
 
 export const AlertDialogReactTui = (options: {

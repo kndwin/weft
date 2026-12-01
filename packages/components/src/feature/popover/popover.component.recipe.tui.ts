@@ -1,5 +1,5 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Tui from "@weft/engine-tui/Tui"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Tui from "@weft/engine-tui/tui"
 import * as Tokens from "../../platform/token/contract.token.ts"
 import { PopoverBaseRecipe } from "./popover.component.recipe.ts"
 

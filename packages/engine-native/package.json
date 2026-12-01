@@ -16,6 +16,10 @@
   ],
   "type": "module",
   "exports": {
+    "./native": "./src/platform/target/native.constant.ts",
+    "./native-schema": "./src/platform/target/native.schema.ts",
+    "./styles": "./src/feature/resolve/resolve.pure.ts",
+    "./styles-schema": "./src/feature/resolve/resolve.schema.ts",
     "./Native": "./src/platform/target/native.constant.ts",
     "./NativeSchema": "./src/platform/target/native.schema.ts",
     "./Styles": "./src/feature/resolve/resolve.pure.ts",
@@ -23,6 +27,10 @@
   },
   "publishConfig": {
     "exports": {
+      "./native": "./dist/platform/target/native.constant.js",
+      "./native-schema": "./dist/platform/target/native.schema.js",
+      "./styles": "./dist/feature/resolve/resolve.pure.js",
+      "./styles-schema": "./dist/feature/resolve/resolve.schema.js",
       "./Native": "./dist/platform/target/native.constant.js",
       "./NativeSchema": "./dist/platform/target/native.schema.js",
       "./Styles": "./dist/feature/resolve/resolve.pure.js",

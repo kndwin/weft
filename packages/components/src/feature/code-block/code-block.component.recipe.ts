@@ -1,9 +1,9 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as TokenColor from "@weft/design-system/TokenColor"
-import * as Variant from "@weft/design-system/Variant"
+import * as Recipe from "@weft/design-system/recipe"
+import * as TokenColor from "@weft/design-system/token-color"
+import * as Variant from "@weft/design-system/variant"
 import { CodeBlockParts } from "./code-block.parts.constant.ts"
 import { CodeToneSchema, ControlSizeSchema } from "../../platform/scale/scales.schema.ts"
-import * as Style from "@weft/design-system/Style"
+import * as Style from "@weft/design-system/style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
 export const CodeBlockBaseRecipe = Recipe.make(CodeBlockParts)({

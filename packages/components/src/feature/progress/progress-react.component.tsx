@@ -1,38 +1,37 @@
 import { Progress as BaseProgress } from "@base-ui/react/progress"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import type { ReactNode } from "react"
 import { ProgressWebRecipe } from "./progress.component.recipe.web.ts"
 
+const Root = ReactStyle.make(ProgressWebRecipe)(BaseProgress.Root)
+const Header = ReactStyle.make(ProgressWebRecipe, { slot: "header" })("div")
+const Label = ReactStyle.make(ProgressWebRecipe, { slot: "label" })(BaseProgress.Label)
+const Value = ReactStyle.make(ProgressWebRecipe, { slot: "value" })(BaseProgress.Value)
+const Track = ReactStyle.make(ProgressWebRecipe, { slot: "track" })(BaseProgress.Track)
+const Indicator = ReactStyle.make(ProgressWebRecipe, { slot: "indicator" })(BaseProgress.Indicator)
+
 export const ProgressReact = ({
   label,
   valueText,
-  className,
   ...root
 }: Omit<BaseProgress.Root.Props, "className" | "render" | "children"> & {
   readonly label: ReactNode
   readonly valueText?: string | undefined
-  readonly className?: string | undefined
-}) => {
-  const classes = getRecipeClasses({ recipe: ProgressWebRecipe, props: {} })
-  return (
-    <BaseProgress.Root
-      {...Match.value(valueText).pipe(
-        Match.when(undefined, () => ({})),
-        Match.orElse((text) => ({ getAriaValueText: () => text }))
-      )}
-      {...root}
-      className={composeClassName({ parts: [classes.root, className] })}
-    >
-      <div className={classes.header}>
-        <BaseProgress.Label className={classes.label}>{label}</BaseProgress.Label>
-        <BaseProgress.Value className={classes.value} aria-hidden="true">
-          {(formattedValue) => valueText ?? formattedValue}
-        </BaseProgress.Value>
-      </div>
-      <BaseProgress.Track className={classes.track}>
-        <BaseProgress.Indicator className={classes.indicator} />
-      </BaseProgress.Track>
-    </BaseProgress.Root>
-  )
-}
+}) => (
+  <Root
+    {...Match.value(valueText).pipe(
+      Match.when(undefined, () => ({})),
+      Match.orElse((text) => ({ getAriaValueText: () => text }))
+    )}
+    {...root}
+  >
+    <Header>
+      <Label>{label}</Label>
+      <Value aria-hidden="true">{(formattedValue) => valueText ?? formattedValue}</Value>
+    </Header>
+    <Track>
+      <Indicator />
+    </Track>
+  </Root>
+)

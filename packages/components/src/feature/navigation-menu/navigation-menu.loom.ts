@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { NavigationMenu } from "./navigation-menu.component.ts"
 
 export const NavigationMenuLoom = Loom.make({

@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { Section } from "./section.component.ts"
 
 export const SectionLoom = Loom.make({

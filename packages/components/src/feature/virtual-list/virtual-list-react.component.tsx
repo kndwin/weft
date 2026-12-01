@@ -1,8 +1,12 @@
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { VirtualListWebRecipe } from "./virtual-list.component.recipe.web.ts"
 import { getVirtualWindow } from "./virtual-list.pure.ts"
+
+const Viewport = ReactStyle.make(VirtualListWebRecipe, { slot: "viewport" })("div")
+const List = ReactStyle.make(VirtualListWebRecipe, { slot: "list" })("ul")
+const Item = ReactStyle.make(VirtualListWebRecipe, { slot: "item" })("li")
 
 export const VirtualListReact = ({
   label,
@@ -11,8 +15,7 @@ export const VirtualListReact = ({
   renderItem,
   initialCount = 20,
   overscan = 3,
-  onRangeChange,
-  className
+  onRangeChange
 }: {
   readonly label: string
   readonly count: number
@@ -21,9 +24,7 @@ export const VirtualListReact = ({
   readonly initialCount?: number | undefined
   readonly overscan?: number | undefined
   readonly onRangeChange?: ((range: { readonly start: number; readonly end: number }) => void) | undefined
-  readonly className?: string | undefined
 }) => {
-  const classes = getRecipeClasses({ recipe: VirtualListWebRecipe, props: {} })
   const viewportRef = useRef<HTMLDivElement | null>(null)
   const [scrollOffset, setScrollOffset] = useState(0)
   const [viewportSize, setViewportSize] = useState(0)
@@ -49,9 +50,8 @@ export const VirtualListReact = ({
   }, [range.start, range.end])
 
   return (
-    <div
+    <Viewport
       ref={viewportRef}
-      className={composeClassName({ parts: [classes.viewport, className] })}
       aria-label={label}
       tabIndex={Match.value(overflows).pipe(
         Match.when(true, () => 0),
@@ -59,8 +59,7 @@ export const VirtualListReact = ({
       )}
       onScroll={(event) => setScrollOffset(event.currentTarget.scrollTop)}
     >
-      <ul
-        className={classes.list}
+      <List
         role="list"
         style={{
           paddingBlockStart: range.paddingStart,
@@ -69,18 +68,11 @@ export const VirtualListReact = ({
         }}
       >
         {Array.from({ length: range.end - range.start }, (_, offset) => range.start + offset).map((index) => (
-          <li
-            key={`item-${index}`}
-            className={classes.item}
-            role="listitem"
-            aria-posinset={index + 1}
-            aria-setsize={count}
-            data-index={index}
-          >
+          <Item key={`item-${index}`} role="listitem" aria-posinset={index + 1} aria-setsize={count} data-index={index}>
             {renderItem(index)}
-          </li>
+          </Item>
         ))}
-      </ul>
-    </div>
+      </List>
+    </Viewport>
   )
 }

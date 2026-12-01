@@ -1,6 +1,6 @@
 import type { OpenTui } from "@effect/ui-opentui"
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import { getTuiStyles } from "@weft/engine-tui/styles"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { Array, Match } from "effect"
 import { ButtonTui } from "../../platform/button/button-tui.component.ts"
 import { MenuTuiRecipe } from "./menu.component.recipe.tui.ts"

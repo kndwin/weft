@@ -1,4 +1,4 @@
-import * as Loom from "@weft/loom/Loom"
+import * as Loom from "@weft/loom/loom"
 import { VirtualList } from "./virtual-list.component.ts"
 
 export const VirtualListLoom = Loom.make({

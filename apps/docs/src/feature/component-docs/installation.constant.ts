@@ -7,7 +7,7 @@ export const terminalInstallation = {
     'import * as OpenTui from "@effect/ui-opentui/OpenTui"',
     'import * as OpenTuiHost from "@effect/ui-opentui/OpenTuiHost"',
     'import { shadcnTui } from "@weft/theme-shadcn/tui"',
-    'import { LookSchema } from "@weft/design-system/ResolveSchema"',
+    'import { LookSchema } from "@weft/design-system/resolve-schema"',
     'import { Effect, Schema } from "effect"'
   ],
   theme: "shadcnTui",
@@ -22,7 +22,7 @@ export const nativeInstallation = {
     'import * as Native from "@effect/ui-native/Native"',
     'import * as NativeApp from "@effect/ui-native/NativeApp"',
     'import { shadcn } from "@weft/theme-shadcn"',
-    'import { LookSchema } from "@weft/design-system/ResolveSchema"',
+    'import { LookSchema } from "@weft/design-system/resolve-schema"',
     'import { Schema } from "effect"'
   ],
   theme: "shadcn",

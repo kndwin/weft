@@ -47,7 +47,7 @@ export const platformsConfig = `platforms: ["web", "terminal", "native"]`
 export const themeCommand = "pnpm weft theme shadcn --name brand"
 
 export const themeFile = `import { Tokens } from "./components/ui/tokens.ts"
-import * as Theme from "@weft/design-system/Theme"
+import * as Theme from "@weft/design-system/theme"
 import { Layer } from "effect"
 
 export const brand = Theme.make(Tokens, {
@@ -228,7 +228,7 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
   }
 ]
 
-export const reactWeftConfig = `import * as WeftConfig from "@weft/cli/WeftConfig"
+export const reactWeftConfig = `import * as WeftConfig from "@weft/cli/weft-config"
 
 export default WeftConfig.make({
   paths: { ui: "src/components/ui", themes: "src" },

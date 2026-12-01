@@ -4,7 +4,7 @@ import { ButtonWebRecipe } from "./button.component.recipe.web.ts"
 
 const StyledButton = ReactStyle.make(ButtonWebRecipe)(BaseButton)
 
-export type ButtonReactProps = Omit<ReactStyle.PropsOf<typeof StyledButton>, "render"> & {
+export type ButtonReactProps = Omit<ReactStyle.PropsOf<typeof StyledButton>, "render" | "as"> & {
   readonly loading?: boolean | undefined
   readonly pressed?: boolean | undefined
   readonly label?: string | undefined

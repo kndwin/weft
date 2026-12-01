@@ -8,7 +8,7 @@ import { NavigationMenuTui } from "@weft/components/navigation-menu-tui"
 import { SectionTui } from "@weft/components/section-tui"
 import { SeparatorTui } from "@weft/components/separator-tui"
 import { TextTui } from "@weft/components/text-tui"
-import { type Look, LookSchema } from "@weft/design-system/ResolveSchema"
+import { type Look, LookSchema } from "@weft/design-system/resolve-schema"
 import { Array as Arr, Match, Option, Schema } from "effect"
 
 const Msg = UiSchema.TaggedEnum({

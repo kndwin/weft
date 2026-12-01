@@ -20,11 +20,13 @@
     "./runtime": "./src/feature/recipe/runtime.pure.ts",
     "./vite": "./src/platform/vite/vite.build.ts",
     "./adapter": "./src/feature/adapter/adapter.pure.ts",
-    "./Web": "./src/platform/web/web.constant.ts",
-    "./Classes": "./src/feature/classes/classes.pure.ts",
+    "./web": "./src/platform/web/web.constant.ts",
+    "./classes": "./src/feature/classes/classes.pure.ts",
     "./Element": "./src/feature/classes/effect-ui-style.make.ts",
     "./effect-ui-style": "./src/feature/classes/effect-ui-style.make.ts",
-    "./react-style": "./src/feature/classes/react-style.make.ts"
+    "./react-style": "./src/feature/classes/react-style.make.ts",
+    "./Web": "./src/platform/web/web.constant.ts",
+    "./Classes": "./src/feature/classes/classes.pure.ts"
   },
   "publishConfig": {
     "exports": {
@@ -32,11 +34,13 @@
       "./runtime": "./dist/feature/recipe/runtime.pure.js",
       "./vite": "./dist/platform/vite/vite.build.js",
       "./adapter": "./dist/feature/adapter/adapter.pure.js",
-      "./Web": "./dist/platform/web/web.constant.js",
-      "./Classes": "./dist/feature/classes/classes.pure.js",
+      "./web": "./dist/platform/web/web.constant.js",
+      "./classes": "./dist/feature/classes/classes.pure.js",
       "./Element": "./dist/feature/classes/effect-ui-style.make.js",
       "./effect-ui-style": "./dist/feature/classes/effect-ui-style.make.js",
-      "./react-style": "./dist/feature/classes/react-style.make.js"
+      "./react-style": "./dist/feature/classes/react-style.make.js",
+      "./Web": "./dist/platform/web/web.constant.js",
+      "./Classes": "./dist/feature/classes/classes.pure.js"
     }
   },
   "scripts": {

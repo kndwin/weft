@@ -1,4 +1,4 @@
-import type { Choices } from "@weft/components/CustomizeSchema"
+import type { Choices } from "@weft/components/customize-schema"
 
 export const scales = [90, 100, 110] as const
 

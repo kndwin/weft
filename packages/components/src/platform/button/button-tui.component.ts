@@ -1,9 +1,9 @@
 import type { OpenTui } from "@effect/ui-opentui"
-import type * as Recipe from "@weft/design-system/Recipe"
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import * as Tui from "@weft/engine-tui/Tui"
+import type * as Recipe from "@weft/design-system/recipe"
+import { getTuiStyles } from "@weft/engine-tui/styles"
+import * as Tui from "@weft/engine-tui/tui"
 import { Match } from "effect"
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { ButtonTuiRecipe } from "./button.component.recipe.tui.ts"
 
 export type ButtonTuiOptions = Recipe.Props<typeof ButtonTuiRecipe> & {

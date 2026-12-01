@@ -1,8 +1,8 @@
-import * as Style from "@weft/design-system/Style"
-import * as Web from "@weft/engine-html-css/Web"
-import * as Recipe from "@weft/design-system/Recipe"
-import * as TokenColor from "@weft/design-system/TokenColor"
-import * as TokenLength from "@weft/design-system/TokenLength"
+import * as Style from "@weft/design-system/style"
+import * as Web from "@weft/engine-html-css/web"
+import * as Recipe from "@weft/design-system/recipe"
+import * as TokenColor from "@weft/design-system/token-color"
+import * as TokenLength from "@weft/design-system/token-length"
 import * as Tokens from "../../platform/token/contract.token.ts"
 import { CodeBlockBaseRecipe } from "./code-block.component.recipe.ts"
 

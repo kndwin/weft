@@ -6,8 +6,8 @@ import { SeparatorNative } from "@weft/components/separator-native"
 import { SwitchNative } from "@weft/components/switch-native"
 import { TextNative } from "@weft/components/text-native"
 import { ToggleGroupNative } from "@weft/components/toggle-group-native"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Match, Schema } from "effect"
 
 const toggles = [

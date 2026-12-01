@@ -1,4 +1,4 @@
-import * as LoomReact from "@weft/loom/LoomReact"
+import * as LoomReact from "@weft/loom/loom-react"
 import { ScrollAreaReact } from "./scroll-area-react.component.tsx"
 
 export const ScrollAreaReactLoom = LoomReact.make({

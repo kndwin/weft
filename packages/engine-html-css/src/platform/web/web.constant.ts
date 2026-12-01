@@ -1,9 +1,9 @@
-import * as EngineTarget from "@weft/design-system/EngineTarget"
-import * as Keyword from "@weft/design-system/Keyword"
-import type { Pseudo } from "@weft/design-system/KitSchema"
-import { type PortableDecl, portableProps } from "@weft/design-system/Rule"
-import type { Length, StyleValue } from "@weft/design-system/StyleSchema"
-import type { Ref } from "@weft/design-system/Token"
+import * as EngineTarget from "@weft/design-system/engine-target"
+import * as Keyword from "@weft/design-system/keyword"
+import type { Pseudo } from "@weft/design-system/kit-schema"
+import { type PortableDecl, portableProps } from "@weft/design-system/rule"
+import type { Length, StyleValue } from "@weft/design-system/style-schema"
+import type { Ref } from "@weft/design-system/token"
 import { Predicate, Schema } from "effect"
 import {
   AlignSchema,

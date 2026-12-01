@@ -1,4 +1,8 @@
-import { StepDiagramEdgeSchema, StepDiagramNodeSchema, StepDiagramStepSchema } from "@weft/components/StepDiagramSchema"
+import {
+  StepDiagramEdgeSchema,
+  StepDiagramNodeSchema,
+  StepDiagramStepSchema
+} from "@weft/components/step-diagram-schema"
 import { Schema } from "effect"
 
 export const LanguageSchema = Schema.Literals(["ts", "shell", "plain"])

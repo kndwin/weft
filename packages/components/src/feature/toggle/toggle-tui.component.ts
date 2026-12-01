@@ -1,8 +1,8 @@
 import type { OpenTui } from "@effect/ui-opentui"
-import type * as Recipe from "@weft/design-system/Recipe"
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import type { Look } from "@weft/engine-tui/StylesSchema"
-import * as Tui from "@weft/engine-tui/Tui"
+import type * as Recipe from "@weft/design-system/recipe"
+import { getTuiStyles } from "@weft/engine-tui/styles"
+import type { Look } from "@weft/engine-tui/styles-schema"
+import * as Tui from "@weft/engine-tui/tui"
 import { Match } from "effect"
 import { ToggleTuiRecipe } from "./toggle.component.recipe.tui.ts"
 

@@ -1,4 +1,4 @@
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Array, Match, Option } from "effect"
 import { useEffect, useId, useRef, useState, type DragEvent, type ReactNode } from "react"
 import { SortableListWebRecipe } from "./sortable-list.component.recipe.web.ts"
@@ -11,6 +11,12 @@ const flagOf = (on: boolean) =>
     Match.orElse(() => undefined)
   )
 
+const List = ReactStyle.make(SortableListWebRecipe, { slot: "list" })("ul")
+const Item = ReactStyle.make(SortableListWebRecipe, { slot: "item" })("li")
+const Handle = ReactStyle.make(SortableListWebRecipe, { slot: "handle" })("button")
+const Label = ReactStyle.make(SortableListWebRecipe, { slot: "label" })("span")
+const Status = ReactStyle.make(SortableListWebRecipe, { slot: "status" })("div")
+
 export const SortableListReact = ({
   label,
   items,
@@ -19,8 +25,7 @@ export const SortableListReact = ({
   renderTrailing,
   orientation = "vertical",
   disabled = false,
-  stacked = false,
-  className
+  stacked = false
 }: {
   readonly label: string
   readonly items: ReadonlyArray<{ readonly id: string; readonly label: string }>
@@ -30,9 +35,7 @@ export const SortableListReact = ({
   readonly orientation?: "horizontal" | "vertical" | undefined
   readonly disabled?: boolean | undefined
   readonly stacked?: boolean | undefined
-  readonly className?: string | undefined
 }) => {
-  const classes = getRecipeClasses({ recipe: SortableListWebRecipe, props: { stacked } })
   const dragType = `application/x-sortable-list-${useId()
     .replace(/[^a-z0-9]/gi, "")
     .toLowerCase()}`
@@ -178,10 +181,10 @@ export const SortableListReact = ({
     )
 
   return (
-    <div className={className}>
-      <ul
+    <div>
+      <List
         ref={listRef}
-        className={classes.list}
+        stacked={stacked}
         aria-label={label}
         data-orientation={orientation}
         data-moving={flagOf(move !== undefined)}
@@ -228,8 +231,9 @@ export const SortableListReact = ({
         }
       >
         {items.map((item) => (
-          <li
+          <Item
             key={item.id}
+            stacked={stacked}
             ref={(node) => {
               Match.value(node).pipe(
                 Match.when(null, () => undefined),
@@ -239,7 +243,6 @@ export const SortableListReact = ({
                 rows.current.delete(item.id)
               }
             }}
-            className={classes.item}
             draggable={Match.value(disabled).pipe(
               Match.when(true, () => undefined),
               Match.orElse(() => true)
@@ -296,7 +299,7 @@ export const SortableListReact = ({
               )
             }
           >
-            <button
+            <Handle
               ref={(node) => {
                 Match.value(node).pipe(
                   Match.when(null, () => undefined),
@@ -307,7 +310,7 @@ export const SortableListReact = ({
                 }
               }}
               type="button"
-              className={classes.handle}
+              stacked={stacked}
               aria-label={`Reorder ${item.label}`}
               aria-pressed={keyboard && move?.id === item.id}
               disabled={disabled}
@@ -367,18 +370,18 @@ export const SortableListReact = ({
               }}
             >
               ⠿
-            </button>
-            <span className={classes.label}>{item.label}</span>
+            </Handle>
+            <Label stacked={stacked}>{item.label}</Label>
             {renderTrailing?.(item)}
-          </li>
+          </Item>
         ))}
-      </ul>
-      <div className={classes.status} role="status" aria-live="polite" aria-atomic="true">
+      </List>
+      <Status stacked={stacked} role="status" aria-live="polite" aria-atomic="true">
         {Match.value(announcement).pipe(
           Match.when(undefined, () => ""),
           Match.orElse(({ id, action, position }) => [labelOf(id), action, `${position} of ${count}`].join(", "))
         )}
-      </div>
+      </Status>
     </div>
   )
 }

@@ -8,8 +8,8 @@ import { RadioGroupTui } from "@weft/components/radio-group-tui"
 import { SectionTui } from "@weft/components/section-tui"
 import { SelectTui } from "@weft/components/select-tui"
 import { TextTui } from "@weft/components/text-tui"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Match, Schema } from "effect"
 
 const steps = ["Account", "Workspace", "Plan", "Review"]

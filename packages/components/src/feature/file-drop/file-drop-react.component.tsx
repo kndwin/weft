@@ -1,4 +1,4 @@
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import { useState, type ReactNode } from "react"
 import { FileDropWebRecipe } from "./file-drop.component.recipe.web.ts"
@@ -11,6 +11,11 @@ const flagOf = (on: boolean) =>
     Match.orElse(() => undefined)
   )
 
+const Root = ReactStyle.make(FileDropWebRecipe)("div")
+const Label = ReactStyle.make(FileDropWebRecipe, { slot: "label" })("span")
+const Trigger = ReactStyle.make(FileDropWebRecipe, { slot: "trigger" })("button")
+const Hint = ReactStyle.make(FileDropWebRecipe, { slot: "hint" })("p")
+
 export const FileDropReact = ({
   label,
   trigger = "Choose files",
@@ -20,8 +25,7 @@ export const FileDropReact = ({
   disabled = false,
   onPick,
   onReject,
-  onDragOverChange,
-  className
+  onDragOverChange
 }: {
   readonly label: ReactNode
   readonly trigger?: ReactNode
@@ -32,9 +36,7 @@ export const FileDropReact = ({
   readonly onPick?: ((files: ReadonlyArray<File>) => void) | undefined
   readonly onReject?: ((reason: FileDropRejectReason, files: ReadonlyArray<File>) => void) | undefined
   readonly onDragOverChange?: ((over: boolean) => void) | undefined
-  readonly className?: string | undefined
 }) => {
-  const classes = getRecipeClasses({ recipe: FileDropWebRecipe, props: {} })
   const [over, setOver] = useState(false)
   const changeOver = (next: boolean) =>
     Match.value(next === over).pipe(
@@ -64,8 +66,7 @@ export const FileDropReact = ({
     input.click()
   }
   return (
-    <div
-      className={composeClassName({ parts: [classes.root, className] })}
+    <Root
       data-drag-over={flagOf(over && !disabled)}
       data-disabled={flagOf(disabled)}
       onDragEnter={() =>
@@ -90,10 +91,9 @@ export const FileDropReact = ({
         receive(Array.from(event.dataTransfer.files))
       }}
     >
-      <span className={classes.label}>{label}</span>
-      <button
+      <Label>{label}</Label>
+      <Trigger
         type="button"
-        className={classes.trigger}
         disabled={disabled}
         data-disabled={flagOf(disabled)}
         onClick={() =>
@@ -104,8 +104,8 @@ export const FileDropReact = ({
         }
       >
         {trigger}
-      </button>
-      <p className={classes.hint}>{hint}</p>
-    </div>
+      </Trigger>
+      <Hint>{hint}</Hint>
+    </Root>
   )
 }

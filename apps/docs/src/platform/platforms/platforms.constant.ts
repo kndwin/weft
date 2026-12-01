@@ -1,4 +1,4 @@
-import { mapCssColorToHex } from "@weft/design-system/Color"
+import { mapCssColorToHex } from "@weft/design-system/color"
 import { shadcnTui } from "@weft/theme-shadcn/tui"
 import { Option, Record } from "effect"
 import type { PlatformEntry } from "./platforms.schema.ts"

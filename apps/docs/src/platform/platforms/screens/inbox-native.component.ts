@@ -7,7 +7,7 @@ import { SectionNative } from "@weft/components/section-native"
 import { SeparatorNative } from "@weft/components/separator-native"
 import { TextNative } from "@weft/components/text-native"
 import { ToggleGroupNative } from "@weft/components/toggle-group-native"
-import { type Look, LookSchema } from "@weft/design-system/ResolveSchema"
+import { type Look, LookSchema } from "@weft/design-system/resolve-schema"
 import { Array as Arr, Match, Option, Schema } from "effect"
 
 const Msg = UiSchema.TaggedEnum({

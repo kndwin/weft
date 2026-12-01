@@ -1,7 +1,7 @@
 import type * as UiNative from "@effect/ui-native/Native"
-import type * as Recipe from "@weft/design-system/Recipe"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { getNativeStyles } from "@weft/engine-native/Styles"
+import type * as Recipe from "@weft/design-system/recipe"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { getNativeStyles } from "@weft/engine-native/styles"
 import { TextNative } from "../../platform/text/text-native.component.ts"
 import { SectionNativeRecipe } from "./section.component.recipe.native.ts"
 

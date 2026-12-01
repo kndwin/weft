@@ -1,5 +1,5 @@
-import type * as Recipe from "@weft/design-system/Recipe"
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import type * as Recipe from "@weft/design-system/recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { Collapsible as KitCollapsible } from "@effect/ui-kit/Collapsible"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"

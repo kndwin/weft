@@ -1,6 +1,6 @@
-import type * as Recipe from "@weft/design-system/Recipe"
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import type * as Recipe from "@weft/design-system/recipe"
+import { getTuiStyles } from "@weft/engine-tui/styles"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { TuiBox, TuiText } from "../../platform/opentui-react/opentui-react.component.tsx"
 import { NavigationMenuTuiRecipe } from "./navigation-menu.component.recipe.tui.ts"
 

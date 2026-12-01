@@ -3,8 +3,8 @@ import * as Native from "@effect/ui-native/Native"
 import { MenuNative } from "@weft/components/menu-native"
 import { SortableListNative } from "@weft/components/sortable-list-native"
 import { TextNative } from "@weft/components/text-native"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Array, Match, Schema } from "effect"
 
 const Msg = UiSchema.TaggedEnum({

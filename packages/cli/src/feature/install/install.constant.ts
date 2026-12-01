@@ -40,7 +40,7 @@ export const tsconfig = `{
 }
 `
 
-export const weftConfig = `import * as WeftConfig from "@weft/cli/WeftConfig"
+export const weftConfig = `import * as WeftConfig from "@weft/cli/weft-config"
 
 export default WeftConfig.make({
   paths: { ui: "src/components/ui", themes: "src" },

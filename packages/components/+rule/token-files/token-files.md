@@ -14,7 +14,7 @@ component, so ask before you change it.
 ## ✅
 
 ```ts good
-import * as TokenColor from "@weft/design-system/TokenColor"
+import * as TokenColor from "@weft/design-system/token-color"
 
 export const Colors = TokenColor.make("color", ["surface", "accent"])
 export const Tokens = { Colors }

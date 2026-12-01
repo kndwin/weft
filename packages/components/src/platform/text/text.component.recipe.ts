@@ -1,8 +1,8 @@
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Variant from "@weft/design-system/Variant"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Variant from "@weft/design-system/variant"
 import { TextParts } from "./text.parts.constant.ts"
 import { TextSizeSchema, TextToneSchema, TextWeightSchema } from "../../platform/scale/scales.schema.ts"
-import * as Style from "@weft/design-system/Style"
+import * as Style from "@weft/design-system/style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
 export const TextBaseRecipe = Recipe.make(TextParts)({

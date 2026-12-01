@@ -1,6 +1,6 @@
-import { LoomLoader } from "@weft/loom/Canvas"
-import type * as Loom from "@weft/loom/Loom"
-import type * as LoomReact from "@weft/loom/LoomReact"
+import { LoomLoader } from "@weft/loom/canvas"
+import type * as Loom from "@weft/loom/loom"
+import type * as LoomReact from "@weft/loom/loom-react"
 import { Array, Effect, Layer, Match, Option, Predicate } from "effect"
 
 const effectUiLooms = import.meta.glob<Readonly<Record<string, unknown>>>(

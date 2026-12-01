@@ -11,7 +11,7 @@ import type {
 } from "./component-docs.schema.ts"
 import { getInstallation, getReactInstallation } from "./installation.pure.ts"
 import { reactWebUsage } from "./installation.constant.ts"
-import { mapPathToRecipeFile, mapSourcesToRenames, mapSourceToRecipeSource } from "@weft/cli/RecipeMap"
+import { mapPathToRecipeFile, mapSourcesToRenames, mapSourceToRecipeSource } from "@weft/cli/recipe-map"
 import type { Page } from "../../platform/content/content.schema.ts"
 import type { Platform } from "../../platform/platforms/platforms.schema.ts"
 import type { GetInstallationInput } from "./installation.schema.ts"

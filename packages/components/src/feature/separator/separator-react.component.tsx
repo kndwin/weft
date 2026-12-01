@@ -1,27 +1,23 @@
 import { Separator as BaseSeparator } from "@base-ui/react/separator"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import { SeparatorBaseRecipe } from "./separator.component.recipe.ts"
 
+const Root = ReactStyle.make(SeparatorBaseRecipe, { forward: ["orientation"] })(BaseSeparator)
+
 export const SeparatorReact = ({
   decorative,
-  className,
   orientation = "horizontal",
   ...root
-}: Omit<BaseSeparator.Props, "className" | "render"> & {
+}: Omit<ReactStyle.PropsOf<typeof Root>, "render" | "as"> & {
   readonly decorative?: boolean | undefined
-  readonly className?: string | undefined
-}) => {
-  const classes = getRecipeClasses({ recipe: SeparatorBaseRecipe, props: { orientation } })
-  return (
-    <BaseSeparator
-      {...root}
-      orientation={orientation}
-      {...Match.value(decorative).pipe(
-        Match.when(true, () => ({ role: "none" })),
-        Match.orElse(() => ({}))
-      )}
-      className={composeClassName({ parts: [classes.root, className] })}
-    />
-  )
-}
+}) => (
+  <Root
+    {...root}
+    orientation={orientation}
+    {...Match.value(decorative).pipe(
+      Match.when(true, () => ({ role: "none" })),
+      Match.orElse(() => ({}))
+    )}
+  />
+)

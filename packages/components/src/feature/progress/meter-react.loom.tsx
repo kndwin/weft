@@ -1,4 +1,4 @@
-import * as LoomReact from "@weft/loom/LoomReact"
+import * as LoomReact from "@weft/loom/loom-react"
 import { MeterReact } from "./meter-react.component.tsx"
 
 export const MeterReactLoom = LoomReact.make({

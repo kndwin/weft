@@ -1,6 +1,6 @@
-import * as Recipe from "@weft/design-system/Recipe"
+import * as Recipe from "@weft/design-system/recipe"
 import { FieldParts } from "./field.parts.constant.ts"
-import * as Style from "@weft/design-system/Style"
+import * as Style from "@weft/design-system/style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
 export const FieldBaseRecipe = Recipe.make(FieldParts)({

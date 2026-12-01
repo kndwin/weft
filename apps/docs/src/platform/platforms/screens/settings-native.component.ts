@@ -8,8 +8,8 @@ import { SectionNative } from "@weft/components/section-native"
 import { SelectNative } from "@weft/components/select-native"
 import { SwitchNative } from "@weft/components/switch-native"
 import { TextNative } from "@weft/components/text-native"
-import type { Look } from "@weft/design-system/ResolveSchema"
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import type { Look } from "@weft/design-system/resolve-schema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Match, Schema } from "effect"
 
 const notifications = [

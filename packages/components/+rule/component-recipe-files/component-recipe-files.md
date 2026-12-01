@@ -14,14 +14,14 @@ overrides to static CSS at build time, `@weft/engine-tui` resolves terminal over
 They are data files, so `+rule/pure-files/pure-files.md` applies too.
 
 **Recipe values are typed.** A recipe takes only portable properties, and its types reject anything
-else. Keywords and numbers come from `@weft/design-system/Style` (`Style.Display.Flex`,
+else. Keywords and numbers come from `@weft/design-system/style` (`Style.Display.Flex`,
 `Style.Length.Zero`, `Style.Opacity({ value: 0.5 })`), and lengths, colours, fonts, weights and
 durations are tokens: a named key is a PascalCase member (`Tokens.Weight.Semibold`, `Tokens.Radius.Full`) and a
 numbered step is called with its key (`Tokens.Spacing({ value: 3 })`, `Tokens.Accent({ value: 9 })`),
 or derived from them (`TokenColor.makeAlpha({ color, percent })`). Colours are Radix-style scales, 1 to 12.
 
 **Overrides take their target's styles, typed too.** A web override takes cursors, transitions, radii,
-shadows, grid, `calc()` and media queries, each as a constructor from `@weft/engine-html-css/Web`
+shadows, grid, `calc()` and media queries, each as a constructor from `@weft/engine-html-css/web`
 (`Web.Cursor.Pointer`, `Web.OutlineStyle.Solid`), never a string. Colours,
 lengths, durations and shadows are still tokens. No raw `#hex`, `rgb()`, `oklch()`, `12px`, `1rem` or `150ms`, in any kind,
 and no `Style.Length.Px`: a length is a token.
@@ -35,8 +35,8 @@ variant's Schema must be styled.
 ## ✅
 
 ```ts good
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
 import { ButtonParts } from "./button.parts.constant.ts"
 import * as Tokens from "./contract.token.ts"
 
@@ -48,8 +48,8 @@ export const ButtonBaseRecipe = Recipe.make(ButtonParts)({
 ## ✅ an override for one target
 
 ```ts good
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Web from "@weft/engine-html-css/Web"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Web from "@weft/engine-html-css/web"
 import { ButtonBaseRecipe } from "./button.component.recipe.ts"
 import * as Tokens from "./contract.token.ts"
 
@@ -64,8 +64,8 @@ export const ButtonWebRecipe = Recipe.makeOverride(
 ## ❌ raw value → component-recipe-files/tokens-only
 
 ```ts bad
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Web from "@weft/engine-html-css/Web"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Web from "@weft/engine-html-css/web"
 import { ButtonBaseRecipe } from "./button.component.recipe.ts"
 
 export const ButtonWebRecipe = Recipe.makeOverride(
@@ -77,8 +77,8 @@ export const ButtonWebRecipe = Recipe.makeOverride(
 ## ❌ a raw length → component-recipe-files/no-raw-length
 
 ```ts bad
-import * as Recipe from "@weft/design-system/Recipe"
-import * as Style from "@weft/design-system/Style"
+import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
 import { ButtonParts } from "./button.parts.constant.ts"
 
 export const ButtonBaseRecipe = Recipe.make(ButtonParts)({ base: { root: { gap: Style.Length.Px({ value: 12 }) } } })

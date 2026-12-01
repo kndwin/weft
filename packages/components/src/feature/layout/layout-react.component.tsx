@@ -1,6 +1,4 @@
-import type * as Recipe from "@weft/design-system/Recipe"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
-import type { ElementType, HTMLAttributes } from "react"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import {
   LayoutContentWebRecipe,
   LayoutFooterWebRecipe,
@@ -10,50 +8,14 @@ import {
   LayoutWebRecipe
 } from "./layout.component.recipe.web.ts"
 
-type ElementProps = Omit<HTMLAttributes<HTMLElement>, "className"> & {
-  readonly as?: ElementType | undefined
-  readonly className?: string | undefined
-}
+export const LayoutReact = ReactStyle.make(LayoutWebRecipe)("div")
 
-export const LayoutReact = ({ as: Component = "div", className, ...element }: ElementProps) => {
-  const classes = getRecipeClasses({ recipe: LayoutWebRecipe, props: {} })
-  return <Component {...element} className={composeClassName({ parts: [classes.root, className] })} />
-}
+export const LayoutHeaderReact = ReactStyle.make(LayoutHeaderWebRecipe)("header")
 
-export const LayoutHeaderReact = ({ as: Component = "header", className, ...element }: ElementProps) => {
-  const classes = getRecipeClasses({ recipe: LayoutHeaderWebRecipe, props: {} })
-  return <Component {...element} className={composeClassName({ parts: [classes.root, className] })} />
-}
+export const LayoutPanelReact = ReactStyle.make(LayoutPanelWebRecipe)("aside")
 
-export const LayoutPanelReact = ({
-  as: Component = "aside",
-  side,
-  flush,
-  drawer,
-  collapse,
-  className,
-  ...element
-}: ElementProps & Recipe.Props<typeof LayoutPanelWebRecipe>) => {
-  const classes = getRecipeClasses({ recipe: LayoutPanelWebRecipe, props: { side, flush, drawer, collapse } })
-  return <Component {...element} className={composeClassName({ parts: [classes.root, className] })} />
-}
+export const LayoutContentReact = ReactStyle.make(LayoutContentWebRecipe)("main")
 
-export const LayoutContentReact = ({ as: Component = "main", className, ...element }: ElementProps) => {
-  const classes = getRecipeClasses({ recipe: LayoutContentWebRecipe, props: {} })
-  return <Component {...element} className={composeClassName({ parts: [classes.root, className] })} />
-}
+export const LayoutFooterReact = ReactStyle.make(LayoutFooterWebRecipe)("footer")
 
-export const LayoutFooterReact = ({ as: Component = "footer", className, ...element }: ElementProps) => {
-  const classes = getRecipeClasses({ recipe: LayoutFooterWebRecipe, props: {} })
-  return <Component {...element} className={composeClassName({ parts: [classes.root, className] })} />
-}
-
-export const LayoutSlotReact = ({
-  as: Component = "div",
-  show,
-  className,
-  ...element
-}: ElementProps & Recipe.Props<typeof LayoutSlotWebRecipe>) => {
-  const classes = getRecipeClasses({ recipe: LayoutSlotWebRecipe, props: { show } })
-  return <Component {...element} className={composeClassName({ parts: [classes.root, className] })} />
-}
+export const LayoutSlotReact = ReactStyle.make(LayoutSlotWebRecipe)("div")

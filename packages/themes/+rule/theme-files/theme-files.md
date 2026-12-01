@@ -21,7 +21,7 @@ an app provides services: `Layer.succeed(Tokens.Colors, { … })`, one per group
 
 ```ts good
 import { Tokens } from "@weft/components/tokens"
-import * as Theme from "@weft/design-system/Theme"
+import * as Theme from "@weft/design-system/theme"
 import { Layer } from "effect"
 
 export const brand = Theme.make(Tokens, { name: "brand", layer: Layer.empty as never })

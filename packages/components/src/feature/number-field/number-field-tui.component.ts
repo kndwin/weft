@@ -1,7 +1,7 @@
 import type { OpenTui } from "@effect/ui-opentui"
-import { getTuiStyles } from "@weft/engine-tui/Styles"
-import * as Tui from "@weft/engine-tui/Tui"
-import type { Look } from "@weft/engine-tui/StylesSchema"
+import { getTuiStyles } from "@weft/engine-tui/styles"
+import * as Tui from "@weft/engine-tui/tui"
+import type { Look } from "@weft/engine-tui/styles-schema"
 import { Match } from "effect"
 import { NumberFieldTuiRecipe } from "./number-field.component.recipe.tui.ts"
 

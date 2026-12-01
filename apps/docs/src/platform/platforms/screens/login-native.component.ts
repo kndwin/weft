@@ -5,7 +5,7 @@ import { CheckboxNative } from "@weft/components/checkbox-native"
 import { FieldNative } from "@weft/components/field-native"
 import { SeparatorNative } from "@weft/components/separator-native"
 import { TextNative } from "@weft/components/text-native"
-import { LookSchema } from "@weft/design-system/ResolveSchema"
+import { LookSchema } from "@weft/design-system/resolve-schema"
 import { Match, Schema } from "effect"
 
 const Msg = UiSchema.TaggedEnum({

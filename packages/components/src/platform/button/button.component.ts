@@ -1,5 +1,5 @@
-import type * as Recipe from "@weft/design-system/Recipe"
-import { getRecipeClasses } from "@weft/engine-html-css/Classes"
+import type * as Recipe from "@weft/design-system/recipe"
+import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { Button as KitButton, type ButtonElement } from "@effect/ui-kit/Button"
 import { Html } from "@effect/ui/html"
 import type * as View from "@effect/ui/View"

@@ -1,6 +1,6 @@
-import * as EngineTarget from "@weft/design-system/EngineTarget"
-import type { Length } from "@weft/design-system/StyleSchema"
-import type { Ref } from "@weft/design-system/Token"
+import * as EngineTarget from "@weft/design-system/engine-target"
+import type { Length } from "@weft/design-system/style-schema"
+import type { Ref } from "@weft/design-system/token"
 import { Predicate, Schema } from "effect"
 import type { NativeOnly } from "./native.schema.ts"
 

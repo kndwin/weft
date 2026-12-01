@@ -1,24 +1,25 @@
 import { Slider as BaseSlider } from "@base-ui/react/slider"
-import { composeClassName, getRecipeClasses } from "@weft/engine-html-css/Classes"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { SliderWebRecipe } from "./slider.component.recipe.web.ts"
+
+const Root = ReactStyle.make(SliderWebRecipe)(BaseSlider.Root<number>)
+const Control = ReactStyle.make(SliderWebRecipe, { slot: "control" })(BaseSlider.Control)
+const Track = ReactStyle.make(SliderWebRecipe, { slot: "track" })(BaseSlider.Track)
+const Indicator = ReactStyle.make(SliderWebRecipe, { slot: "indicator" })(BaseSlider.Indicator)
+const Thumb = ReactStyle.make(SliderWebRecipe, { slot: "thumb" })(BaseSlider.Thumb)
 
 export const SliderReact = ({
   label,
-  className,
   ...root
-}: Omit<BaseSlider.Root.Props<number>, "className" | "render" | "children"> & {
+}: Omit<ReactStyle.PropsOf<typeof Root>, "render" | "children" | "as"> & {
   readonly label: string
-  readonly className?: string | undefined
-}) => {
-  const classes = getRecipeClasses({ recipe: SliderWebRecipe, props: {} })
-  return (
-    <BaseSlider.Root {...root} className={composeClassName({ parts: [classes.root, className] })}>
-      <BaseSlider.Control className={classes.control}>
-        <BaseSlider.Track className={classes.track}>
-          <BaseSlider.Indicator className={classes.indicator} />
-          <BaseSlider.Thumb className={classes.thumb} style={{ translate: "none" }} aria-label={label} />
-        </BaseSlider.Track>
-      </BaseSlider.Control>
-    </BaseSlider.Root>
-  )
-}
+}) => (
+  <Root {...root}>
+    <Control>
+      <Track>
+        <Indicator />
+        <Thumb style={{ translate: "none" }} aria-label={label} />
+      </Track>
+    </Control>
+  </Root>
+)
