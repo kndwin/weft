@@ -7,15 +7,7 @@ import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
 import { Match } from "effect"
 import { Heading, Logo } from "../../platform/ui/ui.view.ts"
-import {
-  heroCards,
-  heroCode,
-  heroCodeTitle,
-  heroTagline,
-  heroText,
-  heroTitle,
-  introductionSections
-} from "./introduction.constant.ts"
+import { heroCards, heroCode, heroTagline, heroText, heroTitle, introductionSections } from "./introduction.constant.ts"
 import type { IntroductionLinks } from "./introduction.schema.ts"
 
 const Hero = <Msg>(h: Html.H<Msg>, links: IntroductionLinks) =>
@@ -50,7 +42,7 @@ export const IntroductionPage = <Msg>(h: Html.H<Msg>, links: IntroductionLinks) 
     Grid(h.div, { columns: "3", gap: "3", stack: true }).children(
       ...heroCards.map((card) => Card(h, card.label, card.title, card.text))
     ),
-    CodeBlock(h, { code: heroCode, title: heroCodeTitle, language: "ts", key: "introduction-recipe" })
+    CodeBlock(h, { code: heroCode, language: "ts", key: "introduction-recipe" })
   ),
   ...introductionSections.map((section) =>
     VStack(h.section, { gap: "3" }).children(

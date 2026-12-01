@@ -6,7 +6,6 @@ import { systemPages } from "../../feature/system/system.constant.ts"
 import {
   heroCards,
   heroCode,
-  heroCodeTitle,
   heroTagline,
   heroText,
   introductionSections
@@ -75,7 +74,7 @@ const getBodyMarkdown = (page: Page): ReadonlyArray<string> =>
       [
         "## Three things you own",
         ...heroCards.map((card) => `- **${card.title}** (\`${card.label}\`): ${card.text}`),
-        mapBlockToMarkdown({ block: CodeBlockSchema.make({ code: heroCode, title: heroCodeTitle, language: "ts" }) })
+        mapBlockToMarkdown({ block: CodeBlockSchema.make({ code: heroCode, language: "ts" }) })
       ].join("\n\n"),
       ...introductionSections.map((section) => getSectionMarkdown(section))
     ]),
