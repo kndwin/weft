@@ -9,7 +9,7 @@ export const llmsSections: ReadonlyArray<ContentSection> = [
         text: "Add .md to any page address, or press Copy page. The introduction is /index.md."
       }),
       CodeBlockSchema.make({
-        code: [`${siteUrl}/index.md`, `${siteUrl}/get-started.md`, `${siteUrl}/components/button.md`].join("\n"),
+        code: [`${siteUrl}/index.md`, `${siteUrl}/guide/get-started.md`, `${siteUrl}/components/button.md`].join("\n"),
         language: "plain"
       }),
       TextBlockSchema.make({

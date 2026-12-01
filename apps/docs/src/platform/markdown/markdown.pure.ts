@@ -13,7 +13,7 @@ import { themesIntro, themingSections } from "../../feature/theming/theming.cons
 import { CodeBlockSchema, type ContentSection } from "../content/block.schema.ts"
 import { sources } from "../content/content.constant.ts"
 import type { Page } from "../content/content.schema.ts"
-import { siteDescription, siteUrl } from "../content/site.constant.ts"
+import { siteDescription, siteTitle, siteUrl } from "../content/site.constant.ts"
 import { mapSourceToRecipe } from "../example/example.pure.map.ts"
 import { examples } from "../example/registry.constant.ts"
 import { getThemeVars } from "../theme/theme.pure.ts"
@@ -133,7 +133,7 @@ export const getPagePath = ({ page }: GetPageMarkdownInput): string =>
     Match.orElse(() =>
       Match.value(page.id).pipe(
         Match.when("introduction", () => "/"),
-        Match.orElse((id) => `/${id}`)
+        Match.orElse((id) => `/guide/${id}`)
       )
     )
   )
@@ -182,8 +182,14 @@ const getShellPath = (path: string) =>
     Match.orElse((route) => `${route}.html`)
   )
 
+export const getPageTitle = ({ page }: GetPageMarkdownInput): string =>
+  Match.value(page.id).pipe(
+    Match.when("introduction", () => siteTitle),
+    Match.orElse(() => `${page.title} · weft`)
+  )
+
 export const getPageShell = ({ page, shell }: GetPageShellInput): string => {
-  const title = escapeAttribute(`${page.title} · weft`)
+  const title = escapeAttribute(getPageTitle({ page }))
   const description = escapeAttribute(page.lead)
   const site = escapeAttribute(siteDescription)
   return shell

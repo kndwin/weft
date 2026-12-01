@@ -418,21 +418,21 @@ export const pages: ReadonlyArray<Page> = [
   {
     id: "theming",
     area: "Guide",
-    section: "Start",
+    section: "Concepts",
     title: "Theming",
     lead: "Pick a theme, tune it in the Theme panel, and copy the result into your app."
   },
   {
     id: "tokens",
     area: "Guide",
-    section: "Start",
+    section: "Concepts",
     title: "Tokens",
     lead: "Every token, with its value in your current theme and mode."
   },
   {
     id: "llms",
     area: "Guide",
-    section: "Start",
+    section: "Tooling",
     title: "LLMs",
     lead: "Every page as Markdown, plus llms.txt and llms-full.txt, for coding agents."
   },
