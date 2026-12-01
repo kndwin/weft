@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { getLlmsIndex, getMarkdownPath, getPageMarkdown, getShellFiles } from "./markdown.pure.ts"
+import { getLlmsIndex, getMarkdownPath, getPageMarkdown, getPageTitle, getShellFiles } from "./markdown.pure.ts"
 
 const button = {
   id: "button",
@@ -72,5 +72,16 @@ describe("getShellFiles", () => {
     assert.include(files[1]?.content, "<title>Button · weft</title>")
     assert.include(files[1]?.content, 'href="https://weft-docs.kndwin.workers.dev/components/button"')
     assert.include(files[1]?.content, '<meta property="og:title" content="Button · weft" />')
+  })
+})
+
+describe("getPageTitle", () => {
+  it("names the site on the introduction, and the page elsewhere", () => {
+    // Arrange
+    const pages = [introduction, button]
+    // Act
+    const titles = pages.map((page) => getPageTitle({ page }))
+    // Assert
+    assert.deepStrictEqual(titles, ["weft · a themeable design system", "Button · weft"])
   })
 })
