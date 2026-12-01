@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { getInstallationSection, getLoomSection, getReactSection } from "./component-docs.pure.ts"
+import { getInstallationSection, getLoomSection, getReactSections } from "./component-docs.pure.ts"
 
 describe("getInstallationSection", () => {
   it("installs with weft add and shows the recipe and its web override as they land in your app", () => {
@@ -106,7 +106,7 @@ describe("getLoomSection imports", () => {
   })
 })
 
-describe("getReactSection", () => {
+describe("getReactSections", () => {
   const page = {
     id: "button",
     area: "Components" as const,
@@ -123,14 +123,20 @@ describe("getReactSection", () => {
     }
   }
 
-  it("offers the React version after the Effect UI one, as it lands in your app", () => {
+  it("installs the React version and shows its loom, as they land in your app", () => {
     // Arrange
     const input = { page }
     // Act
-    const [section] = getReactSection(input)
+    const sections = getReactSections(input)
     // Assert
-    const codes = section?.blocks.flatMap((block) => ("code" in block && [block.code]) || []) ?? []
-    assert.strictEqual(section?.heading, "React")
+    const codes = sections.flatMap((section) =>
+      section.blocks.flatMap((block) => ("code" in block && [block.code]) || [])
+    )
+    assert.deepStrictEqual(
+      sections.map((section) => section.heading),
+      ["Installation", "Loom"]
+    )
+    assert.include(codes, "/__weft/loom?story=Button&renderer=react")
     assert.include(codes, "pnpm weft add button --renderer react")
     assert.include(codes, "export const Button = () => null")
     assert.isTrue(
@@ -138,12 +144,12 @@ describe("getReactSection", () => {
     )
   })
 
-  it("is empty when the platform has no React version", () => {
+  it("says so when the platform has no React version", () => {
     // Arrange
     const input = { page, platform: "terminal" as const }
     // Act
-    const sections = getReactSection(input)
+    const [section] = getReactSections(input)
     // Assert
-    assert.deepStrictEqual(sections, [])
+    assert.deepStrictEqual(section?.blocks, [{ _tag: "Text", text: "No React version on this platform yet." }])
   })
 })

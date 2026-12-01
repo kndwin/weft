@@ -93,49 +93,66 @@ const getReactSource = (page: Page, platform: Platform) =>
     Match.orElse(() => page.reactNative)
   )
 
-const getReactUsage = (page: Page, platform: Platform, usage: string) =>
-  Match.value(platform).pipe(
-    Match.when("web", () =>
-      Option.match(Option.fromNullishOr(page.reactLoom), {
-        onNone: () => [],
-        onSome: (loom) => {
-          const copied = getCopiedFile(loom, Option.toArray(Option.fromNullishOr(page.react)))
-          return [
+const getLoomTitle = (source: string, fallback: string) => /title:\s*"([^"]+)"/.exec(source)?.[1] ?? fallback
+
+const getReactLoomSection = (page: Page): ReadonlyArray<ContentSection> =>
+  Option.match(Option.fromNullishOr(page.reactLoom), {
+    onNone: () => [],
+    onSome: (loom) => {
+      const copied = getCopiedFile(loom, Option.toArray(Option.fromNullishOr(page.react)))
+      return [
+        {
+          heading: "Loom",
+          blocks: [
             TextBlockSchema.make({
-              text: "Its loom shows it in use, and plays in Loom at the same address with &renderer=react."
+              text: "weft add also copies the React loom file: a playground and scenarios for it in Loom. Run pnpm dev and open it at this address, or pass --no-loom to skip it."
+            }),
+            CodeBlockSchema.make({
+              code: `/__weft/loom?story=${encodeURIComponent(getLoomTitle(loom.source, page.title))}&renderer=react`,
+              language: "plain"
             }),
             CodeBlockSchema.make({ code: copied.code, title: copied.title, lineNumbers: true, collapsible: true })
           ]
         }
-      })
-    ),
-    Match.orElse(() => [
-      CodeBlockSchema.make({ code: usage, title: "src/main.tsx", lineNumbers: true, collapsible: true })
-    ])
-  )
+      ]
+    }
+  })
 
-export const getReactSection = ({
+export const getReactSections = ({
   page,
   platform = "web",
   specimen = {}
 }: GetReactSectionInput): ReadonlyArray<ContentSection> =>
   Option.match(Option.fromNullishOr(getReactSource(page, platform)), {
-    onNone: () => [],
+    onNone: () => [
+      {
+        heading: "Installation",
+        blocks: [TextBlockSchema.make({ text: "No React version on this platform yet." })]
+      }
+    ],
     onSome: (react) => {
       const installation = getReactInstallation({ id: page.id, platform, specimen })
       const copied = getCopiedFile(react)
       return [
         {
-          heading: "React",
+          heading: "Installation",
           blocks: [
             TextBlockSchema.make({
-              text: `Effect UI is Weft's renderer. If your app uses React, ${page.title} also comes as a React component on the same recipe, so it looks the same. Add --renderer react, or set renderer: "react" in weft.config.ts. Needs ${installation.packages.join(", ")}.`
+              text: `Copies the React version, its recipe and everything they import into src/components/ui. Needs ${installation.packages.join(", ")}. Set renderer: "react" in weft.config.ts to make it the default.`
             }),
             CodeBlockSchema.make({ code: installation.command, language: "shell" }),
-            CodeBlockSchema.make({ code: copied.code, title: copied.title, lineNumbers: true, collapsible: true }),
-            ...getReactUsage(page, platform, installation.usage)
+            CodeBlockSchema.make({ code: copied.code, title: copied.title, lineNumbers: true, collapsible: true })
           ]
-        }
+        },
+        ...Match.value(platform).pipe(
+          Match.when("web", () => getReactLoomSection(page)),
+          Match.orElse(() => [
+            {
+              heading: "Usage",
+              blocks: [CodeBlockSchema.make({ code: installation.usage, title: "src/main.tsx", lineNumbers: true })]
+            }
+          ])
+        )
       ]
     }
   })
@@ -150,8 +167,6 @@ export const getInstallationSection = ({
     Match.when("web", () => getWebSection(page, recipes)),
     Match.orElse((other) => getPlatformSection({ id: page.id, platform: other, ...(target && { target }) }))
   )
-
-const getLoomTitle = (source: string, fallback: string) => /title:\s*"([^"]+)"/.exec(source)?.[1] ?? fallback
 
 export const getLoomSection = ({ page }: GetLoomSectionInput): ReadonlyArray<ContentSection> =>
   Match.value(page.loom).pipe(
