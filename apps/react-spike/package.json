@@ -1,0 +1,16 @@
+{
+  "name": "react-spike",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@base-ui/react": "1.9.0",
+    "@weft/components": "workspace:*",
+    "@weft/design-system": "workspace:*",
+    "@weft/engine-html-css": "workspace:*",
+    "@weft/theme-shadcn": "workspace:*",
+    "effect": "4.1.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.3.8"
+  }
+}
