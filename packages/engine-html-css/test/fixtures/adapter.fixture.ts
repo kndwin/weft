@@ -1,7 +1,9 @@
 import type { ComposeOutputInput, Output } from "../../src/platform/rules/rules.schema.ts"
 
 export const composeOutput = ({ value, exportName }: ComposeOutputInput): Output | undefined => {
-  if (typeof value !== "object" || value === null || !("card" in value)) return undefined
+  if (typeof value !== "object" || value === null || !("card" in value)) {
+    return undefined
+  }
   const { color } = (value as { card: { color: string } }).card
   return {
     runtime: { name: exportName },

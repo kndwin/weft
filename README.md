@@ -63,6 +63,12 @@ So Weft adds about 7 kB of JS (under 3 kB gzipped): recipes become static CSS at
 | `@weft/components`      | the components as source, which `weft add` copies from             |
 | `@weft/theme-*`         | the shadcn and astryx themes, which `weft theme` starts from       |
 
+## Apps
+
+| app         | what it is                                                                                                              |
+| :---------- | :---------------------------------------------------------------------------------------------------------------------- |
+| `apps/docs` | the docs at [weft.kndwin.dev](https://weft.kndwin.dev): effect-ui, styled with weft, with Loom at `/__weft/loom` in dev |
+
 ## Develop
 
 `@effect/ui` is a git submodule at `vendor/effect-ui`. Scripts run on Bun, which is installed as a dev dependency.
@@ -70,15 +76,23 @@ So Weft adds about 7 kB of JS (under 3 kB gzipped): recipes become static CSS at
 ```bash
 git clone --recurse-submodules https://github.com/kndwin/weft
 pnpm install
-pnpm docs   # the docs app, with Loom at /__weft/loom
-pnpm ci     # format, lint, typecheck, test and build
+pnpm docs            # the docs, with Loom at /__weft/loom
+pnpm reed dev        # browse the rules, where they apply and what they find
+pnpm run ci          # format, lint, typecheck, tests, rule tests, looms and build
 ```
 
-- Conventions are [Reed](https://github.com/kndwin/reed) rules: `+reed/<rule>/` folders whose examples run as tests (`pnpm test:rules`, which is `reed test`). Reed checks each package's `src/`, plus config files and the rule files themselves (`workspace.include`). `pnpm reed docs` serves them as a handbook.
-- The docs are laid out like Warp's and Reed's: the introduction is `/`, and every other page is at `/<area>/<page>`. Guide comes first, split into Start, Concepts and Tooling.
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org/), checked by a pre-push hook.
-- Pushing a `v*` tag deploys the docs to Cloudflare. That needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
-- Pushing a `v*` tag also publishes the packages to pkg.pr.new, installs them into a new app with `.github/scripts/smoke-install.sh`, and adds the install command to the GitHub release.
+- Conventions are [Reed](https://github.com/kndwin/reed) rules: one flat `+reed/<rule>/` folder each. `pnpm lint`
+  runs the lints through oxlint (`ReedOxlint`) and `reed check`, and `pnpm test:rules` runs every rule's examples
+  (`reed test`). Reed checks each package's `src/`, plus config files and the rule files themselves
+  (`workspace.include`). `pnpm reed docs` serves the rules as a handbook.
+- The docs are laid out like Warp's and Reed's: the introduction is `/`, and every other page is at
+  `/<area>/<page>`. Guide comes first, split into Start, Concepts and Tooling.
+- Commits and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/), checked by a pre-push
+  hook and in CI.
+- Pushing a `v*` tag runs CI and deploys the docs to Cloudflare with Alchemy. That needs the `CLOUDFLARE_API_TOKEN`
+  and `CLOUDFLARE_ACCOUNT_ID` secrets, and the `kndwin.dev` zone in that account.
+- Pushing a `v*` tag also publishes the packages to pkg.pr.new, installs them into a new app with
+  `.github/scripts/smoke-install.sh`, and adds the install command to the GitHub release.
 - [CHANGELOG.md](CHANGELOG.md) lists every release.
 
 ## License

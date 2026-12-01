@@ -79,7 +79,9 @@ export const StepDiagramReact = ({
           {edges.flatMap((edge) => {
             const from = byId.get(edge.from)
             const to = byId.get(edge.to)
-            if (from === undefined || to === undefined) return []
+            if (from === undefined || to === undefined) {
+              return []
+            }
             const key = getEdgeKey(edge)
             const active = activeEdges.includes(key)
             return [

@@ -11,8 +11,9 @@ export const getRecipeClasses = <Slot extends string, P>({
   readonly recipe: Recipe<any, Slot, P, any>
   readonly props: NoInfer<P>
 }): { readonly [S in Slot]: string } => {
-  if (isRecipeDefinition({ value: recipe }))
+  if (isRecipeDefinition({ value: recipe })) {
     throw Uncompiled.make((recipe as unknown as { readonly kit: { readonly name: string } }).kit.name)
+  }
   const picked = Record.filter(
     Record.fromEntries(Array.map(Record.keys(recipe.variants), (k) => [k, (props as any)?.[k]] as const)),
     (v) => v !== undefined

@@ -43,16 +43,21 @@ const loadChoices = Effect.fn("cli/theme/loadChoices")(function* (base: string, 
   for (const control of getControls({ themes: shipped, theme })) {
     const chosen = choices[control.id]
     const ids = control.options.map((option) => option.id)
-    if (chosen !== null && !ids.includes(chosen))
+    if (chosen !== null && !ids.includes(chosen)) {
       return yield* new UnknownChoiceError({ choice: `${control.id}=${chosen}`, available: ids })
+    }
   }
   return { theme, choices }
 })
 
 export const runTheme = Effect.fn("cli/theme/runTheme")(function* (options: ThemeOptions) {
   const path = yield* Path.Path
-  if (!Array.contains(baseThemes, options.base)) return yield* new UnknownThemeError({ base: options.base })
-  if (!/^[a-z][a-z0-9-]*$/.test(options.name)) return yield* new InvalidThemeNameError({ name: options.name })
+  if (!Array.contains(baseThemes, options.base)) {
+    return yield* new UnknownThemeError({ base: options.base })
+  }
+  if (!/^[a-z][a-z0-9-]*$/.test(options.name)) {
+    return yield* new InvalidThemeNameError({ name: options.name })
+  }
   const custom = yield* Option.match(options.choices, {
     onNone: () => Effect.succeed(Option.none()),
     onSome: (argument) => Effect.map(loadChoices(options.base, argument), Option.some)

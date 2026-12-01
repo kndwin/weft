@@ -16,7 +16,9 @@ export const loadConfig = Effect.fn("cli/config/loadConfig")(function* (cwd: str
   const fs = yield* FileSystem.FileSystem
   const path = yield* Path.Path
   const file = path.join(cwd, configFile)
-  if (!(yield* fs.exists(file))) return make()
+  if (!(yield* fs.exists(file))) {
+    return make()
+  }
   const module = yield* Effect.tryPromise({
     try: () => import(pathToFileURL(file).href) as Promise<{ readonly default?: unknown }>,
     catch: (error) => new InvalidConfigError({ reason: String(error) })

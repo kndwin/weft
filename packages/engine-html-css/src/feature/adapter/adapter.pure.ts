@@ -100,9 +100,13 @@ const themeOutput = (theme: Theme): Output => ({
 export const composeOutput = ({ value, exportName }: ComposeOutputInput): Output | undefined => {
   if (isRecipeDefinition({ value })) {
     const def = value as Recipe.Definition
-    if (def.target !== undefined && def.target !== Web.name) return undefined
+    if (def.target !== undefined && def.target !== Web.name) {
+      return undefined
+    }
     return recipeOutput(exportName, def)
   }
-  if (isTheme(value)) return themeOutput(value)
+  if (isTheme(value)) {
+    return themeOutput(value)
+  }
   return undefined
 }

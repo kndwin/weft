@@ -43,11 +43,11 @@
   "devDependencies": {
     "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
     "@effect/ui-opentui": "link:../../vendor/effect-ui/packages/ui-opentui",
-    "@effect/vitest": "4.1.6",
+    "@effect/vitest": "4.1.7",
     "@opentui/core": "0.9.9",
     "@types/node": "22",
-    "effect": "4.1.6",
-    "vitest": "5.1.1"
+    "effect": "4.1.7",
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "@effect/ui-opentui": "*",

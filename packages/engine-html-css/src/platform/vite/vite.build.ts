@@ -42,7 +42,9 @@ const runnerOf = (root: string, alias: AliasOptions) =>
   ).pipe(
     Effect.flatMap((server) => {
       const env = server.environments.ssr
-      if (env && isRunnableDevEnvironment(env)) return Effect.succeed(env)
+      if (env && isRunnableDevEnvironment(env)) {
+        return Effect.succeed(env)
+      }
       return Effect.fail(new RunnerError({ cause: "no runnable ssr environment" }))
     })
   )
@@ -70,9 +72,13 @@ const dependenciesOf = (env: RunnableDevEnvironment, file: string): ReadonlyArra
       Match.when(Match.nonEmptyString, (known) => env.moduleGraph.getModuleById(known)),
       Match.orElse(() => undefined)
     )
-    if (!node?.file || seen.has(node.file) || node.file.includes("node_modules")) return
+    if (!node?.file || seen.has(node.file) || node.file.includes("node_modules")) {
+      return
+    }
     seen.add(node.file)
-    for (const child of node.importedModules) visit(child.id)
+    for (const child of node.importedModules) {
+      visit(child.id)
+    }
   }
   visit(file)
   return [...seen]
@@ -157,16 +163,22 @@ const pluginOf = (options: Options, host: Host): Plugin => {
         Match.orElse(() => null)
       ),
     async load(id) {
-      if (!id.endsWith(CSS)) return null
+      if (!id.endsWith(CSS)) {
+        return null
+      }
       const file = cssPath(root, id)
       if (!MutableHashMap.has(sheets, file)) {
         const exit = await run(compile(file))
-        if (Exit.isFailure(exit)) return this.error(failure(exit.cause))
+        if (Exit.isFailure(exit)) {
+          return this.error(failure(exit.cause))
+        }
       }
       return Option.getOrElse(MutableHashMap.get(sheets, file), () => "")
     },
     async transform(_code, id) {
-      if (id.includes("?") || !options.include.test(id)) return null
+      if (id.includes("?") || !options.include.test(id)) {
+        return null
+      }
       const exit = await run(compile(id))
       return Exit.match(exit, {
         onSuccess: (compiled) => ({ code: compiled.code, map: null }),
@@ -175,7 +187,9 @@ const pluginOf = (options: Options, host: Host): Plugin => {
     },
     async handleHotUpdate({ file, server, modules }) {
       const styles = MutableHashMap.get(dependents, file)
-      if (Option.isNone(styles) || !host.started()) return
+      if (Option.isNone(styles) || !host.started()) {
+        return
+      }
       await run(invalidate)
       const affected = new Set(modules)
       for (const style of styles.value) {

@@ -9,7 +9,9 @@ const getRuleDeclarations = (
   rule: Rule | undefined,
   states: Readonly<Record<string, boolean>>
 ): ReadonlyArray<Declaration> => {
-  if (rule === undefined) return []
+  if (rule === undefined) {
+    return []
+  }
   const { states: stateRules, media: _media, ...decl } = rule
   const active = Record.toEntries(stateRules ?? {}).filter(([state]) => states[state] === true)
   return [...Record.toEntries(decl), ...active.flatMap(([, stateDecl]) => Record.toEntries(stateDecl))]

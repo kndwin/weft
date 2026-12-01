@@ -69,9 +69,15 @@ export interface OverrideSpec<K, P, T> {
 type Rule = Readonly<Record<string, unknown>> & { readonly states?: Readonly<Record<string, Rule>> }
 
 const mergeRule = (base: Rule | undefined, extra: Rule | undefined): Rule | undefined => {
-  if (extra === undefined) return base
-  if (base === undefined) return extra
-  if (base.states === undefined && extra.states === undefined) return { ...base, ...extra }
+  if (extra === undefined) {
+    return base
+  }
+  if (base === undefined) {
+    return extra
+  }
+  if (base.states === undefined && extra.states === undefined) {
+    return { ...base, ...extra }
+  }
   return { ...base, ...extra, states: Record.union(base.states ?? {}, extra.states ?? {}, (a, b) => ({ ...a, ...b })) }
 }
 
@@ -97,7 +103,9 @@ const sameWhen = (a: Compound, b: Compound) =>
 const mergeCompound = (base: Definition["compound"], extra: Definition["compound"]): Definition["compound"] => [
   ...base.map((c) => {
     const match = extra.find((e) => sameWhen(c, e))
-    if (match === undefined) return c
+    if (match === undefined) {
+      return c
+    }
     const { when: _when, ...slots } = match
     const { when, ...own } = c
     return { when, ...mergeSlots(own as never, slots as never) }

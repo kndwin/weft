@@ -60,18 +60,29 @@ describe("getLlmsIndex", () => {
 describe("getShellFiles", () => {
   it("writes a sitemap, and an HTML file per page with its own title and canonical link", () => {
     // Arrange
-    const shell = `<title>weft</title><meta property="og:title" content="weft" />`
+    const shell = `<title>weft · a themeable design system</title><meta property="og:title" content="weft · a themeable design system" />`
     // Act
     const files = getShellFiles({ pages: [button, introduction], shell })
     // Assert
     assert.deepStrictEqual(
       files.map((file) => file.path),
-      ["/sitemap.xml", "/components/button.html", "/index.html"]
+      ["/sitemap.xml", "/404.html", "/_redirects", "/components/button.html", "/index.html"]
     )
     assert.include(files[0]?.content, "<loc>https://weft.kndwin.dev/components/button</loc>")
-    assert.include(files[1]?.content, "<title>Button · weft</title>")
-    assert.include(files[1]?.content, 'href="https://weft.kndwin.dev/components/button"')
-    assert.include(files[1]?.content, '<meta property="og:title" content="Button · weft" />')
+    assert.include(files[3]?.content, "<title>Button · weft</title>")
+    assert.include(files[3]?.content, 'href="https://weft.kndwin.dev/components/button"')
+    assert.include(files[3]?.content, '<meta property="og:title" content="Button · weft" />')
+  })
+
+  it("writes a 404 page that search engines skip, and a 301 for each old address", () => {
+    // Arrange
+    const shell = `<title>weft · a themeable design system</title><meta property="og:title" content="weft · a themeable design system" />`
+    // Act
+    const files = getShellFiles({ pages: [introduction], shell })
+    // Assert
+    assert.include(files[1]?.content, '<title>Not found · weft</title>\n    <meta name="robots" content="noindex" />')
+    assert.include(files[1]?.content, '<meta property="og:title" content="Not found · weft" />')
+    assert.include(files[2]?.content, "/get-started /guide/get-started 301\n")
   })
 })
 

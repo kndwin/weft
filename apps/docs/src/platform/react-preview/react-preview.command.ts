@@ -22,7 +22,9 @@ export const ReactPreview = Mount.make(
   (node: HTMLElement, { file }) =>
     Effect.gen(function* () {
       const loom = yield* loadLoom(file)
-      if (Option.isNone(loom)) return Component.noop
+      if (Option.isNone(loom)) {
+        return Component.noop
+      }
       const found = loom.value
       const [{ createRoot }, React] = yield* Effect.promise(() =>
         Promise.all([import("react-dom/client"), import("react")])

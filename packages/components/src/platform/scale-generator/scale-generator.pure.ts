@@ -56,7 +56,9 @@ const getTextColor = (background: Color) => {
 }
 
 const getStep9Colors = (scale: Scale, base: Color): readonly [Color, Color] => {
-  if (base.deltaEOK(scale[0]!) * 100 < 25) return [scale[8]!, getTextColor(scale[8]!)]
+  if (base.deltaEOK(scale[0]!) * 100 < 25) {
+    return [scale[8]!, getTextColor(scale[8]!)]
+  }
   return [base, getTextColor(base)]
 }
 
@@ -107,7 +109,9 @@ const getClosestScales = (source: Color, scales: Record<string, Scale>) => {
     .toSorted((a, b) => a.distance - b.distance)
   const unique = ranked.filter((entry, index) => index === ranked.findIndex((other) => other.name === entry.name))
   const allGray = unique.every((entry) => isGray(entry.name))
-  if (allGray || !isGray(unique[0]!.name)) return unique
+  if (allGray || !isGray(unique[0]!.name)) {
+    return unique
+  }
   return [unique[0]!, ...unique.slice(1).filter((entry) => !isGray(entry.name))]
 }
 

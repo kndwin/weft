@@ -5,7 +5,9 @@ import * as UnknownState from "./unknown-state.make.ts"
 
 const getSelector = (partStates: Readonly<Record<string, string>>, state: string): string => {
   const selector = partStates[state] ?? (pseudoSelectors as Readonly<Record<string, string>>)[state]
-  if (selector === undefined) throw UnknownState.make(state)
+  if (selector === undefined) {
+    throw UnknownState.make(state)
+  }
   return `&${selector}`
 }
 

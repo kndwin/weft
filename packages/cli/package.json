@@ -45,16 +45,16 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@effect/platform-node": "4.1.6",
+    "@effect/platform-node": "4.1.7",
     "@weft/components": "workspace:*",
     "@weft/design-system": "workspace:*",
     "@weft/theme-astryx": "workspace:*",
     "@weft/theme-shadcn": "workspace:*",
-    "effect": "4.1.6"
+    "effect": "4.1.7"
   },
   "devDependencies": {
-    "@effect/vitest": "4.1.6",
+    "@effect/vitest": "4.1.7",
     "@types/node": "^22.20.7",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   }
 }
