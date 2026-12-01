@@ -1,4 +1,4 @@
-export const heroTitle = "Weft"
+export const heroTitle = "weft"
 
 export const heroTagline = "A themeable design system for Effect UI."
 

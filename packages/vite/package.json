@@ -2,7 +2,7 @@
   "name": "@weft/vite",
   "version": "0.1.0",
   "description": "The Weft Vite plugin: compiles styles and themes at build time, and serves Loom at /__weft/loom in dev.",
-  "homepage": "https://weft-docs.kndwin.workers.dev",
+  "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
   "repository": {
     "type": "git",
