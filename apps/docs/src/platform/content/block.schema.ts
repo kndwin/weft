@@ -65,7 +65,15 @@ export const ImageBlockSchema = Schema.TaggedStruct("Image", {
   caption: Schema.optionalKey(Schema.String)
 })
 
+export const LoomBlockSchema = Schema.TaggedStruct("Loom", {
+  title: Schema.String,
+  renderer: Schema.Literals(["effect-ui", "react"]),
+  scenarios: Schema.Array(Schema.String),
+  scenario: Schema.optionalKey(Schema.String)
+})
+
 export const BlockSchema = Schema.Union([
+  LoomBlockSchema,
   TextBlockSchema,
   NoticeBlockSchema,
   CodeBlockSchema,

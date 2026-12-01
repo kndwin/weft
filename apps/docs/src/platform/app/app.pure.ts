@@ -4,8 +4,20 @@ import { pages } from "../content/content.constant.ts"
 import { TemplateIdSchema } from "../content/template.schema.ts"
 import type { Page } from "../content/content.schema.ts"
 import { AppRoute } from "./app.route.ts"
-import type { Area, EngineSlug, LegacySystemSlug, PlatformSlug, SystemSlug } from "../content/system.schema.ts"
-import { LegacySystemSlugSchema, PlatformSlugSchema, SystemSlugSchema } from "../content/system.schema.ts"
+import type {
+  Area,
+  EngineSlug,
+  LegacySystemSlug,
+  LoomSlug,
+  PlatformSlug,
+  SystemSlug
+} from "../content/system.schema.ts"
+import {
+  LegacySystemSlugSchema,
+  LoomSlugSchema,
+  PlatformSlugSchema,
+  SystemSlugSchema
+} from "../content/system.schema.ts"
 import type { GetPageAreaInput, GetPageInput, GetPageRouteInput } from "./app.schema.ts"
 
 const getLegacySystemId = (slug: LegacySystemSlug) =>
@@ -13,6 +25,7 @@ const getLegacySystemId = (slug: LegacySystemSlug) =>
     Match.when("values", () => "tokens"),
     Match.when("composition", () => "system"),
     Match.when("parts", () => "system-recipes"),
+    Match.when("loom", () => "loom"),
     Match.orElse(() => "platforms")
   )
 
@@ -50,6 +63,8 @@ export const getPageId = ({ route }: GetPageInput): string =>
       ),
     Engines: () => "platforms",
     EnginePage: ({ params }) => getEngineId(params.id),
+    Loom: () => "loom",
+    LoomPage: ({ params }) => `loom-${params.id}`,
     NotFound: () => ""
   })
 
@@ -68,6 +83,11 @@ export const getPageRoute = ({ id, route }: GetPageRouteInput): AppRoute => {
     Match.when(
       (pageId: string) => pageId.startsWith("system-") && Schema.is(SystemSlugSchema)(pageId.slice("system-".length)),
       (pageId) => AppRoute.SystemPage({ params: { id: pageId.slice("system-".length) as SystemSlug }, search })
+    ),
+    Match.when("loom", () => AppRoute.Loom({ search })),
+    Match.when(
+      (pageId: string) => pageId.startsWith("loom-") && Schema.is(LoomSlugSchema)(pageId.slice("loom-".length)),
+      (pageId) => AppRoute.LoomPage({ params: { id: pageId.slice("loom-".length) as LoomSlug }, search })
     ),
     Match.when("platforms", () => AppRoute.Platforms({ search })),
     Match.when(

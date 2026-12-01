@@ -6,6 +6,7 @@ import buttonTuiRecipe from "../../../../../packages/components/src/platform/but
 import buttonWebRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.web.ts?raw"
 import buttonTuiComponent from "../../../../../packages/components/src/platform/button/button-tui.component.ts?raw"
 import selectLoom from "../../../../../packages/components/src/feature/select/select.loom.ts?raw"
+import buttonReactLoom from "../../../../../packages/components/src/platform/button/button-react.loom.tsx?raw"
 import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
 import { effectUiBase, effectUiCommit, weftBase } from "@weft/cli/templates"
 import { Schema } from "effect"
@@ -15,6 +16,7 @@ import {
   DiagramBlockSchema,
   EntriesBlockSchema,
   ImageBlockSchema,
+  LoomBlockSchema,
   CodeBlockSchema,
   type ContentSection,
   NoticeBlockSchema,
@@ -1979,6 +1981,22 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
     }),
     sections: [
       {
+        heading: "How it works",
+        blocks: [
+          text(
+            "A loom is a file next to a component. Its args are plain data; its render function turns them into the component; its scenarios are named lists of steps. Loom renders the component on a canvas, records every message it handles as a clip on a timeline, and keeps the component's state after each one, so you can step back to any of them."
+          ),
+          text(
+            "The canvas below is the Checkbox loom, live. Click the checkbox, then click a message to see its state after it. Pick a scenario to replay it step by step. Every component page has one."
+          ),
+          LoomBlockSchema.make({
+            title: "Checkbox",
+            renderer: "effect-ui",
+            scenarios: ["checks then unchecks", "checks from mixed", "ignores the enter key", "click while disabled"]
+          })
+        ]
+      },
+      {
         heading: "Open it",
         blocks: [
           text(
@@ -1995,6 +2013,21 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           })
         ]
       },
+      {
+        heading: "Every component has one",
+        blocks: [
+          text(
+            "Each Weft component comes with a loom file, and weft add copies it next to the component, so your copy has a playground and scenarios from the start. Pass --no-loom to leave them out. Each component's page runs its loom live, with the file and the address that opens it."
+          ),
+          text(
+            "pnpm test:loom opens every playground and plays every scenario in a headless browser. It fails on an error, an empty playground, or a scenario that sends fewer messages than it has steps; a scenario marked quiet: true must send none. In this repository it runs in CI before the docs deploy."
+          )
+        ]
+      }
+    ]
+  },
+  "loom-writing": {
+    sections: [
       {
         heading: "Write a loom file",
         blocks: [
@@ -2044,6 +2077,69 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         ]
       },
       {
+        heading: "Try the scenarios",
+        blocks: [
+          text(
+            "These are the Button loom's four scenarios. press while disabled and press while loading are quiet: they click, and the button sends nothing."
+          ),
+          LoomBlockSchema.make({
+            title: "Button",
+            renderer: "effect-ui",
+            scenarios: ["presses", "presses twice", "press while disabled", "press while loading"],
+            scenario: "presses twice"
+          })
+        ]
+      }
+    ]
+  },
+  "loom-react": {
+    sections: [
+      {
+        heading: "LoomReact.make",
+        blocks: [
+          text(
+            "A React component's loom is a *-react.loom.tsx next to it, made with LoomReact.make from @weft/loom/LoomReact. It has the same title, args and scenarios. render gets the args and an update function and returns React elements: wire a callback to update(patch), and each call is one message on the timeline."
+          ),
+          CodeBlockSchema.make({ code: buttonReactLoom, title: "button-react.loom.tsx", lineNumbers: true }),
+          LoomBlockSchema.make({
+            title: "Button",
+            renderer: "react",
+            scenarios: ["presses", "presses twice", "press while disabled", "press while loading"]
+          })
+        ]
+      },
+      {
+        heading: "What's different",
+        blocks: [
+          EntriesBlockSchema.make({
+            entries: [
+              {
+                title: "steps",
+                text: "Only function steps. A React component has no messages to send it, so a scenario clicks and types through the rendered root.",
+                mono: true
+              },
+              {
+                title: "the timeline",
+                text: "A clip is an update(patch) call, and the state after it is the args. Scrubbing re-renders with the args at that clip.",
+                mono: true
+              },
+              {
+                title: "the address",
+                text: "Add &renderer=react. When a component has both looms, the canvas header switches between them.",
+                mono: true
+              }
+            ]
+          }),
+          text(
+            "weft add --renderer react copies the React loom next to the React component, and pnpm test:loom plays both."
+          )
+        ]
+      }
+    ]
+  },
+  "loom-timeline": {
+    sections: [
+      {
         heading: "The playground and the timeline",
         blocks: [
           ImageBlockSchema.make({
@@ -2091,7 +2187,11 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
             ]
           })
         ]
-      },
+      }
+    ]
+  },
+  "loom-sketches": {
+    sections: [
       {
         heading: "Sketches",
         blocks: [
@@ -2104,7 +2204,11 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           ),
           text("When one is worth keeping, move its render into a component of its own, and delete the sketch.")
         ]
-      },
+      }
+    ]
+  },
+  "loom-setup": {
+    sections: [
       {
         heading: "Configure it",
         blocks: [
@@ -2114,17 +2218,6 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
           CodeBlockSchema.make({ code: loomConfig, title: "weft.config.ts" }),
           text("To serve Loom somewhere else, pass route to the Vite plugin."),
           CodeBlockSchema.make({ code: loomRoute, title: "vite.config.ts" })
-        ]
-      },
-      {
-        heading: "Every component has one",
-        blocks: [
-          text(
-            "Each Weft component comes with a loom file, and weft add copies it next to the component, so your copy has a playground and scenarios from the start. Pass --no-loom to leave them out. Each component's page shows its loom file and the address that opens it."
-          ),
-          text(
-            "pnpm test:loom opens every playground and plays every scenario in a headless browser. It fails on an error, an empty playground, or a scenario that sends fewer messages than it has steps; a scenario marked quiet: true must send none. In this repository it runs in CI before the docs deploy."
-          )
         ]
       },
       {

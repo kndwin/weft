@@ -33,8 +33,10 @@ swaps the renderer.
 `weft add --renderer react` copies the React file as `checkbox.tsx` and drops the suffix from its exports, so
 apps import `Checkbox`.
 
-- A React web component wraps the matching Base UI parts (`@base-ui/react/<name>`) and puts the web recipe's
-  classes on them with `getRecipeClasses` and `composeClassName` from `@weft/engine-html-css/Classes`. The
+- A React web component wraps the matching Base UI parts (`@base-ui/react/<name>`). A one-part component
+  styles its part with `Styled.make(recipe)(Part)` from `@weft/engine-html-css/React`: the result takes the
+  part's props plus the recipe's variants as typed props, and no `className`. Multi-part components put the
+  web recipe's classes on each part with `getRecipeClasses` from `@weft/engine-html-css/Classes`. The
   recipes' state selectors (`[data-checked]`, `[data-active]`, …) are Base UI's own data attributes.
 - It takes the Base UI root's props, minus `className` and `render`, plus Weft's options from the Effect UI
   version, renamed to React's conventions: `class` becomes `className`, content is a `ReactNode`, and
@@ -43,6 +45,16 @@ apps import `Checkbox`.
   the recipe.
 - A React file imports React, Base UI, the recipe and `effect`, never `@effect/ui`.
 - Its loom is `checkbox-react.loom.tsx`, made with `LoomReact.make` (see `+rule/loom-files`).
+
+## ✅ React component with props only
+
+```tsx good
+import { Button as BaseButton } from "@base-ui/react/button"
+import * as Styled from "@weft/engine-html-css/React"
+import { ButtonWebRecipe } from "./button.component.recipe.web.ts"
+
+export const ButtonReact = Styled.make(ButtonWebRecipe)(BaseButton)
+```
 
 ## ✅ view function
 

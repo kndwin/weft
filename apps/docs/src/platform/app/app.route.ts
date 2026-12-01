@@ -10,6 +10,8 @@ import { TokensRoute } from "../../feature/tokens/tokens.route.ts"
 import {
   EnginePageRoute,
   EnginesRoute,
+  LoomPageRoute,
+  LoomRoute,
   PlatformPageRoute,
   PlatformsRoute,
   SystemPageRoute,
@@ -37,6 +39,8 @@ export const AppRoute = Route.union(
     SystemPage: SystemPageRoute,
     Engines: EnginesRoute,
     EnginePage: EnginePageRoute,
+    Loom: LoomRoute,
+    LoomPage: LoomPageRoute,
     NotFound: Route.make("/*", { search: ThemeSearchSchema.fields })
   },
   Route.redirect("/get-started", (_params, search) => ({ _tag: "GetStarted", params: {}, search: getSearch(search) })),

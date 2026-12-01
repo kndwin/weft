@@ -22,7 +22,8 @@
     "./adapter": "./src/feature/adapter/adapter.pure.ts",
     "./Web": "./src/platform/web/web.constant.ts",
     "./Classes": "./src/feature/classes/classes.pure.ts",
-    "./Element": "./src/feature/classes/element.make.ts"
+    "./Element": "./src/feature/classes/element.make.ts",
+    "./React": "./src/feature/classes/react.make.ts"
   },
   "publishConfig": {
     "exports": {
@@ -32,7 +33,8 @@
       "./adapter": "./dist/feature/adapter/adapter.pure.js",
       "./Web": "./dist/platform/web/web.constant.js",
       "./Classes": "./dist/feature/classes/classes.pure.js",
-      "./Element": "./dist/feature/classes/element.make.js"
+      "./Element": "./dist/feature/classes/element.make.js",
+      "./React": "./dist/feature/classes/react.make.js"
     }
   },
   "scripts": {
@@ -46,12 +48,20 @@
   "devDependencies": {
     "@effect/vitest": "4.1.6",
     "@types/node": "22",
+    "@types/react": "19.3.3",
     "effect": "4.1.6",
+    "react": "19.3.1",
     "vite": "8.3.8",
     "vitest": "5.1.1"
   },
   "peerDependencies": {
     "effect": "^4.1.6",
+    "react": "^19.0.0",
     "vite": "^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }

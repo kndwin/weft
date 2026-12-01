@@ -22,7 +22,8 @@
     "./Canvas": "./src/platform/canvas/canvas.command.ts",
     "./vite": "./src/platform/vite/vite.build.ts",
     "./Route": "./src/platform/route/route.route.ts",
-    "./LoomReact": "./src/platform/loom/loom-react.make.ts"
+    "./LoomReact": "./src/platform/loom/loom-react.make.ts",
+    "./Embed": "./src/platform/embed/embed.component.ts"
   },
   "publishConfig": {
     "exports": {
@@ -32,7 +33,8 @@
       "./Canvas": "./dist/platform/canvas/canvas.command.js",
       "./vite": "./dist/platform/vite/vite.build.js",
       "./Route": "./dist/platform/route/route.route.js",
-      "./LoomReact": "./dist/platform/loom/loom-react.make.js"
+      "./LoomReact": "./dist/platform/loom/loom-react.make.js",
+      "./Embed": "./dist/platform/embed/embed.component.js"
     }
   },
   "scripts": {

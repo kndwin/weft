@@ -39,6 +39,9 @@ export const mapBlockToMarkdown = ({ block }: MapBlockToMarkdownInput): string =
         )
         .join("\n\n")
     ),
+    Match.tag("Loom", ({ title, scenarios }) =>
+      [`**Live loom: ${title}**`, ...scenarios.map((scenario, index) => `${index + 1}. ${scenario}`)].join("\n")
+    ),
     Match.tag("Diagram", ({ title, idle, steps }) =>
       [`**${title}**`, `0. ${idle}`, ...steps.map((step, index) => `${index + 1}. ${step.caption}`)].join("\n")
     ),

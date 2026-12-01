@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest"
-import { getInstallationSection, getLoomSection, getReactSections } from "./component-docs.pure.ts"
+import { Option } from "effect"
+import { getInstallationSection, getLoomEmbed, getLoomSection, getReactSections } from "./component-docs.pure.ts"
 
 describe("getInstallationSection", () => {
   it("installs with weft add and shows the recipe and its web override as they land in your app", () => {
@@ -123,7 +124,7 @@ describe("getReactSections", () => {
     }
   }
 
-  it("installs the React version and shows its loom, as they land in your app", () => {
+  it("shows prop-only usage, then installs the React version and shows its loom, as they land in your app", () => {
     // Arrange
     const input = { page }
     // Act
@@ -134,8 +135,9 @@ describe("getReactSections", () => {
     )
     assert.deepStrictEqual(
       sections.map((section) => section.heading),
-      ["Installation", "Loom"]
+      ["Usage", "Installation", "Loom"]
     )
+    assert.isTrue(codes.some((code) => code.includes('<Button tone="primary"') && !code.includes("className")))
     assert.include(codes, "/__weft/loom?story=Button&renderer=react")
     assert.include(codes, "pnpm weft add button --renderer react")
     assert.include(codes, "export const Button = () => null")
@@ -151,5 +153,53 @@ describe("getReactSections", () => {
     const [section] = getReactSections(input)
     // Assert
     assert.deepStrictEqual(section?.blocks, [{ _tag: "Text", text: "No React version on this platform yet." }])
+  })
+})
+
+describe("getLoomEmbed", () => {
+  const page = {
+    id: "button",
+    area: "Components" as const,
+    section: "Actions",
+    title: "Button",
+    lead: "",
+    loom: [
+      "export const ButtonLoom = Loom.make({",
+      '  title: "Button",',
+      "  args: {",
+      '    children: "Save"',
+      "  },",
+      "  scenarios: {",
+      "    presses: [",
+      "      (root: HTMLElement) => click(root)",
+      "    ],",
+      '    "press while disabled": {',
+      "      args: { disabled: true },",
+      "      steps: []",
+      "    }",
+      "  }",
+      "})"
+    ].join("\n")
+  }
+
+  it("names the loom and its scenarios, not its args", () => {
+    // Arrange
+    const input = { page, renderer: "effect-ui" as const }
+    // Act
+    const embed = getLoomEmbed(input)
+    // Assert
+    assert.deepStrictEqual(Option.getOrUndefined(embed), {
+      title: "Button",
+      scenarios: ["presses", "press while disabled"]
+    })
+  })
+
+  it("is empty when the renderer has no loom", () => {
+    // Arrange
+    const input = { page, renderer: "react" as const }
+    // Act
+    const embed = getLoomEmbed(input)
+    // Assert
+    assert.isTrue(Option.isNone(embed))
   })
 })

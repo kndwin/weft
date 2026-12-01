@@ -2,6 +2,15 @@
 
 Each `v*` tag is published to pkg.pr.new and deploys the docs. Releases, with install commands, are on [GitHub](https://github.com/kndwin/weft/releases).
 
+## Unreleased
+
+- feat(engine-html-css): `Styled.make(recipe)(Component)` from `@weft/engine-html-css/React` turns a recipe into a React component whose variants are typed props, with no `className`
+- feat: the React Button is built with it: `<Button tone="primary" loading>Save</Button>`, and `ButtonLink` for links
+- feat(loom): `@weft/loom/Embed`, a compact live loom (canvas, scenarios, messages, controls and state) for any page, and an optional `LoomLoader` that loads looms on demand
+- docs: every component page runs its loom live, for Effect UI and React
+- docs: a Loom tab: Overview, Writing a loom, React looms, Playground and timeline, Sketches, Setup and CI. `/system/loom` redirects to `/loom`
+- docs: React component pages start with prop-only usage
+
 ## v0.0.19
 
 - fix: pnpm 11 needs `blockExoticSubdeps: false` to install from pkg.pr.new, now in Get started, the README and the release notes

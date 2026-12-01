@@ -6,6 +6,7 @@ import { Effect, Layer, Option, Schema } from "effect"
 import { App } from "./platform/app/app.component.ts"
 import { getCanonicalRoute } from "./platform/app/app.pure.ts"
 import { AppRoute } from "./platform/app/app.route.ts"
+import { LoomEmbedLoader } from "./platform/loom-embed/loom-embed.command.ts"
 
 Option.map(
   Option.flatMap(
@@ -17,6 +18,7 @@ Option.map(
 
 BrowserHost.mount(App, Router.props(AppRoute), document.getElementById("root")!).pipe(
   Layer.provide(BrowserRouter.layer({ routes: AppRoute })),
+  Layer.provide(LoomEmbedLoader),
   Layer.launch,
   Effect.runFork
 )

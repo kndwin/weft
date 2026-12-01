@@ -568,12 +568,52 @@ export const pages: ReadonlyArray<Page> = [
     lead: "Every module of @weft/design-system and the engines, the manifest, and every error they raise."
   },
   {
-    id: "system-loom",
+    id: "loom",
     system: "loom",
-    area: "System",
-    section: "Tools",
-    title: "Loom",
+    area: "Loom",
+    section: "Loom",
+    title: "Overview",
     lead: "A playground for your components in dev: change props live, and replay scenarios message by message."
+  },
+  {
+    id: "loom-writing",
+    system: "loom-writing",
+    area: "Loom",
+    section: "Loom",
+    title: "Writing a loom",
+    lead: "Loom.make: args to start from, a render function, and scenarios made of steps."
+  },
+  {
+    id: "loom-react",
+    system: "loom-react",
+    area: "Loom",
+    section: "Loom",
+    title: "React looms",
+    lead: "LoomReact.make: the same playground and scenarios for a React component."
+  },
+  {
+    id: "loom-timeline",
+    system: "loom-timeline",
+    area: "Loom",
+    section: "Loom",
+    title: "Playground and timeline",
+    lead: "Every message is a clip: step through them, scrub to any state, and share the address."
+  },
+  {
+    id: "loom-sketches",
+    system: "loom-sketches",
+    area: "Loom",
+    section: "Loom",
+    title: "Sketches",
+    lead: "Throwaway screens built from your components, that reload as you or an agent save them."
+  },
+  {
+    id: "loom-setup",
+    system: "loom-setup",
+    area: "Loom",
+    section: "Loom",
+    title: "Setup and CI",
+    lead: "Where Loom looks for looms, which theme it opens with, and checking every scenario in CI."
   }
 ]
 
