@@ -85,3 +85,14 @@ describe("getPageTitle", () => {
     assert.deepStrictEqual(titles, ["weft · a themeable design system", "Button · weft"])
   })
 })
+
+describe("getPageMarkdown for the introduction", () => {
+  it("opens with the site's name, like Warp's and Reed's", () => {
+    // Arrange
+    const page = introduction
+    // Act
+    const markdown = getPageMarkdown({ page })
+    // Assert
+    assert.isTrue(markdown.startsWith("# weft\n\n"))
+  })
+})

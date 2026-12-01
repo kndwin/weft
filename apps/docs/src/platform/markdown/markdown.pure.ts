@@ -7,7 +7,7 @@ import {
 } from "../../feature/component-docs/component-docs.pure.ts"
 import { getStartedNotice, getStartedSteps } from "../../feature/get-started/get-started.constant.ts"
 import { systemPages } from "../../feature/system/system.constant.ts"
-import { heroCode, heroTagline } from "../../feature/introduction/introduction.constant.ts"
+import { heroCode, heroTagline, heroTitle } from "../../feature/introduction/introduction.constant.ts"
 import { llmsSections } from "../../feature/llms/llms.constant.ts"
 import { themesIntro, themingSections } from "../../feature/theming/theming.constant.ts"
 import { CodeBlockSchema, type ContentSection } from "../content/block.schema.ts"
@@ -145,7 +145,14 @@ export const getMarkdownPath = ({ page }: GetPageMarkdownInput): string =>
   )
 
 export const getPageMarkdown = ({ page }: GetPageMarkdownInput): string =>
-  [`# ${page.title}`, page.lead, ...getBodyMarkdown(page)].join("\n\n") + "\n"
+  [
+    `# ${Match.value(page.id).pipe(
+      Match.when("introduction", () => heroTitle),
+      Match.orElse(() => page.title)
+    )}`,
+    page.lead,
+    ...getBodyMarkdown(page)
+  ].join("\n\n") + "\n"
 
 export const getLlmsIndex = ({ pages }: GetMarkdownFilesInput): string =>
   [

@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest"
 import { astryx } from "@weft/theme-astryx"
-import { getTheme, getThemeVars } from "./theme.pure.ts"
+import { getMode, getOtherMode, getTheme, getThemeVars } from "./theme.pure.ts"
 
 describe("theme", () => {
   it("layers a mode's variables over the base", () => {
@@ -21,5 +21,28 @@ describe("theme", () => {
     const found = names.map((name) => getTheme({ name }).name)
     // Assert
     assert.deepStrictEqual(found, ["astryx", "shadcn"])
+  })
+})
+
+describe("mode", () => {
+  it("follows the system until a mode is chosen", () => {
+    // Arrange
+    const inputs = [
+      { chosen: undefined, system: "dark" as const },
+      { chosen: "light" as const, system: "dark" as const }
+    ]
+    // Act
+    const modes = inputs.map((input) => getMode(input))
+    // Assert
+    assert.deepStrictEqual(modes, ["dark", "light"])
+  })
+
+  it("swaps light and dark", () => {
+    // Arrange
+    const modes = ["light", "dark"] as const
+    // Act
+    const others = modes.map((mode) => getOtherMode({ mode }))
+    // Assert
+    assert.deepStrictEqual(others, ["dark", "light"])
   })
 })

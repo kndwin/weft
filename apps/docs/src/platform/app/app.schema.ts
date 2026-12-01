@@ -6,7 +6,7 @@ import { PlatformSchema, RendererSchema } from "../platforms/platforms.schema.ts
 import { AppRoute } from "./app.route.ts"
 import { PageSchema } from "../content/content.schema.ts"
 
-export const AppPropsSchema = Schema.Struct({ route: AppRoute })
+export const AppPropsSchema = Schema.Struct({ route: AppRoute, initialSystem: ModeSchema })
 
 export const AppModelSchema = Schema.Struct({
   route: AppRoute,
@@ -14,13 +14,15 @@ export const AppModelSchema = Schema.Struct({
   choices: ChoicesSchema,
   copied: Schema.Boolean,
   menu: Schema.Boolean,
-  rendererMenu: Schema.Boolean
+  rendererMenu: Schema.Boolean,
+  system: ModeSchema
 })
 export type AppModel = typeof AppModelSchema.Type
 
 export const AppMessageSchema = UiSchema.TaggedEnum({
   ChangedRoute: { route: AppRoute },
   PressedMode: {},
+  ChangedSystemMode: { mode: ModeSchema },
   ToggledMenu: {},
   ChangedPanel: { open: Schema.Boolean },
   PickedTheme: { theme: Schema.String },
