@@ -1,6 +1,6 @@
 export const effectVersion = "4.1.6"
 
-export const effectUiCommit = "1b89db4"
+export const effectUiCommit = "3fa1e84"
 
 export const effectUiBase = "https://pkg.pr.new/Effect-TS/ui/@effect"
 
