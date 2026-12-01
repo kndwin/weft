@@ -373,7 +373,10 @@
     "effect": "4.1.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "vitest": "5.1.1"
+    "vitest": "5.1.1",
+    "@opentui/react": "0.9.9",
+    "react-native": "0.88.1",
+    "react-native-web": "0.21.4"
   },
   "peerDependencies": {
     "effect": "^4.1.6"
