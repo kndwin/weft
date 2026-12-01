@@ -11,9 +11,6 @@ export type Platform = typeof PlatformSchema.Type
 export const RendererSchema = Schema.Literals(["effect-ui", "react"])
 export type Renderer = typeof RendererSchema.Type
 
-export const TargetSchema = Schema.Struct({ platform: PlatformSchema, renderer: RendererSchema })
-export type Target = typeof TargetSchema.Type
-
 export const SpecimenSchema = Schema.Record(Schema.String, Schema.Unknown)
 export type Specimen = typeof SpecimenSchema.Type
 

@@ -1,5 +1,6 @@
 import { Button, ButtonLink } from "@weft/components/button"
 import { Layout, LayoutContent, LayoutHeader, LayoutPanel, LayoutSlot } from "@weft/components/layout/layout"
+import { Menu } from "@weft/components/menu"
 import { Popover } from "@weft/components/popover"
 import { ScrollArea } from "@weft/components/scroll-area"
 import { HStack, VStack } from "@weft/components/layout/stack"
@@ -7,7 +8,8 @@ import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
 import { Head } from "@effect/ui"
 import { type Html, HtmlHead } from "@effect/ui/html"
-import { Array, Match } from "effect"
+import { Array, Match, Option, Schema } from "effect"
+import { RendererSchema } from "../platforms/platforms.schema.ts"
 import { ComponentDocsPage } from "../../feature/component-docs/component-docs.view.ts"
 import { GetStartedPage } from "../../feature/get-started/get-started.view.ts"
 import { IntroductionPage } from "../../feature/introduction/introduction.view.ts"
@@ -90,6 +92,26 @@ const Header = AppDef.fragment((h, model: AppModel) =>
           Match.when("light", () => "☾"),
           Match.orElse(() => "☀")
         )
+      }),
+      Menu(h, {
+        key: "renderer-menu",
+        size: "1",
+        open: model.rendererMenu,
+        onOpenChange: ({ open }) => AppMessageSchema.ChangedRendererMenu({ open }),
+        onPick: ({ value }) =>
+          Option.getOrUndefined(
+            Option.map(Schema.decodeUnknownOption(RendererSchema)(value), (renderer) =>
+              AppMessageSchema.PickedRenderer({ renderer })
+            )
+          ),
+        trigger: Match.value(model.route.search.renderer).pipe(
+          Match.when("react", () => "Renderer: React"),
+          Match.orElse(() => "Renderer: Effect UI")
+        ),
+        items: [
+          { value: "effect-ui", label: "Effect UI" },
+          { value: "react", label: "React" }
+        ]
       }),
       Popover(h, {
         key: "theme-panel",
@@ -263,7 +285,7 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
         },
         platform: model.route.search.platform,
         renderer: model.route.search.renderer,
-        onTarget: ({ platform, renderer }) => AppMessageSchema.PickedTarget({ platform, renderer })
+        onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
       })
     },
     Template: () => {

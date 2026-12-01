@@ -10,9 +10,9 @@ import { Array, Match, Option, Schema } from "effect"
 import { LivePreview } from "../live-preview/live-preview.component.ts"
 import type { Vars } from "../theme/theme.schema.ts"
 import { Heading } from "../ui/ui.view.ts"
-import { platformEntries, platformTabs, recipeSources, targetTabs } from "./platforms.constant.ts"
+import { platformEntries, platformTabs, recipeSources } from "./platforms.constant.ts"
 import { getRecipeFiles } from "./platforms.pure.ts"
-import { type Platform, type PlatformEntry, PlatformSchema, type Specimen, type Target } from "./platforms.schema.ts"
+import { type Platform, type PlatformEntry, PlatformSchema, type Specimen } from "./platforms.schema.ts"
 
 const Placeholder = <Msg>(h: Html.H<Msg>, text: string) =>
   Center(h.div)
@@ -141,53 +141,6 @@ export const PlatformsSection = <Msg>(
       ]
     }))
   })
-
-export const TargetsSection = <Msg>(
-  h: Html.H<Msg>,
-  options: {
-    readonly target: Target
-    readonly vars: Vars
-    readonly name: string
-    readonly entry: PlatformEntry | undefined
-    readonly web: () => Input<Msg, never>
-    readonly react: () => Input<Msg, never>
-    readonly onSelect: (target: Target) => Msg
-  }
-) =>
-  h.div.attr("data-target-tabs", "").children(
-    Tabs(h, {
-      key: "target-tabs",
-      label: "Platform and renderer",
-      value:
-        targetTabs.find((tab) => tab.platform === options.target.platform && tab.renderer === options.target.renderer)
-          ?.value ?? "web",
-      onSelect: ({ value }) =>
-        Option.getOrUndefined(
-          Option.map(
-            Array.findFirst(targetTabs, (tab) => tab.value === value),
-            (tab) => options.onSelect({ platform: tab.platform, renderer: tab.renderer })
-          )
-        ),
-      tabs: targetTabs.map(({ value, label, platform, renderer }) => ({
-        value,
-        label,
-        content: [
-          PlatformPreview(h, {
-            platform,
-            vars: options.vars,
-            name: options.name,
-            entry: options.entry,
-            specimens: options.entry?.showcase ?? [],
-            key: `${pageOf(options.entry)}-${value}`,
-            web: Match.value(renderer).pipe(
-              Match.when("react", () => options.react),
-              Match.orElse(() => options.web)
-            )
-          })
-        ]
-      }))
-    })
-  )
 
 export const RecipeSection = <Msg>(
   h: Html.H<Msg>,

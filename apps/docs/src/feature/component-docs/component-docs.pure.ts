@@ -157,15 +157,31 @@ export const getReactSections = ({
     }
   })
 
+const withReactHint = (page: Page, platform: Platform, section: ContentSection): ContentSection =>
+  Match.value(getReactSource(page, platform)).pipe(
+    Match.when(undefined, () => section),
+    Match.orElse(() => ({
+      ...section,
+      blocks: [
+        ...section.blocks,
+        TextBlockSchema.make({ text: "Using React? Pick React under Renderer in the top bar for the React version." })
+      ]
+    }))
+  )
+
 export const getInstallationSection = ({
   page,
   platform = "web",
   target,
   recipes = true
 }: GetInstallationSectionInput): ContentSection =>
-  Match.value(platform).pipe(
-    Match.when("web", () => getWebSection(page, recipes)),
-    Match.orElse((other) => getPlatformSection({ id: page.id, platform: other, ...(target && { target }) }))
+  withReactHint(
+    page,
+    platform,
+    Match.value(platform).pipe(
+      Match.when("web", () => getWebSection(page, recipes)),
+      Match.orElse((other) => getPlatformSection({ id: page.id, platform: other, ...(target && { target }) }))
+    )
   )
 
 export const getLoomSection = ({ page }: GetLoomSectionInput): ReadonlyArray<ContentSection> =>

@@ -14,17 +14,6 @@ export const platformTabs = [
   { value: "android", label: "Android" }
 ] as const
 
-export const targetTabs = [
-  { value: "web", label: "Web", platform: "web", renderer: "effect-ui" },
-  { value: "web-react", label: "Web · React", platform: "web", renderer: "react" },
-  { value: "terminal", label: "Terminal", platform: "terminal", renderer: "effect-ui" },
-  { value: "terminal-react", label: "Terminal · React", platform: "terminal", renderer: "react" },
-  { value: "ios", label: "iOS", platform: "ios", renderer: "effect-ui" },
-  { value: "ios-react", label: "iOS · React", platform: "ios", renderer: "react" },
-  { value: "android", label: "Android", platform: "android", renderer: "effect-ui" },
-  { value: "android-react", label: "Android · React", platform: "android", renderer: "react" }
-] as const
-
 const entryModules = import.meta.glob<PlatformEntry>("./catalog/*.view.ts", { eager: true, import: "Platform" })
 
 export const platformEntries: Readonly<Record<string, PlatformEntry>> = Object.fromEntries(
