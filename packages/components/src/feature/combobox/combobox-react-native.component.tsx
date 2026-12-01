@@ -77,7 +77,7 @@ export const ComboboxReactNative = (props: {
     <RN.View style={{ ...(root.view as RN.ViewStyle), flexDirection: "column" }}>
       <RN.Text style={label.text as RN.TextStyle}>{props.label}</RN.Text>
       <RN.View style={{ ...(group.view as RN.ViewStyle), flexDirection: "row" }}>
-        <RN.View role="textbox" accessibilityLabel={props.label} style={input.view as RN.ViewStyle}>
+        <RN.View role={"textbox" as RN.Role} accessibilityLabel={props.label} style={input.view as RN.ViewStyle}>
           <RN.Text
             numberOfLines={1}
             style={{
@@ -114,7 +114,7 @@ export const ComboboxReactNative = (props: {
       </RN.View>
       {Match.value(open).pipe(
         Match.when(true, () => (
-          <RN.View role="listbox" style={{ ...(popup.view as RN.ViewStyle), flexDirection: "column" }}>
+          <RN.View role={"listbox" as RN.Role} style={{ ...(popup.view as RN.ViewStyle), flexDirection: "column" }}>
             {list}
           </RN.View>
         )),

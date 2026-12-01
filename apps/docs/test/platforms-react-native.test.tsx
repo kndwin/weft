@@ -71,9 +71,9 @@ vi.mock("react-native", async () => {
       readonly accessibilityState?: Record<string, unknown>
       readonly accessibilityValue?: Record<string, unknown>
     }
-    const state = Object.entries(accessibilityState ?? {}).map(([key, value]) => [`aria-${key}`, value])
-    const value = Object.entries(accessibilityValue ?? {}).map(([key, value]) => [`aria-value${key}`, value])
-    return { ...rest, ...Object.fromEntries([...state, ...value].filter(([, v]) => v !== undefined)) }
+    const state = Object.entries(accessibilityState ?? {}).map(([key, flag]) => [`aria-${key}`, flag])
+    const range = Object.entries(accessibilityValue ?? {}).map(([key, amount]) => [`aria-value${key}`, amount])
+    return { ...rest, ...Object.fromEntries([...state, ...range].filter(([, v]) => v !== undefined)) }
   }
   const wrap = (name: string) => (props: Record<string, unknown>) => createElement(web[name] as never, aria(props))
   return { ...web, View: wrap("View"), Text: wrap("Text"), Pressable: wrap("Pressable"), Image: wrap("Image") }
@@ -238,9 +238,9 @@ const propKeys = new Set([
 const ignoredKeys = new Set(["focusable", "collapsable", "hitSlop"])
 
 const mapFabricToReact = (node: FabricNode, index: number): ReactNode => {
-  const entries = Object.entries(node.props).filter(([key]) => !ignoredKeys.has(key) && !/^on[A-Z]/.test(key))
-  const props = Object.fromEntries(entries.filter(([key]) => propKeys.has(key)))
-  const style = Object.fromEntries(entries.filter(([key]) => !propKeys.has(key)))
+  const kept = Object.entries(node.props).filter(([key]) => !ignoredKeys.has(key) && !/^on[A-Z]/.test(key))
+  const props = Object.fromEntries(kept.filter(([key]) => propKeys.has(key)))
+  const style = Object.fromEntries(kept.filter(([key]) => !propKeys.has(key)))
   const children = node.children.map(mapFabricToReact)
   return Match.value(node.viewName).pipe(
     Match.when("RCTRawText", () => String(node.props["text"])),

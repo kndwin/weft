@@ -69,7 +69,7 @@ export const SelectReactNative = ({
       </RN.Pressable>
       {Match.value(open).pipe(
         Match.when(true, () => (
-          <RN.View role="listbox" style={{ ...(popup.view as RN.ViewStyle), flexDirection: "column" }}>
+          <RN.View role={"listbox" as RN.Role} style={{ ...(popup.view as RN.ViewStyle), flexDirection: "column" }}>
             {items.map((item) => {
               const selected = item.value === selectedValue
               const { item: style } = getNativeStyles({
