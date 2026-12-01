@@ -112,6 +112,35 @@ export const indexFile = `<!doctype html>
 
 export const devCommand = "pnpm dev"
 
+export const reactInstallCommand = `pnpm add -D ${weftBase}/cli@${release}
+pnpm weft install --renderer react`
+
+export const reactMainFile = `import "./brand.theme.ts"
+import { createRoot } from "react-dom/client"
+import { App } from "./app.tsx"
+
+createRoot(document.getElementById("root")!).render(<App />)`
+
+export const reactAppFile = `import { Button } from "@/components/ui/button"
+import { Layout, LayoutContent } from "@/components/ui/layout"
+import { VStack } from "@/components/ui/stack"
+import { Text } from "@/components/ui/text"
+import { useState } from "react"
+
+export const App = () => {
+  const [count, setCount] = useState(0)
+  return (
+    <Layout>
+      <LayoutContent as="main">
+        <VStack gap="3" align="start">
+          <Text as="h1" size="6" weight="semibold">Hello, Weft</Text>
+          <Button tone="primary" onClick={() => setCount(count + 1)}>Pressed {count} times</Button>
+        </VStack>
+      </LayoutContent>
+    </Layout>
+  )
+}`
+
 const text = (value: string) => TextBlockSchema.make({ text: value })
 
 export const getStartedNotice = NoticeBlockSchema.make({
@@ -188,6 +217,22 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
       CodeBlockSchema.make({ code: mainFile, title: "src/main.ts" }),
       CodeBlockSchema.make({ code: appFile, title: "src/app.component.ts", lineNumbers: true }),
       CodeBlockSchema.make({ code: devCommand, language: "shell" })
+    ]
+  },
+  {
+    heading: "Use React instead",
+    blocks: [
+      text(
+        "Every component also comes as a React component, styled by the same recipes and themes. The web ones wrap Base UI; the terminal ones render with OpenTUI's React renderer, and the native ones with React Native. Install with --renderer react: it adds React and Base UI instead of @effect/ui, and sets renderer in weft.config.ts so weft add copies the React versions."
+      ),
+      CodeBlockSchema.make({ code: reactInstallCommand, language: "shell" }),
+      text(
+        "weft add then writes button.tsx and friends, each exporting its plain name, with its React loom next to it. Pass --renderer to override the config for one command."
+      ),
+      CodeBlockSchema.make({ code: addCommand, language: "shell" }),
+      text("Point index.html at src/main.tsx."),
+      CodeBlockSchema.make({ code: reactMainFile, title: "src/main.tsx" }),
+      CodeBlockSchema.make({ code: reactAppFile, title: "src/app.tsx", lineNumbers: true })
     ]
   },
   {

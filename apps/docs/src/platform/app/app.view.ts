@@ -258,7 +258,9 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
           ...getOverrides({ choices: model.choices, themes, theme: base, mode })
         },
         platform: model.route.search.platform,
-        onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
+        onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform }),
+        renderer: model.route.search.renderer,
+        onRenderer: (renderer) => AppMessageSchema.PickedRenderer({ renderer })
       })
     },
     Template: () => {

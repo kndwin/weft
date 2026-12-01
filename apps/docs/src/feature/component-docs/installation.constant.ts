@@ -29,3 +29,30 @@ export const nativeInstallation = {
   define: "Native.component",
   mount: ["NativeApp.register(", '  NativeApp.mount(App, { look: { theme: shadcn, mode: "dark" } })', ")"]
 } as const
+
+export const reactWebInstallation = {
+  flag: "",
+  packages: ["react", "react-dom", "@base-ui/react"],
+  imports: ['import { createRoot } from "react-dom/client"'],
+  mount: ['createRoot(document.getElementById("root")!).render(<App />)']
+} as const
+
+export const reactTerminalInstallation = {
+  flag: " --platform terminal",
+  packages: ["@opentui/react", "@opentui/core", "@weft/engine-tui"],
+  imports: [
+    'import { createCliRenderer } from "@opentui/core"',
+    'import { createRoot } from "@opentui/react"',
+    'import { shadcnTui } from "@weft/theme-shadcn/tui"'
+  ],
+  look: 'const look = { theme: shadcnTui, mode: "dark" } as const',
+  mount: ["createRoot(await createCliRenderer()).render(<App />)"]
+} as const
+
+export const reactNativeInstallation = {
+  flag: " --platform native",
+  packages: ["react-native", "@weft/engine-native"],
+  imports: ['import { AppRegistry } from "react-native"', 'import { shadcn } from "@weft/theme-shadcn"'],
+  look: 'const look = { theme: shadcn, mode: "dark" } as const',
+  mount: ['AppRegistry.registerComponent("App", () => App)']
+} as const
