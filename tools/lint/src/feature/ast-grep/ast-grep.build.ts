@@ -1,5 +1,5 @@
 import { BunRuntime, BunServices } from "@effect/platform-bun"
-import { Array, Console, Data, Effect, Match, Path, Schema, Stream } from "effect"
+import { Array, Console, Data, Effect, FileSystem, Match, Path, Schema, Stream } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { scanRuleFiles, repoRoot } from "../../platform/discover/discover.build.ts"
 import { kinds } from "../../platform/kind/kinds.constant.ts"
@@ -7,12 +7,30 @@ import { isInScope } from "../../platform/kind/kinds.pure.predicate.ts"
 import { mapRuleFileToRuleKind, mapRuleFileToScope } from "../../platform/kind/kinds.pure.map.ts"
 import { AstGrepOutputSchema, type Finding } from "./ast-grep.schema.ts"
 
+const isTsSuffix = (suffix: string) => suffix.endsWith(".ts")
+
+const isTsxSuffix = (suffix: string) => suffix.endsWith(".tsx")
+
+const writeTsxRule = Effect.fn("lint/ast-grep/writeTsxRule")(function* (ruleFile: string) {
+  const fs = yield* FileSystem.FileSystem
+  const path = yield* Path.Path
+  const source = yield* fs.readFileString(ruleFile)
+  const target = path.join(path.dirname(ruleFile), `.${path.basename(ruleFile, ".yml")}.tsx.yml`)
+  yield* fs.writeFileString(target, source.replaceAll(/^language: TypeScript$/gm, "language: Tsx"))
+  yield* Effect.addFinalizer(() => fs.remove(target).pipe(Effect.ignore))
+  return target
+})
+
 export class RuleFileError extends Data.TaggedError("RuleFileError")<{
   readonly ruleFile: string
   readonly message: string
 }> {}
 
-const scanRule = Effect.fn("lint/ast-grep/scanRule")(function* (ruleFile: string, only?: ReadonlyArray<string>) {
+const scanRule = Effect.fn("lint/ast-grep/scanRule")(function* (
+  ruleFile: string,
+  suffixes: ReadonlyArray<string>,
+  only?: ReadonlyArray<string>
+) {
   const path = yield* Path.Path
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner
   const dir = mapRuleFileToScope({ ruleFile })
@@ -25,8 +43,8 @@ const scanRule = Effect.fn("lint/ast-grep/scanRule")(function* (ruleFile: string
       )
     )
   )
-  if (targets.length === 0) return []
-  const globs = Array.flatMap(kinds[mapRuleFileToRuleKind({ ruleFile })] ?? [], (s) => ["--globs", `**/*${s}`])
+  if (targets.length === 0 || suffixes.length === 0) return []
+  const globs = Array.flatMap(suffixes, (s) => ["--globs", `**/*${s}`])
   const handle = yield* spawner.spawn(
     ChildProcess.make(
       path.join(repoRoot, "node_modules", ".bin", "ast-grep"),
@@ -71,7 +89,19 @@ const scanRule = Effect.fn("lint/ast-grep/scanRule")(function* (ruleFile: string
 
 export const scan = Effect.fn("lint/ast-grep/scan")(function* (only?: ReadonlyArray<string>) {
   const rules = yield* scanRuleFiles("yml")
-  const found = yield* Effect.forEach(rules, (ruleFile) => Effect.scoped(scanRule(ruleFile, only)))
+  const found = yield* Effect.forEach(rules, (ruleFile) =>
+    Effect.scoped(
+      Effect.gen(function* () {
+        const suffixes = kinds[mapRuleFileToRuleKind({ ruleFile })] ?? []
+        const tsSuffixes = Array.filter(suffixes, isTsSuffix)
+        const tsxSuffixes = Array.filter(suffixes, isTsxSuffix)
+        const ts = yield* scanRule(ruleFile, tsSuffixes, only)
+        if (tsxSuffixes.length === 0) return ts
+        const tsx = yield* scanRule(yield* writeTsxRule(ruleFile), tsxSuffixes, only)
+        return [...ts, ...tsx]
+      })
+    )
+  )
   return { rules: rules.length, matches: Array.flatten(found) }
 })
 
