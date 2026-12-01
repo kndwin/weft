@@ -3,6 +3,7 @@ import type {
   ClipsAtInput,
   ClipsInput,
   DurationInput,
+  GetAtForIndexInput,
   GetPlayheadInput,
   GetSteppedAtInput,
   Tick
@@ -91,3 +92,15 @@ export const getTicks = ({ duration }: DurationInput): ReadonlyArray<Tick> =>
     at: index * tickEvery,
     major: (index * tickEvery) % majorEvery === 0
   }))
+
+export const getCurrentIndex = ({ clips, at }: GetPlayheadInput) =>
+  Option.getOrElse(
+    Array.findLastIndex(clips, (clip) => getOffset({ clips, at: clip.at }) <= getPlayhead({ clips, at })),
+    () => -1
+  )
+
+export const getAtForIndex = ({ clips, index }: GetAtForIndexInput) =>
+  Option.match(Array.get(clips, index), {
+    onNone: () => -1,
+    onSome: (clip) => getOffset({ clips, at: clip.at })
+  })
