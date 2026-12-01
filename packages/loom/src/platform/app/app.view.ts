@@ -5,21 +5,11 @@ import { Text } from "@weft/components/text"
 import { Mount } from "@effect/ui"
 import type { Html } from "@effect/ui/html"
 import { Match, Option } from "effect"
-import {
-  getClipRows,
-  getCurrentClip,
-  getDuration,
-  getOffset,
-  getPercent,
-  getPlayhead,
-  getSeqAt,
-  getTicks
-} from "../../feature/timeline/timeline.pure.ts"
+import { getCurrentClip, getSeqAt } from "../../feature/timeline/timeline.pure.ts"
 import { getControls } from "../../feature/controls/controls.pure.ts"
 import type { Control } from "../../feature/controls/controls.schema.ts"
-import { mapTimeToLabel } from "../../feature/timeline/timeline.pure.map.ts"
-import type { Clip } from "../../feature/timeline/timeline.schema.ts"
 import { LoomCanvas } from "../canvas/canvas.command.ts"
+import { Timeline } from "../../feature/timeline/timeline.view.ts"
 import { Logo } from "../ui/ui.view.ts"
 import { AppDef } from "./app.define.ts"
 import {
@@ -36,11 +26,6 @@ import { LoomRoute } from "../route/route.route.ts"
 import type { Renderer } from "../loom/loom.schema.ts"
 
 type H = Html.H<typeof AppMessageSchema.Type>
-
-const lane = 96
-const clipWidth = 160
-const defaultGap = 400
-const minClipWidth = 120
 
 const css = (rules: Readonly<Record<string, string | number>>) =>
   Object.entries(rules)
@@ -305,228 +290,17 @@ const Canvas = AppDef.fragment((h, model: ViewModel) =>
     )
 )
 
-const Ruler = (h: H, clips: ReadonlyArray<Clip>) => {
-  const duration = getDuration({ clips })
-  return h.div
-    .attr("style", css({ position: "relative", height: "26px", "border-bottom": "1px solid var(--gray-6)" }))
-    .children(
-      ...getTicks({ duration }).map((tick) =>
-        h.div
-          .attr(
-            "style",
-            css({
-              position: "absolute",
-              bottom: 0,
-              left: `${getPercent({ clips, at: tick.at })}%`,
-              height: when(
-                tick.major,
-                () => "10px",
-                () => "5px"
-              ),
-              "border-left": "1px solid var(--gray-6)"
-            })
-          )
-          .children(
-            ...when(
-              tick.major,
-              () => [
-                Text(h.span, { size: "1", tone: "muted", mono: true })
-                  .attr("style", css({ position: "absolute", bottom: "12px", left: "-18px" }))
-                  .children(mapTimeToLabel({ at: tick.at }))
-              ],
-              () => []
-            )
-          )
-      )
-    )
-}
-
-const ClipBox = (
-  h: H,
-  clips: ReadonlyArray<Clip>,
-  clip: Clip,
-  index: number,
-  row: number,
-  playhead: number,
-  current: number
-) => {
-  const offset = getOffset({ clips, at: clip.at })
-  const next = Option.match(Option.fromNullishOr(clips[index + 1]), {
-    onNone: () => offset + defaultGap,
-    onSome: (after) => getOffset({ clips, at: after.at })
+const AppTimeline = AppDef.fragment((h, model: ViewModel) =>
+  Timeline(h, {
+    title: model.selected.title,
+    scenario: model.selected.scenario,
+    clips: model.clips,
+    at: model.at,
+    from: model.from,
+    onRun: () => AppMessageSchema.PressedRun(),
+    onStep: (direction) => AppMessageSchema.PressedStep({ direction }),
+    onScrub: (at) => AppMessageSchema.Scrubbed({ at })
   })
-  const active = clip.seq === current
-  return h.div
-    .attr(
-      "style",
-      css({
-        position: "absolute",
-        top: `${8 + row * 44}px`,
-        left: `${getPercent({ clips, at: offset })}%`,
-        width: `max(${minClipWidth}px, calc(${getPercent({ clips, at: next - offset })}% - 4px))`,
-        "max-width": `${clipWidth}px`,
-        overflow: "hidden",
-        "box-sizing": "border-box",
-        padding: "4px 8px",
-        "border-radius": "6px",
-        border: "1px solid var(--accent-9)",
-        background: when(
-          active,
-          () => "var(--accent-9)",
-          () => "color-mix(in oklch, var(--accent-9) 8%, var(--gray-1))"
-        ),
-        color: when(
-          active,
-          () => "var(--accent-contrast)",
-          () => "inherit"
-        ),
-        opacity: when(
-          offset > playhead,
-          () => 0.35,
-          () => 1
-        ),
-        "pointer-events": "none"
-      })
-    )
-    .children(
-      h.div
-        .attr(
-          "style",
-          css({ "font-size": "11px", "font-weight": 600, "white-space": "nowrap", "font-family": "var(--font-mono)" })
-        )
-        .children(clip.tag),
-      h.div
-        .attr(
-          "style",
-          css({
-            display: "flex",
-            "justify-content": "space-between",
-            gap: "6px",
-            "font-size": "11px",
-            opacity: 0.7,
-            "white-space": "nowrap",
-            "font-family": "var(--font-mono)"
-          })
-        )
-        .children(h.span(clip.payload || " "), h.span(`#${clip.seq}`))
-    )
-}
-
-const Track = AppDef.fragment((h, model: ViewModel) => {
-  const clips = model.clips
-  const playhead = getPlayhead({ clips, at: model.at })
-  const duration = getDuration({ clips })
-  const rows = getClipRows({ clips })
-  const current = Option.match(getCurrentClip({ clips, at: model.at }), { onNone: () => -1, onSome: (c) => c.seq })
-  return h.div.attr("style", css({ position: "relative", "padding-left": `${lane}px` })).children(
-    Ruler(h, clips),
-    h.div
-      .attr("style", css({ position: "relative", height: "98px", "border-bottom": "1px solid var(--gray-6)" }))
-      .children(
-        Text(h.div, { size: "1", tone: "muted", mono: true })
-          .attr("style", css({ position: "absolute", left: `-${lane - 12}px`, top: "40px" }))
-          .children(model.selected.title),
-        ...clips.map((clip, index) => ClipBox(h, clips, clip, index, rows[index] ?? 0, playhead, current))
-      ),
-    h.div.attr(
-      "style",
-      css({
-        position: "absolute",
-        top: 0,
-        bottom: "-12px",
-        left: `calc(${lane}px + (100% - ${lane}px) * ${getPercent({ clips, at: playhead }) / 100})`,
-        width: "2px",
-        background: "var(--accent-9)",
-        "pointer-events": "none"
-      })
-    ),
-    Text(h.div, { size: "1", mono: true })
-      .attr(
-        "style",
-        css({
-          position: "absolute",
-          top: "-4px",
-          left: `calc(${lane}px + (100% - ${lane}px) * ${getPercent({ clips, at: playhead }) / 100})`,
-          transform: "translateX(-50%)",
-          padding: "1px 6px",
-          "border-radius": "4px",
-          background: "var(--accent-9)",
-          color: "var(--accent-contrast)",
-          "pointer-events": "none"
-        })
-      )
-      .children(mapTimeToLabel({ at: playhead })),
-    h.input
-      .attr("type", "range")
-      .attr("aria-label", "Playhead")
-      .attr("min", "-1")
-      .attr("max", String(duration))
-      .attr("step", "1")
-      .attr(
-        "style",
-        css({
-          position: "absolute",
-          inset: 0,
-          left: `${lane}px`,
-          width: `calc(100% - ${lane}px)`,
-          height: "100%",
-          margin: 0,
-          opacity: 0,
-          cursor: "ew-resize"
-        })
-      )
-      .value(String(playhead))
-      .on("input", ({ value }) => AppMessageSchema.Scrubbed({ at: Number(value) }))
-  )
-})
-
-const Transport = AppDef.fragment((h, model: ViewModel) =>
-  HStack(h.div, { justify: "between", gap: "3" }).children(
-    HStack(h.div, { gap: "2" }).children(
-      Text(h.span, { mono: true }).children(
-        when(
-          model.selected.scenario === "",
-          () => "playground",
-          () => model.selected.scenario
-        )
-      ),
-      Text(h.span, { tone: "muted" })
-        .attr("data-loom-messages", String(model.clips.filter((clip) => clip.seq > model.from).length))
-        .children(`· ${model.clips.length} messages`)
-    ),
-    HStack(h.div, { gap: "2" }).children(
-      Button(h, {
-        size: "1",
-        label: "Start",
-        onPress: AppMessageSchema.PressedStep({ direction: "start" }),
-        children: "⏮"
-      }),
-      Button(h, {
-        size: "1",
-        label: "Previous message",
-        onPress: AppMessageSchema.PressedStep({ direction: "back" }),
-        children: "◀"
-      }),
-      Button(h, { size: "1", tone: "primary", onPress: AppMessageSchema.PressedRun(), children: "▶ Run" }),
-      Button(h, {
-        size: "1",
-        label: "Next message",
-        onPress: AppMessageSchema.PressedStep({ direction: "forward" }),
-        children: "▶|"
-      }),
-      Text(h.span, { size: "2", tone: "muted", mono: true }).children(
-        `${mapTimeToLabel({ at: getPlayhead({ clips: model.clips, at: model.at }) })} / ${mapTimeToLabel({
-          at: getPlayhead({ clips: model.clips, at: null })
-        })}`
-      )
-    )
-  )
-)
-
-const Timeline = AppDef.fragment((h, model: ViewModel) =>
-  VStack(h.section, { gap: "4", align: "stretch" })
-    .attr("style", css({ padding: "12px 16px 28px" }))
-    .children(Transport(h, model), Track(h, model))
 )
 
 const Block = (h: H, heading: string, body: string) =>
@@ -672,7 +446,7 @@ const Main = AppDef.fragment((h, model: ViewModel) =>
           "style",
           css({ display: "flex", "flex-direction": "column", padding: 0, height: "calc(100vh - var(--size-header))" })
         )
-        .children(Canvas(h, model), Timeline(h, model)),
+        .children(Canvas(h, model), AppTimeline(h, model)),
       LayoutPanel(h.aside, { side: "end" }).children(Inspector(h, model))
     )
 )

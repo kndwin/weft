@@ -1,6 +1,5 @@
 import { UiSchema } from "@effect/ui"
 import { Schema } from "effect"
-import { ControlKindSchema } from "../../feature/controls/controls.schema.ts"
 import { ClipSchema, StepDirectionSchema } from "../../feature/timeline/timeline.schema.ts"
 import { RendererSchema } from "../loom/loom.schema.ts"
 
@@ -27,7 +26,6 @@ export const EmbedMessageSchema = UiSchema.TaggedEnum({
   PressedScenario: { scenario: Schema.String },
   PressedRun: {},
   PressedStep: { direction: StepDirectionSchema },
-  PressedClip: { at: Schema.Number },
-  EditedArg: { name: Schema.String, kind: ControlKindSchema, value: Schema.String },
+  Scrubbed: { at: Schema.Number },
   Recorded: { clips: Schema.Array(ClipSchema), args: Schema.String, from: Schema.Number }
 })

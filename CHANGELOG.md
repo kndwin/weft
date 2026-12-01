@@ -4,6 +4,7 @@ Each `v*` tag is published to pkg.pr.new and deploys the docs. Releases, with in
 
 ## Unreleased
 
+- feat(loom): the docs canvas is the component and the same timeline as the Loom viewer (ruler, clips, playhead to scrub), with examples in a Select
 - ci: format, lint, typecheck, tests, the loom check and the docs build run on every pull request and push to `main`
 - docs: light or dark follows the system until you pick one
 - docs: links to Warp and Reed in the sidebar
