@@ -11,7 +11,8 @@ export const App = AppDef.make({
     choices: initialChoices,
     copied: false,
     menu: false,
-    rendererMenu: false
+    rendererMenu: false,
+    system: $.props.initialSystem
   }),
   update,
   subscriptions,

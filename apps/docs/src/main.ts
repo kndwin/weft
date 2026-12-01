@@ -2,7 +2,7 @@ import "@weft/theme-shadcn"
 import "@weft/theme-astryx"
 import { Router } from "@effect/ui"
 import { BrowserHost, BrowserRouter } from "@effect/ui/html"
-import { Effect, Layer, Option, Schema } from "effect"
+import { Effect, Layer, Match, Option, Schema } from "effect"
 import { App } from "./platform/app/app.component.ts"
 import { getCanonicalRoute } from "./platform/app/app.pure.ts"
 import { AppRoute } from "./platform/app/app.route.ts"
@@ -15,8 +15,13 @@ Option.map(
   (canonical) => history.replaceState(null, "", AppRoute.print(canonical))
 )
 
-BrowserHost.mount(App, Router.props(AppRoute), document.getElementById("root")!).pipe(
-  Layer.provide(BrowserRouter.layer({ routes: AppRoute })),
-  Layer.launch,
-  Effect.runFork
+const initialSystem = Match.value(globalThis.matchMedia("(prefers-color-scheme: dark)").matches).pipe(
+  Match.when(true, () => "dark" as const),
+  Match.orElse(() => "light" as const)
 )
+
+BrowserHost.mount(
+  App,
+  Effect.map(Router.props(AppRoute), (props) => ({ ...props, initialSystem })),
+  document.getElementById("root")!
+).pipe(Layer.provide(BrowserRouter.layer({ routes: AppRoute })), Layer.launch, Effect.runFork)

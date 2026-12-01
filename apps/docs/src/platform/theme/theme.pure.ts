@@ -1,7 +1,7 @@
 import type { Theme } from "@weft/design-system/Theme"
 import { Match } from "effect"
 import { themes } from "./themes.constant.ts"
-import type { GetThemeInput, GetThemeVarsInput, Vars } from "./theme.schema.ts"
+import type { GetModeInput, GetOtherModeInput, GetThemeInput, GetThemeVarsInput, Mode, Vars } from "./theme.schema.ts"
 
 export const getThemeVars = ({ theme, mode }: GetThemeVarsInput): Vars => ({
   ...theme.vars.base,
@@ -12,3 +12,15 @@ export const getThemeVars = ({ theme, mode }: GetThemeVarsInput): Vars => ({
 })
 
 export const getTheme = ({ name }: GetThemeInput): Theme => themes.find((theme) => theme.name === name) ?? themes[0]!
+
+export const getMode = ({ chosen, system }: GetModeInput): Mode =>
+  Match.value(chosen).pipe(
+    Match.when(undefined, () => system),
+    Match.orElse((mode) => mode)
+  )
+
+export const getOtherMode = ({ mode }: GetOtherModeInput): Mode =>
+  Match.value(mode).pipe(
+    Match.when("light", () => "dark" as const),
+    Match.orElse(() => "light" as const)
+  )
