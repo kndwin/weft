@@ -25,10 +25,10 @@ Conventions:
 Every component also has a React version next to it. It shares the parts and recipe files and only
 swaps the renderer.
 
-| Renderer | Web | Terminal | Native |
-|---|---|---|---|
-| Effect UI | `checkbox.component.ts` exports `Checkbox` | `checkbox-tui.component.ts`, `CheckboxTui` | `checkbox-native.component.ts`, `CheckboxNative` |
-| React | `checkbox-react.component.tsx`, `CheckboxReact` | `checkbox-react-tui.component.tsx`, `CheckboxReactTui` | `checkbox-react-native.component.tsx`, `CheckboxReactNative` |
+| Renderer  | Web                                             | Terminal                                               | Native                                                       |
+| --------- | ----------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------ |
+| Effect UI | `checkbox.component.ts` exports `Checkbox`      | `checkbox-tui.component.ts`, `CheckboxTui`             | `checkbox-native.component.ts`, `CheckboxNative`             |
+| React     | `checkbox-react.component.tsx`, `CheckboxReact` | `checkbox-react-tui.component.tsx`, `CheckboxReactTui` | `checkbox-react-native.component.tsx`, `CheckboxReactNative` |
 
 `weft add --renderer react` copies the React file as `checkbox.tsx` and drops the suffix from its exports, so
 apps import `Checkbox`.

@@ -16,7 +16,7 @@ export const SliderReact = ({
       <BaseSlider.Control className={classes.control}>
         <BaseSlider.Track className={classes.track}>
           <BaseSlider.Indicator className={classes.indicator} />
-          <BaseSlider.Thumb className={classes.thumb} aria-label={label} />
+          <BaseSlider.Thumb className={classes.thumb} style={{ translate: "none" }} aria-label={label} />
         </BaseSlider.Track>
       </BaseSlider.Control>
     </BaseSlider.Root>
