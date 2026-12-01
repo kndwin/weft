@@ -1,5 +1,5 @@
 import { Button as BaseButton } from "@base-ui/react/button"
-import * as ReactStyle from "@weft/engine-html-css/ReactStyle"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { ButtonWebRecipe } from "./button.component.recipe.web.ts"
 
 const StyledButton = ReactStyle.make(ButtonWebRecipe)(BaseButton)

@@ -56,10 +56,10 @@ export const BadgeWebRecipe = Recipe.makeOverride(BadgeBaseRecipe, Web.Target)({
 })
 
 // badge.ts: the component, typed by the recipe's variants
-import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
+import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
 import { BadgeWebRecipe } from "./badge.component.recipe.web.ts"
 
-export const Badge = EffectStyle.make(BadgeWebRecipe)
+export const Badge = EffectUIStyle.make(BadgeWebRecipe)
 
 // app.component.ts: use it in an @effect/ui view
 import { Badge } from "@/components/ui/badge"

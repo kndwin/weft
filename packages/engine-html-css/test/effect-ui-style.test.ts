@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { make } from "../src/feature/classes/effect-style.make.ts"
+import { make } from "../src/feature/classes/effect-ui-style.make.ts"
 
 const element = {
   added: [] as Array<string | false | null | undefined>,

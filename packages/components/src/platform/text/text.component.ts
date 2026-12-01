@@ -1,4 +1,4 @@
-import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
+import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
 import { TextBaseRecipe } from "./text.component.recipe.ts"
 
-export const Text = EffectStyle.make(TextBaseRecipe)
+export const Text = EffectUIStyle.make(TextBaseRecipe)

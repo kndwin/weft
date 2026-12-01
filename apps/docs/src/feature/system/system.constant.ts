@@ -50,8 +50,8 @@ export const modulesList = `@weft/design-system/TokenColor       Color tokens, a
 @weft/engine-html-css/Web            the web target and its CSS declarations, for Recipe.makeOverride
 @weft/engine-html-css/adapter        the adapter the web engine compiles recipes and themes with
 @weft/engine-html-css/Classes        getRecipeClasses: a compiled recipe's class names per slot
-@weft/engine-html-css/EffectStyle  EffectStyle.make: a one-root recipe as an Effect UI element
-@weft/engine-html-css/ReactStyle   ReactStyle.make: a one-root recipe as a React component, variants as props
+@weft/engine-html-css/effect-ui-style  EffectUIStyle.make: a one-root recipe as an Effect UI element
+@weft/engine-html-css/react-style      ReactStyle.make: a one-root recipe as a React component, variants as props
 @weft/engine-html-css/vite           makePlugin, the compiler's own Vite plugin
 
 @weft/engine-tui/Tui                 the terminal target, borders and attributes
@@ -187,7 +187,7 @@ cursor: "pointer"                           // a CSS string: use Web.Cursor.Poin
 
 export const componentFile = `import type * as Recipe from "@weft/design-system/Recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/Classes"
-import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
+import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
 import type { Html } from "@effect/ui/html"
 import { BadgeWebRecipe, CardWebRecipe } from "./card.component.recipe.web.ts"
 
@@ -201,20 +201,20 @@ export const Card = <Msg>(h: Html.H<Msg>, options: CardProps & { readonly title:
   )
 }
 
-export const Badge = EffectStyle.make(BadgeWebRecipe)
+export const Badge = EffectUIStyle.make(BadgeWebRecipe)
 `
 
 export const usageExample = `Card(h, { tone: "accent", compact: true, title: "Weft", body: "Styled at build time." })
 Badge(h.span, { class: "extra" }).children("New")`
 
-export const effectStyleExample = `import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
+export const effectUiStyleExample = `import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
 
-export const Badge = EffectStyle.make(BadgeWebRecipe)
+export const Badge = EffectUIStyle.make(BadgeWebRecipe)
 
 Badge(h.span, { tone: "accent" }).children("New")
 Badge(h.a.attr("href", "/new"), { tone: "accent", class: "pulse" }).children("New")`
 
-export const reactStyleExample = `import * as ReactStyle from "@weft/engine-html-css/ReactStyle"
+export const reactStyleExample = `import * as ReactStyle from "@weft/engine-html-css/react-style"
 
 export const Badge = ReactStyle.make(BadgeWebRecipe)("span")
 export const BadgeLink = ReactStyle.make(BadgeWebRecipe)("a")
@@ -829,7 +829,7 @@ import * as Theme from "@weft/design-system/Theme"
 import * as TokenColor from "@weft/design-system/TokenColor"
 import * as TokenLength from "@weft/design-system/TokenLength"
 import * as Variant from "@weft/design-system/Variant"
-import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
+import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
 import * as Web from "@weft/engine-html-css/Web"
 import { Layer, Schema } from "effect"
 
@@ -880,7 +880,7 @@ export const brand = Theme.make(Tokens, {
 })
 
 // badge.component.ts: props pick a variant, the engine already wrote the CSS.
-export const Badge = EffectStyle.make(BadgeWebRecipe)
+export const Badge = EffectUIStyle.make(BadgeWebRecipe)
 Badge(h.span, { tone: "accent" }).attr("data-active", "").children("New")`
 
 const sourcePages = {
@@ -1636,13 +1636,13 @@ const sourcePages = {
           ),
           CodeBlockSchema.make({ code: componentFile, title: "card.ts" }),
           text(
-            "For a recipe with only a root part, EffectStyle.make turns it into a function that styles any element and adds an optional class. Weft's Text, Stack and Section are made this way."
+            "For a recipe with only a root part, EffectUIStyle.make turns it into a function that styles any element and adds an optional class. Weft's Text, Stack and Section are made this way."
           ),
           CodeBlockSchema.make({ code: usageExample })
         ]
       },
       {
-        heading: "EffectStyle and ReactStyle",
+        heading: "EffectUIStyle and ReactStyle",
         blocks: [
           text(
             "Both turn a one-root recipe into something you use with props, and both put the same compiled class names on it. They differ in when you pick the element, and in whether you can add a class."
@@ -1650,10 +1650,10 @@ const sourcePages = {
           EntriesBlockSchema.make({
             entries: [
               {
-                title: "EffectStyle.make(recipe)",
+                title: "EffectUIStyle.make(recipe)",
                 text: "For Effect UI. Gives a function that styles whichever element you pass where you use it, then hands it back so you keep chaining .attr, .on and .children. Its options are the recipe's variants plus an optional class.",
                 mono: true,
-                code: effectStyleExample
+                code: effectUiStyleExample
               },
               {
                 title: "ReactStyle.make(recipe)(Component)",
@@ -1937,7 +1937,7 @@ const sourcePages = {
           ),
           CodeBlockSchema.make({ code: badgeRuntimeCalls }),
           text(
-            "getRecipeClasses calls every slot with only the props that are variants, and returns a class per slot. EffectStyle.make does the same for a single root. Nothing is injected into the page at runtime and nothing is computed from tokens: the CSS was all written at build time."
+            "getRecipeClasses calls every slot with only the props that are variants, and returns a class per slot. EffectUIStyle.make does the same for a single root. Nothing is injected into the page at runtime and nothing is computed from tokens: the CSS was all written at build time."
           )
         ]
       },

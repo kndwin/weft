@@ -4,14 +4,14 @@ A `*.component.ts` (or `*.component.tsx`) file **exports UI**, as either:
 
 - an `Html.component({...}).make({...})`, which is stateful: a Model, messages and Commands; or
 - a view function, `(h, options) => …` or `(element, options) => …`, that returns elements; or
-- `EffectStyle.make(XWebRecipe)`, when the component only puts its recipe's classes on an element the
+- `EffectUIStyle.make(XWebRecipe)`, when the component only puts its recipe's classes on an element the
   caller passes in. That is all a layout primitive does, so `center.component.ts` is one line.
 
 Conventions:
 
 - A component's look lives next to it in a `*.component.recipe.ts`, with what only the web can do in
   a `*.component.recipe.web.ts`. A web component applies the web recipe with
-  `getRecipeClasses({ recipe, props })` or `EffectStyle.make(XWebRecipe)`, and writes no CSS. The files stay
+  `getRecipeClasses({ recipe, props })` or `EffectUIStyle.make(XWebRecipe)`, and writes no CSS. The files stay
   apart because the web engine replaces each recipe file with generated class lookups at build time.
 - A component for another engine, such as `button-tui.component.ts` or `button-native.component.ts`, reads
   that target's override, `*.component.recipe.tui.ts` or `*.component.recipe.native.ts`.
@@ -34,7 +34,7 @@ swaps the renderer.
 apps import `Checkbox`.
 
 - A React web component wraps the matching Base UI parts (`@base-ui/react/<name>`). A one-part component
-  styles its part with `ReactStyle.make(recipe)(Part)` from `@weft/engine-html-css/ReactStyle`: the result takes the
+  styles its part with `ReactStyle.make(recipe)(Part)` from `@weft/engine-html-css/react-style`: the result takes the
   part's props plus the recipe's variants as typed props, and no `className`. Multi-part components put the
   web recipe's classes on each part with `getRecipeClasses` from `@weft/engine-html-css/Classes`. The
   recipes' state selectors (`[data-checked]`, `[data-active]`, …) are Base UI's own data attributes.
@@ -50,7 +50,7 @@ apps import `Checkbox`.
 
 ```tsx good
 import { Button as BaseButton } from "@base-ui/react/button"
-import * as ReactStyle from "@weft/engine-html-css/ReactStyle"
+import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { ButtonWebRecipe } from "./button.component.recipe.web.ts"
 
 export const ButtonReact = ReactStyle.make(ButtonWebRecipe)(BaseButton)
@@ -65,10 +65,10 @@ export const Badge = (h: { span: unknown }) => h.span
 ## ✅ styled element
 
 ```ts good
-import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
+import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
 import { CenterBaseRecipe } from "./center.component.recipe.ts"
 
-export const Center = EffectStyle.make(CenterBaseRecipe)
+export const Center = EffectUIStyle.make(CenterBaseRecipe)
 ```
 
 ## ✅ stateful component
