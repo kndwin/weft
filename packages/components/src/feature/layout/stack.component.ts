@@ -1,13 +1,13 @@
-import * as Element from "@weft/engine-html-css/Element"
+import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
 import { StackItemBaseRecipe, StackBaseRecipe } from "./stack.component.recipe.ts"
 
-type Options = Omit<Element.StyledOptions<typeof StackBaseRecipe>, "direction">
+type Options = Omit<EffectStyle.StyledOptions<typeof StackBaseRecipe>, "direction">
 
-export const Stack = Element.make(StackBaseRecipe)
-export const StackItem = Element.make(StackItemBaseRecipe)
+export const Stack = EffectStyle.make(StackBaseRecipe)
+export const StackItem = EffectStyle.make(StackItemBaseRecipe)
 
-export const HStack = <E extends Element.Classable>(element: E, options: Options = {}): Element.Classed<E> =>
+export const HStack = <E extends EffectStyle.Classable>(element: E, options: Options = {}): EffectStyle.Classed<E> =>
   Stack(element, { align: "center", ...options, direction: "row" })
 
-export const VStack = <E extends Element.Classable>(element: E, options: Options = {}): Element.Classed<E> =>
+export const VStack = <E extends EffectStyle.Classable>(element: E, options: Options = {}): EffectStyle.Classed<E> =>
   Stack(element, { ...options, direction: "column" })

@@ -4,7 +4,9 @@ Each `v*` tag is published to pkg.pr.new and deploys the docs. Releases, with in
 
 ## Unreleased
 
-- feat(engine-html-css): `Styled.make(recipe)(Component)` from `@weft/engine-html-css/React` turns a recipe into a React component whose variants are typed props, with no `className`
+- feat(engine-html-css): `ReactStyle.make(recipe)(Component)` from `@weft/engine-html-css/ReactStyle` turns a recipe into a React component whose variants are typed props, with no `className`
+- refactor(engine-html-css): `Element` is now `EffectStyle` (`@weft/engine-html-css/EffectStyle`, `EffectStyle.make`). `@weft/engine-html-css/Element` still works as an alias
+- docs: EffectStyle and ReactStyle side by side on the Recipes page
 - feat: the React Button is built with it: `<Button tone="primary" loading>Save</Button>`, and `ButtonLink` for links
 - feat(loom): `@weft/loom/Embed`, a compact live loom (canvas, scenarios, messages, controls and state) for any page, and an optional `LoomLoader` that loads looms on demand
 - docs: every component page runs its loom live, for Effect UI and React

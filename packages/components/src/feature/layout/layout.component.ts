@@ -1,4 +1,4 @@
-import * as Element from "@weft/engine-html-css/Element"
+import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
 import {
   LayoutContentWebRecipe,
   LayoutFooterWebRecipe,
@@ -8,9 +8,9 @@ import {
   LayoutWebRecipe
 } from "./layout.component.recipe.web.ts"
 
-export const Layout = Element.make(LayoutWebRecipe)
-export const LayoutHeader = Element.make(LayoutHeaderWebRecipe)
-export const LayoutPanel = Element.make(LayoutPanelWebRecipe)
-export const LayoutContent = Element.make(LayoutContentWebRecipe)
-export const LayoutFooter = Element.make(LayoutFooterWebRecipe)
-export const LayoutSlot = Element.make(LayoutSlotWebRecipe)
+export const Layout = EffectStyle.make(LayoutWebRecipe)
+export const LayoutHeader = EffectStyle.make(LayoutHeaderWebRecipe)
+export const LayoutPanel = EffectStyle.make(LayoutPanelWebRecipe)
+export const LayoutContent = EffectStyle.make(LayoutContentWebRecipe)
+export const LayoutFooter = EffectStyle.make(LayoutFooterWebRecipe)
+export const LayoutSlot = EffectStyle.make(LayoutSlotWebRecipe)

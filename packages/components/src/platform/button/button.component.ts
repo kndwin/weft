@@ -3,7 +3,7 @@ import { getRecipeClasses } from "@weft/engine-html-css/Classes"
 import { Button as KitButton, type ButtonElement } from "@effect/ui-kit/Button"
 import { Html } from "@effect/ui/html"
 import type * as View from "@effect/ui/View"
-import * as Element from "@weft/engine-html-css/Element"
+import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
 import { ButtonWebRecipe } from "./button.component.recipe.web.ts"
 import { Match } from "effect"
 
@@ -64,4 +64,4 @@ export const Button = <Msg, R = never>(
   ) as ButtonElement<Msg, R>
 }
 
-export const ButtonLink = Element.make(ButtonWebRecipe)
+export const ButtonLink = EffectStyle.make(ButtonWebRecipe)

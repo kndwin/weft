@@ -1,10 +1,10 @@
 import { Button as BaseButton } from "@base-ui/react/button"
-import * as Styled from "@weft/engine-html-css/React"
+import * as ReactStyle from "@weft/engine-html-css/ReactStyle"
 import { ButtonWebRecipe } from "./button.component.recipe.web.ts"
 
-const StyledButton = Styled.make(ButtonWebRecipe)(BaseButton)
+const StyledButton = ReactStyle.make(ButtonWebRecipe)(BaseButton)
 
-export type ButtonReactProps = Omit<Styled.PropsOf<typeof StyledButton>, "render"> & {
+export type ButtonReactProps = Omit<ReactStyle.PropsOf<typeof StyledButton>, "render"> & {
   readonly loading?: boolean | undefined
   readonly pressed?: boolean | undefined
   readonly label?: string | undefined
@@ -21,4 +21,4 @@ export const ButtonReact = ({ loading = false, pressed, label, disabled = false,
   />
 )
 
-export const ButtonLinkReact = Styled.make(ButtonWebRecipe)("a")
+export const ButtonLinkReact = ReactStyle.make(ButtonWebRecipe)("a")

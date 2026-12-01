@@ -1,4 +1,4 @@
-import * as Element from "@weft/engine-html-css/Element"
+import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
 import { CenterWebRecipe } from "./center.component.recipe.web.ts"
 
-export const Center = Element.make(CenterWebRecipe)
+export const Center = EffectStyle.make(CenterWebRecipe)

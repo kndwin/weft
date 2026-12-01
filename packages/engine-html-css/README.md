@@ -3,7 +3,8 @@
 The Weft web engine. At build time it compiles recipes to static CSS; at runtime it only picks class names. Used through [`@weft/vite`](https://github.com/kndwin/weft/tree/main/packages/vite).
 
 ```ts
-import * as Element from "@weft/engine-html-css/Element"
+import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
+import * as ReactStyle from "@weft/engine-html-css/ReactStyle"
 import * as Web from "@weft/engine-html-css/Web"
 ```
 

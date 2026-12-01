@@ -1,5 +1,5 @@
-import * as Element from "@weft/engine-html-css/Element"
+import * as EffectStyle from "@weft/engine-html-css/EffectStyle"
 import { GridSpanWebRecipe, GridWebRecipe } from "./grid.component.recipe.web.ts"
 
-export const Grid = Element.make(GridWebRecipe)
-export const GridSpan = Element.make(GridSpanWebRecipe)
+export const Grid = EffectStyle.make(GridWebRecipe)
+export const GridSpan = EffectStyle.make(GridSpanWebRecipe)
