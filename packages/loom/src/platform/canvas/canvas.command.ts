@@ -285,7 +285,9 @@ const mountEffectUi = (input: {
           entries.push(entry)
           const recording = recordingOf(entries, from.seq)
           const key = JSON.stringify(recording)
-          if (key === last.key) return
+          if (key === last.key) {
+            return
+          }
           last.key = key
           input.emit(recording)
         }

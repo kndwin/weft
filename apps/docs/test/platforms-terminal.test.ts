@@ -50,7 +50,9 @@ const borderKeys = ["borderColor", "borderStyle", "focusedBorderColor", "customB
 
 const collectImplicitBorders = (nodes: ReadonlyArray<MockNode | string>): ReadonlyArray<string> =>
   nodes.flatMap((node) => {
-    if (typeof node === "string") return []
+    if (typeof node === "string") {
+      return []
+    }
     const own = [node]
       .filter((n) => n.tag === "box" && n.style["border"] !== true && !Array.isArray(n.style["border"]))
       .filter((n) => borderKeys.some((key) => n.style[key] !== undefined))

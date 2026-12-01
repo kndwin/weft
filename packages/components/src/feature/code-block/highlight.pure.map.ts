@@ -29,7 +29,9 @@ export const mapCodeToHighlightTokens = ({
   code,
   language = "ts"
 }: MapCodeToHighlightTokensInput): ReadonlyArray<HighlightToken> => {
-  if (language === "plain") return [["plain", code]]
+  if (language === "plain") {
+    return [["plain", code]]
+  }
   const out: Array<HighlightToken> = []
   let last = 0
   const re = Match.value(language === "shell").pipe(
@@ -41,12 +43,18 @@ export const mapCodeToHighlightTokens = ({
     Match.orElse(() => kinds)
   )
   for (const m of code.matchAll(re)) {
-    if (m[0] === "") continue
-    if (m.index > last) out.push(["plain", code.slice(last, m.index)])
+    if (m[0] === "") {
+      continue
+    }
+    if (m.index > last) {
+      out.push(["plain", code.slice(last, m.index)])
+    }
     const group = m.slice(1).findIndex((g) => g !== undefined)
     out.push([names[group] ?? "plain", m[0]])
     last = m.index + m[0].length
   }
-  if (last < code.length) out.push(["plain", code.slice(last)])
+  if (last < code.length) {
+    out.push(["plain", code.slice(last)])
+  }
   return out
 }

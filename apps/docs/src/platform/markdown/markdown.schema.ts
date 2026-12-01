@@ -17,5 +17,13 @@ export type MarkdownFile = typeof MarkdownFileSchema.Type
 export const GetShellFilesInputSchema = Schema.Struct({ pages: Schema.Array(PageSchema), shell: Schema.String })
 export type GetShellFilesInput = typeof GetShellFilesInputSchema.Type
 
+export const GetNotFoundShellInputSchema = Schema.Struct({ shell: Schema.String })
+export type GetNotFoundShellInput = typeof GetNotFoundShellInputSchema.Type
+
+export const RedirectSchema = Schema.Struct({ from: Schema.String, to: Schema.String })
+
+export const GetRedirectsFileInputSchema = Schema.Struct({ redirects: Schema.Array(RedirectSchema) })
+export type GetRedirectsFileInput = typeof GetRedirectsFileInputSchema.Type
+
 export const GetPageShellInputSchema = Schema.Struct({ page: PageSchema, shell: Schema.String })
 export type GetPageShellInput = typeof GetPageShellInputSchema.Type

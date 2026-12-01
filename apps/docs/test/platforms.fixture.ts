@@ -15,10 +15,14 @@ const groupKeys = ["items", "links", "menus", "rows"]
 
 const collectLabels = (value: unknown, key: string): ReadonlyArray<string> => {
   if (typeof value === "string") {
-    if (labelKeys.has(key) && value.trim().length > 0) return [value]
+    if (labelKeys.has(key) && value.trim().length > 0) {
+      return [value]
+    }
     return []
   }
-  if (Array.isArray(value)) return value.flatMap((item) => collectLabels(item, key))
+  if (Array.isArray(value)) {
+    return value.flatMap((item) => collectLabels(item, key))
+  }
   if (typeof value === "object" && value !== null) {
     return Object.entries(value)
       .filter(([k]) => !("glyph" in value && k === "label"))

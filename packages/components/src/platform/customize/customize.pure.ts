@@ -78,7 +78,9 @@ const getGrayBase = (choices: Choices, vars: Vars, mode: Mode) =>
   )
 
 const composeGeneratedVars = (choices: Choices, vars: Vars, mode: Mode): Vars => {
-  if (!isHexColor({ value: choices.accent }) && !isHexColor({ value: choices.gray })) return {}
+  if (!isHexColor({ value: choices.accent }) && !isHexColor({ value: choices.gray })) {
+    return {}
+  }
   const accentHex = Match.value(isHexColor({ value: choices.accent })).pipe(
     Match.when(true, () => choices.accent!),
     Match.orElse(() => "#000000")
@@ -223,7 +225,9 @@ const getScaledLength = (value: string, factor: number) =>
   )
 
 export const getOverrides = ({ choices, themes, theme, mode }: GetOverridesInput): Vars => {
-  if (!choices.custom) return {}
+  if (!choices.custom) {
+    return {}
+  }
   const picked = Array.reduce(getControls({ themes, theme }), {} as Vars, (vars, control) =>
     Match.value(control.options.find((option: ControlOption) => option.id === choices[control.id])).pipe(
       Match.when(undefined, () => vars),
@@ -231,7 +235,9 @@ export const getOverrides = ({ choices, themes, theme, mode }: GetOverridesInput
     )
   )
   const chosen = { ...picked, ...composeGeneratedVars(choices, getThemeVars({ theme, mode }), mode) }
-  if (choices.scale === 100) return chosen
+  if (choices.scale === 100) {
+    return chosen
+  }
   const current = { ...getThemeVars({ theme, mode }), ...chosen }
   return {
     ...chosen,

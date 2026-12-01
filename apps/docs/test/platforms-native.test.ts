@@ -37,13 +37,24 @@ const ruleOf = (type: string): Rule => {
     .replace(/\|\s*undefined/g, "")
     .trim()
   const literals = [...text.matchAll(/"([^"]+)"/g)].map((match) => match[1]!)
-  if (/Dimension|Length/.test(text) && !text.startsWith("readonly [")) return { _tag: "dimension" }
-  if (/^Color$|Native\.Color/.test(text)) return { _tag: "color" }
-  if (text === "number") return { _tag: "number" }
-  if (text === "string") return { _tag: "string" }
-  if (text === "boolean") return { _tag: "boolean" }
-  if (literals.length > 0 && text.replace(/"[^"]+"|\||\s/g, "") === "")
+  if (/Dimension|Length/.test(text) && !text.startsWith("readonly [")) {
+    return { _tag: "dimension" }
+  }
+  if (/^Color$|Native\.Color/.test(text)) {
+    return { _tag: "color" }
+  }
+  if (text === "number") {
+    return { _tag: "number" }
+  }
+  if (text === "string") {
+    return { _tag: "string" }
+  }
+  if (text === "boolean") {
+    return { _tag: "boolean" }
+  }
+  if (literals.length > 0 && text.replace(/"[^"]+"|\||\s/g, "") === "") {
     return { _tag: "literal", values: new Set(literals) }
+  }
   return { _tag: "structure" }
 }
 
@@ -110,7 +121,9 @@ const collectProblems = (node: FabricNode, parent: string): ReadonlyArray<string
       .filter((name) => name === "RCTRawText" && !textViews.has(parent))
       .map(() => `text "${String(node.props["text"])}" sits outside <Text>`),
     ...Object.entries(node.props).flatMap(([key, value]) => {
-      if (/^on[A-Z]/.test(key) && typeof value === "boolean") return []
+      if (/^on[A-Z]/.test(key) && typeof value === "boolean") {
+        return []
+      }
       const rule = rules.get(key) ?? propRules.get(key)
       if (rule === undefined) {
         const where = Match.value(textOnly.has(key)).pipe(
@@ -119,8 +132,9 @@ const collectProblems = (node: FabricNode, parent: string): ReadonlyArray<string
         )
         return [`${node.viewName}.${key} = ${JSON.stringify(value)} is ${where}`]
       }
-      if (!checkValue(rule, value))
+      if (!checkValue(rule, value)) {
         return [`${node.viewName}.${key} = ${JSON.stringify(value)} is not a value React Native reads`]
+      }
       return []
     })
   ]

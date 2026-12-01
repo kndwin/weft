@@ -49,8 +49,12 @@ const startServer = () => {
 
 const address = (check: Check) => {
   const search = new URLSearchParams({ story: check.title })
-  if (check.scenario !== "") search.set("scenario", check.scenario)
-  if (check.renderer === "react") search.set("renderer", "react")
+  if (check.scenario !== "") {
+    search.set("scenario", check.scenario)
+  }
+  if (check.renderer === "react") {
+    search.set("renderer", "react")
+  }
   return `${base}?${search.toString()}`
 }
 
@@ -87,7 +91,9 @@ const runCheck = async (page: Page, check: Check): Promise<ReadonlyArray<string>
   const errors: Array<string> = []
   const onError = (error: Error) => errors.push(`page error: ${error.message}`)
   const onConsole = (message: { type: () => string; text: () => string }) => {
-    if (message.type() === "error") errors.push(`console error: ${message.text()}`)
+    if (message.type() === "error") {
+      errors.push(`console error: ${message.text()}`)
+    }
   }
   page.on("pageerror", onError)
   page.on("console", onConsole)
@@ -107,10 +113,15 @@ const runCheck = async (page: Page, check: Check): Promise<ReadonlyArray<string>
   page.off("pageerror", onError)
   page.off("console", onConsole)
   const problems = [...errors]
-  if (!state.drawn) problems.push("the playground drew nothing")
-  if (check.quiet && state.messages > 0) problems.push(`is quiet but sent ${state.messages} messages`)
-  if (!check.quiet && state.messages < check.steps)
+  if (!state.drawn) {
+    problems.push("the playground drew nothing")
+  }
+  if (check.quiet && state.messages > 0) {
+    problems.push(`is quiet but sent ${state.messages} messages`)
+  }
+  if (!check.quiet && state.messages < check.steps) {
     problems.push(`sent ${state.messages} messages for ${check.steps} steps: a step went nowhere`)
+  }
   return problems
 }
 
@@ -139,7 +150,9 @@ const run = async () => {
       })
     )
     await browser.close()
-    for (const failure of failures) console.log(`\n${labelOf(failure.check)}\n  ${failure.reason}`)
+    for (const failure of failures) {
+      console.log(`\n${labelOf(failure.check)}\n  ${failure.reason}`)
+    }
     console.log(`\n${checks.length - new Set(failures.map((f) => address(f.check))).size}/${checks.length} passed`)
     process.exitCode = Math.min(failures.length, 1)
   } finally {

@@ -13,7 +13,14 @@ import { themesIntro, themingSections } from "../../feature/theming/theming.cons
 import { CodeBlockSchema, type ContentSection } from "../content/block.schema.ts"
 import { sources } from "../content/content.constant.ts"
 import type { Page } from "../content/content.schema.ts"
-import { siteDescription, siteTitle, siteUrl } from "../content/site.constant.ts"
+import {
+  notFoundDescription,
+  notFoundTitle,
+  redirects,
+  siteDescription,
+  siteTitle,
+  siteUrl
+} from "../content/site.constant.ts"
 import { mapSourceToRecipe } from "../example/example.pure.map.ts"
 import { examples } from "../example/registry.constant.ts"
 import { getThemeVars } from "../theme/theme.pure.ts"
@@ -21,8 +28,10 @@ import { themes } from "../theme/themes.constant.ts"
 import { mapBlockToMarkdown } from "./markdown.pure.map.ts"
 import type {
   GetMarkdownFilesInput,
+  GetNotFoundShellInput,
   GetPageMarkdownInput,
   GetPageShellInput,
+  GetRedirectsFileInput,
   GetShellFilesInput,
   MarkdownFile
 } from "./markdown.schema.ts"
@@ -201,15 +210,32 @@ export const getPageShell = ({ page, shell }: GetPageShellInput): string => {
   const site = escapeAttribute(siteDescription)
   return shell
     .replace(
-      "<title>weft</title>",
+      `<title>${siteTitle}</title>`,
       `<title>${title}</title>\n    <link rel="canonical" href="${siteUrl}${getPagePath({ page })}" />`
     )
     .replaceAll(`content="${site}"`, `content="${description}"`)
-    .replace('<meta property="og:title" content="weft" />', `<meta property="og:title" content="${title}" />`)
+    .replace(`<meta property="og:title" content="${siteTitle}" />`, `<meta property="og:title" content="${title}" />`)
 }
+
+export const getNotFoundShell = ({ shell }: GetNotFoundShellInput): string =>
+  shell
+    .replace(
+      `<title>${siteTitle}</title>`,
+      `<title>${notFoundTitle}</title>\n    <meta name="robots" content="noindex" />`
+    )
+    .replaceAll(`content="${escapeAttribute(siteDescription)}"`, `content="${escapeAttribute(notFoundDescription)}"`)
+    .replace(
+      `<meta property="og:title" content="${siteTitle}" />`,
+      `<meta property="og:title" content="${notFoundTitle}" />`
+    )
+
+export const getRedirectsFile = ({ redirects }: GetRedirectsFileInput): string =>
+  redirects.map(({ from, to }) => `${from} ${to} 301`).join("\n") + "\n"
 
 export const getShellFiles = ({ pages, shell }: GetShellFilesInput): ReadonlyArray<MarkdownFile> => [
   { path: "/sitemap.xml", content: getSitemap({ pages }) },
+  { path: "/404.html", content: getNotFoundShell({ shell }) },
+  { path: "/_redirects", content: getRedirectsFile({ redirects }) },
   ...pages.map((page) => ({ path: getShellPath(getPagePath({ page })), content: getPageShell({ page, shell }) }))
 ]
 

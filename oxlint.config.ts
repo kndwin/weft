@@ -13,7 +13,9 @@ export default defineConfig(
       "import/default": "off",
       "no-unused-vars": "error",
       eqeqeq: "error",
-      "no-ternary": "error"
+      curly: ["error", "all"],
+      "no-ternary": "error",
+      "no-underscore-dangle": ["warn", { allow: ["_tag"] }]
     }
   })
 )

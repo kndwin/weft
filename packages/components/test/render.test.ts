@@ -39,9 +39,12 @@ describe("components", () => {
       const { html } = yield* HtmlServer.renderToHtml(demo, {})
       // Assert
       const buttons = [...html.matchAll(/<button[^>]*>/g)].map((m) => m[0])
-      for (const cls of [/Button_root__/, /Button_root_tone_primary__/, /Button_root_size_2__/])
+      for (const cls of [/Button_root__/, /Button_root_tone_primary__/, /Button_root_size_2__/]) {
         assert.match(buttons[0]!, cls)
-      for (const cls of [/Button_root_tone_danger__/, /Button_root_size_1__/]) assert.match(buttons[1]!, cls)
+      }
+      for (const cls of [/Button_root_tone_danger__/, /Button_root_size_1__/]) {
+        assert.match(buttons[1]!, cls)
+      }
       assert.match(buttons[1]!, /aria-busy="true"/)
       assert.match(buttons[1]!, /aria-disabled="true"/)
       assert.match(buttons[1]!, /data-disabled/)

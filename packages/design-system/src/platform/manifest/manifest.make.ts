@@ -17,8 +17,11 @@ export const make = <const T extends Contract>(config: {
   readonly recipes: ReadonlyArray<Recipe<string, string, unknown>>
 }) => {
   const byPrefix = Array.groupBy(Record.keys(config.tokens), (name) => config.tokens[name]![GroupTypeId].prefix)
-  for (const [prefix, groups] of Record.toEntries(byPrefix))
-    if (groups.length > 1) throw new DuplicatePrefixError({ prefix, groups })
+  for (const [prefix, groups] of Record.toEntries(byPrefix)) {
+    if (groups.length > 1) {
+      throw new DuplicatePrefixError({ prefix, groups })
+    }
+  }
   return {
     components: Array.map(config.recipes, (s) => ({ kit: s.kit, slots: Record.keys(s.slots), variants: s.variants })),
     tokens: Record.map(config.tokens, (g) => ({

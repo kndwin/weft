@@ -43,7 +43,9 @@ export const runCommand = Effect.fn("cli/install/runCommand")(function* (command
     ChildProcess.make(name, args, { cwd, stdin: "inherit", stdout: "inherit", stderr: "inherit" })
   )
   const exitCode = yield* handle.exitCode
-  if (exitCode !== 0) return yield* new CommandFailedError({ command: command.join(" "), exitCode })
+  if (exitCode !== 0) {
+    return yield* new CommandFailedError({ command: command.join(" "), exitCode })
+  }
 })
 
 export const runInstall = Effect.fn("cli/install/runInstall")(function* (options: InstallOptions) {
@@ -68,7 +70,9 @@ export const runInstall = Effect.fn("cli/install/runInstall")(function* (options
   const release = yield* loadRelease()
   for (const command of getInstallCommands({ packageManager, release, renderer: options.renderer })) {
     yield* Console.log(`$ ${command.join(" ")}`)
-    if (!options.dryRun) yield* Effect.scoped(runCommand(command, cwd))
+    if (!options.dryRun) {
+      yield* Effect.scoped(runCommand(command, cwd))
+    }
   }
   const files = Array.map(
     [
@@ -79,8 +83,11 @@ export const runInstall = Effect.fn("cli/install/runInstall")(function* (options
     ([file, content]) => [path.join(cwd, file), content] as const
   )
   for (const [file, content] of files) {
-    if (options.dryRun) yield* Console.log(`  would add ${file} unless it exists`)
-    else yield* runWriteFile(file, content, false)
+    if (options.dryRun) {
+      yield* Console.log(`  would add ${file} unless it exists`)
+    } else {
+      yield* runWriteFile(file, content, false)
+    }
   }
   yield* Console.log("Next: pnpm weft add button, then pnpm weft theme shadcn --name brand. Get started has the rest.")
 })

@@ -6,9 +6,15 @@ const isBuilder = (value: unknown): value is MockBuilder =>
 
 const flatten = (children: ReadonlyArray<unknown>): ReadonlyArray<MockNode | string> =>
   children.flatMap((child): ReadonlyArray<MockNode | string> => {
-    if (Array.isArray(child)) return flatten(child)
-    if (typeof child === "string" || typeof child === "number") return [String(child)]
-    if (isBuilder(child)) return [finish(child)]
+    if (Array.isArray(child)) {
+      return flatten(child)
+    }
+    if (typeof child === "string" || typeof child === "number") {
+      return [String(child)]
+    }
+    if (isBuilder(child)) {
+      return [finish(child)]
+    }
     return []
   })
 

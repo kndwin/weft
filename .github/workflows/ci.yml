@@ -31,6 +31,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: "setup: chromium for the loom scenario check"
-        run: pnpm --filter docs exec playwright install --with-deps chromium
+        run: pnpm --filter @weft/docs exec playwright install --with-deps chromium
 
       - run: pnpm run ci

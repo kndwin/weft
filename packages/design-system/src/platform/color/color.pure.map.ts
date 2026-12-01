@@ -34,7 +34,9 @@ const isTransparent = (alpha: ReadonlyArray<string> | undefined) =>
 
 const fromOklch = (color: string) => {
   const [[l = "0", c = "0", h = "0"] = [], alpha] = argsOf(color)
-  if (isTransparent(alpha)) return Option.none()
+  if (isTransparent(alpha)) {
+    return Option.none()
+  }
   const L = parseNumber(l, 1)
   const C = parseNumber(c, 0.4)
   const H = (Number.parseFloat(h) * Math.PI) / 180
@@ -60,7 +62,9 @@ const fromRgb = (color: string) => {
     Option.fromUndefinedOr(alpha),
     Option.map(Option.fromUndefinedOr(legacyAlpha), (a) => [a])
   ])
-  if (isTransparent(alphas[0])) return Option.none()
+  if (isTransparent(alphas[0])) {
+    return Option.none()
+  }
   return Option.some(toHex(parseNumber(r, 255) / 255, parseNumber(g, 255) / 255, parseNumber(b, 255) / 255))
 }
 
@@ -70,7 +74,9 @@ const fromHex = (color: string) => {
     Match.when(true, () => [...digits].map((d) => d + d).join("")),
     Match.orElse(() => digits)
   )
-  if (full.length === 8 && full.slice(6) === "00") return Option.none()
+  if (full.length === 8 && full.slice(6) === "00") {
+    return Option.none()
+  }
   return Option.some(`#${full.slice(0, 6).toLowerCase()}`)
 }
 

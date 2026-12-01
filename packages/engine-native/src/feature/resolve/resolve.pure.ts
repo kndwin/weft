@@ -42,10 +42,18 @@ const pixelsOf = (css: string): Option.Option<number> =>
   )
 
 const dimensionOf = (value: unknown, vars: Vars): Option.Option<Dimension> => {
-  if (isTagged(value, "Px")) return Option.some((value as { readonly value: number }).value)
-  if (isTagged(value, "Percent")) return Option.some(`${(value as { readonly value: number }).value}%` as const)
-  if (isTagged(value, "Auto")) return Option.some("auto" as const)
-  if (isTagged(value, "NoLimit")) return Option.none()
+  if (isTagged(value, "Px")) {
+    return Option.some((value as { readonly value: number }).value)
+  }
+  if (isTagged(value, "Percent")) {
+    return Option.some(`${(value as { readonly value: number }).value}%` as const)
+  }
+  if (isTagged(value, "Auto")) {
+    return Option.some("auto" as const)
+  }
+  if (isTagged(value, "NoLimit")) {
+    return Option.none()
+  }
   const css = textOf(value, vars) ?? ""
   return Match.value(css).pipe(
     Match.when("auto", () => Option.some<Dimension>("auto")),
@@ -61,8 +69,9 @@ const pointsOf = (value: unknown, vars: Vars): Option.Option<number> =>
   Option.filter(dimensionOf(value, vars), Predicate.isNumber)
 
 const numberOf = (value: unknown, vars: Vars): Option.Option<number> => {
-  if (isTagged(value, "Opacity") || isTagged(value, "LineHeight") || isTagged(value, "FlexFactor"))
+  if (isTagged(value, "Opacity") || isTagged(value, "LineHeight") || isTagged(value, "FlexFactor")) {
     return Option.some((value as { readonly value: number }).value)
+  }
   return Option.filter(Option.some(Number.parseFloat(textOf(value, vars) ?? "")), (n) => !Number.isNaN(n))
 }
 
@@ -90,12 +99,15 @@ const withAlpha = (hex: string, alpha: number): string =>
   )
 
 const colorOfCss = (css: string): Option.Option<string> => {
-  if (css === "transparent") return Option.some("transparent")
+  if (css === "transparent") {
+    return Option.some("transparent")
+  }
   const mix = css.match(mixPattern)
-  if (mix !== null)
+  if (mix !== null) {
     return Option.map(mapCssColorToHex({ color: mix[1] ?? "" }), (hex) =>
       withAlpha(hex, Number.parseFloat(mix[2] ?? "100") / 100)
     )
+  }
   return Option.map(mapCssColorToHex({ color: css }), (hex) => withAlpha(hex, alphaOf(css)))
 }
 
@@ -104,7 +116,9 @@ const colorOf = (value: unknown, vars: Vars): Option.Option<string> => colorOfCs
 const shadowOf = (value: unknown, vars: Vars): Option.Option<Shadow> => {
   const css = (textOf(value, vars) ?? "").split(/,(?![^(]*\))/)[0]?.trim() ?? ""
   const match = css.match(shadowPattern)
-  if (match === null) return Option.none()
+  if (match === null) {
+    return Option.none()
+  }
   const [, x = "0", y = "0", blur = "0", , color = ""] = match
   return Option.map(mapCssColorToHex({ color }), (hex) => ({
     shadowColor: hex,
@@ -203,14 +217,27 @@ const set = <A>(
   })
 
 const applyProp = (flat: FlatStyle, prop: string, value: unknown, vars: Vars): FlatStyle => {
-  if (viewDimensions.includes(prop))
+  if (viewDimensions.includes(prop)) {
     return set(flat, prop, dimensionOf(value, vars), (f, v) => withView(f, { [prop]: v }))
-  if (viewPoints.includes(prop)) return set(flat, prop, pointsOf(value, vars), (f, v) => withView(f, { [prop]: v }))
-  if (viewKeywords.includes(prop)) return withView(flat, { [prop]: textOf(value, vars) })
-  if (viewNumbers.includes(prop)) return set(flat, prop, numberOf(value, vars), (f, v) => withView(f, { [prop]: v }))
-  if (viewColors.includes(prop)) return set(flat, prop, colorOf(value, vars), (f, v) => withView(f, { [prop]: v }))
-  if (passThrough.includes(prop)) return withView(flat, { [prop]: value })
-  if (textPassThrough.includes(prop)) return withText(flat, { [prop]: value })
+  }
+  if (viewPoints.includes(prop)) {
+    return set(flat, prop, pointsOf(value, vars), (f, v) => withView(f, { [prop]: v }))
+  }
+  if (viewKeywords.includes(prop)) {
+    return withView(flat, { [prop]: textOf(value, vars) })
+  }
+  if (viewNumbers.includes(prop)) {
+    return set(flat, prop, numberOf(value, vars), (f, v) => withView(f, { [prop]: v }))
+  }
+  if (viewColors.includes(prop)) {
+    return set(flat, prop, colorOf(value, vars), (f, v) => withView(f, { [prop]: v }))
+  }
+  if (passThrough.includes(prop)) {
+    return withView(flat, { [prop]: value })
+  }
+  if (textPassThrough.includes(prop)) {
+    return withText(flat, { [prop]: value })
+  }
   return Match.value(prop).pipe(
     Match.when("display", () =>
       withView(flat, {

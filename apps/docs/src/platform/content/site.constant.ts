@@ -9,3 +9,14 @@ export const relatedSites = [
   { name: "warp", href: "https://warp.kndwin.dev" },
   { name: "reed", href: "https://reed.kndwin.dev" }
 ]
+
+export const notFoundTitle = "Not found · weft"
+
+export const notFoundDescription = "There's no page at this address."
+
+export const redirects: ReadonlyArray<{ readonly from: string; readonly to: string }> = [
+  { from: "/get-started", to: "/guide/get-started" },
+  { from: "/theming", to: "/guide/theming" },
+  { from: "/tokens", to: "/guide/tokens" },
+  { from: "/llms", to: "/guide/llms" }
+]

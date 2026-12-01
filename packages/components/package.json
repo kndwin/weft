@@ -669,7 +669,7 @@
     "@effect/ui-kit": "link:../../vendor/effect-ui/packages/ui-kit",
     "@effect/ui-native": "link:../../vendor/effect-ui/packages/ui-native",
     "@effect/ui-opentui": "link:../../vendor/effect-ui/packages/ui-opentui",
-    "@effect/vitest": "4.1.6",
+    "@effect/vitest": "4.1.7",
     "@opentui/core": "0.9.9",
     "@opentui/react": "0.9.9",
     "@types/react": "19.3.3",
@@ -677,12 +677,12 @@
     "@weft/engine-native": "workspace:*",
     "@weft/engine-tui": "workspace:*",
     "@weft/loom": "workspace:*",
-    "effect": "4.1.6",
+    "effect": "4.1.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-native": "0.88.1",
     "react-native-web": "0.21.4",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "effect": "^4.1.6"
