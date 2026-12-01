@@ -1,5 +1,5 @@
 import { ThemeDataSchema } from "@weft/design-system/ThemeSchema"
-import { PlatformSchema, RendererSchema } from "../platforms/platforms.schema.ts"
+import { PlatformSchema } from "../platforms/platforms.schema.ts"
 import { Effect, Schema } from "effect"
 
 export const ModeSchema = Schema.Literals(["light", "dark"])
@@ -8,8 +8,7 @@ export type Mode = typeof ModeSchema.Type
 export const ThemeSearchSchema = Schema.Struct({
   theme: Schema.String.pipe(Schema.withDecodingDefaultKey(Effect.succeed("shadcn"))),
   mode: ModeSchema.pipe(Schema.withDecodingDefaultKey(Effect.succeed("light" as const))),
-  platform: PlatformSchema.pipe(Schema.withDecodingDefaultKey(Effect.succeed("web" as const))),
-  renderer: RendererSchema.pipe(Schema.withDecodingDefaultKey(Effect.succeed("effect-ui" as const)))
+  platform: PlatformSchema.pipe(Schema.withDecodingDefaultKey(Effect.succeed("web" as const)))
 })
 export type ThemeSearch = typeof ThemeSearchSchema.Type
 

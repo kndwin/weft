@@ -1,7 +1,12 @@
 import { Match, Option } from "effect"
 import { CodeBlockSchema, type ContentSection, TextBlockSchema } from "../../platform/content/block.schema.ts"
 import { mapSourceToRecipe } from "../../platform/example/example.pure.map.ts"
-import type { GetInstallationSectionInput, GetLoomSectionInput } from "./component-docs.schema.ts"
+import type {
+  GetInstallationSectionInput,
+  GetLoomSectionInput,
+  GetReactSectionInput,
+  SourceFile
+} from "./component-docs.schema.ts"
 import { getInstallation, getReactInstallation } from "./installation.pure.ts"
 import { mapPathToRecipeFile, mapSourcesToRenames, mapSourceToRecipeSource } from "@weft/cli/RecipeMap"
 import type { Page } from "../../platform/content/content.schema.ts"
@@ -70,11 +75,14 @@ const getPlatformSection = (input: GetInstallationInput): ContentSection => ({
   })
 })
 
-const getCopiedFile = ({ file, source }: { readonly file: string; readonly source: string }) => {
-  const path = file.replace(/^packages\/components\//, "")
+const mapFileToPath = (file: string) => file.replace(/^packages\/components\//, "")
+
+const getCopiedFile = ({ file, source }: SourceFile, related: ReadonlyArray<SourceFile> = []) => {
+  const path = mapFileToPath(file)
+  const sources = Object.fromEntries([...related, { file, source }].map((f) => [mapFileToPath(f.file), f.source]))
   return {
     title: `src/components/ui/${mapPathToRecipeFile({ path })}`,
-    code: mapSourceToRecipeSource({ path, source, renames: mapSourcesToRenames({ sources: { [path]: source } }) })
+    code: mapSourceToRecipeSource({ path, source, renames: mapSourcesToRenames({ sources }) })
   }
 }
 
@@ -85,26 +93,50 @@ const getReactSource = (page: Page, platform: Platform) =>
     Match.orElse(() => page.reactNative)
   )
 
-const getReactSection = (page: Page, platform: Platform, specimen: Readonly<Record<string, unknown>>): ContentSection =>
+const getReactUsage = (page: Page, platform: Platform, usage: string) =>
+  Match.value(platform).pipe(
+    Match.when("web", () =>
+      Option.match(Option.fromNullishOr(page.reactLoom), {
+        onNone: () => [],
+        onSome: (loom) => {
+          const copied = getCopiedFile(loom, Option.toArray(Option.fromNullishOr(page.react)))
+          return [
+            TextBlockSchema.make({
+              text: "Its loom shows it in use, and plays in Loom at the same address with &renderer=react."
+            }),
+            CodeBlockSchema.make({ code: copied.code, title: copied.title, lineNumbers: true, collapsible: true })
+          ]
+        }
+      })
+    ),
+    Match.orElse(() => [
+      CodeBlockSchema.make({ code: usage, title: "src/main.tsx", lineNumbers: true, collapsible: true })
+    ])
+  )
+
+export const getReactSection = ({
+  page,
+  platform = "web",
+  specimen = {}
+}: GetReactSectionInput): ReadonlyArray<ContentSection> =>
   Option.match(Option.fromNullishOr(getReactSource(page, platform)), {
-    onNone: () => ({
-      heading: "Installation",
-      blocks: [TextBlockSchema.make({ text: "No React version on this platform yet." })]
-    }),
+    onNone: () => [],
     onSome: (react) => {
       const installation = getReactInstallation({ id: page.id, platform, specimen })
       const copied = getCopiedFile(react)
-      return {
-        heading: "Installation",
-        blocks: [
-          TextBlockSchema.make({
-            text: `Copies the React version, its recipe and everything they import into src/components/ui. Needs ${installation.packages.join(", ")}.`
-          }),
-          CodeBlockSchema.make({ code: installation.command, language: "shell" }),
-          CodeBlockSchema.make({ code: installation.usage, title: "src/main.tsx", lineNumbers: true }),
-          CodeBlockSchema.make({ code: copied.code, title: copied.title, lineNumbers: true, collapsible: true })
-        ]
-      }
+      return [
+        {
+          heading: "React",
+          blocks: [
+            TextBlockSchema.make({
+              text: `Effect UI is Weft's renderer. If your app uses React, ${page.title} also comes as a React component on the same recipe, so it looks the same. Add --renderer react, or set renderer: "react" in weft.config.ts. Needs ${installation.packages.join(", ")}.`
+            }),
+            CodeBlockSchema.make({ code: installation.command, language: "shell" }),
+            CodeBlockSchema.make({ code: copied.code, title: copied.title, lineNumbers: true, collapsible: true }),
+            ...getReactUsage(page, platform, installation.usage)
+          ]
+        }
+      ]
     }
   })
 
@@ -112,41 +144,17 @@ export const getInstallationSection = ({
   page,
   platform = "web",
   target,
-  recipes = true,
-  renderer = "effect-ui"
+  recipes = true
 }: GetInstallationSectionInput): ContentSection =>
-  Match.value(renderer).pipe(
-    Match.when("react", () => getReactSection(page, platform, target?.specimen ?? {})),
-    Match.orElse(() =>
-      Match.value(platform).pipe(
-        Match.when("web", () => getWebSection(page, recipes)),
-        Match.orElse((other) => getPlatformSection({ id: page.id, platform: other, ...(target && { target }) }))
-      )
-    )
+  Match.value(platform).pipe(
+    Match.when("web", () => getWebSection(page, recipes)),
+    Match.orElse((other) => getPlatformSection({ id: page.id, platform: other, ...(target && { target }) }))
   )
 
 const getLoomTitle = (source: string, fallback: string) => /title:\s*"([^"]+)"/.exec(source)?.[1] ?? fallback
 
-const getLoomFile = (page: Page, renderer: "effect-ui" | "react") =>
-  Match.value(renderer).pipe(
-    Match.when("react", () =>
-      Option.getOrUndefined(
-        Option.map(Option.fromNullishOr(page.reactLoom), (loom) => ({ ...getCopiedFile(loom), react: true }))
-      )
-    ),
-    Match.orElse(() =>
-      Option.getOrUndefined(
-        Option.map(Option.fromNullishOr(page.loom), (loom) => ({
-          code: loom,
-          title: `src/components/ui/${page.loomFile?.split("/").at(-1) ?? ""}`,
-          react: false
-        }))
-      )
-    )
-  )
-
-export const getLoomSection = ({ page, renderer = "effect-ui" }: GetLoomSectionInput): ReadonlyArray<ContentSection> =>
-  Match.value(getLoomFile(page, renderer)).pipe(
+export const getLoomSection = ({ page }: GetLoomSectionInput): ReadonlyArray<ContentSection> =>
+  Match.value(page.loom).pipe(
     Match.when(undefined, () => []),
     Match.orElse((loom) => [
       {
@@ -156,17 +164,11 @@ export const getLoomSection = ({ page, renderer = "effect-ui" }: GetLoomSectionI
             text: "weft add also copies the component's loom file: a playground and scenarios for it in Loom. Run pnpm dev and open it at this address, or pass --no-loom to skip it."
           }),
           CodeBlockSchema.make({
-            code: `/__weft/loom?story=${encodeURIComponent(getLoomTitle(loom.code, page.title))}${Match.value(
-              loom.react
-            ).pipe(
-              Match.when(true, () => "&renderer=react"),
-              Match.orElse(() => "")
-            )}`,
+            code: `/__weft/loom?story=${encodeURIComponent(getLoomTitle(loom, page.title))}`,
             language: "plain"
           }),
           CodeBlockSchema.make({
-            code: loom.code,
-            title: loom.title,
+            ...getCopiedFile({ file: page.loomFile ?? "", source: loom }),
             lineNumbers: true,
             collapsible: true
           })

@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { getInstallationSection, getLoomSection } from "./component-docs.pure.ts"
+import { getInstallationSection, getLoomSection, getReactSection } from "./component-docs.pure.ts"
 
 describe("getInstallationSection", () => {
   it("installs with weft add and shows the recipe and its web override as they land in your app", () => {
@@ -82,6 +82,67 @@ describe("getLoomSection", () => {
     const page = { id: "x", area: "Components" as const, section: "Forms", title: "X", lead: "" }
     // Act
     const sections = getLoomSection({ page })
+    // Assert
+    assert.deepStrictEqual(sections, [])
+  })
+})
+
+describe("getLoomSection imports", () => {
+  it("points the loom at the component's copied file", () => {
+    // Arrange
+    const page = {
+      id: "button",
+      area: "Components" as const,
+      section: "Actions",
+      title: "Button",
+      lead: "",
+      loom: 'import { Button } from "./button.component.ts"\nexport const ButtonLoom = Loom.make({ title: "Button" })',
+      loomFile: "packages/components/src/platform/button/button.loom.ts"
+    }
+    // Act
+    const [section] = getLoomSection({ page })
+    // Assert
+    assert.isTrue(section?.blocks.some((block) => "code" in block && block.code.includes('from "./button.ts"')))
+  })
+})
+
+describe("getReactSection", () => {
+  const page = {
+    id: "button",
+    area: "Components" as const,
+    section: "Actions",
+    title: "Button",
+    lead: "",
+    react: {
+      file: "packages/components/src/platform/button/button-react.component.tsx",
+      source: "export const ButtonReact = () => null"
+    },
+    reactLoom: {
+      file: "packages/components/src/platform/button/button-react.loom.tsx",
+      source: 'import { ButtonReact } from "./button-react.component.tsx"\nexport const ButtonReactLoom = {}'
+    }
+  }
+
+  it("offers the React version after the Effect UI one, as it lands in your app", () => {
+    // Arrange
+    const input = { page }
+    // Act
+    const [section] = getReactSection(input)
+    // Assert
+    const codes = section?.blocks.flatMap((block) => ("code" in block && [block.code]) || []) ?? []
+    assert.strictEqual(section?.heading, "React")
+    assert.include(codes, "pnpm weft add button --renderer react")
+    assert.include(codes, "export const Button = () => null")
+    assert.isTrue(
+      codes.some((code) => code.includes('import { Button } from "./button.tsx"') && code.includes("ButtonLoom"))
+    )
+  })
+
+  it("is empty when the platform has no React version", () => {
+    // Arrange
+    const input = { page, platform: "terminal" as const }
+    // Act
+    const sections = getReactSection(input)
     // Assert
     assert.deepStrictEqual(sections, [])
   })

@@ -4,16 +4,14 @@ import type { Page } from "../../platform/content/content.schema.ts"
 import { ExampleBlock } from "../../platform/example/example.component.ts"
 import { examples } from "../../platform/example/registry.constant.ts"
 import type { Look, Vars } from "../../platform/theme/theme.schema.ts"
-import { type Platform, type Renderer, RendererSchema } from "../../platform/platforms/platforms.schema.ts"
-import { ToggleGroup } from "@weft/components/toggle-group"
-import { HStack } from "@weft/components/layout/stack"
+import type { Platform } from "../../platform/platforms/platforms.schema.ts"
 import { PlatformsSection, RecipeSection } from "../../platform/platforms/platforms.view.ts"
 import { platformEntries, recipeAliases } from "../../platform/platforms/platforms.constant.ts"
 import { Text } from "@weft/components/text"
-import { Array, Match, Option, Schema } from "effect"
+import { Array, Match, Option } from "effect"
 import { Blocks } from "../../platform/ui/blocks.view.ts"
 import { Heading } from "../../platform/ui/ui.view.ts"
-import { getInstallationSection, getLoomSection } from "./component-docs.pure.ts"
+import { getInstallationSection, getLoomSection, getReactSection } from "./component-docs.pure.ts"
 
 export const ComponentDocsPage = <Msg>(
   h: Html.H<Msg>,
@@ -23,8 +21,6 @@ export const ComponentDocsPage = <Msg>(
     readonly vars: Vars
     readonly platform: Platform
     readonly onPlatform: (platform: Platform) => Msg
-    readonly renderer: Renderer
-    readonly onRenderer: (renderer: Renderer) => Msg
   }
 ) => {
   const pageExamples = examples.filter((e) => e.page === page.id)
@@ -51,35 +47,14 @@ export const ComponentDocsPage = <Msg>(
         }),
       onSelect: options.onPlatform
     }),
-    HStack(h.div, { gap: "3", align: "center" }).children(
-      Text(h.span, { tone: "muted", size: "1" }).children("Renderer"),
-      ToggleGroup(h, {
-        key: "renderer",
-        label: "Renderer",
-        size: "1",
-        items: [
-          { value: "effect-ui", label: "Effect UI" },
-          { value: "react", label: "React" }
-        ],
-        value: [options.renderer],
-        onToggle: ({ value }) =>
-          Option.getOrUndefined(
-            Option.map(
-              Option.flatMap(Array.head(value), Schema.decodeUnknownOption(RendererSchema)),
-              options.onRenderer
-            )
-          )
-      })
-    ),
     VStack(h.section, { gap: "3" }).children(
       Heading(h, "Installation"),
       ...Blocks(
         h,
-        `installation-${page.id}-${platform}-${options.renderer}`,
+        `installation-${page.id}-${platform}`,
         getInstallationSection({
           page,
           platform,
-          renderer: options.renderer,
           recipes: false,
           ...(renderer && {
             target: { component: renderer.component, module: renderer.module, specimen: entry?.showcase[0] ?? {} }
@@ -93,28 +68,26 @@ export const ComponentDocsPage = <Msg>(
       Match.orElse(() => [
         VStack(h.section, { gap: "4" }).children(
           Heading(h, "Examples"),
-          ...Match.value(options.renderer).pipe(
-            Match.when("react", () => [
-              Text(h.p, { tone: "muted" }).children(
-                "The examples are written with Effect UI. The React version takes the same options and looks the same; its loom below shows it in use."
-              )
-            ]),
-            Match.orElse(() => [])
-          ),
           ...listed.map((e) => ExampleBlock(h, { id: e.id, ...look, platform, vars: options.vars }))
         )
       ])
     ),
     ...Match.value(platform).pipe(
       Match.when("web", () =>
-        getLoomSection({ page, renderer: options.renderer }).map((section) =>
+        getLoomSection({ page }).map((section) =>
           VStack(h.section, { gap: "3" }).children(
             Heading(h, section.heading),
-            ...Blocks(h, `loom-${page.id}-${options.renderer}`, section.blocks, false)
+            ...Blocks(h, `loom-${page.id}`, section.blocks, false)
           )
         )
       ),
       Match.orElse(() => [])
+    ),
+    ...getReactSection({ page, platform, specimen: entry?.showcase[0] ?? {} }).map((section) =>
+      VStack(h.section, { gap: "3" }).children(
+        Heading(h, section.heading),
+        ...Blocks(h, `react-${page.id}-${platform}`, section.blocks, false)
+      )
     ),
     ...RecipeSection(h, { platform, recipe: entry?.recipe ?? recipeAliases[page.id] ?? page.id })
   ]
