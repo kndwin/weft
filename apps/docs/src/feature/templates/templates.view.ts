@@ -52,7 +52,7 @@ const ReactExampleBlock = <Msg>(h: Html.H<Msg>, example: ReactExample) =>
     )
   )
 
-export const hasReactTemplate = (id: string) => reactExamples.some((e) => e.page === id)
+const hasReactTemplate = (id: string) => reactExamples.some((e) => e.page === id)
 
 export const TemplatePage = <Msg>(
   h: Html.H<Msg>,

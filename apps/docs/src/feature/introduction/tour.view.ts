@@ -5,7 +5,7 @@ import { HStack, VStack } from "@weft/components/layout/stack"
 import { Menu } from "@weft/components/menu"
 import { Text } from "@weft/components/text"
 import type { Input } from "@effect/ui/View"
-import { Array, Match, Option, Order, Schema } from "effect"
+import { Array, Match, Option, Order, Record, Schema } from "effect"
 import { examples, reactExamples } from "../../platform/example/registry.constant.ts"
 import {
   platformEntries,
@@ -23,7 +23,6 @@ import { ReactExamplePreview } from "../../platform/react-preview/react-preview.
 import { getTheme, getThemeVars } from "../../platform/theme/theme.pure.ts"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { PlatformMark } from "../../platform/ui/brand.view.ts"
-import { mapVarsToInlineStyle } from "../theme-builder/customize.pure.map.ts"
 import {
   tourFolders,
   tourLead,
@@ -134,7 +133,11 @@ const Stage = TourDef.fragment((h, model: TourModel) =>
     .attr("data-tour-stage", h.props.platform)
     .attr(
       "style",
-      `${mapVarsToInlineStyle({ vars: getVars(model) })};flex:1;display:grid;place-items:center;background:var(--gray-2);border-radius:var(--radius-3,8px);padding:24px 16px;min-width:0;min-height:560px;overflow:hidden`
+      `${Record.toEntries(getVars(model))
+        .map(([name, value]) => `${name}:${value}`)
+        .join(
+          ";"
+        )};flex:1;display:grid;place-items:center;background:var(--gray-2);border-radius:var(--radius-3,8px);padding:24px 16px;min-width:0;min-height:560px;overflow:hidden`
     )
     .children(
       h.div.attr("style", `zoom:${zooms[h.props.platform]};max-width:100%`).children(

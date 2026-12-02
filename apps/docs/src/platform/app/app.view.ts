@@ -23,7 +23,8 @@ import { getCustomThemeSource, getOverrides } from "@weft/components/customize"
 import { getCustomThemeCommand } from "../../feature/theme-builder/customize.pure.ts"
 import { mapVarsToInlineStyle } from "../../feature/theme-builder/customize.pure.map.ts"
 import { isCustomized } from "../../feature/theme-builder/customize.pure.predicate.ts"
-import { hasReactTemplate, TemplatePage } from "../../feature/templates/templates.view.ts"
+import { TemplatePage } from "../../feature/templates/templates.view.ts"
+import { reactExamples } from "../example/registry.constant.ts"
 import { ThemingPage } from "../../feature/theming/theming.view.ts"
 import { LlmsPage } from "../../feature/llms/llms.view.ts"
 import { TokensPage } from "../../feature/tokens/tokens.view.ts"
@@ -379,7 +380,7 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
         platform: model.route.search.platform,
         renderer: model.route.search.renderer
       })
-      return Match.value(hasReactTemplate(page.id)).pipe(
+      return Match.value(reactExamples.some((example) => example.page === page.id)).pipe(
         Match.when(true, () => [content]),
         Match.orElse(() => withReactNotice(h, model, templateReactNotice, content))
       )
