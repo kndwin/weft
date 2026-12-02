@@ -37,4 +37,5 @@ export const make =
     return Object.assign(render, { displayName: `${recipe.kit}.${slot}` })
   }
 
-export type PropsOf<S> = S extends Component<infer C, infer P> ? Props<C, P> : never
+export type PropsOf<S> =
+  S extends Component<infer C, infer P> ? Omit<Props<C, P>, "as"> & { readonly as?: ElementType | undefined } : never

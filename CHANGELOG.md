@@ -4,6 +4,8 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- docs: with React picked, every component page has a React Usage snippet and every template is a React component, all typechecked `.tsx` files with no Effect UI in sight
+- fix(engine-html-css): `ReactStyle.PropsOf` keeps `as` open, so wrappers such as `HStack` render as any element
 - feat(components): Menu takes `size: "1"` for a compact popup, sized to its items
 - docs: the header's platform menu has icons for Web, Terminal, iOS and Android, and the header menus open compact
 - docs: the Web / Terminal / iOS / Android switch moves from tabs on the page to a menu in the header, beside the renderer and theme; on phones those buttons show only their icons
