@@ -2,17 +2,19 @@ import { Button } from "@weft/components/button"
 import { CodeBlock } from "@weft/components/code-block"
 import { Grid } from "@weft/components/layout/grid"
 import { HStack, VStack } from "@weft/components/layout/stack"
+import { Menu } from "@weft/components/menu"
 import { Text } from "@weft/components/text"
 import type { Input } from "@effect/ui/View"
-import { Array, Match, Option } from "effect"
+import { Array, Match, Option, Order, Schema } from "effect"
 import { examples, reactExamples } from "../../platform/example/registry.constant.ts"
-import { platformEntries, recipeSources } from "../../platform/platforms/platforms.constant.ts"
+import { platformEntries, platformTabs, recipeSources } from "../../platform/platforms/platforms.constant.ts"
 import { getRecipeFiles } from "../../platform/platforms/platforms.pure.ts"
-import type { Platform } from "../../platform/platforms/platforms.schema.ts"
+import { type Platform, PlatformSchema } from "../../platform/platforms/platforms.schema.ts"
 import { PlatformPreview } from "../../platform/platforms/platforms.view.ts"
 import { ReactExamplePreview } from "../../platform/react-preview/react-preview.command.ts"
 import { getTheme, getThemeVars } from "../../platform/theme/theme.pure.ts"
 import { themes } from "../../platform/theme/themes.constant.ts"
+import { PlatformMark } from "../../platform/ui/brand.view.ts"
 import { mapVarsToInlineStyle } from "../theme-builder/customize.pure.map.ts"
 import { tourLead, tourRecipes, tourTemplate, tourTitle } from "./tour.constant.ts"
 import { TourDef } from "./tour.define.ts"
@@ -21,16 +23,15 @@ import { type TourModel, TourMessageSchema } from "./tour.schema.ts"
 const entry = platformEntries[tourTemplate]
 const border = "1px solid var(--gray-6)"
 
+const zooms: Readonly<Record<Platform, string>> = { web: "1", terminal: "0.9", ios: "0.75", android: "0.75" }
+
 const getVars = (model: TourModel) => getThemeVars({ theme: getTheme({ name: model.theme }), mode: model.mode })
 
-const getFiles = (recipe: string) => [
-  ...getRecipeFiles({ recipe, platform: undefined, sources: recipeSources }),
-  ...(["web", "terminal", "ios"] as const).flatMap((platform) =>
-    getRecipeFiles({ recipe, platform, sources: recipeSources }).filter(
-      (file) => file.name !== `${recipe}.component.recipe.ts`
-    )
+const getFiles = (recipe: string, platform: Platform) =>
+  Array.sort(
+    getRecipeFiles({ recipe, platform, sources: recipeSources }),
+    Order.mapInput(Order.Boolean, (file: { readonly name: string }) => file.name === `${recipe}.component.recipe.ts`)
   )
-]
 
 const Pick = TourDef.fragment((h, active: boolean, label: string, onPress: typeof TourMessageSchema.Type) =>
   Button(h, {
@@ -42,6 +43,27 @@ const Pick = TourDef.fragment((h, active: boolean, label: string, onPress: typeo
     pressed: active,
     onPress,
     children: label
+  })
+)
+
+const PlatformPicker = TourDef.fragment((h, model: TourModel) =>
+  Menu(h, {
+    key: "tour-platform",
+    size: "1",
+    open: model.platformMenu,
+    onOpenChange: ({ open }) => TourMessageSchema.ChangedPlatformMenu({ open }),
+    onPick: ({ value }) =>
+      Option.getOrUndefined(
+        Option.map(Schema.decodeUnknownOption(PlatformSchema)(value), (platform) =>
+          TourMessageSchema.PickedPlatform({ platform })
+        )
+      ),
+    trigger: [
+      PlatformMark(h, h.props.platform),
+      platformTabs.find((tab) => tab.value === h.props.platform)?.label ?? "Web"
+    ],
+    icon: (value) => PlatformMark(h, value).attr("style", "flex:none;margin-inline-end:0.5em"),
+    items: platformTabs.map(({ value, label }) => ({ value, label }))
   })
 )
 
@@ -57,14 +79,11 @@ const Controls = TourDef.fragment((h, model: TourModel) =>
   )
 )
 
-const Label = TourDef.fragment((h, text: string) =>
-  Text(h.p, { size: "1", tone: "muted", mono: true, caps: true }).attr("style", "margin:0 0 12px").children(text)
-)
-
-const Cell = TourDef.fragment((h, label: string, content: Input<typeof TourMessageSchema.Type, never>) =>
-  h.div
-    .attr("style", "padding:16px;min-width:0;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--gray-6)")
-    .children(Label(h, label), content)
+const Cell = TourDef.fragment(
+  (h, header: Input<typeof TourMessageSchema.Type, never>, content: Input<typeof TourMessageSchema.Type, never>) =>
+    VStack(h.div, { gap: "3" })
+      .attr("style", "padding:16px;min-width:0;box-shadow:0 0 0 1px var(--gray-6)")
+      .children(header, content)
 )
 
 const Web = TourDef.fragment((h) =>
@@ -84,50 +103,51 @@ const Web = TourDef.fragment((h) =>
   )
 )
 
-const Stage = TourDef.fragment((h, model: TourModel, platform: Platform, zoom: string) =>
+const Stage = TourDef.fragment((h, model: TourModel) =>
   h.div
-    .attr("data-tour-stage", platform)
+    .attr("data-tour-stage", h.props.platform)
     .attr(
       "style",
-      `${mapVarsToInlineStyle({ vars: getVars(model) })};flex:1;display:grid;place-items:center;background:var(--gray-2);border-radius:var(--radius-3,8px);padding:16px;min-width:0;overflow:hidden`
+      `${mapVarsToInlineStyle({ vars: getVars(model) })};flex:1;display:grid;place-items:center;background:var(--gray-2);border-radius:var(--radius-3,8px);padding:24px 16px;min-width:0;min-height:560px;overflow:hidden`
     )
     .children(
-      h.div.attr("style", `zoom:${zoom};max-width:100%`).children(
+      h.div.attr("style", `zoom:${zooms[h.props.platform]};max-width:100%`).children(
         PlatformPreview(h, {
-          platform,
+          platform: h.props.platform,
           vars: getVars(model),
           name: "Login",
           entry,
           specimens: entry?.showcase ?? [],
           page: tourTemplate,
-          key: `tour-${platform}`,
+          key: `tour-${h.props.platform}`,
           web: () => Web(h)
         })
       )
     )
 )
 
-const RecipeCode = TourDef.fragment((h, model: TourModel) => {
-  const files = getFiles(model.recipe)
-  return VStack(h.div, { gap: "3" }).children(
-    HStack(h.div, { gap: "1", wrap: true }).children(
-      ...tourRecipes.map(({ value, label }) =>
-        Pick(h, value === model.recipe, label, TourMessageSchema.PickedRecipe({ recipe: value }))
-      )
-    ),
-    Option.match(Array.head(files), {
-      onNone: () => h.div,
-      onSome: (first) =>
-        h.div.attr("style", "max-height:760px;overflow:auto").children(
-          CodeBlock(h, {
-            key: `tour-code-${model.recipe}`,
-            code: first.code,
-            files,
-            lineNumbers: true
-          })
-        )
-    })
+const RecipePicker = TourDef.fragment((h, model: TourModel) =>
+  HStack(h.div, { gap: "1", wrap: true }).children(
+    ...tourRecipes.map(({ value, label }) =>
+      Pick(h, value === model.recipe, label, TourMessageSchema.PickedRecipe({ recipe: value }))
+    )
   )
+)
+
+const RecipeCode = TourDef.fragment((h, model: TourModel) => {
+  const files = getFiles(model.recipe, h.props.platform)
+  return Option.match(Array.head(files), {
+    onNone: () => h.div,
+    onSome: (first) =>
+      h.div.attr("style", "max-height:640px;overflow:auto").children(
+        CodeBlock(h, {
+          key: `tour-code-${model.recipe}-${h.props.platform}`,
+          code: first.code,
+          files,
+          lineNumbers: true
+        })
+      )
+  })
 })
 
 export const view = TourDef.view((h, model) =>
@@ -144,13 +164,14 @@ export const view = TourDef.view((h, model) =>
       Grid(h.div, { columns: "2", stack: true })
         .attr("style", `background:var(--gray-1);border:${border};border-radius:var(--radius-4,12px);overflow:hidden`)
         .children(
-          Cell(h, "Recipe", RecipeCode(h, model)),
-          h.div.children(
-            Grid(h.div, { columns: "2", stack: true }).children(
-              Cell(h, "Web", Stage(h, model, "web", "0.85")),
-              Cell(h, "iOS", Stage(h, model, "ios", "0.6"))
+          Cell(h, RecipePicker(h, model), RecipeCode(h, model)),
+          Cell(
+            h,
+            HStack(h.div, { justify: "between", align: "center" }).children(
+              Text(h.p, { size: "1", tone: "muted", mono: true, caps: true }).children("Login template"),
+              PlatformPicker(h, model)
             ),
-            Cell(h, "Terminal", Stage(h, model, "terminal", "0.8"))
+            Stage(h, model)
           )
         )
     )

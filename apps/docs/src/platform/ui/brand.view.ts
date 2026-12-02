@@ -1,4 +1,5 @@
 import type { Html } from "@effect/ui/html"
+import { Match } from "effect"
 import { effectMark } from "./brand.constant.ts"
 
 const mark = <Msg>(h: Html.H<Msg>, viewBox: string, size: number) =>
@@ -83,4 +84,12 @@ export const AndroidMark = <Msg>(h: Html.H<Msg>, size = 16) =>
     h.path.attr("d", "M4 17a8 8 0 0 1 16 0ZM7.5 10.5 5.5 7M16.5 10.5l2-3.5"),
     h.circle.attr("cx", "9").attr("cy", "13.5").attr("r", ".6").attr("fill", "currentColor"),
     h.circle.attr("cx", "15").attr("cy", "13.5").attr("r", ".6").attr("fill", "currentColor")
+  )
+
+export const PlatformMark = <Msg>(h: Html.H<Msg>, platform: string, size = 16) =>
+  Match.value(platform).pipe(
+    Match.when("terminal", () => TerminalMark(h, size)),
+    Match.when("ios", () => AppleMark(h, size)),
+    Match.when("android", () => AndroidMark(h, size)),
+    Match.orElse(() => WebMark(h, size))
   )

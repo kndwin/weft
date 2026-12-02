@@ -5,7 +5,8 @@ import type { Html } from "@effect/ui/html"
 import { Logo } from "../../platform/ui/ui.view.ts"
 import { heroReactTagline, heroTagline, heroTitle } from "./introduction.constant.ts"
 import { Tour } from "./tour.component.ts"
-import type { Renderer } from "../../platform/platforms/platforms.schema.ts"
+import type { Platform, Renderer } from "../../platform/platforms/platforms.schema.ts"
+import type { Child } from "@effect/ui/View"
 import { Match } from "effect"
 import type { IntroductionLinks } from "./introduction.schema.ts"
 
@@ -27,7 +28,19 @@ const Hero = <Msg>(h: Html.H<Msg>, links: IntroductionLinks, renderer: Renderer)
       )
     )
 
-export const IntroductionPage = <Msg>(h: Html.H<Msg>, links: IntroductionLinks, renderer: Renderer) => [
-  Hero(h, links, renderer),
-  Tour(h, { renderer })
+export const IntroductionPage = <Msg>(
+  h: Html.H<Msg>,
+  links: IntroductionLinks,
+  options: {
+    readonly renderer: Renderer
+    readonly platform: Platform
+    readonly onPlatform: (platform: Platform) => Msg
+  }
+) => [
+  Hero(h, links, options.renderer),
+  Tour(h, {
+    key: "tour",
+    props: { renderer: options.renderer, platform: options.platform },
+    onEmit: { PickedPlatform: ({ platform }) => options.onPlatform(platform) }
+  }) as Child<Msg>
 ]

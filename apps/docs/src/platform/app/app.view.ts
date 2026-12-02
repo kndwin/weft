@@ -14,16 +14,7 @@ import { platformTabs } from "../platforms/platforms.constant.ts"
 import { Blocks } from "../ui/blocks.view.ts"
 import { NoticeBlockSchema } from "../content/block.schema.ts"
 import { referenceReactNotice, templateReactNotice } from "./renderer-notice.constant.ts"
-import {
-  AndroidMark,
-  AppleMark,
-  AstryxMark,
-  EffectMark,
-  ReactMark,
-  ShadcnMark,
-  TerminalMark,
-  WebMark
-} from "../ui/brand.view.ts"
+import { AstryxMark, EffectMark, PlatformMark, ReactMark, ShadcnMark } from "../ui/brand.view.ts"
 import { ComponentDocsPage } from "../../feature/component-docs/component-docs.view.ts"
 import { GetStartedPage } from "../../feature/get-started/get-started.view.ts"
 import { IntroductionPage } from "../../feature/introduction/introduction.view.ts"
@@ -77,18 +68,10 @@ const GitHubLink = (h: H) =>
 
 const WideLabel = (h: H, label: string) => LayoutSlot(h.span, { show: "wide" }).children(label)
 
-const PlatformMark = (h: H, platform: string) =>
-  Match.value(platform).pipe(
-    Match.when("terminal", () => TerminalMark(h)),
-    Match.when("ios", () => AppleMark(h)),
-    Match.when("android", () => AndroidMark(h)),
-    Match.orElse(() => WebMark(h))
-  )
-
 const PlatformMenu = (h: H, model: AppModel) =>
-  Match.value(getPage({ route: model.route })?.area).pipe(
+  Match.value(getPage({ route: model.route })).pipe(
     Match.when(
-      (area) => area === "Components" || area === "Templates",
+      (page) => page?.area === "Components" || page?.area === "Templates" || page?.id === "introduction",
       () => [
         Menu(h, {
           key: "platform-menu",
@@ -339,7 +322,11 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
           start: AppRoute.print(getPageRoute({ id: "get-started", route: model.route })),
           example: AppRoute.print(getPageRoute({ id: "dashboard", route: model.route }))
         },
-        model.route.search.renderer
+        {
+          renderer: model.route.search.renderer,
+          platform: model.route.search.platform,
+          onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
+        }
       ),
     GetStarted: () => GetStartedPage(h, model.route.search.renderer),
     Theming: () =>
