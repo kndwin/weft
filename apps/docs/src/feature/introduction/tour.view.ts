@@ -1,5 +1,6 @@
 import { Button } from "@weft/components/button"
 import { CodeBlock } from "@weft/components/code-block"
+import { FileTree } from "@weft/components/file-tree"
 import { Grid } from "@weft/components/layout/grid"
 import { HStack, VStack } from "@weft/components/layout/stack"
 import { Menu } from "@weft/components/menu"
@@ -16,11 +17,12 @@ import { getTheme, getThemeVars } from "../../platform/theme/theme.pure.ts"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { PlatformMark } from "../../platform/ui/brand.view.ts"
 import { mapVarsToInlineStyle } from "../theme-builder/customize.pure.map.ts"
-import { tourFolder, tourKinds, tourLead, tourRecipes, tourTemplate, tourTitle } from "./tour.constant.ts"
+import { tourFolders, tourKinds, tourLead, tourRecipes, tourTemplate, tourTitle } from "./tour.constant.ts"
 import { TourDef } from "./tour.define.ts"
 import { type TourModel, TourMessageSchema } from "./tour.schema.ts"
 
 const entry = platformEntries[tourTemplate]
+const tourPath = `${tourFolders[2]}/`
 const border = "1px solid var(--gray-6)"
 
 const zooms: Readonly<Record<Platform, string>> = { web: "1", terminal: "0.9", ios: "0.75", android: "0.75" }
@@ -144,32 +146,33 @@ const getSelected = (model: TourModel, platform: Platform) => {
   )
 }
 
-const FileTree = TourDef.fragment((h, model: TourModel) => {
-  const selected = getSelected(model, h.props.platform)?.name
-  return VStack(h.div, { gap: "1" })
-    .attr("style", "flex:1 1 240px;min-width:0")
-    .children(
-      Text(h.p, { size: "1", tone: "muted", mono: true }).attr("style", "margin:0 0 4px").children(tourFolder),
-      ...getTree(h.props.platform).map((file) =>
-        Button(h, {
-          size: "1",
-          fill: true,
-          tone: Match.value(file.name === selected).pipe(
-            Match.when(true, () => "neutral" as const),
-            Match.orElse(() => "ghost" as const)
-          ),
-          pressed: file.name === selected,
-          onPress: TourMessageSchema.PickedFile({ file: file.name }),
+const Tree = TourDef.fragment((h, model: TourModel) =>
+  h.div.attr("style", "flex:1 1 260px;min-width:0").children(
+    FileTree(h, {
+      label: "Recipe files",
+      nodes: [
+        {
+          name: "src",
           children: [
-            Text(h.span, { size: "1", mono: true, truncate: true }).children(file.name),
-            Text(h.span, { size: "1", tone: "muted", mono: true })
-              .attr("style", "margin-inline-start:auto")
-              .children(file.kind)
+            {
+              name: "components",
+              children: [
+                {
+                  name: "ui",
+                  children: getTree(h.props.platform).map((file) => ({ name: file.name, tag: file.kind }))
+                }
+              ]
+            }
           ]
-        })
-      )
-    )
-})
+        }
+      ],
+      expanded: tourFolders.filter((folder) => !model.collapsed.includes(folder)),
+      selected: `${tourPath}${getSelected(model, h.props.platform)?.name ?? ""}`,
+      onToggle: ({ path, open }) => TourMessageSchema.ToggledFolder({ path, open }),
+      onSelect: ({ path }) => TourMessageSchema.PickedFile({ file: path.slice(tourPath.length) })
+    })
+  )
+)
 
 const RecipeCode = TourDef.fragment((h, model: TourModel) =>
   Option.match(Option.fromNullishOr(getSelected(model, h.props.platform)), {
@@ -179,7 +182,7 @@ const RecipeCode = TourDef.fragment((h, model: TourModel) =>
         CodeBlock(h, {
           key: `tour-code-${file.name}`,
           code: file.code,
-          title: `${tourFolder}${file.name}`,
+          title: `${tourPath}${file.name}`,
           lineNumbers: true
         })
       )
@@ -187,7 +190,7 @@ const RecipeCode = TourDef.fragment((h, model: TourModel) =>
 )
 
 const Files = TourDef.fragment((h, model: TourModel) =>
-  HStack(h.div, { gap: "4", align: "start", wrap: true }).children(FileTree(h, model), RecipeCode(h, model))
+  HStack(h.div, { gap: "4", align: "start", wrap: true }).children(Tree(h, model), RecipeCode(h, model))
 )
 
 export const view = TourDef.view((h, model) =>

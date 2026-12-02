@@ -37,6 +37,7 @@ export const ComponentIdSchema = Schema.Literals([
   "tabs",
   "accordion",
   "collapsible",
+  "file-tree",
   "separator",
   "scroll-area",
   "sortable-list",

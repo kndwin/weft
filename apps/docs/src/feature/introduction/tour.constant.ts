@@ -1,12 +1,12 @@
 import type { TourModel } from "./tour.schema.ts"
 
-export const initialTour: TourModel = { file: "", theme: "shadcn", mode: "light", platformMenu: false }
+export const initialTour: TourModel = { file: "", collapsed: [], theme: "shadcn", mode: "light", platformMenu: false }
 
 export const tourTemplate = "login"
 
 export const tourRecipes = ["button", "checkbox", "field", "separator"] as const
 
-export const tourFolder = "src/components/ui/"
+export const tourFolders = ["src", "src/components", "src/components/ui"] as const
 
 export const tourKinds: Readonly<Record<string, string>> = {
   "": "recipe",

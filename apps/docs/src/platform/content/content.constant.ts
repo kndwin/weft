@@ -277,6 +277,11 @@ const componentPages: {
     kit: "Accordion",
     lead: "Stacked sections that open one at a time, or several."
   },
+  "file-tree": {
+    title: "File Tree",
+    kit: "FileTree",
+    lead: "Folders that open and close, and files you can pick. Each row can carry a short tag."
+  },
   collapsible: {
     title: "Collapsible",
     kit: "Collapsible",
@@ -350,6 +355,7 @@ const componentGroups: { readonly [Id in ComponentId]: ComponentGroup } = {
   tabs: "Navigation",
   accordion: "Navigation",
   collapsible: "Navigation",
+  "file-tree": "Navigation",
   "navigation-menu": "Navigation",
   avatar: "Data",
   "code-block": "Data",
