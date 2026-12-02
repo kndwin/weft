@@ -49,6 +49,15 @@ type H = Html.H<typeof AppMessageSchema.Type>
 
 const getModelMode = (model: AppModel) => getMode({ chosen: model.route.search.mode, system: model.system })
 
+const getPageVars = (model: AppModel) => {
+  const mode = getModelMode(model)
+  const base = getTheme({ name: model.route.search.theme })
+  return {
+    ...getThemeVars({ theme: base, mode }),
+    ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+  }
+}
+
 const getLook = (model: AppModel): Look => {
   const { theme } = model.route.search
   const mode = getModelMode(model)
@@ -326,7 +335,8 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
         {
           renderer: model.route.search.renderer,
           platform: model.route.search.platform,
-          onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
+          onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform }),
+          vars: getPageVars(model)
         }
       ),
     GetStarted: () => GetStartedPage(h, model.route.search.renderer),
@@ -356,27 +366,15 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
         )
       ),
     Component: () => {
-      const { theme } = model.route.search
-      const mode = getModelMode(model)
-      const base = getTheme({ name: theme })
       return ComponentDocsPage(h, page, getLook(model), {
-        vars: {
-          ...getThemeVars({ theme: base, mode }),
-          ...getOverrides({ choices: model.choices, themes, theme: base, mode })
-        },
+        vars: getPageVars(model),
         platform: model.route.search.platform,
         renderer: model.route.search.renderer
       })
     },
     Template: () => {
-      const { theme } = model.route.search
-      const mode = getModelMode(model)
-      const base = getTheme({ name: theme })
       const content = TemplatePage(h, page, getLook(model), {
-        vars: {
-          ...getThemeVars({ theme: base, mode }),
-          ...getOverrides({ choices: model.choices, themes, theme: base, mode })
-        },
+        vars: getPageVars(model),
         platform: model.route.search.platform,
         renderer: model.route.search.renderer
       })
