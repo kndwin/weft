@@ -1,7 +1,6 @@
 import { Button } from "@weft/components/button"
 import { CodeBlock } from "@weft/components/code-block"
 import { FileTree } from "@weft/components/file-tree"
-import { Grid } from "@weft/components/layout/grid"
 import { HStack, VStack } from "@weft/components/layout/stack"
 import { Menu } from "@weft/components/menu"
 import { Text } from "@weft/components/text"
@@ -82,10 +81,19 @@ const Controls = TourDef.fragment((h, model: TourModel) =>
 )
 
 const Cell = TourDef.fragment(
-  (h, header: Input<typeof TourMessageSchema.Type, never>, content: Input<typeof TourMessageSchema.Type, never>) =>
+  (
+    h,
+    flex: string,
+    header: Input<typeof TourMessageSchema.Type, never>,
+    content: Input<typeof TourMessageSchema.Type, never>
+  ) =>
     VStack(h.div, { gap: "3" })
-      .attr("style", "padding:16px;min-width:0;box-shadow:0 0 0 1px var(--gray-6)")
+      .attr("style", `flex:${flex};padding:16px;min-width:0;box-shadow:0 0 0 1px var(--gray-6)`)
       .children(header, content)
+)
+
+const Heading = TourDef.fragment((h, text: string) =>
+  Text(h.p, { size: "1", tone: "muted", mono: true, caps: true }).children(text)
 )
 
 const Web = TourDef.fragment((h) =>
@@ -147,7 +155,7 @@ const getSelected = (model: TourModel, platform: Platform) => {
 }
 
 const Tree = TourDef.fragment((h, model: TourModel) =>
-  h.div.attr("style", "flex:1 1 260px;min-width:0").children(
+  h.div.children(
     FileTree(h, {
       label: "Recipe files",
       nodes: [
@@ -178,7 +186,7 @@ const RecipeCode = TourDef.fragment((h, model: TourModel) =>
   Option.match(Option.fromNullishOr(getSelected(model, h.props.platform)), {
     onNone: () => h.div,
     onSome: (file) =>
-      h.div.attr("style", "flex:999 1 360px;min-width:0;max-height:640px;overflow:auto").children(
+      h.div.attr("style", "min-width:0;max-height:680px;overflow:auto").children(
         CodeBlock(h, {
           key: `tour-code-${file.name}`,
           code: file.code,
@@ -187,10 +195,6 @@ const RecipeCode = TourDef.fragment((h, model: TourModel) =>
         })
       )
   })
-)
-
-const Files = TourDef.fragment((h, model: TourModel) =>
-  HStack(h.div, { gap: "4", align: "start", wrap: true }).children(Tree(h, model), RecipeCode(h, model))
 )
 
 export const view = TourDef.view((h, model) =>
@@ -204,14 +208,19 @@ export const view = TourDef.view((h, model) =>
         ),
         Controls(h, model)
       ),
-      Grid(h.div, { columns: "2", stack: true })
-        .attr("style", `background:var(--gray-1);border:${border};border-radius:var(--radius-4,12px);overflow:hidden`)
+      h.div
+        .attr(
+          "style",
+          `display:flex;flex-wrap:wrap;background:var(--gray-1);border:${border};border-radius:var(--radius-4,12px);overflow:hidden`
+        )
         .children(
-          Cell(h, Text(h.p, { size: "1", tone: "muted", mono: true, caps: true }).children("Recipes"), Files(h, model)),
+          Cell(h, "1 1 330px", Heading(h, "Files"), Tree(h, model)),
+          Cell(h, "2 1 380px", Heading(h, "Code"), RecipeCode(h, model)),
           Cell(
             h,
+            "2 1 380px",
             HStack(h.div, { justify: "between", align: "center" }).children(
-              Text(h.p, { size: "1", tone: "muted", mono: true, caps: true }).children("Login template"),
+              Heading(h, "Login template"),
               PlatformPicker(h, model)
             ),
             Stage(h, model)

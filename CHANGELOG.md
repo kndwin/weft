@@ -5,7 +5,7 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 ## Unreleased
 
 - feat(components): File Tree, folders that open and close and files you can pick, each row with an optional tag (`@weft/components/file-tree`, `file-tree-react`, `file-tree-schema`), with looms and a docs page
-- docs: the introduction's recipe file list is a collapsible File Tree
+- docs: the introduction's showcase is three columns: a collapsible File Tree of recipe files, the picked file's code, and the Login template live on the picked platform
 - docs: the introduction shows the recipe files the Login template copies into `src/components/ui/` (each base recipe and its override for the picked platform) as a file tree beside the code, next to the template rendered live on that platform; the platform picker there and in the header stay in sync, and a theme and mode switch restyles it; the introduction uses the full page width
 - feat(components): `LayoutContent` takes `wide` to drop its max width
 - docs: with React picked, every component page has a React Usage snippet and every template is a React component, all typechecked `.tsx` files with no Effect UI in sight
