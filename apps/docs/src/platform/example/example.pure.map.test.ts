@@ -84,4 +84,29 @@ describe("mapReactSourceToCode", () => {
       ].join("\n")
     )
   })
+
+  it("maps terminal and native React copies the same way", () => {
+    // Arrange
+    const source = [
+      'import { ButtonReactTui } from "@weft/components/button-react-tui"',
+      'import { TextReactNative } from "@weft/components/text-react-native"',
+      'import { View } from "react-native"',
+      "",
+      'export const Login = () => <View><ButtonReactTui label="Go" /><TextReactNative>Hi</TextReactNative></View>',
+      ""
+    ].join("\n")
+    // Act
+    const code = mapReactSourceToCode({ source })
+    // Assert
+    assert.strictEqual(
+      code,
+      [
+        'import { Button } from "@/components/ui/button"',
+        'import { Text } from "@/components/ui/text"',
+        'import { View } from "react-native"',
+        "",
+        'export const Login = () => <View><Button label="Go" /><Text>Hi</Text></View>'
+      ].join("\n")
+    )
+  })
 })

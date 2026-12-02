@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "paths": { "react-native": ["../../packages/components/node_modules/react-native/types_generated/index.d.ts"] }
+  },
+  "include": ["src/platform/platforms/screens/*-react-native.component.tsx"]
+}

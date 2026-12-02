@@ -1,7 +1,7 @@
 import { CodeBlock } from "@weft/components/code-block"
 import { VStack } from "@weft/components/layout/stack"
 import type { Html } from "@effect/ui/html"
-import { Match } from "effect"
+import { Match, Option } from "effect"
 import type { Page } from "../../platform/content/content.schema.ts"
 import { ExampleBlock } from "../../platform/example/example.component.ts"
 import { examples, reactExamples, type ReactExample } from "../../platform/example/registry.constant.ts"
@@ -10,7 +10,7 @@ import { ReactExamplePreview } from "../../platform/react-preview/react-preview.
 import { Center } from "@weft/components/layout/center"
 import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
-import { platformEntries, screenSources } from "../../platform/platforms/platforms.constant.ts"
+import { platformEntries, reactScreenSources, screenSources } from "../../platform/platforms/platforms.constant.ts"
 import { mapScreenSourceToCode } from "../../platform/platforms/platforms.pure.map.ts"
 import type { Platform, Renderer } from "../../platform/platforms/platforms.schema.ts"
 import { PlatformsSection } from "../../platform/platforms/platforms.view.ts"
@@ -24,6 +24,13 @@ const getScreenSource = (id: string, platform: Platform) =>
     Match.when("web", () => undefined),
     Match.when("terminal", () => findScreenSource(`./screens/${id}-tui.`)),
     Match.orElse(() => findScreenSource(`./screens/${id}-native.`))
+  )
+
+const getReactScreenSource = (id: string, platform: Platform) =>
+  Match.value(platform).pipe(
+    Match.when("web", () => undefined),
+    Match.when("terminal", () => reactScreenSources[`./screens/${id}-react-tui.component.tsx`]),
+    Match.orElse(() => reactScreenSources[`./screens/${id}-react-native.component.tsx`])
   )
 
 const ReactExampleBlock = <Msg>(h: Html.H<Msg>, example: ReactExample) =>
@@ -74,24 +81,37 @@ export const TemplatePage = <Msg>(
         )
       )
   }),
-  ...Match.value(
-    Match.value(options.renderer).pipe(
-      Match.when("react", () => undefined),
-      Match.orElse(() => getScreenSource(page.id, options.platform))
-    )
-  ).pipe(
-    Match.when(undefined, () => []),
-    Match.orElse((code) => [
-      CodeBlock(h, {
-        key: `screen-${page.id}-${options.platform}`,
-        code: mapScreenSourceToCode({ source: code }),
-        title: `screens/${page.id}.${Match.value(options.platform).pipe(
-          Match.when("terminal", () => "tui"),
-          Match.orElse(() => "native")
-        )}.ts`,
-        lineNumbers: true,
-        collapsible: true
+  ...Match.value(options.renderer).pipe(
+    Match.when("react", () =>
+      Option.match(Option.fromNullishOr(getReactScreenSource(page.id, options.platform)), {
+        onNone: () => [],
+        onSome: (source) => [
+          CodeBlock(h, {
+            key: `react-screen-${page.id}-${options.platform}`,
+            code: mapReactSourceToCode({ source }),
+            title: `src/${page.id}.tsx`,
+            lineNumbers: true,
+            collapsible: true
+          })
+        ]
       })
-    ])
+    ),
+    Match.orElse(() =>
+      Option.match(Option.fromNullishOr(getScreenSource(page.id, options.platform)), {
+        onNone: () => [],
+        onSome: (code) => [
+          CodeBlock(h, {
+            key: `screen-${page.id}-${options.platform}`,
+            code: mapScreenSourceToCode({ source: code }),
+            title: `screens/${page.id}.${Match.value(options.platform).pipe(
+              Match.when("terminal", () => "tui"),
+              Match.orElse(() => "native")
+            )}.ts`,
+            lineNumbers: true,
+            collapsible: true
+          })
+        ]
+      })
+    )
   )
 ]

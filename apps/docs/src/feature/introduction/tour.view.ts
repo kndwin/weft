@@ -10,6 +10,7 @@ import { examples, reactExamples } from "../../platform/example/registry.constan
 import {
   platformEntries,
   platformTabs,
+  reactScreenSources,
   recipeSources,
   screenSources
 } from "../../platform/platforms/platforms.constant.ts"
@@ -28,7 +29,6 @@ import {
   tourLead,
   tourMains,
   tourReactMains,
-  tourReactScreens,
   tourRecipes,
   tourTemplate,
   tourTitle
@@ -169,6 +169,11 @@ const findScreen = (suffix: string) =>
     Object.entries(screenSources).find(([path]) => path.startsWith(`./screens/${tourTemplate}-${suffix}.`))?.[1]
   ).pipe(Option.map((source) => mapScreenSourceToCode({ source })))
 
+const findReactScreen = (suffix: string) =>
+  Option.fromNullishOr(reactScreenSources[`./screens/${tourTemplate}-react-${suffix}.component.tsx`]).pipe(
+    Option.map((source) => mapReactSourceToCode({ source }))
+  )
+
 const getTemplate = (platform: Platform, renderer: string) =>
   Match.value({ platform, renderer }).pipe(
     Match.when({ platform: "web", renderer: "react" }, () =>
@@ -186,8 +191,12 @@ const getTemplate = (platform: Platform, renderer: string) =>
         }))
       )
     ),
-    Match.when({ platform: "terminal", renderer: "react" }, () => Option.some(tourReactScreens.terminal)),
-    Match.when({ renderer: "react" }, () => Option.some(tourReactScreens.native)),
+    Match.when({ platform: "terminal", renderer: "react" }, () =>
+      findReactScreen("tui").pipe(Option.map((code) => ({ name: "login.tsx", code })))
+    ),
+    Match.when({ renderer: "react" }, () =>
+      findReactScreen("native").pipe(Option.map((code) => ({ name: "login.tsx", code })))
+    ),
     Match.when({ platform: "terminal" }, () =>
       findScreen("tui").pipe(Option.map((code) => ({ name: "login.tui.ts", code })))
     ),

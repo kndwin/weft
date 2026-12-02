@@ -19,8 +19,8 @@ export const mapSourceToRecipe = ({ source }: MapSourceToRecipeInput): string =>
 
 export const mapReactSourceToCode = ({ source }: MapSourceToRecipeInput): string =>
   source
-    .replaceAll(/"@weft\/components\/([a-z-]+?)-react"/g, '"@/components/ui/$1"')
-    .replaceAll(/\b([A-Z]\w*?)React\b/g, "$1")
+    .replaceAll(/"@weft\/components\/([a-z-]+?)-react(?:-tui|-native)?"/g, '"@/components/ui/$1"')
+    .replaceAll(/\b([A-Z]\w*?)React(?:Tui|Native)?\b/g, "$1")
     .replaceAll(/^export const (?:title|order) = .*\n/gm, "")
     .replaceAll(/\n{3,}/g, "\n\n")
     .trim()
