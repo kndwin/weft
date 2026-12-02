@@ -58,7 +58,7 @@ export const FileTree = <Msg>(
               Match.orElse(() => "▸")
             )
           ),
-        h.span.class(classes.name).children(node.name),
+        h.span.class(classes.name).attr("title", node.name).children(node.name),
         ...Match.value(node.tag).pipe(
           Match.when(undefined, () => []),
           Match.orElse((tag) => [h.span.class(classes.tag).children(tag)])

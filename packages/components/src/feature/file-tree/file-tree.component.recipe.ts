@@ -53,7 +53,8 @@ export const FileTreeBaseRecipe = Recipe.make(FileTreeParts)({
       flexGrow: Style.FlexFactor({ value: 1 }),
       minWidth: Style.Length.Zero,
       overflow: Style.Overflow.Hidden,
-      whiteSpace: Style.WhiteSpace.NoWrap
+      whiteSpace: Style.WhiteSpace.NoWrap,
+      textOverflow: Style.TextOverflow.Ellipsis
     },
     tag: { flexShrink: Style.FlexFactor({ value: 0 }), color: Tokens.Gray({ value: 11 }) }
   }

@@ -71,7 +71,7 @@ export const FileTreeReact = ({
           }
         >
           <Chevron aria-hidden="true">{(folder && ((open && "▾") || "▸")) || ""}</Chevron>
-          <Name>{node.name}</Name>
+          <Name title={node.name}>{node.name}</Name>
           {node.tag !== undefined && <Tag>{node.tag}</Tag>}
         </Row>
         {open && <Group role="group">{(node.children ?? []).map((child) => renderNode(child, path, level + 1))}</Group>}

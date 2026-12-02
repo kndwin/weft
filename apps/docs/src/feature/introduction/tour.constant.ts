@@ -6,7 +6,7 @@ export const tourTemplate = "login"
 
 export const tourRecipes = ["button", "checkbox", "field", "separator"] as const
 
-export const tourFolders = ["src", "src/components", "src/components/ui"] as const
+export const tourFolders = ["src/components/ui"] as const
 
 export const tourKinds: Readonly<Record<string, string>> = {
   "": "recipe",

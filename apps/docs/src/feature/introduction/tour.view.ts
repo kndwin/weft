@@ -21,7 +21,7 @@ import { TourDef } from "./tour.define.ts"
 import { type TourModel, TourMessageSchema } from "./tour.schema.ts"
 
 const entry = platformEntries[tourTemplate]
-const tourPath = `${tourFolders[2]}/`
+const tourPath = `${tourFolders[0]}/`
 const border = "1px solid var(--gray-6)"
 
 const zooms: Readonly<Record<Platform, string>> = { web: "1", terminal: "0.9", ios: "0.75", android: "0.75" }
@@ -88,7 +88,7 @@ const Cell = TourDef.fragment(
     content: Input<typeof TourMessageSchema.Type, never>
   ) =>
     VStack(h.div, { gap: "3" })
-      .attr("style", `flex:${flex};padding:16px;min-width:0;box-shadow:0 0 0 1px var(--gray-6)`)
+      .attr("style", `padding:16px;min-width:0;box-shadow:0 0 0 1px var(--gray-6);flex:${flex}`)
       .children(header, content)
 )
 
@@ -160,18 +160,8 @@ const Tree = TourDef.fragment((h, model: TourModel) =>
       label: "Recipe files",
       nodes: [
         {
-          name: "src",
-          children: [
-            {
-              name: "components",
-              children: [
-                {
-                  name: "ui",
-                  children: getTree(h.props.platform).map((file) => ({ name: file.name, tag: file.kind }))
-                }
-              ]
-            }
-          ]
+          name: tourFolders[0],
+          children: getTree(h.props.platform).map((file) => ({ name: file.name }))
         }
       ],
       expanded: tourFolders.filter((folder) => !model.collapsed.includes(folder)),
@@ -214,11 +204,11 @@ export const view = TourDef.view((h, model) =>
           `display:flex;flex-wrap:wrap;background:var(--gray-1);border:${border};border-radius:var(--radius-4,12px);overflow:hidden`
         )
         .children(
-          Cell(h, "1 1 330px", Heading(h, "Files"), Tree(h, model)),
-          Cell(h, "2 1 380px", Heading(h, "Code"), RecipeCode(h, model)),
+          Cell(h, "1 1 0;min-width:200px", Heading(h, "Files"), Tree(h, model)),
+          Cell(h, "2 1 0;min-width:320px", Heading(h, "Code"), RecipeCode(h, model)),
           Cell(
             h,
-            "2 1 380px",
+            "2 1 0;min-width:320px",
             HStack(h.div, { justify: "between", align: "center" }).children(
               Heading(h, "Login template"),
               PlatformPicker(h, model)
