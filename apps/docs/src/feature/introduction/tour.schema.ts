@@ -12,7 +12,6 @@ export type TourHandle = typeof TourHandleSchema.Type
 export const TourModelSchema = Schema.Struct({
   file: Schema.String,
   collapsed: Schema.Array(Schema.String),
-  platformMenu: Schema.Boolean,
   files: Schema.Number,
   code: Schema.Number,
   resizing: Schema.optional(TourHandleSchema)
@@ -23,7 +22,6 @@ export const TourMessageSchema = UiSchema.TaggedEnum({
   PickedFile: { file: Schema.String },
   ToggledFolder: { path: Schema.String, open: Schema.Boolean },
   PickedPlatform: { platform: PlatformSchema },
-  ChangedPlatformMenu: { open: Schema.Boolean },
   StartedResize: { handle: TourHandleSchema },
   Resized: { at: Schema.Number },
   EndedResize: {}

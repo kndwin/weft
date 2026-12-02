@@ -1,11 +1,9 @@
 import { CodeBlock } from "@weft/components/code-block"
 import { FileTree } from "@weft/components/file-tree"
-import { HStack, VStack } from "@weft/components/layout/stack"
-import { Menu } from "@weft/components/menu"
-import { ScrollArea } from "@weft/components/scroll-area"
+import { HStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
 import type { Input } from "effect/ui/View"
-import { Array, Match, Option, Record, Schema } from "effect"
+import { Array, Match, Option, Record } from "effect"
 import { examples, reactExamples } from "../../platform/example/registry.constant.ts"
 import {
   platformEntries,
@@ -17,7 +15,7 @@ import {
 import { mapScreenSourceToCode } from "../../platform/platforms/platforms.pure.map.ts"
 import { mapReactSourceToCode, mapSourceToRecipe } from "../../platform/example/example.pure.map.ts"
 import { getRecipeFiles } from "../../platform/platforms/platforms.pure.ts"
-import { type Platform, PlatformSchema } from "../../platform/platforms/platforms.schema.ts"
+import type { Platform } from "../../platform/platforms/platforms.schema.ts"
 import { PlatformPreview } from "../../platform/platforms/platforms.view.ts"
 import { ReactExamplePreview } from "../../platform/react-preview/react-preview.command.ts"
 import { PlatformMark } from "../../platform/ui/brand.view.ts"
@@ -31,37 +29,70 @@ const border = "1px solid var(--gray-6)"
 
 const zooms: Readonly<Record<Platform, string>> = { web: "1", terminal: "0.9", ios: "0.75", android: "0.75" }
 
-const PlatformPicker = TourDef.fragment((h, model: TourModel) =>
-  Menu(h, {
-    key: "tour-platform",
-    size: "1",
-    open: model.platformMenu,
-    onOpenChange: ({ open }) => TourMessageSchema.ChangedPlatformMenu({ open }),
-    onPick: ({ value }) =>
-      Option.getOrUndefined(
-        Option.map(Schema.decodeUnknownOption(PlatformSchema)(value), (platform) =>
-          TourMessageSchema.PickedPlatform({ platform })
-        )
-      ),
-    trigger: [
-      PlatformMark(h, h.props.platform),
-      platformTabs.find((tab) => tab.value === h.props.platform)?.label ?? "Web"
-    ],
-    icon: (value) => PlatformMark(h, value).attr("style", "flex:none;margin-inline-end:0.5em"),
-    items: platformTabs.map(({ value, label }) => ({ value, label }))
-  })
-)
-
-const Cell = TourDef.fragment(
+const Pane = TourDef.fragment(
   (
     h,
     flex: string,
     header: Input<typeof TourMessageSchema.Type, never>,
     content: Input<typeof TourMessageSchema.Type, never>
   ) =>
-    VStack(h.div, { gap: "3" })
-      .attr("style", `padding:16px;min-width:0;box-shadow:0 0 0 1px var(--gray-6);flex:${flex}`)
+    h.div
+      .attr(
+        "style",
+        `display:flex;flex-direction:column;min-width:0;border-inline-start:${border};margin-inline-start:-1px;flex:${flex}`
+      )
       .children(header, content)
+)
+
+const PaneHeader = TourDef.fragment((h, children: ReadonlyArray<Input<typeof TourMessageSchema.Type, never>>) =>
+  HStack(h.div, { gap: "2", align: "center" })
+    .attr("style", "min-height:44px;padding:12px 16px 8px;min-width:0")
+    .children(...children)
+)
+
+const getTabStyle = (active: boolean) =>
+  Match.value(active).pipe(
+    Match.when(true, () => "background:var(--gray-1);color:var(--gray-12);box-shadow:0 0 0 1px var(--gray-7)"),
+    Match.orElse(() => "background:transparent;color:var(--gray-11)")
+  )
+
+const Chrome = TourDef.fragment((h) =>
+  h.div
+    .attr(
+      "style",
+      `display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 12px;border-bottom:${border};background:var(--gray-2)`
+    )
+    .children(
+      h.div
+        .attr("aria-hidden", "true")
+        .attr("style", "display:flex;gap:6px")
+        .children(
+          ...[0, 1, 2].map((dot) =>
+            h.span
+              .key(`dot-${dot}`)
+              .attr("style", "width:10px;height:10px;border-radius:999px;background:var(--gray-6)")
+          )
+        ),
+      h.div
+        .attr("role", "tablist")
+        .attr("aria-label", "Platform")
+        .attr("style", `display:flex;gap:2px;padding:2px;border:${border};border-radius:var(--radius-3,8px)`)
+        .children(
+          ...platformTabs.map(({ value, label }) =>
+            h.button
+              .key(value)
+              .attr("type", "button")
+              .attr("role", "tab")
+              .attr("aria-selected", `${value === h.props.platform}` as const)
+              .attr(
+                "style",
+                `display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border:0;border-radius:var(--radius-2,6px);cursor:pointer;${getTabStyle(value === h.props.platform)}`
+              )
+              .on("click", TourMessageSchema.PickedPlatform({ platform: value }))
+              .children(PlatformMark(h, value, 13), Text(h.span, { size: "1", mono: true }).children(label))
+          )
+        )
+    )
 )
 
 const Handle = TourDef.fragment((h, handle: TourHandle) =>
@@ -83,8 +114,8 @@ const Handle = TourDef.fragment((h, handle: TourHandle) =>
     )
 )
 
-const Heading = TourDef.fragment((h, text: string) =>
-  Text(h.p, { size: "1", tone: "muted", mono: true, caps: true }).children(text)
+const Label = TourDef.fragment((h, text: string) =>
+  Text(h.p, { size: "1", tone: "muted", mono: true, caps: true, weight: "medium" }).children(text)
 )
 
 const Web = TourDef.fragment((h) =>
@@ -109,7 +140,7 @@ const Stage = TourDef.fragment((h) =>
     .attr("data-tour-stage", h.props.platform)
     .attr(
       "style",
-      `flex:1;display:grid;place-items:center;background:var(--gray-2);border-radius:var(--radius-3,8px);padding:24px 16px;min-width:0;min-height:560px;overflow:hidden`
+      `flex:1;display:grid;place-items:center;padding:24px 16px;min-width:0;min-height:560px;overflow:hidden`
     )
     .children(
       h.div.attr("style", `zoom:${zooms[h.props.platform]};max-width:100%`).children(
@@ -146,6 +177,23 @@ const getGroupFiles = (group: (typeof recipeGroups)[number]) =>
     getRecipeFiles({ recipe, platform: group.platform, sources: recipeSources })
       .filter((file) => (file.name === `${recipe}.component.recipe.ts`) === group.shared)
       .map((file) => ({ ...file, path: `${tourPath}${group.folder}/${file.name}` }))
+  )
+
+const getKind = (path: string) =>
+  Match.value(path).pipe(
+    Match.when(
+      (value) => value.startsWith(`${tourPath}recipes/`),
+      () => "recipe"
+    ),
+    Match.when(
+      (value) => value.startsWith(tourPath),
+      () => "override"
+    ),
+    Match.when(
+      (value) => /\/(main|index)\.tsx?$/.test(value),
+      () => "entry"
+    ),
+    Match.orElse(() => "template")
   )
 
 const getMain = (platform: Platform, renderer: string) =>
@@ -217,47 +265,40 @@ const Tree = TourDef.fragment((h, model: TourModel) => {
   const files = getAppFiles(h.props.platform, h.props.renderer)
   const top = files.filter((file) => !file.path.startsWith(tourPath))
   const current = `${tourPath}${getFolderOf(h.props.platform)}/`
-  return ScrollArea(h, {
-    key: "tour-files",
-    bare: true,
-    maxHeight: "680px",
-    label: "Project files",
-    children: [
-      FileTree(h, {
-        label: "Project files",
-        names: "full",
-        nodes: [
-          {
-            name: "src",
-            children: [
-              {
-                name: tourFolders[0].slice("src/".length),
-                children: recipeGroups.map((group) => ({
-                  name: group.folder,
-                  children: getGroupFiles(group).map((file) => ({ name: file.name }))
-                }))
-              },
-              ...top.map((file) => ({ name: file.name }))
-            ]
-          }
-        ],
-        expanded: ["src", tourFolders[0], ...recipeGroups.map((group) => `${tourPath}${group.folder}`)].filter(
-          (folder) => !model.collapsed.includes(folder)
-        ),
-        selected: getSelected(model, h.props.platform, h.props.renderer)?.path,
-        highlighted: files.filter((file) => file.path.startsWith(current)).map((file) => file.path),
-        onToggle: ({ path, open }) => TourMessageSchema.ToggledFolder({ path, open }),
-        onSelect: ({ path }) => TourMessageSchema.PickedFile({ file: path })
-      })
-    ]
-  })
+  return h.div.attr("style", "max-height:680px;overflow-y:auto;min-width:0").children(
+    FileTree(h, {
+      label: "Project files",
+      nodes: [
+        {
+          name: "src",
+          children: [
+            {
+              name: tourFolders[0].slice("src/".length),
+              children: recipeGroups.map((group) => ({
+                name: group.folder,
+                children: getGroupFiles(group).map((file) => ({ name: file.name, tag: getKind(file.path) }))
+              }))
+            },
+            ...top.map((file) => ({ name: file.name, tag: getKind(file.path) }))
+          ]
+        }
+      ],
+      expanded: ["src", tourFolders[0], ...recipeGroups.map((group) => `${tourPath}${group.folder}`)].filter(
+        (folder) => !model.collapsed.includes(folder)
+      ),
+      selected: getSelected(model, h.props.platform, h.props.renderer)?.path,
+      highlighted: files.filter((file) => file.path.startsWith(current)).map((file) => file.path),
+      onToggle: ({ path, open }) => TourMessageSchema.ToggledFolder({ path, open }),
+      onSelect: ({ path }) => TourMessageSchema.PickedFile({ file: path })
+    })
+  )
 })
 
 const RecipeCode = TourDef.fragment((h, model: TourModel) =>
   Option.match(Option.fromNullishOr(getSelected(model, h.props.platform, h.props.renderer)), {
     onNone: () => h.div,
     onSome: (file) =>
-      h.div.attr("style", "min-width:0;max-height:680px;overflow:auto").children(
+      h.div.attr("style", "min-width:0;max-height:680px;overflow:auto;padding:0 12px 12px").children(
         CodeBlock(h, {
           key: `tour-code-${file.path}`,
           code: file.code,
@@ -268,13 +309,25 @@ const RecipeCode = TourDef.fragment((h, model: TourModel) =>
   })
 )
 
+const CodeTitle = TourDef.fragment((h, model: TourModel) =>
+  Option.match(Option.fromNullishOr(getSelected(model, h.props.platform, h.props.renderer)), {
+    onNone: () => [Label(h, "Code")],
+    onSome: (file) => [
+      Text(h.span, { size: "2", weight: "semibold", mono: true })
+        .attr("style", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis")
+        .children(file.name),
+      Text(h.span, { size: "1", tone: "accent", mono: true }).children(getKind(file.path))
+    ]
+  })
+)
+
 export const view = TourDef.view((h, model) =>
   h.section.attr("data-tour", "").children(
     h.div
       .attr("data-tour-row", "")
       .attr(
         "style",
-        `display:flex;flex-wrap:wrap;background:var(--gray-1);border:${border};border-radius:var(--radius-4,12px);overflow:hidden${Match.value(
+        `display:flex;flex-wrap:wrap;background:var(--gray-1);border:${border};border-radius:var(--radius-4,12px);overflow:hidden;box-shadow:0 1px 2px rgb(0 0 0 / 0.04),0 12px 32px -12px rgb(0 0 0 / 0.12)${Match.value(
           model.resizing
         ).pipe(
           Match.when(undefined, () => ""),
@@ -282,19 +335,16 @@ export const view = TourDef.view((h, model) =>
         )}`
       )
       .children(
-        Cell(h, `${model.files} 1 0;min-width:180px`, Heading(h, "Files"), Tree(h, model)),
-        Handle(h, "files"),
-        Cell(h, `${model.code} 1 0;min-width:280px`, Heading(h, "Code"), RecipeCode(h, model)),
-        Handle(h, "code"),
-        Cell(
+        Pane(
           h,
-          `${1 - model.files - model.code} 1 0;min-width:300px`,
-          HStack(h.div, { justify: "between", align: "center" }).children(
-            Heading(h, "Login template"),
-            PlatformPicker(h, model)
-          ),
-          Stage(h)
-        )
+          `${model.files} 1 0;min-width:180px`,
+          PaneHeader(h, [Label(h, `templates/${tourTemplate}`)]),
+          h.div.attr("style", "padding:0 8px 12px;min-width:0").children(Tree(h, model))
+        ),
+        Handle(h, "files"),
+        Pane(h, `${model.code} 1 0;min-width:280px`, PaneHeader(h, CodeTitle(h, model)), RecipeCode(h, model)),
+        Handle(h, "code"),
+        Pane(h, `${1 - model.files - model.code} 1 0;min-width:300px`, Chrome(h), Stage(h))
       )
   )
 )
