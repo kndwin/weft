@@ -5,8 +5,7 @@ export const initialTour: TourModel = {
   collapsed: [],
   theme: "shadcn",
   mode: "light",
-  platformMenu: false,
-  settled: "web"
+  platformMenu: false
 }
 
 export const tourTemplate = "login"
