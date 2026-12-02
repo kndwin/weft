@@ -125,7 +125,7 @@ describe("getReactSections", () => {
 
   it("shows prop-only usage, then installs the React version and shows its loom, as they land in your app", () => {
     // Arrange
-    const input = { page }
+    const input = { page, usage: '<Button tone="primary">Save</Button>' }
     // Act
     const sections = getReactSections(input)
     // Assert

@@ -4,7 +4,8 @@ import { Section } from "@weft/components/layout/section"
 import type { Html } from "@effect/ui/html"
 import type { Page } from "../../platform/content/content.schema.ts"
 import { ExampleBlock } from "../../platform/example/example.component.ts"
-import { examples } from "../../platform/example/registry.constant.ts"
+import { examples, reactExamples } from "../../platform/example/registry.constant.ts"
+import { mapReactSourceToCode } from "../../platform/example/example.pure.map.ts"
 import type { Look, Vars } from "../../platform/theme/theme.schema.ts"
 import type { Platform, Renderer } from "../../platform/platforms/platforms.schema.ts"
 import { ReactPreview } from "../../platform/react-preview/react-preview.command.ts"
@@ -123,7 +124,16 @@ export const ComponentDocsPage = <Msg>(
           page,
           platform,
           specimen: entry?.showcase[0] ?? {},
-          recipes: getRecipeFiles({ recipe, platform, sources: recipeSources })
+          recipes: getRecipeFiles({ recipe, platform, sources: recipeSources }),
+          ...Option.match(
+            Option.fromNullishOr(
+              reactExamples.find((e) => e.page === page.id && e.file.endsWith("/usage-react.component.tsx"))
+            ),
+            {
+              onNone: () => ({}),
+              onSome: (example) => ({ usage: mapReactSourceToCode({ source: example.source }) })
+            }
+          )
         }).map((section) => DocsSection(h, page, "react", `react-${page.id}-${platform}-${section.heading}`, section))
       ),
       Match.orElse(() => effectUiSections)

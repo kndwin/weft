@@ -10,7 +10,6 @@ import type {
   SourceFile
 } from "./component-docs.schema.ts"
 import { getInstallation, getReactInstallation } from "./installation.pure.ts"
-import { reactWebUsage } from "./installation.constant.ts"
 import { mapPathToRecipeFile, mapSourcesToRenames, mapSourceToRecipeSource } from "@weft/cli/recipe-map"
 import type { Page } from "../../platform/content/content.schema.ts"
 import type { Platform } from "../../platform/platforms/platforms.schema.ts"
@@ -118,7 +117,8 @@ export const getReactSections = ({
   page,
   platform = "web",
   specimen = {},
-  recipes = []
+  recipes = [],
+  usage
 }: GetReactSectionInput): ReadonlyArray<ContentSection> =>
   Option.match(Option.fromNullishOr(getReactSource(page, platform)), {
     onNone: () => [
@@ -130,14 +130,14 @@ export const getReactSections = ({
     onSome: (react) => {
       const installation = getReactInstallation({ id: page.id, platform, specimen })
       const copied = getCopiedFile(react)
-      const usage = Match.value(platform).pipe(
-        Match.when("web", () => Option.toArray(Option.fromNullishOr(reactWebUsage[page.id]))),
+      const usages = Match.value(platform).pipe(
+        Match.when("web", () => Option.toArray(Option.fromNullishOr(usage))),
         Match.orElse(() => [])
       )
       return [
-        ...usage.map((code): ContentSection => ({
+        ...usages.map((code): ContentSection => ({
           heading: "Usage",
-          blocks: [CodeBlockSchema.make({ code, title: "src/toolbar.tsx", lineNumbers: true })]
+          blocks: [CodeBlockSchema.make({ code, title: "src/app.tsx", lineNumbers: true })]
         })),
         {
           heading: "Installation",
