@@ -4,6 +4,7 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- Docs: with React picked, the introduction shows the Login screen written in React for the terminal (OpenTUI React) and for iOS and Android (React Native), with their entry files.
 - docs: the introduction's file tree shows the whole app for the picked platform and renderer: the Login template (`login.ts`, `login.tsx`, `login.tui.ts` or `login.native.ts`), the entry that mounts it (`main.ts`, `main.tsx` or `index.ts`) and the recipes it copies
 - feat(components): File Tree, folders that open and close and files you can pick, each row with an optional tag (`@weft/components/file-tree`, `file-tree-react`, `file-tree-schema`), with looms and a docs page
 - docs: the introduction's showcase is three columns, a narrow collapsible File Tree of recipe files (one fifth), the picked file's code and the Login template live on the picked platform (two fifths each), stacking on phones

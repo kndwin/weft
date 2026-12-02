@@ -23,7 +23,16 @@ import { getTheme, getThemeVars } from "../../platform/theme/theme.pure.ts"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { PlatformMark } from "../../platform/ui/brand.view.ts"
 import { mapVarsToInlineStyle } from "../theme-builder/customize.pure.map.ts"
-import { tourFolders, tourLead, tourMains, tourRecipes, tourTemplate, tourTitle } from "./tour.constant.ts"
+import {
+  tourFolders,
+  tourLead,
+  tourMains,
+  tourReactMains,
+  tourReactScreens,
+  tourRecipes,
+  tourTemplate,
+  tourTitle
+} from "./tour.constant.ts"
 import { TourDef } from "./tour.define.ts"
 import { type TourModel, TourMessageSchema } from "./tour.schema.ts"
 
@@ -149,7 +158,9 @@ const getMain = (platform: Platform, renderer: string) =>
   Match.value({ platform, renderer }).pipe(
     Match.when({ platform: "web", renderer: "react" }, () => tourMains.react),
     Match.when({ platform: "web" }, () => tourMains.web),
+    Match.when({ platform: "terminal", renderer: "react" }, () => tourReactMains.terminal),
     Match.when({ platform: "terminal" }, () => tourMains.terminal),
+    Match.when({ renderer: "react" }, () => tourReactMains.native),
     Match.orElse(() => tourMains.native)
   )
 
@@ -175,6 +186,8 @@ const getTemplate = (platform: Platform, renderer: string) =>
         }))
       )
     ),
+    Match.when({ platform: "terminal", renderer: "react" }, () => Option.some(tourReactScreens.terminal)),
+    Match.when({ renderer: "react" }, () => Option.some(tourReactScreens.native)),
     Match.when({ platform: "terminal" }, () =>
       findScreen("tui").pipe(Option.map((code) => ({ name: "login.tui.ts", code })))
     ),
