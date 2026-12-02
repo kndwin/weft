@@ -2,7 +2,7 @@ import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import type { ReactNode } from "react"
 import { FileTreeWebRecipe } from "./file-tree.component.recipe.web.ts"
-import type { FileTreeNode } from "./file-tree.schema.ts"
+import type { FileTreeNamesSchema, FileTreeNode } from "./file-tree.schema.ts"
 
 const Root = ReactStyle.make(FileTreeWebRecipe)("ul")
 const Group = ReactStyle.make(FileTreeWebRecipe, { slot: "group" })("ul")
@@ -30,7 +30,8 @@ export const FileTreeReact = ({
   expanded,
   selected,
   onToggle,
-  onSelect
+  onSelect,
+  names
 }: {
   readonly label: string
   readonly nodes: ReadonlyArray<FileTreeNode>
@@ -38,6 +39,7 @@ export const FileTreeReact = ({
   readonly selected?: string | undefined
   readonly onToggle?: ((path: string, open: boolean) => void) | undefined
   readonly onSelect?: ((path: string) => void) | undefined
+  readonly names?: typeof FileTreeNamesSchema.Type | undefined
 }) => {
   const renderNode = (node: FileTreeNode, parent: string, level: number): ReactNode => {
     const path = getPath(parent, node.name)
@@ -71,7 +73,9 @@ export const FileTreeReact = ({
           }
         >
           <Chevron aria-hidden="true">{(folder && ((open && "▾") || "▸")) || ""}</Chevron>
-          <Name title={node.name}>{node.name}</Name>
+          <Name names={names} title={node.name}>
+            {node.name}
+          </Name>
           {node.tag !== undefined && <Tag>{node.tag}</Tag>}
         </Row>
         {open && <Group role="group">{(node.children ?? []).map((child) => renderNode(child, path, level + 1))}</Group>}

@@ -1,6 +1,8 @@
 import * as Recipe from "@weft/design-system/recipe"
 import * as TokenColor from "@weft/design-system/token-color"
+import * as Variant from "@weft/design-system/variant"
 import { FileTreeParts } from "./file-tree.parts.constant.ts"
+import { FileTreeNamesSchema } from "./file-tree.schema.ts"
 import * as Style from "@weft/design-system/style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
@@ -57,5 +59,21 @@ export const FileTreeBaseRecipe = Recipe.make(FileTreeParts)({
       textOverflow: Style.TextOverflow.Ellipsis
     },
     tag: { flexShrink: Style.FlexFactor({ value: 0 }), color: Tokens.Gray({ value: 11 }) }
+  },
+  variants: {
+    names: Variant.make(
+      FileTreeNamesSchema,
+      {
+        truncate: {},
+        full: {
+          name: {
+            flexShrink: Style.FlexFactor({ value: 0 }),
+            overflow: Style.Overflow.Visible,
+            textOverflow: Style.TextOverflow.Clip
+          }
+        }
+      },
+      { default: "truncate" }
+    )
   }
 })

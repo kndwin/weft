@@ -225,9 +225,10 @@ const getSelected = (model: TourModel, platform: Platform, renderer: string) => 
 const Tree = TourDef.fragment((h, model: TourModel) => {
   const files = getAppFiles(h.props.platform, h.props.renderer)
   const top = files.filter((file) => !file.path.startsWith(tourPath))
-  return h.div.children(
+  return h.div.attr("style", "overflow-x:auto;max-width:100%").children(
     FileTree(h, {
       label: "Project files",
+      names: "full",
       nodes: [
         {
           name: "src",

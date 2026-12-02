@@ -11,3 +11,5 @@ export const FileTreeNodeSchema: Schema.Codec<FileTreeNode> = Schema.Struct({
   tag: Schema.optional(Schema.String),
   children: Schema.optional(Schema.Array(Schema.suspend((): Schema.Codec<FileTreeNode> => FileTreeNodeSchema)))
 })
+
+export const FileTreeNamesSchema = Schema.Literals(["truncate", "full"])
