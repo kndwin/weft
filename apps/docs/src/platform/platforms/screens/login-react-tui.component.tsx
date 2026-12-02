@@ -112,7 +112,7 @@ export const Login = ({ look }: { readonly look: Look }) => {
         </SectionReactTui>
       </box>
       <TextReactTui look={look} tone="muted">
-        tab next field space toggle ⏎ sign in ctrl+c quit
+        {"tab next field   space toggle   ⏎ sign in   ctrl+c quit"}
       </TextReactTui>
     </box>
   )
