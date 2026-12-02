@@ -19,7 +19,7 @@ export const ComponentFilesRule = Rule.make({
         title: "app component",
         file: "packages/loom/src/feature/loom/loom.component.ts",
         code: `
-          import { Html } from "@effect/ui/html"
+          import { Html } from "effect/ui/html"
 
           export const Loom = Html.component({ name: "Loom" })
         `

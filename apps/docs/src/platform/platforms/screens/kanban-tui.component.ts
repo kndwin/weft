@@ -1,4 +1,4 @@
-import { UiSchema } from "@effect/ui"
+import { UiSchema } from "effect/ui"
 import * as OpenTui from "@effect/ui-opentui/OpenTui"
 import * as OpenTuiSubscription from "@effect/ui-opentui/OpenTuiSubscription"
 import { MenuPopupTui } from "@weft/components/menu-tui"

@@ -1,5 +1,5 @@
 import * as LoomReact from "@weft/loom/loom-react"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { OtpFieldReact } from "./otp-field-react.component.tsx"
 
 export const OtpFieldReactLoom = LoomReact.make({

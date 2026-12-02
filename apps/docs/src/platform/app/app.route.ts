@@ -1,4 +1,4 @@
-import { Route } from "@effect/ui"
+import { Route } from "effect/ui"
 import { Option, Schema } from "effect"
 import { GetStartedRoute } from "../../feature/get-started/get-started.route.ts"
 import { ComponentDocsRoute } from "../../feature/component-docs/component-docs.route.ts"

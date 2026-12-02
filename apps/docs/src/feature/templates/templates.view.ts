@@ -1,6 +1,6 @@
 import { CodeBlock } from "@weft/components/code-block"
 import { VStack } from "@weft/components/layout/stack"
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { Match, Option } from "effect"
 import type { Page } from "../../platform/content/content.schema.ts"
 import { ExampleBlock } from "../../platform/example/example.component.ts"

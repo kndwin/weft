@@ -2,7 +2,7 @@ import { Button } from "@weft/components/button"
 import { HStack, StackItem, VStack } from "@weft/components/layout/stack"
 import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Rows and columns"

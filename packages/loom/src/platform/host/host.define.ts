@@ -1,4 +1,4 @@
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { HostMessageSchema, HostModelSchema, HostPropsSchema } from "./host.schema.ts"
 
 export const HostDef = Html.component({

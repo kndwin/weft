@@ -1,4 +1,4 @@
-import { UiSchema } from "@effect/ui"
+import { UiSchema } from "effect/ui"
 import { Schema } from "effect"
 import { ClipSchema, StepDirectionSchema } from "../../feature/timeline/timeline.schema.ts"
 import { RendererSchema } from "../loom/loom.schema.ts"

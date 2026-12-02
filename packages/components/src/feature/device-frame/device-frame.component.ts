@@ -1,7 +1,7 @@
 import type * as Recipe from "@weft/design-system/recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import type { Html } from "@effect/ui/html"
-import type { Input } from "@effect/ui/View"
+import type { Html } from "effect/ui/html"
+import type { Input } from "effect/ui/View"
 import { Match } from "effect"
 import { DeviceFrameWebRecipe } from "./device-frame.component.recipe.web.ts"
 

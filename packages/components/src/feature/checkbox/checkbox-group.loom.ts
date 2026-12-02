@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { CheckboxGroup } from "./checkbox-group.component.ts"
 
 export const CheckboxGroupLoom = Loom.make({

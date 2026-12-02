@@ -1,4 +1,4 @@
-import { Router, Subscription } from "@effect/ui"
+import { Router, Subscription } from "effect/ui"
 import { Match, Stream } from "effect"
 import { AppDef } from "./app.define.ts"
 import { AppRoute } from "./app.route.ts"

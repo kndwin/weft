@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { Checkbox } from "./checkbox.component.ts"
 
 export const CheckboxLoom = Loom.make({

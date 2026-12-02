@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { OTPField as KitOTPField } from "@effect/ui-kit/OTPField"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { OTPField as KitOTPField } from "effect/ui/kit/OTPField"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Array, Match, type Redacted } from "effect"
 import { OtpFieldWebRecipe } from "./otp-field.component.recipe.web.ts"
 

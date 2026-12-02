@@ -34,7 +34,7 @@ export const ReactFilesRule = Rule.make({
       "It exposes props only: the Base UI root's props, the recipe's variants and Weft's options from the Effect UI version, renamed to React's conventions (content is a `ReactNode`, callbacks are Base UI's: `onCheckedChange(checked)`, `onValueChange(value)`, `onOpenChange(open)`). There is no `className`: a new look is a new variant in the recipe.",
       "A part whose class depends on data rather than variants (a menu item marked danger) may use `getRecipeClasses` from `@weft/engine-html-css/classes` inside the component, never a `className` prop.",
       "When Base UI has no such part, the component holds its own state with hooks, and still only styles through the recipe.",
-      "A React file imports React, Base UI, the recipe and `effect`, never `@effect/ui`.",
+      "A React file imports React, Base UI, the recipe and `effect`, never `effect/ui`.",
       "Its loom is `checkbox-react.loom.tsx`, made with `LoomReact.make` (`loom-files`).",
       "`*.component.tsx` files are checked by `component-files`, and `*.loom.tsx` files by `loom-files`."
     ],

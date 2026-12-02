@@ -1,9 +1,9 @@
 import { Button } from "../../platform/button/button.component.ts"
 import type * as Recipe from "@weft/design-system/recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Drawer as KitDrawer } from "@effect/ui-kit/Drawer"
-import type { Html } from "@effect/ui/html"
-import type { Child, Input } from "@effect/ui/View"
+import { Drawer as KitDrawer } from "effect/ui/kit/Drawer"
+import type { Html } from "effect/ui/html"
+import type { Child, Input } from "effect/ui/View"
 import { Match } from "effect"
 import { DrawerWebRecipe } from "./drawer.component.recipe.web.ts"
 
@@ -45,7 +45,7 @@ export const Drawer = <Msg>(
     view: (drawer) =>
       h.span.children(
         Button(h, { element: drawer.trigger(h.button), children: options.trigger }),
-        drawer.portal(h.dialog)?.children(
+        drawer.portal(h.div)?.children(
           drawer.backdrop(h.div.class(classes.backdrop)),
           drawer.viewport(h.div.class(classes.viewport)).children(
             drawer.popup(h.div.class(classes.popup)).children(

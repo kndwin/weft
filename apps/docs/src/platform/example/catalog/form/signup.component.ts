@@ -1,8 +1,8 @@
 import { Button } from "@weft/components/button"
 import { Field } from "@weft/components/field"
 import { Form } from "@weft/components/form"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Match, Schema } from "effect"
 
 export const title = "Sign-up with validation"

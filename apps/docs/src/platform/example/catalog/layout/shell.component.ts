@@ -6,7 +6,7 @@ import {
   LayoutPanel
 } from "@weft/components/layout/layout"
 import { Text } from "@weft/components/text"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "App shell"

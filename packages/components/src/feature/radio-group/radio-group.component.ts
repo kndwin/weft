@@ -1,8 +1,8 @@
 import type * as Recipe from "@weft/design-system/recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { RadioGroup as KitRadioGroup } from "@effect/ui-kit/RadioGroup"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { RadioGroup as KitRadioGroup } from "effect/ui/kit/RadioGroup"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Match } from "effect"
 import { RadioGroupWebRecipe } from "./radio-group.component.recipe.web.ts"
 

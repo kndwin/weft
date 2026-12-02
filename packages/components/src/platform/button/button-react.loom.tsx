@@ -1,5 +1,5 @@
 import * as LoomReact from "@weft/loom/loom-react"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { ButtonReact } from "./button-react.component.tsx"
 
 export const ButtonReactLoom = LoomReact.make({

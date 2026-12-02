@@ -1,6 +1,6 @@
 import { CodeBlock } from "@weft/components/code-block"
 import { StackItem } from "@weft/components/layout/stack"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Destructive, wrapped"

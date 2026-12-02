@@ -1,4 +1,4 @@
-import { UiSchema } from "@effect/ui"
+import { UiSchema } from "effect/ui"
 import { Schema } from "effect"
 import { InteractionSchema, LayoutSchema, PlatformSchema, SpecimenSchema } from "../platforms/platforms.schema.ts"
 import { VarsSchema } from "../theme/theme.schema.ts"

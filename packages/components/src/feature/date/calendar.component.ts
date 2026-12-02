@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Calendar as KitCalendar } from "@effect/ui-kit/Calendar"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { Calendar as KitCalendar } from "effect/ui/kit/Calendar"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { DateTime, Match } from "effect"
 import { CalendarWebRecipe } from "./calendar.component.recipe.web.ts"
 

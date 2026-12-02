@@ -1,4 +1,4 @@
-import { UiSchema } from "@effect/ui"
+import { UiSchema } from "effect/ui"
 import * as Native from "@effect/ui-native/Native"
 import { MenuNative } from "@weft/components/menu-native"
 import { SortableListNative } from "@weft/components/sortable-list-native"

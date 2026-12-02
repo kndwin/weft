@@ -1,4 +1,4 @@
-import { Command, Router } from "@effect/ui"
+import { Command, Router } from "effect/ui"
 import { Match } from "effect"
 import { initialChoices } from "../../feature/theme-builder/theme-builder.constant.ts"
 import { getPageMarkdown } from "../markdown/markdown.pure.ts"

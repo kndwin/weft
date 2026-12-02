@@ -1,7 +1,7 @@
 import { Field } from "@weft/components/field"
 import { VStack } from "@weft/components/layout/stack"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Label, description and error"

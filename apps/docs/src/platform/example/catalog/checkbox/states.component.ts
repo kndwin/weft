@@ -1,7 +1,7 @@
 import { Checkbox } from "@weft/components/checkbox"
 import { VStack } from "@weft/components/layout/stack"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Checked, unchecked and indeterminate"

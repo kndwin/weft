@@ -43,7 +43,7 @@ export const ComponentFilesRule = Rule.make({
         title: "stateful component",
         file: "packages/components/src/feature/counter/counter.component.ts",
         code: `
-          import { Html } from "@effect/ui/html"
+          import { Html } from "effect/ui/html"
           export const Counter = Html.component({ name: "Counter" })
         `
       }),

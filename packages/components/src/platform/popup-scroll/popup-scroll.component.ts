@@ -1,6 +1,6 @@
-import { ScrollArea as KitScrollArea } from "@effect/ui-kit/ScrollArea"
-import type { Html } from "@effect/ui/html"
-import type { Input } from "@effect/ui/View"
+import { ScrollArea as KitScrollArea } from "effect/ui/kit/ScrollArea"
+import type { Html } from "effect/ui/html"
+import type { Input } from "effect/ui/View"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import { PopupScrollWebRecipe } from "./popup-scroll.component.recipe.web.ts"
 

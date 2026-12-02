@@ -25,7 +25,7 @@ export const CollapsibleNative = <Msg>(
     states: { open: options.open, disabled: options.disabled === true }
   })
   return h.view.style(root.view as UiNative.ViewStyle).children(
-    Pressable(h, { onPress: options.onToggle, props: { disabled: options.disabled } })
+    Pressable(h, { ...(options.disabled !== true && { onPress: options.onToggle }) })
       .attr("role", "button")
       .prop("accessibilityState", { expanded: options.open, disabled: options.disabled === true })
       .style(trigger.view as UiNative.ViewStyle)

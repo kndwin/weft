@@ -22,7 +22,7 @@ export const ToggleNative = <Msg>(
     props,
     states: { pressed: options.pressed, disabled: options.disabled === true }
   })
-  return Pressable(h, { onPress: options.onToggle, props: { disabled: options.disabled } })
+  return Pressable(h, { ...(options.disabled !== true && { onPress: options.onToggle }) })
     .attr("role", "button")
     .attr("accessibilityLabel", options.label)
     .prop("accessibilityState", { selected: options.pressed, disabled: options.disabled === true })

@@ -1,7 +1,7 @@
 import { Text } from "@weft/components/text"
 import { PreviewCard } from "@weft/components/preview-card"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Link preview"

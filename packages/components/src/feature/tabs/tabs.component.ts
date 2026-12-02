@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Tabs as KitTabs } from "@effect/ui-kit/Tabs"
-import type { Html } from "@effect/ui/html"
-import type { Child, Input } from "@effect/ui/View"
+import { Tabs as KitTabs } from "effect/ui/kit/Tabs"
+import type { Html } from "effect/ui/html"
+import type { Child, Input } from "effect/ui/View"
 import { Match } from "effect"
 import { TabsWebRecipe } from "./tabs.component.recipe.web.ts"
 

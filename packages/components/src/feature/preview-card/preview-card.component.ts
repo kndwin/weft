@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { PreviewCard as KitPreviewCard } from "@effect/ui-kit/PreviewCard"
-import type { Html } from "@effect/ui/html"
-import type { Child, Input } from "@effect/ui/View"
+import { PreviewCard as KitPreviewCard } from "effect/ui/kit/PreviewCard"
+import type { Html } from "effect/ui/html"
+import type { Child, Input } from "effect/ui/View"
 import { Match } from "effect"
 import { PreviewCardWebRecipe } from "./preview-card.component.recipe.web.ts"
 

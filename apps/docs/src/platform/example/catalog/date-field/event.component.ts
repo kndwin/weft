@@ -1,8 +1,8 @@
 import { DateField } from "@weft/components/date-field"
 import { VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { DateTime, Match, Schema } from "effect"
 
 export const title = "Event date"

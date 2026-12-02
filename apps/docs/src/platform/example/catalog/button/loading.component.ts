@@ -1,7 +1,7 @@
 import { Button } from "@weft/components/button"
-import { UiSchema } from "@effect/ui"
+import { UiSchema } from "effect/ui"
 import { HStack } from "@weft/components/layout/stack"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Match, Schema } from "effect"
 
 export const title = "Loading and disabled"

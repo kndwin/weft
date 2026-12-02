@@ -1,6 +1,6 @@
 import { RadioGroup } from "@weft/components/radio-group"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Horizontal"

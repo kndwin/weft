@@ -1,6 +1,6 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Switch as KitSwitch } from "@effect/ui-kit/Switch"
-import type { Html } from "@effect/ui/html"
+import { Switch as KitSwitch } from "effect/ui/kit/Switch"
+import type { Html } from "effect/ui/html"
 import { SwitchWebRecipe } from "./switch.component.recipe.web.ts"
 
 export const Switch = <Msg>(

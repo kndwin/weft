@@ -1,4 +1,4 @@
-import { Component, Mount } from "@effect/ui"
+import { Component, Mount } from "effect/ui"
 import type * as LoomReact from "@weft/loom/loom-react"
 import { Array, Effect, Option, Predicate, Schema } from "effect"
 import type { ReactNode } from "react"

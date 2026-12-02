@@ -1,5 +1,5 @@
 import { Meter } from "@weft/components/meter"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Storage used"

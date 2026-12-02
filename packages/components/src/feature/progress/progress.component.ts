@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Progress as KitProgress } from "@effect/ui-kit/Progress"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { Progress as KitProgress } from "effect/ui/kit/Progress"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Match } from "effect"
 import { ProgressWebRecipe } from "./progress.component.recipe.web.ts"
 

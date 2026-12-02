@@ -1,4 +1,4 @@
-import { Router } from "@effect/ui"
+import { Router } from "effect/ui"
 import { LoomRoute } from "../route/route.route.ts"
 import { AppDef } from "./app.define.ts"
 import { AppMessageSchema } from "./app.schema.ts"

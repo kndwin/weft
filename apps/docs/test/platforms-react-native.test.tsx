@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import * as Renderer from "@effect/ui/Renderer"
+import { UiSchema } from "effect/ui"
+import * as Renderer from "effect/ui/Renderer"
 import * as Native from "@effect/ui-native/Native"
 import * as NativeHost from "@effect/ui-native/NativeHost"
 import { assert, describe, it } from "@effect/vitest"

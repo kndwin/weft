@@ -1,7 +1,7 @@
 import { VStack } from "@weft/components/layout/stack"
 import { Center } from "@weft/components/layout/center"
 import { Section } from "@weft/components/layout/section"
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import type { Page } from "../../platform/content/content.schema.ts"
 import { ExampleBlock } from "../../platform/example/example.component.ts"
 import { examples, reactExamples } from "../../platform/example/registry.constant.ts"
@@ -19,7 +19,7 @@ import { Heading } from "../../platform/ui/ui.view.ts"
 import { getInstallationSection, getLoomEmbed, getLoomSection, getReactSections } from "./component-docs.pure.ts"
 import { Embed } from "@weft/loom/embed"
 import type { ContentSection } from "../../platform/content/block.schema.ts"
-import type { Child } from "@effect/ui/View"
+import type { Child } from "effect/ui/View"
 
 const LoomCanvasEmbed = <Msg>(h: Html.H<Msg>, page: Page, renderer: Renderer) =>
   Option.match(getLoomEmbed({ page, renderer }), {

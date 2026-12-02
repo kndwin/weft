@@ -1,7 +1,7 @@
 import { HStack, VStack } from "@weft/components/layout/stack"
 import { Separator } from "@weft/components/separator"
 import { Text } from "@weft/components/text"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Horizontal and vertical"
@@ -18,7 +18,7 @@ export default Html.component({
     VStack(h.div, { gap: "3" }).children(
       Text(h.strong, { weight: "semibold" }).children("weft"),
       Text(h.span, { size: "2", tone: "muted" }).children(
-        "Typed styles for @effect/ui-kit."
+        "Typed styles for Effect UI."
       ),
       Separator(h),
       HStack(h.div, { gap: "3" }).children(

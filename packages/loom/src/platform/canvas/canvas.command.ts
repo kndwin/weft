@@ -1,9 +1,9 @@
 import type * as Loom from "../loom/loom.make.ts"
 import type * as LoomReact from "../loom/loom-react.make.ts"
 import { RendererSchema, type ScenarioWithArgs } from "../loom/loom.schema.ts"
-import type { MessageLog } from "@effect/ui"
-import { Mount } from "@effect/ui"
-import { BrowserHost } from "@effect/ui/html"
+import type { MessageLog } from "effect/ui"
+import { Mount } from "effect/ui"
+import { BrowserHost } from "effect/ui/html"
 import { DevTools } from "@effect/ui-devtools"
 import {
   Array,
@@ -21,7 +21,7 @@ import {
   Scope,
   Stream
 } from "effect"
-import { MessageLog as Log } from "@effect/ui"
+import { MessageLog as Log } from "effect/ui"
 import type { Recording } from "../../feature/timeline/timeline.schema.ts"
 import { mapMessageToLabel } from "../../feature/timeline/timeline.pure.map.ts"
 import { LoomHost } from "../host/host.component.ts"

@@ -4,7 +4,7 @@ import { FileTree } from "@weft/components/file-tree"
 import { HStack, VStack } from "@weft/components/layout/stack"
 import { Menu } from "@weft/components/menu"
 import { Text } from "@weft/components/text"
-import type { Input } from "@effect/ui/View"
+import type { Input } from "effect/ui/View"
 import { Array, Match, Option, Order, Record, Schema } from "effect"
 import { examples, reactExamples } from "../../platform/example/registry.constant.ts"
 import {

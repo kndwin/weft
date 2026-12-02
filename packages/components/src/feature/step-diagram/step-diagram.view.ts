@@ -1,4 +1,4 @@
-import { Button as KitButton } from "@effect/ui-kit/Button"
+import { Button as KitButton } from "effect/ui/kit/Button"
 import { Match } from "effect"
 import { Button } from "../../platform/button/button.component.ts"
 import * as Tokens from "../../platform/token/contract.token.ts"
@@ -96,7 +96,7 @@ export const view = StepDiagramDef.view((h, { step }) => {
               .attr(
                 "aria-current",
                 Match.value(index + 1 === step).pipe(
-                  Match.when(true, () => "step"),
+                  Match.when(true, () => "step" as const),
                   Match.orElse(() => undefined)
                 )
               )

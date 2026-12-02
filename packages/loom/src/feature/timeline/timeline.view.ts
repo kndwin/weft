@@ -1,7 +1,7 @@
 import { Button } from "@weft/components/button"
 import { HStack, VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { Match } from "effect"
 import { getAtForIndex, getCurrentIndex, getOffset, getPlayhead } from "./timeline.pure.ts"
 import { mapTimeToLabel } from "./timeline.pure.map.ts"

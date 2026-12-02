@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { ToggleGroup } from "./toggle-group.component.ts"
 
 export const ToggleGroupLoom = Loom.make({

@@ -6,7 +6,7 @@ export default defineConfig(
   await ReedOxlint.make(config, {
     plugins: ["typescript", "unicorn", "oxc", "import"],
     categories: { correctness: "error", suspicious: "warn" },
-    ignorePatterns: ["vendor/**", "**/dist/**", "**/node_modules/**"],
+    ignorePatterns: ["**/dist/**", "**/node_modules/**"],
     rules: {
       "typescript/no-explicit-any": "off",
       "import/no-unassigned-import": "off",

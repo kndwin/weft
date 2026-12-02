@@ -18,7 +18,7 @@ export const specimens: ReadonlyArray<Specimen> = [
       {
         value: "kit",
         title: "Which components does it cover?",
-        content: "Every @effect/ui-kit component, a batch at a time."
+        content: "Every Effect UI component, a batch at a time."
       }
     ]
   }

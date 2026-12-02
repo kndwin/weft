@@ -1,6 +1,6 @@
 {
   "name": "@weft/loom",
-  "version": "0.1.0",
+  "version": "0.0.30",
   "description": "Loom: a playground and message scenarios for each Weft component.",
   "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
@@ -60,21 +60,19 @@
     "@weft/design-system": "workspace:*"
   },
   "devDependencies": {
-    "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
-    "@effect/ui-devtools": "link:../../vendor/effect-ui/packages/ui-devtools",
-    "@effect/ui-kit": "link:../../vendor/effect-ui/packages/ui-kit",
-    "@effect/vitest": "4.1.7",
+    "@effect/ui-devtools": "4.2.0",
+    "@effect/vitest": "4.2.0",
     "@types/node": "^22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "effect": "4.1.7",
+    "effect": "4.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vite": "8.4.0",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "effect": "^4.1.6",
+    "effect": "^4.2.0",
     "react": ">=19.2.0",
     "vite": "^8.0.0"
   },

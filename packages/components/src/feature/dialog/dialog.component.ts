@@ -1,9 +1,9 @@
 import { Button } from "../../platform/button/button.component.ts"
 import type * as Recipe from "@weft/design-system/recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Dialog as KitDialog } from "@effect/ui-kit/Dialog"
-import type { Html } from "@effect/ui/html"
-import type { Child, Input } from "@effect/ui/View"
+import { Dialog as KitDialog } from "effect/ui/kit/Dialog"
+import type { Html } from "effect/ui/html"
+import type { Child, Input } from "effect/ui/View"
 import { Match } from "effect"
 import { DialogWebRecipe } from "./dialog.component.recipe.web.ts"
 
@@ -37,7 +37,7 @@ export const Dialog = <Msg>(
     view: (dialog) =>
       h.span.children(
         Button(h, { element: dialog.trigger(h.button), children: options.trigger }),
-        dialog.portal(h.dialog)?.children(
+        dialog.portal(h.div)?.children(
           dialog.backdrop(h.div.class(classes.backdrop)),
           dialog.viewport(h.div.class(classes.viewport)).children(
             dialog.popup(h.div.class(classes.popup)).children(

@@ -1,8 +1,8 @@
 import { Menubar } from "@weft/components/menubar"
 import { VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Match, Schema } from "effect"
 
 export const title = "Editor menus"

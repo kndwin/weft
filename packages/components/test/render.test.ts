@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html, HtmlServer } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html, HtmlServer } from "effect/ui/html"
 import { assert, describe, it } from "@effect/vitest"
 import { Effect, Schema } from "effect"
 import { Avatar } from "../src/feature/avatar/avatar.component.ts"

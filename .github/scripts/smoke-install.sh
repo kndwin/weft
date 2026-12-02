@@ -3,7 +3,7 @@
 # Usage: smoke-install.sh <commit> [dir]
 set -euo pipefail
 release="$1"
-effect_ui="$(sed -n 's/^export const effectUiCommit = "\(.*\)"$/\1/p' "$(dirname "$0")/../../packages/cli/src/feature/install/install.constant.ts")"
+effect_version="$(sed -n 's/^export const effectVersion = "\(.*\)"$/\1/p' "$(dirname "$0")/../../packages/cli/src/feature/install/install.constant.ts")"
 dir="${2:-$(mktemp -d)}"
 mkdir -p "$dir/src"
 cd "$dir"
@@ -30,7 +30,7 @@ EOF
 
 cat > src/main.ts <<'EOF'
 import "./brand.theme.ts"
-import { BrowserHost } from "@effect/ui/html"
+import { BrowserHost } from "effect/ui/html"
 import { Effect, Layer } from "effect"
 import { App } from "./app.component.ts"
 
@@ -43,8 +43,8 @@ import { Button } from "@/components/ui/button"
 import { Layout, LayoutContent } from "@/components/ui/layout"
 import { VStack } from "@/components/ui/stack"
 import { Text } from "@/components/ui/text"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 const Msg = UiSchema.TaggedEnum({ Pressed: {} })
@@ -65,7 +65,7 @@ export const App = Html.component({ name: "App", model: Schema.Number, message: 
 EOF
 
 pnpm add @opentui/core \
-  "https://pkg.pr.new/Effect-TS/ui/@effect/ui-opentui@$effect_ui" \
+  "@effect/ui-opentui@$effect_version" \
   "https://pkg.pr.new/kndwin/weft/@weft/engine-tui@$release" \
   "https://pkg.pr.new/kndwin/weft/@weft/theme-shadcn@$release"
 pnpm weft add switch --platform terminal

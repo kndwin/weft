@@ -4,7 +4,7 @@
   "schedule": ["before 6am on monday"],
   "minimumReleaseAge": "3 days",
   "postUpdateOptions": ["pnpmDedupe"],
-  "ignorePaths": ["**/node_modules/**", "vendor/**"],
+  "ignorePaths": ["**/node_modules/**"],
   "packageRules": [
     {
       "groupName": "effect",

@@ -49,8 +49,7 @@ export const MenuPopupNative = <Msg>(
                 )
               }
               return Pressable(h, {
-                onPress: options.onPick?.(value),
-                props: { disabled: disabled === true }
+                ...(disabled !== true && { onPress: options.onPick?.(value) })
               })
                 .attr("role", "menuitem")
                 .prop("accessibilityState", { disabled: disabled === true, selected: options.highlighted === value })

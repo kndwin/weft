@@ -1,5 +1,5 @@
 import * as LoomReact from "@weft/loom/loom-react"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { NavigationMenuReact } from "./navigation-menu-react.component.tsx"
 
 export const NavigationMenuReactLoom = LoomReact.make({

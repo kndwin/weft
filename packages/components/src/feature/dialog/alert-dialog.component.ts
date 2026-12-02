@@ -1,8 +1,8 @@
 import { Button } from "../../platform/button/button.component.ts"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { AlertDialog as KitAlertDialog } from "@effect/ui-kit/AlertDialog"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { AlertDialog as KitAlertDialog } from "effect/ui/kit/AlertDialog"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Match } from "effect"
 import { DialogWebRecipe } from "./dialog.component.recipe.web.ts"
 
@@ -40,7 +40,7 @@ export const AlertDialog = <Msg>(
           tone: options.tone ?? "danger",
           children: options.trigger
         }),
-        alertDialog.portal(h.dialog)?.children(
+        alertDialog.portal(h.div)?.children(
           alertDialog.backdrop(h.div.class(classes.backdrop)),
           alertDialog.viewport(h.div.class(classes.viewport)).children(
             alertDialog.popup(h.div.class(classes.popup)).children(

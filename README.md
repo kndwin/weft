@@ -5,7 +5,7 @@
 <h1 align="center">Weft</h1>
 
 <p align="center">
-  A themeable design system for <a href="https://github.com/Effect-TS/ui"><code>@effect/ui-kit</code></a>, styled at build time.
+  A themeable design system for <a href="https://effect.website"><code>effect/ui</code></a>, styled at build time.
   <br />
   <a href="https://weft.kndwin.dev"><strong>Docs</strong></a> ·
   <a href="https://weft.kndwin.dev/guide/get-started">Get started</a> ·
@@ -43,10 +43,10 @@ pnpm weft theme shadcn --name brand
 
 Measured on the Get started app (Button, Text, Stack, Layout and a theme), built with Vite against the `v0.0.17` release:
 
-|                                    |       JS | JS gzip |     CSS | CSS gzip |
-| :--------------------------------- | -------: | ------: | ------: | -------: |
-| the same app in plain `@effect/ui` | 176.8 kB | 61.2 kB |       — |        — |
-| with Weft                          | 183.9 kB | 63.9 kB | 10.4 kB |   3.3 kB |
+|                                   |       JS | JS gzip |     CSS | CSS gzip |
+| :-------------------------------- | -------: | ------: | ------: | -------: |
+| the same app in plain `effect/ui` | 176.8 kB | 61.2 kB |       — |        — |
+| with Weft                         | 183.9 kB | 63.9 kB | 10.4 kB |   3.3 kB |
 
 So Weft adds about 7 kB of JS (under 3 kB gzipped): recipes become static CSS at build time, and at runtime the engine only picks class names. Each release's publish job rebuilds this app from the published packages and lists its bundle in the job summary.
 
@@ -71,10 +71,10 @@ So Weft adds about 7 kB of JS (under 3 kB gzipped): recipes become static CSS at
 
 ## Develop
 
-`@effect/ui` is a git submodule at `vendor/effect-ui`. Scripts run on Bun, which is installed as a dev dependency.
+Effect UI comes from `effect` (`effect/ui`), with `@effect/ui-opentui` and `@effect/ui-native` from npm. Scripts run on Bun, which is installed as a dev dependency.
 
 ```bash
-git clone --recurse-submodules https://github.com/kndwin/weft
+git clone https://github.com/kndwin/weft
 pnpm install
 pnpm docs            # the docs, at http://localhost:5180, with Loom at /__weft/loom
 pnpm reed dev        # browse the rules, where they apply and what they find

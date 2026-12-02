@@ -31,7 +31,7 @@ export const LoomFilesRule = Rule.make({
       {
         heading: "Scenarios",
         paragraphs: [
-          "Scenarios only compose messages. Loom shows each one's messages on a timeline you can scrub. Loom files are dev-only: they're left out of the package build, but published as source, and `weft add` copies a component's loom file next to it (`--no-loom` skips it). So a loom imports only its own component and the files next to it, plus `@weft/loom/loom` (or `@weft/loom/loom-react`) and `@effect/ui/html/testing`.",
+          "Scenarios only compose messages. Loom shows each one's messages on a timeline you can scrub. Loom files are dev-only: they're left out of the package build, but published as source, and `weft add` copies a component's loom file next to it (`--no-loom` skips it). So a loom imports only its own component and the files next to it, plus `@weft/loom/loom` (or `@weft/loom/loom-react`) and `effect/ui/html/testing`.",
           "Every component has one. `pnpm test:loom` opens each playground and plays each scenario in a browser, and fails on an error, an empty playground, or a scenario that sends fewer messages than it has steps."
         ]
       }
@@ -65,7 +65,7 @@ export const LoomFilesRule = Rule.make({
         file: "packages/components/src/feature/checkbox/checkbox.loom.ts",
         code: `
           import * as Loom from "@weft/loom/loom"
-          import { HtmlLocator } from "@effect/ui/html/testing"
+          import { HtmlLocator } from "effect/ui/html/testing"
 
           const box = (name: string) => (root: HTMLElement) =>
             HtmlLocator.click(HtmlLocator.getByRole(root, "checkbox", { name }))

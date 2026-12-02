@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { VirtualList as KitVirtualList } from "@effect/ui-kit/VirtualList"
-import type { Html } from "@effect/ui/html"
-import type { Child, Input } from "@effect/ui/View"
+import { VirtualList as KitVirtualList } from "effect/ui/kit/VirtualList"
+import type { Html } from "effect/ui/html"
+import type { Child, Input } from "effect/ui/View"
 import { Match } from "effect"
 import { VirtualListWebRecipe } from "./virtual-list.component.recipe.web.ts"
 

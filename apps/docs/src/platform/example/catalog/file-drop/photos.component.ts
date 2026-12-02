@@ -1,8 +1,8 @@
 import { FileDrop } from "@weft/components/file-drop"
 import { VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Array, Match, Schema } from "effect"
 
 export const title = "Photos"

@@ -6,7 +6,7 @@ export const Platform: PlatformEntry = {
   recipe: "separator",
   layout: "column",
   showcase: [
-    { items: ["weft", "Typed styles for @effect/ui-kit."] },
+    { items: ["weft", "Typed styles for Effect UI."] },
     { orientation: "vertical", items: ["Docs", "Themes", "GitHub"] }
   ],
   tui: {

@@ -6,8 +6,8 @@ import { ScrollArea } from "@weft/components/scroll-area"
 import { HStack, VStack } from "@weft/components/layout/stack"
 import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
-import { Head } from "@effect/ui"
-import { type Html, HtmlHead } from "@effect/ui/html"
+import { Head } from "effect/ui"
+import { type Html, HtmlHead } from "effect/ui/html"
 import { Array, Match, Option, Schema } from "effect"
 import { PlatformSchema, RendererSchema } from "../platforms/platforms.schema.ts"
 import { platformTabs } from "../platforms/platforms.constant.ts"
@@ -220,7 +220,7 @@ const PageLink = (h: H, model: AppModel, page: Page, text: string, current: bool
     h.a.attr("href", AppRoute.print(getPageRoute({ id: page.id, route: model.route }))).attr(
       "aria-current",
       Match.value(current).pipe(
-        Match.when(true, () => "page"),
+        Match.when(true, () => "page" as const),
         Match.orElse(() => undefined)
       )
     ),

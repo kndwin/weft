@@ -1,8 +1,8 @@
 import { Drawer } from "@weft/components/drawer"
 import { HStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "From the right and the bottom"

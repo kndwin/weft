@@ -1,4 +1,4 @@
-import { UiSchema } from "@effect/ui"
+import { UiSchema } from "effect/ui"
 import * as Native from "@effect/ui-native/Native"
 import { AvatarNative } from "@weft/components/avatar-native"
 import { MeterNative } from "@weft/components/meter-native"

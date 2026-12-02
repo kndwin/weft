@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui"
-import { Html, HtmlServer } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html, HtmlServer } from "effect/ui/html"
 import { assert, describe, it } from "@effect/vitest"
 import { Effect, Schema } from "effect"
 import { AlertDialog } from "../src/feature/dialog/alert-dialog.component.ts"
@@ -59,7 +59,10 @@ describe("overlays", () => {
       // Act
       const html = yield* page
       // Assert
-      assert.match(html, /<dialog[^>]*aria-labelledby="([^"]+)"[^>]*>[\s\S]*<h2[^>]*id="\1"[^>]*>Edit profile<\/h2>/)
+      assert.match(
+        html,
+        /<div[^>]*role="dialog"[^>]*aria-labelledby="([^"]+)"[^>]*>[\s\S]*<h2[^>]*id="\1"[^>]*>Edit profile<\/h2>/
+      )
       assert.match(html, /Dialog_popup__/)
       assert.include(html, "Shown publicly.")
     })

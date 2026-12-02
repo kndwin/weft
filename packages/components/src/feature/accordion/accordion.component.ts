@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Accordion as KitAccordion, AccordionItem } from "@effect/ui-kit/Accordion"
-import type { Html } from "@effect/ui/html"
-import type { Child, Input } from "@effect/ui/View"
+import { Accordion as KitAccordion, AccordionItem } from "effect/ui/kit/Accordion"
+import type { Html } from "effect/ui/html"
+import type { Child, Input } from "effect/ui/View"
 import { Match } from "effect"
 import { AccordionWebRecipe } from "./accordion.component.recipe.web.ts"
 

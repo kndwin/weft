@@ -1,7 +1,7 @@
 import { HStack } from "@weft/components/layout/stack"
 import { Tooltip } from "@weft/components/tooltip"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Match, Schema } from "effect"
 
 export const title = "Icon buttons with tooltips"
