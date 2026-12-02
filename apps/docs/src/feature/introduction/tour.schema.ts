@@ -7,7 +7,7 @@ export const TourPropsSchema = Schema.Struct({ renderer: RendererSchema, platfor
 export type TourProps = typeof TourPropsSchema.Type
 
 export const TourModelSchema = Schema.Struct({
-  recipe: Schema.String,
+  file: Schema.String,
   theme: Schema.String,
   mode: ModeSchema,
   platformMenu: Schema.Boolean
@@ -15,7 +15,7 @@ export const TourModelSchema = Schema.Struct({
 export type TourModel = typeof TourModelSchema.Type
 
 export const TourMessageSchema = UiSchema.TaggedEnum({
-  PickedRecipe: { recipe: Schema.String },
+  PickedFile: { file: Schema.String },
   PickedTheme: { theme: Schema.String },
   PickedMode: { mode: ModeSchema },
   PickedPlatform: { platform: PlatformSchema },

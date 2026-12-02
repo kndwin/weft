@@ -16,7 +16,7 @@ import { getTheme, getThemeVars } from "../../platform/theme/theme.pure.ts"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { PlatformMark } from "../../platform/ui/brand.view.ts"
 import { mapVarsToInlineStyle } from "../theme-builder/customize.pure.map.ts"
-import { tourLead, tourRecipes, tourTemplate, tourTitle } from "./tour.constant.ts"
+import { tourFolder, tourKinds, tourLead, tourRecipes, tourTemplate, tourTitle } from "./tour.constant.ts"
 import { TourDef } from "./tour.define.ts"
 import { type TourModel, TourMessageSchema } from "./tour.schema.ts"
 
@@ -126,29 +126,69 @@ const Stage = TourDef.fragment((h, model: TourModel) =>
     )
 )
 
-const RecipePicker = TourDef.fragment((h, model: TourModel) =>
-  HStack(h.div, { gap: "1", wrap: true }).children(
-    ...tourRecipes.map(({ value, label }) =>
-      Pick(h, value === model.recipe, label, TourMessageSchema.PickedRecipe({ recipe: value }))
+const getTree = (platform: Platform) =>
+  tourRecipes.flatMap((recipe) =>
+    Array.reverse(getFiles(recipe, platform)).map((file) => ({
+      ...file,
+      kind: tourKinds[/\.component\.recipe(\.\w+)?\.ts$/.exec(file.name)?.[1] ?? ""] ?? "recipe"
+    }))
+  )
+
+const getSelected = (model: TourModel, platform: Platform) => {
+  const tree = getTree(platform)
+  return Option.getOrUndefined(
+    Option.orElse(
+      Array.findFirst(tree, (file) => file.name === model.file),
+      () => Array.findFirst(tree, (file) => file.kind !== "recipe")
     )
   )
-)
+}
 
-const RecipeCode = TourDef.fragment((h, model: TourModel) => {
-  const files = getFiles(model.recipe, h.props.platform)
-  return Option.match(Array.head(files), {
+const FileTree = TourDef.fragment((h, model: TourModel) => {
+  const selected = getSelected(model, h.props.platform)?.name
+  return VStack(h.div, { gap: "1" })
+    .attr("style", "flex:1 1 240px;min-width:0")
+    .children(
+      Text(h.p, { size: "1", tone: "muted", mono: true }).attr("style", "margin:0 0 4px").children(tourFolder),
+      ...getTree(h.props.platform).map((file) =>
+        Button(h, {
+          size: "1",
+          fill: true,
+          tone: Match.value(file.name === selected).pipe(
+            Match.when(true, () => "neutral" as const),
+            Match.orElse(() => "ghost" as const)
+          ),
+          pressed: file.name === selected,
+          onPress: TourMessageSchema.PickedFile({ file: file.name }),
+          children: [
+            Text(h.span, { size: "1", mono: true, truncate: true }).children(file.name),
+            Text(h.span, { size: "1", tone: "muted", mono: true })
+              .attr("style", "margin-inline-start:auto")
+              .children(file.kind)
+          ]
+        })
+      )
+    )
+})
+
+const RecipeCode = TourDef.fragment((h, model: TourModel) =>
+  Option.match(Option.fromNullishOr(getSelected(model, h.props.platform)), {
     onNone: () => h.div,
-    onSome: (first) =>
-      h.div.attr("style", "max-height:640px;overflow:auto").children(
+    onSome: (file) =>
+      h.div.attr("style", "flex:999 1 360px;min-width:0;max-height:640px;overflow:auto").children(
         CodeBlock(h, {
-          key: `tour-code-${model.recipe}-${h.props.platform}`,
-          code: first.code,
-          files,
+          key: `tour-code-${file.name}`,
+          code: file.code,
+          title: `${tourFolder}${file.name}`,
           lineNumbers: true
         })
       )
   })
-})
+)
+
+const Files = TourDef.fragment((h, model: TourModel) =>
+  HStack(h.div, { gap: "4", align: "start", wrap: true }).children(FileTree(h, model), RecipeCode(h, model))
+)
 
 export const view = TourDef.view((h, model) =>
   VStack(h.section, { gap: "3" })
@@ -164,7 +204,7 @@ export const view = TourDef.view((h, model) =>
       Grid(h.div, { columns: "2", stack: true })
         .attr("style", `background:var(--gray-1);border:${border};border-radius:var(--radius-4,12px);overflow:hidden`)
         .children(
-          Cell(h, RecipePicker(h, model), RecipeCode(h, model)),
+          Cell(h, Text(h.p, { size: "1", tone: "muted", mono: true, caps: true }).children("Recipes"), Files(h, model)),
           Cell(
             h,
             HStack(h.div, { justify: "between", align: "center" }).children(

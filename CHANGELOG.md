@@ -4,7 +4,7 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
-- docs: the introduction shows a component's recipe and platform override beside the Login template rendered live on the picked platform; the platform picker there and in the header stay in sync, and a theme and mode switch restyles it; the introduction uses the full page width
+- docs: the introduction shows the recipe files the Login template copies into `src/components/ui/` (each base recipe and its override for the picked platform) as a file tree beside the code, next to the template rendered live on that platform; the platform picker there and in the header stay in sync, and a theme and mode switch restyles it; the introduction uses the full page width
 - feat(components): `LayoutContent` takes `wide` to drop its max width
 - docs: with React picked, every component page has a React Usage snippet and every template is a React component, all typechecked `.tsx` files with no Effect UI in sight
 - fix(engine-html-css): `ReactStyle.PropsOf` keeps `as` open, so wrappers such as `HStack` render as any element

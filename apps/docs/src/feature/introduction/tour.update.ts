@@ -2,7 +2,7 @@ import { TourDef } from "./tour.define.ts"
 import { TourEventsSchema } from "./tour.schema.ts"
 
 export const update = TourDef.update({
-  PickedRecipe: ($, { recipe }) => ({ ...$.model, recipe }),
+  PickedFile: ($, { file }) => ({ ...$.model, file }),
   PickedTheme: ($, { theme }) => ({ ...$.model, theme }),
   PickedMode: ($, { mode }) => ({ ...$.model, mode }),
   PickedPlatform: ($, { platform }) =>
