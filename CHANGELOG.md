@@ -4,6 +4,8 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- docs: the introduction's file tree tags each recipe `shared` or with its platform (`web`, `tui`, `native`), and when the platform changes the override files light up for a moment while the shared recipes stay put.
+- feat(components): File Tree takes `tags: "start"` to put row tags before the name, and `highlighted` paths to mark rows.
 - feat(components): File Tree takes `names: "full"` to show whole file names instead of truncating them; the introduction's file tree uses it and scrolls sideways.
 - Effect 4.2: Weft is built on `effect@4.2.0`. Effect UI now ships inside `effect`, so imports are `effect/ui`, `effect/ui/html` and `effect/ui/kit/*` (was `@effect/ui` and `@effect/ui-kit`), and `@effect/ui-opentui`, `@effect/ui-native` and `@effect/ui-devtools` come from npm at 4.2.0. The vendored submodule is gone, and `weft install` and the docs install from npm instead of pkg.pr.new snapshots.
 - Dialog, Alert Dialog, Drawer and Popover portal into a `<div>` (Effect UI 4.2's top layer), with `role="dialog"` on the popup.

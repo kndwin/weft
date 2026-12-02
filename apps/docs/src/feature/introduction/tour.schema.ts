@@ -11,7 +11,8 @@ export const TourModelSchema = Schema.Struct({
   collapsed: Schema.Array(Schema.String),
   theme: Schema.String,
   mode: ModeSchema,
-  platformMenu: Schema.Boolean
+  platformMenu: Schema.Boolean,
+  settled: PlatformSchema
 })
 export type TourModel = typeof TourModelSchema.Type
 
@@ -21,7 +22,8 @@ export const TourMessageSchema = UiSchema.TaggedEnum({
   PickedTheme: { theme: Schema.String },
   PickedMode: { mode: ModeSchema },
   PickedPlatform: { platform: PlatformSchema },
-  ChangedPlatformMenu: { open: Schema.Boolean }
+  ChangedPlatformMenu: { open: Schema.Boolean },
+  Settled: { platform: PlatformSchema }
 })
 
 export const TourEventsSchema = UiSchema.TaggedEnum({

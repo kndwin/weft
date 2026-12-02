@@ -21,11 +21,18 @@ export const FileTree = <Msg>(
     readonly nodes: ReadonlyArray<FileTreeNode>
     readonly expanded: ReadonlyArray<string>
     readonly selected?: string | undefined
+    readonly highlighted?: ReadonlyArray<string> | undefined
     readonly onToggle: (event: { readonly path: string; readonly open: boolean }) => NoInfer<Msg>
     readonly onSelect: (event: { readonly path: string }) => NoInfer<Msg>
   }
 ): Content<Msg, never> => {
   const classes = getRecipeClasses({ recipe: FileTreeWebRecipe, props: options })
+  const nameOf = (node: FileTreeNode) => h.span.class(classes.name).attr("title", node.name).children(node.name)
+  const tagOf = (node: FileTreeNode) =>
+    Match.value(node.tag).pipe(
+      Match.when(undefined, () => []),
+      Match.orElse((tag) => [h.span.class(classes.tag).children(tag)])
+    )
   const renderNode = (node: FileTreeNode, parent: string, level: number): Content<Msg, never> => {
     const path = Match.value(parent).pipe(
       Match.when("", () => node.name),
@@ -40,6 +47,7 @@ export const FileTree = <Msg>(
       .attr("data-path", path)
       .attr("data-selected", flagOf(selected))
       .attr("data-open", flagOf(open))
+      .attr("data-highlighted", flagOf((options.highlighted ?? []).includes(path)))
       .on(
         "click",
         Match.value(folder).pipe(
@@ -58,10 +66,9 @@ export const FileTree = <Msg>(
               Match.orElse(() => "▸")
             )
           ),
-        h.span.class(classes.name).attr("title", node.name).children(node.name),
-        ...Match.value(node.tag).pipe(
-          Match.when(undefined, () => []),
-          Match.orElse((tag) => [h.span.class(classes.tag).children(tag)])
+        ...Match.value(options.tags).pipe(
+          Match.when("start", () => [...tagOf(node), nameOf(node)]),
+          Match.orElse(() => [nameOf(node), ...tagOf(node)])
         )
       )
     return h.li

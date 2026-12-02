@@ -222,6 +222,9 @@ const getSelected = (model: TourModel, platform: Platform, renderer: string) => 
   )
 }
 
+const getRecipeTag = (name: string) =>
+  Option.getOrElse(Option.fromNullishOr(/\.recipe\.(web|tui|native)\.ts$/.exec(name)?.[1]), () => "shared")
+
 const Tree = TourDef.fragment((h, model: TourModel) => {
   const files = getAppFiles(h.props.platform, h.props.renderer)
   const top = files.filter((file) => !file.path.startsWith(tourPath))
@@ -229,13 +232,16 @@ const Tree = TourDef.fragment((h, model: TourModel) => {
     FileTree(h, {
       label: "Project files",
       names: "full",
+      tags: "start",
       nodes: [
         {
           name: "src",
           children: [
             {
               name: tourFolders[0].slice("src/".length),
-              children: files.filter((file) => file.path.startsWith(tourPath)).map((file) => ({ name: file.name }))
+              children: files
+                .filter((file) => file.path.startsWith(tourPath))
+                .map((file) => ({ name: file.name, tag: getRecipeTag(file.name) }))
             },
             ...top.map((file) => ({ name: file.name }))
           ]
@@ -243,6 +249,12 @@ const Tree = TourDef.fragment((h, model: TourModel) => {
       ],
       expanded: ["src", tourFolders[0]].filter((folder) => !model.collapsed.includes(folder)),
       selected: getSelected(model, h.props.platform, h.props.renderer)?.path,
+      highlighted: files
+        .filter(
+          (file) =>
+            model.settled !== h.props.platform && file.path.startsWith(tourPath) && getRecipeTag(file.name) !== "shared"
+        )
+        .map((file) => file.path),
       onToggle: ({ path, open }) => TourMessageSchema.ToggledFolder({ path, open }),
       onSelect: ({ path }) => TourMessageSchema.PickedFile({ file: path })
     })

@@ -13,3 +13,5 @@ export const FileTreeNodeSchema: Schema.Codec<FileTreeNode> = Schema.Struct({
 })
 
 export const FileTreeNamesSchema = Schema.Literals(["truncate", "full"])
+
+export const FileTreeTagsSchema = Schema.Literals(["end", "start"])
