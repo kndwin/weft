@@ -7,7 +7,14 @@ import { Text } from "@weft/components/text"
 import type { Input } from "@effect/ui/View"
 import { Array, Match, Option, Order, Schema } from "effect"
 import { examples, reactExamples } from "../../platform/example/registry.constant.ts"
-import { platformEntries, platformTabs, recipeSources } from "../../platform/platforms/platforms.constant.ts"
+import {
+  platformEntries,
+  platformTabs,
+  recipeSources,
+  screenSources
+} from "../../platform/platforms/platforms.constant.ts"
+import { mapScreenSourceToCode } from "../../platform/platforms/platforms.pure.map.ts"
+import { mapReactSourceToCode, mapSourceToRecipe } from "../../platform/example/example.pure.map.ts"
 import { getRecipeFiles } from "../../platform/platforms/platforms.pure.ts"
 import { type Platform, PlatformSchema } from "../../platform/platforms/platforms.schema.ts"
 import { PlatformPreview } from "../../platform/platforms/platforms.view.ts"
@@ -16,7 +23,7 @@ import { getTheme, getThemeVars } from "../../platform/theme/theme.pure.ts"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { PlatformMark } from "../../platform/ui/brand.view.ts"
 import { mapVarsToInlineStyle } from "../theme-builder/customize.pure.map.ts"
-import { tourFolders, tourKinds, tourLead, tourRecipes, tourTemplate, tourTitle } from "./tour.constant.ts"
+import { tourFolders, tourLead, tourMains, tourRecipes, tourTemplate, tourTitle } from "./tour.constant.ts"
 import { TourDef } from "./tour.define.ts"
 import { type TourModel, TourMessageSchema } from "./tour.schema.ts"
 
@@ -136,51 +143,95 @@ const Stage = TourDef.fragment((h, model: TourModel) =>
     )
 )
 
-const getTree = (platform: Platform) =>
-  tourRecipes.flatMap((recipe) =>
-    Array.reverse(getFiles(recipe, platform)).map((file) => ({
-      ...file,
-      kind: tourKinds[/\.component\.recipe(\.\w+)?\.ts$/.exec(file.name)?.[1] ?? ""] ?? "recipe"
-    }))
+const getRecipeTree = (platform: Platform) => tourRecipes.flatMap((recipe) => Array.reverse(getFiles(recipe, platform)))
+
+const getMain = (platform: Platform, renderer: string) =>
+  Match.value({ platform, renderer }).pipe(
+    Match.when({ platform: "web", renderer: "react" }, () => tourMains.react),
+    Match.when({ platform: "web" }, () => tourMains.web),
+    Match.when({ platform: "terminal" }, () => tourMains.terminal),
+    Match.orElse(() => tourMains.native)
   )
 
-const getSelected = (model: TourModel, platform: Platform) => {
-  const tree = getTree(platform)
+const findScreen = (suffix: string) =>
+  Option.fromNullishOr(
+    Object.entries(screenSources).find(([path]) => path.startsWith(`./screens/${tourTemplate}-${suffix}.`))?.[1]
+  ).pipe(Option.map((source) => mapScreenSourceToCode({ source })))
+
+const getTemplate = (platform: Platform, renderer: string) =>
+  Match.value({ platform, renderer }).pipe(
+    Match.when({ platform: "web", renderer: "react" }, () =>
+      Option.fromNullishOr(reactExamples.find((e) => e.page === tourTemplate)).pipe(
+        Option.map((example) => ({ name: "login.tsx", code: mapReactSourceToCode({ source: example.source }) }))
+      )
+    ),
+    Match.when({ platform: "web" }, () =>
+      Option.fromNullishOr(examples.find((e) => e.page === tourTemplate)).pipe(
+        Option.map((example) => ({
+          name: "login.ts",
+          code: mapSourceToRecipe({ source: example.source.trim() })
+            .replaceAll(/^export const (?:title|order) = .*\n/gm, "")
+            .replaceAll(/\n{3,}/g, "\n\n")
+        }))
+      )
+    ),
+    Match.when({ platform: "terminal" }, () =>
+      findScreen("tui").pipe(Option.map((code) => ({ name: "login.tui.ts", code })))
+    ),
+    Match.orElse(() => findScreen("native").pipe(Option.map((code) => ({ name: "login.native.ts", code }))))
+  )
+
+const getAppFiles = (platform: Platform, renderer: string) => [
+  ...Option.toArray(getTemplate(platform, renderer)).map((file) => ({ ...file, path: `src/${file.name}` })),
+  ...[getMain(platform, renderer)].map((file) => ({ ...file, path: `src/${file.name}` })),
+  ...getRecipeTree(platform).map((file) => ({ ...file, path: `${tourPath}${file.name}` }))
+]
+
+const getSelected = (model: TourModel, platform: Platform, renderer: string) => {
+  const files = getAppFiles(platform, renderer)
   return Option.getOrUndefined(
     Option.orElse(
-      Array.findFirst(tree, (file) => file.name === model.file),
-      () => Array.findFirst(tree, (file) => file.kind !== "recipe")
+      Array.findFirst(files, (file) => file.path === model.file),
+      () => Array.head(files)
     )
   )
 }
 
-const Tree = TourDef.fragment((h, model: TourModel) =>
-  h.div.children(
+const Tree = TourDef.fragment((h, model: TourModel) => {
+  const files = getAppFiles(h.props.platform, h.props.renderer)
+  const top = files.filter((file) => !file.path.startsWith(tourPath))
+  return h.div.children(
     FileTree(h, {
-      label: "Recipe files",
+      label: "Project files",
       nodes: [
         {
-          name: tourFolders[0],
-          children: getTree(h.props.platform).map((file) => ({ name: file.name }))
+          name: "src",
+          children: [
+            {
+              name: tourFolders[0].slice("src/".length),
+              children: files.filter((file) => file.path.startsWith(tourPath)).map((file) => ({ name: file.name }))
+            },
+            ...top.map((file) => ({ name: file.name }))
+          ]
         }
       ],
-      expanded: tourFolders.filter((folder) => !model.collapsed.includes(folder)),
-      selected: `${tourPath}${getSelected(model, h.props.platform)?.name ?? ""}`,
+      expanded: ["src", tourFolders[0]].filter((folder) => !model.collapsed.includes(folder)),
+      selected: getSelected(model, h.props.platform, h.props.renderer)?.path,
       onToggle: ({ path, open }) => TourMessageSchema.ToggledFolder({ path, open }),
-      onSelect: ({ path }) => TourMessageSchema.PickedFile({ file: path.slice(tourPath.length) })
+      onSelect: ({ path }) => TourMessageSchema.PickedFile({ file: path })
     })
   )
-)
+})
 
 const RecipeCode = TourDef.fragment((h, model: TourModel) =>
-  Option.match(Option.fromNullishOr(getSelected(model, h.props.platform)), {
+  Option.match(Option.fromNullishOr(getSelected(model, h.props.platform, h.props.renderer)), {
     onNone: () => h.div,
     onSome: (file) =>
       h.div.attr("style", "min-width:0;max-height:680px;overflow:auto").children(
         CodeBlock(h, {
-          key: `tour-code-${file.name}`,
+          key: `tour-code-${file.path}`,
           code: file.code,
-          title: `${tourPath}${file.name}`,
+          title: file.path,
           lineNumbers: true
         })
       )
