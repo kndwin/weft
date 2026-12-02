@@ -1,6 +1,6 @@
 {
   "name": "@weft/components",
-  "version": "0.0.32",
+  "version": "0.0.34",
   "description": "The Weft components as source: the recipes that weft add copies into your app.",
   "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
