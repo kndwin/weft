@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest"
-import { mapSourceToExampleMeta, mapSourceToRecipe } from "./example.pure.map.ts"
+import { mapReactSourceToCode, mapSourceToExampleMeta, mapSourceToRecipe } from "./example.pure.map.ts"
 
 describe("mapSourceToExampleMeta", () => {
   it("reads the title and order an example exports", () => {
@@ -54,6 +54,34 @@ describe("mapSourceToRecipe", () => {
     assert.strictEqual(
       recipe,
       ['import * as Tokens from "./tokens.ts"', 'import { ToneSchema } from "./scales.ts"'].join("\n")
+    )
+  })
+})
+
+describe("mapReactSourceToCode", () => {
+  it("imports the app's own React copies by their plain names and drops the docs metadata", () => {
+    // Arrange
+    const source = [
+      'import { ButtonReact } from "@weft/components/button-react"',
+      'import { HStackReact } from "@weft/components/stack-react"',
+      "",
+      'export const title = "Card"',
+      "export const order = 1",
+      "",
+      'export const Card = () => <HStackReact><ButtonReact tone="primary">Save</ButtonReact></HStackReact>',
+      ""
+    ].join("\n")
+    // Act
+    const code = mapReactSourceToCode({ source })
+    // Assert
+    assert.strictEqual(
+      code,
+      [
+        'import { Button } from "@/components/ui/button"',
+        'import { HStack } from "@/components/ui/stack"',
+        "",
+        'export const Card = () => <HStack><Button tone="primary">Save</Button></HStack>'
+      ].join("\n")
     )
   })
 })

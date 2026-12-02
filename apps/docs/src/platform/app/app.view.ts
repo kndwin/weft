@@ -22,7 +22,7 @@ import { getCustomThemeSource, getOverrides } from "@weft/components/customize"
 import { getCustomThemeCommand } from "../../feature/theme-builder/customize.pure.ts"
 import { mapVarsToInlineStyle } from "../../feature/theme-builder/customize.pure.map.ts"
 import { isCustomized } from "../../feature/theme-builder/customize.pure.predicate.ts"
-import { TemplatePage } from "../../feature/templates/templates.view.ts"
+import { hasReactTemplate, TemplatePage } from "../../feature/templates/templates.view.ts"
 import { ThemingPage } from "../../feature/theming/theming.view.ts"
 import { LlmsPage } from "../../feature/llms/llms.view.ts"
 import { TokensPage } from "../../feature/tokens/tokens.view.ts"
@@ -336,18 +336,18 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
       const { theme } = model.route.search
       const mode = getModelMode(model)
       const base = getTheme({ name: theme })
-      return withReactNotice(
-        h,
-        model,
-        templateReactNotice,
-        TemplatePage(h, page, getLook(model), {
-          vars: {
-            ...getThemeVars({ theme: base, mode }),
-            ...getOverrides({ choices: model.choices, themes, theme: base, mode })
-          },
-          platform: model.route.search.platform,
-          onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
-        })
+      const content = TemplatePage(h, page, getLook(model), {
+        vars: {
+          ...getThemeVars({ theme: base, mode }),
+          ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+        },
+        platform: model.route.search.platform,
+        renderer: model.route.search.renderer,
+        onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
+      })
+      return Match.value(hasReactTemplate(page.id)).pipe(
+        Match.when(true, () => [content]),
+        Match.orElse(() => withReactNotice(h, model, templateReactNotice, content))
       )
     },
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),

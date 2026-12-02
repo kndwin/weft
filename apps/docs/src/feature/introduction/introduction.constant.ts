@@ -2,7 +2,7 @@ export const heroTitle = "weft"
 
 export const heroTagline = "A themeable design system for Effect UI."
 
-export const heroReactTagline = "A themeable design system for Effect UI, with every component in React too."
+export const heroReactTagline = "A themeable design system, built in Effect, for React."
 
 export const heroCode = `// badge.component.recipe.ts: the look, as typed data that knows no engine
 import * as Kit from "@weft/design-system/kit"

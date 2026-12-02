@@ -2,6 +2,7 @@ import * as Rule from "@kndwin/reed/Rule"
 import * as RuleDescription from "@kndwin/reed/RuleDescription"
 import * as RuleExample from "@kndwin/reed/RuleExample"
 import { ComponentFileKind } from "./component.rule-file-kind.ts"
+import { ReactExampleFileKind } from "./react-example.rule-file-kind.ts"
 import { AppComponentLint } from "./app-component.rule-lint.ts"
 import { ExampleMetadataLint } from "./example-metadata.rule-lint.ts"
 
@@ -55,7 +56,7 @@ export const ComponentFilesRule = Rule.make({
       })
     ]
   }),
-  fileKinds: [ComponentFileKind],
+  fileKinds: [ComponentFileKind, ReactExampleFileKind],
   appliesTo: [ComponentFileKind],
   linting: [AppComponentLint, ExampleMetadataLint]
 })

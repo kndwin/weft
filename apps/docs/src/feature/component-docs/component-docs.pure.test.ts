@@ -56,7 +56,7 @@ describe("getInstallationSection", () => {
 })
 
 describe("getLoomSection", () => {
-  it("shows the loom file as it lands in your app, with the address that opens it", () => {
+  it("shows the loom file as it lands in your app", () => {
     // Arrange
     const page = {
       id: "number-field",
@@ -71,7 +71,6 @@ describe("getLoomSection", () => {
     const [section] = getLoomSection({ page })
     // Assert
     assert.strictEqual(section?.heading, "Loom")
-    assert.deepInclude(section?.blocks, { _tag: "Code", code: "/__weft/loom?story=Number%20Field", language: "plain" })
     assert.include(
       section?.blocks.map((block) => ("title" in block && block.title) || ""),
       "src/components/ui/number-field.loom.ts"
@@ -138,12 +137,24 @@ describe("getReactSections", () => {
       ["Usage", "Installation", "Loom"]
     )
     assert.isTrue(codes.some((code) => code.includes('<Button tone="primary"') && !code.includes("className")))
-    assert.include(codes, "/__weft/loom?story=Button&renderer=react")
     assert.include(codes, "pnpm weft add button --renderer react")
     assert.include(codes, "export const Button = () => null")
     assert.isTrue(
       codes.some((code) => code.includes('import { Button } from "./button.tsx"') && code.includes("ButtonLoom"))
     )
+  })
+
+  it("puts the recipe files beside the component in the installation code", () => {
+    // Arrange
+    const input = { page, recipes: [{ name: "button.component.recipe.ts", code: "export const ButtonBaseRecipe = 1" }] }
+    // Act
+    const installation = getReactSections(input).find((section) => section.heading === "Installation")
+    // Assert
+    const code = installation?.blocks.find((block) => block._tag === "Code" && "files" in block)
+    assert.deepStrictEqual(code && "files" in code && code.files?.map((file) => file.name), [
+      "button.tsx",
+      "button.component.recipe.ts"
+    ])
   })
 
   it("says so when the platform has no React version", () => {

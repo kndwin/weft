@@ -4,6 +4,9 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- docs: with React picked, pages read as React-only: the tagline, a React Login template, no Effect UI screen code, and the recipe files sit in Installation's code tabs
+- docs: component pages drop the Playground heading and the loom address text; Recipe moves into Installation
+- feat(engine-html-css): ReactStyle's `as` prop is typed, so `<Text as="a" href="…">` takes the anchor's props
 - build: a `v*` tag must match every package's `version`, or the release stops before publishing
 - build: Renovate config with grouped updates, and an `AGENTS.md` (read by `CLAUDE.md`) for coding agents
 - docs: `pnpm docs` serves at :5180, like Warp's and Reed's, and the icon is `logo.svg`

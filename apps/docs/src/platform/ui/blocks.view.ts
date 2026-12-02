@@ -60,8 +60,8 @@ export const Blocks = <Msg>(h: Html.H<Msg>, key: string, blocks: ReadonlyArray<B
       Match.tag("Notice", ({ text }) =>
         Section(h.div, { surface: "muted", pad: "4" }).children(Text(h.p, { size: "2" }).children(text))
       ),
-      Match.tag("Code", ({ code, title, language, lineNumbers, collapsible }) =>
-        CodeBlock(h, { code, title, language, lineNumbers, collapsible, key: `${key}-${index}` })
+      Match.tag("Code", ({ code, title, language, lineNumbers, collapsible, files }) =>
+        CodeBlock(h, { code, title, language, lineNumbers, collapsible, files, key: `${key}-${index}` })
       ),
       Match.tag("Entries", ({ entries }) =>
         VStack(h.div, { gap: "6" }).children(

@@ -1,7 +1,6 @@
 import { CodeBlock } from "@weft/components/code-block"
 import { DeviceFrame } from "@weft/components/device-frame"
 import { Center } from "@weft/components/layout/center"
-import { VStack } from "@weft/components/layout/stack"
 import { Tabs } from "@weft/components/tabs"
 import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
@@ -9,7 +8,6 @@ import type { Child, Input } from "@effect/ui/View"
 import { Array, Match, Option, Schema } from "effect"
 import { LivePreview } from "../live-preview/live-preview.component.ts"
 import type { Vars } from "../theme/theme.schema.ts"
-import { Heading } from "../ui/ui.view.ts"
 import { platformEntries, platformTabs, recipeSources } from "./platforms.constant.ts"
 import { getRecipeFiles } from "./platforms.pure.ts"
 import { type Platform, type PlatformEntry, PlatformSchema, type Specimen } from "./platforms.schema.ts"
@@ -142,27 +140,18 @@ export const PlatformsSection = <Msg>(
     }))
   })
 
-export const RecipeSection = <Msg>(
-  h: Html.H<Msg>,
-  options: { readonly platform: Platform; readonly recipe: string }
-) => {
+export const RecipeCode = <Msg>(h: Html.H<Msg>, options: { readonly platform: Platform; readonly recipe: string }) => {
   const files = getRecipeFiles({ recipe: options.recipe, platform: options.platform, sources: recipeSources })
   return Option.match(Array.head(files), {
     onNone: () => [],
     onSome: (first) => [
-      VStack(h.section, { gap: "3" }).children(
-        Heading(h, "Recipe"),
-        Text(h.p, { tone: "muted" }).children(
-          "The portable recipe and this platform's override. weft add copies both."
-        ),
-        CodeBlock(h, {
-          key: `recipe-${options.platform}`,
-          code: first.code,
-          files,
-          lineNumbers: true,
-          collapsible: true
-        })
-      )
+      CodeBlock(h, {
+        key: `recipe-${options.platform}`,
+        code: first.code,
+        files,
+        lineNumbers: true,
+        collapsible: true
+      })
     ]
   })
 }

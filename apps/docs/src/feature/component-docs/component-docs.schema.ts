@@ -23,7 +23,8 @@ export type LoomEmbed = typeof LoomEmbedSchema.Type
 export const GetReactSectionInputSchema = Schema.Struct({
   page: PageSchema,
   platform: Schema.optionalKey(PlatformSchema),
-  specimen: Schema.optionalKey(SpecimenSchema)
+  specimen: Schema.optionalKey(SpecimenSchema),
+  recipes: Schema.optionalKey(Schema.Array(Schema.Struct({ name: Schema.String, code: Schema.String })))
 })
 export type GetReactSectionInput = typeof GetReactSectionInputSchema.Type
 

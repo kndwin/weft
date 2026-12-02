@@ -107,13 +107,6 @@ const getReactLoomSection = (page: Page): ReadonlyArray<ContentSection> =>
         {
           heading: "Loom",
           blocks: [
-            TextBlockSchema.make({
-              text: "The canvas above is its loom, live. Play with it, pick an example to replay it, and drag the timeline to see the state after any message. weft add copies the loom file too: run pnpm dev and open it at this address, or pass --no-loom to skip it."
-            }),
-            CodeBlockSchema.make({
-              code: `/__weft/loom?story=${encodeURIComponent(getLoomTitle(loom.source, page.title))}&renderer=react`,
-              language: "plain"
-            }),
             CodeBlockSchema.make({ code: copied.code, title: copied.title, lineNumbers: true, collapsible: true })
           ]
         }
@@ -124,7 +117,8 @@ const getReactLoomSection = (page: Page): ReadonlyArray<ContentSection> =>
 export const getReactSections = ({
   page,
   platform = "web",
-  specimen = {}
+  specimen = {},
+  recipes = []
 }: GetReactSectionInput): ReadonlyArray<ContentSection> =>
   Option.match(Option.fromNullishOr(getReactSource(page, platform)), {
     onNone: () => [
@@ -143,10 +137,7 @@ export const getReactSections = ({
       return [
         ...usage.map((code): ContentSection => ({
           heading: "Usage",
-          blocks: [
-            TextBlockSchema.make({ text: "Plain props, typed from the recipe. There is no className to reach for." }),
-            CodeBlockSchema.make({ code, title: "src/toolbar.tsx", lineNumbers: true })
-          ]
+          blocks: [CodeBlockSchema.make({ code, title: "src/toolbar.tsx", lineNumbers: true })]
         })),
         {
           heading: "Installation",
@@ -155,7 +146,18 @@ export const getReactSections = ({
               text: `Copies the React version, its recipe and everything they import into src/components/ui. Needs ${installation.packages.join(", ")}. Set renderer: "react" in weft.config.ts to make it the default.`
             }),
             CodeBlockSchema.make({ code: installation.command, language: "shell" }),
-            CodeBlockSchema.make({ code: copied.code, title: copied.title, lineNumbers: true, collapsible: true })
+            CodeBlockSchema.make({
+              code: copied.code,
+              title: copied.title,
+              lineNumbers: true,
+              collapsible: true,
+              ...Match.value(recipes.length).pipe(
+                Match.when(0, () => ({})),
+                Match.orElse(() => ({
+                  files: [{ name: copied.title.split("/").at(-1) ?? copied.title, code: copied.code }, ...recipes]
+                }))
+              )
+            })
           ]
         },
         ...Match.value(platform).pipe(
@@ -205,13 +207,6 @@ export const getLoomSection = ({ page }: GetLoomSectionInput): ReadonlyArray<Con
       {
         heading: "Loom",
         blocks: [
-          TextBlockSchema.make({
-            text: "The canvas above is its loom, live. Play with it, pick an example to replay it, and drag the timeline to see the state after any message. weft add copies the loom file too: run pnpm dev and open it at this address, or pass --no-loom to skip it."
-          }),
-          CodeBlockSchema.make({
-            code: `/__weft/loom?story=${encodeURIComponent(getLoomTitle(loom, page.title))}`,
-            language: "plain"
-          }),
           CodeBlockSchema.make({
             ...getCopiedFile({ file: page.loomFile ?? "", source: loom }),
             lineNumbers: true,

@@ -16,7 +16,8 @@ export const CodeBlockSchema = Schema.TaggedStruct("Code", {
   title: Schema.optionalKey(Schema.String),
   language: Schema.optionalKey(LanguageSchema),
   lineNumbers: Schema.optionalKey(Schema.Boolean),
-  collapsible: Schema.optionalKey(Schema.Boolean)
+  collapsible: Schema.optionalKey(Schema.Boolean),
+  files: Schema.optionalKey(Schema.Array(Schema.Struct({ name: Schema.String, code: Schema.String })))
 })
 
 export const EntrySchema = Schema.Struct({

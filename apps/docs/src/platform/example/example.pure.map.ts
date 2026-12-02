@@ -16,3 +16,11 @@ export const mapSourceToRecipe = ({ source }: MapSourceToRecipeInput): string =>
     .replaceAll(/"@weft\/components\/(?:layout\/)?([a-z-]+)"/g, '"@/components/ui/$1"')
     .replaceAll(/"(?:\.\.\/)+(?:platform\/)?token\/contract\.token\.ts"/g, '"./tokens.ts"')
     .replaceAll(/"(?:\.\.\/)+(?:platform\/)?scale\/scales\.schema\.ts"/g, '"./scales.ts"')
+
+export const mapReactSourceToCode = ({ source }: MapSourceToRecipeInput): string =>
+  source
+    .replaceAll(/"@weft\/components\/([a-z-]+?)-react"/g, '"@/components/ui/$1"')
+    .replaceAll(/\b([A-Z]\w*?)React\b/g, "$1")
+    .replaceAll(/^export const (?:title|order) = .*\n/gm, "")
+    .replaceAll(/\n{3,}/g, "\n\n")
+    .trim()
