@@ -26,7 +26,7 @@ export const PreviewCardLoom = Loom.make({
     "opens on hover": [
       (root: HTMLElement) =>
         HtmlLocator.getByRole(root, "link", { name: "token contract" }).dispatchEvent(
-          new MouseEvent("mouseenter", { clientX: 10, clientY: 10 })
+          new PointerEvent("pointerenter", { clientX: 10, clientY: 10, pointerType: "mouse" })
         )
     ],
 
