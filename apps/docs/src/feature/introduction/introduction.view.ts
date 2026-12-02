@@ -8,6 +8,7 @@ import { Tour } from "./tour.component.ts"
 import type { Platform, Renderer } from "../../platform/platforms/platforms.schema.ts"
 import type { Child } from "effect/ui/View"
 import { Match } from "effect"
+import type { Vars } from "../../platform/theme/theme.schema.ts"
 import type { IntroductionLinks } from "./introduction.schema.ts"
 
 const Hero = <Msg>(h: Html.H<Msg>, links: IntroductionLinks, renderer: Renderer) =>
@@ -35,12 +36,13 @@ export const IntroductionPage = <Msg>(
     readonly renderer: Renderer
     readonly platform: Platform
     readonly onPlatform: (platform: Platform) => Msg
+    readonly vars: Vars
   }
 ) => [
   Hero(h, links, options.renderer),
   Tour(h, {
     key: "tour",
-    props: { renderer: options.renderer, platform: options.platform },
+    props: { renderer: options.renderer, platform: options.platform, vars: options.vars },
     onEmit: { PickedPlatform: ({ platform }) => options.onPlatform(platform) }
   }) as Child<Msg>
 ]
