@@ -1,6 +1,6 @@
 {
   "name": "@weft/theme-astryx",
-  "version": "0.0.30",
+  "version": "0.0.32",
   "description": "An astryx-style Weft theme, light and dark. weft theme astryx copies it into your app.",
   "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
