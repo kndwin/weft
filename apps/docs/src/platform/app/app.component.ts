@@ -12,6 +12,7 @@ export const App = AppDef.make({
     copied: false,
     menu: false,
     rendererMenu: false,
+    platformMenu: false,
     system: $.props.initialSystem
   }),
   update,

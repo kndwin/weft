@@ -4,6 +4,22 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- Docs: template screens for the terminal and for iOS and Android are also written in React (OpenTUI React and React Native), typechecked by their own tsconfigs, and shown on the Templates pages with React picked.
+- Docs: with React picked, the introduction shows the Login screen written in React for the terminal (OpenTUI React) and for iOS and Android (React Native), with their entry files.
+- docs: the introduction's file tree shows the whole app for the picked platform and renderer: the Login template (`login.ts`, `login.tsx`, `login.tui.ts` or `login.native.ts`), the entry that mounts it (`main.ts`, `main.tsx` or `index.ts`) and the recipes it copies
+- feat(components): File Tree, folders that open and close and files you can pick, each row with an optional tag (`@weft/components/file-tree`, `file-tree-react`, `file-tree-schema`), with looms and a docs page
+- docs: the introduction's showcase is three columns, a narrow collapsible File Tree of recipe files (one fifth), the picked file's code and the Login template live on the picked platform (two fifths each), stacking on phones
+- feat(components): File Tree names end in an ellipsis when they don't fit, with the full name on hover
+- docs: the introduction shows the recipe files the Login template copies into `src/components/ui/` (each base recipe and its override for the picked platform) as a file tree beside the code, next to the template rendered live on that platform; the platform picker there and in the header stay in sync, and a theme and mode switch restyles it; the introduction uses the full page width
+- feat(components): `LayoutContent` takes `wide` to drop its max width
+- docs: with React picked, every component page has a React Usage snippet and every template is a React component, all typechecked `.tsx` files with no Effect UI in sight
+- fix(engine-html-css): `ReactStyle.PropsOf` keeps `as` open, so wrappers such as `HStack` render as any element
+- feat(components): Menu takes `size: "1"` for a compact popup, sized to its items
+- docs: the header's platform menu has icons for Web, Terminal, iOS and Android, and the header menus open compact
+- docs: the Web / Terminal / iOS / Android switch moves from tabs on the page to a menu in the header, beside the renderer and theme; on phones those buttons show only their icons
+- docs: with React picked, pages read as React-only: the tagline, a React Login template, no Effect UI screen code, and the recipe files sit in Installation's code tabs
+- docs: component pages drop the Playground heading and the loom address text; Recipe moves into Installation
+- feat(engine-html-css): ReactStyle's `as` prop is typed, so `<Text as="a" href="…">` takes the anchor's props
 - build: a `v*` tag must match every package's `version`, or the release stops before publishing
 - build: Renovate config with grouped updates, and an `AGENTS.md` (read by `CLAUDE.md`) for coding agents
 - docs: `pnpm docs` serves at :5180, like Warp's and Reed's, and the icon is `logo.svg`

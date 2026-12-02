@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "types": ["node"], "jsxImportSource": "@opentui/react" },
+  "include": ["src/platform/platforms/screens/*-react-tui.component.tsx"]
+}

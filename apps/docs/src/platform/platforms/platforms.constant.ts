@@ -38,3 +38,9 @@ export const screenSources = import.meta.glob<string>("./screens/*-{tui,native}.
   query: "?raw",
   import: "default"
 })
+
+export const reactScreenSources = import.meta.glob<string>("./screens/*-react-{tui,native}.component.tsx", {
+  eager: true,
+  query: "?raw",
+  import: "default"
+})

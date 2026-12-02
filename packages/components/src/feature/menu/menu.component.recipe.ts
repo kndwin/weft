@@ -2,6 +2,8 @@ import * as Recipe from "@weft/design-system/recipe"
 import * as TokenColor from "@weft/design-system/token-color"
 import { MenuParts } from "./menu.parts.constant.ts"
 import * as Style from "@weft/design-system/style"
+import * as Variant from "@weft/design-system/variant"
+import { ControlSizeSchema } from "../../platform/scale/scales.schema.ts"
 import * as Tokens from "../../platform/token/contract.token.ts"
 
 export const MenuBaseRecipe = Recipe.make(MenuParts, { extend: ["dangerItem"] })({
@@ -42,5 +44,18 @@ export const MenuBaseRecipe = Recipe.make(MenuParts, { extend: ["dangerItem"] })
       marginBlock: Tokens.Spacing({ value: 1 }),
       background: Tokens.Gray({ value: 6 })
     }
+  },
+  variants: {
+    size: Variant.make(
+      ControlSizeSchema,
+      {
+        1: {
+          popup: { minWidth: Style.Length.Zero },
+          item: { paddingBlock: Tokens.Spacing({ value: 1 }) }
+        },
+        2: {}
+      },
+      { default: "2" }
+    )
   }
 })

@@ -75,6 +75,9 @@ export const LayoutContentBaseRecipe = Recipe.make(LayoutContentParts)({
       paddingInline: Tokens.Spacing({ value: 12 }),
       paddingBlock: Tokens.Spacing({ value: 8 })
     }
+  },
+  variants: {
+    wide: Variant.makeFlag({ root: { maxWidth: Style.Length.Fill } })
   }
 })
 

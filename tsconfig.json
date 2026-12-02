@@ -20,5 +20,6 @@
     "apps/*/+reed/**/*.ts",
     "reed.config.ts",
     "oxlint.config.ts"
-  ]
+  ],
+  "exclude": ["apps/docs/src/platform/platforms/screens/*-react-*.component.tsx"]
 }

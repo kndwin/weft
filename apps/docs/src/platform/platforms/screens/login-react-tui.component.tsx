@@ -1,0 +1,119 @@
+import { useKeyboard } from "@opentui/react"
+import { ButtonReactTui } from "@weft/components/button-react-tui"
+import { CheckboxReactTui } from "@weft/components/checkbox-react-tui"
+import { FieldReactTui } from "@weft/components/field-react-tui"
+import { SectionReactTui } from "@weft/components/section-react-tui"
+import { TextReactTui } from "@weft/components/text-react-tui"
+import type { Look } from "@weft/engine-tui/styles-schema"
+import { useState } from "react"
+
+const fields = ["email", "password", "remember", "submit"] as const
+
+type Focus = (typeof fields)[number]
+
+const getEmailError = (email: string) =>
+  (!email.includes("@") && "Enter the email you signed up with.") || undefined
+
+const getNext = (focus: Focus) =>
+  fields[(fields.indexOf(focus) + 1) % fields.length] ?? "email"
+
+export const Login = ({ look }: { readonly look: Look }) => {
+  const email = "ada.lovelace"
+  const password = "analytical"
+  const [remember, setRemember] = useState(true)
+  const [focus, setFocus] = useState<Focus>("email")
+  const [submitted, setSubmitted] = useState(true)
+  const emailError = (submitted && getEmailError(email)) || undefined
+  useKeyboard((key) => {
+    if (key.name === "tab") {
+      setFocus(getNext)
+    }
+    if (key.name === "space") {
+      setRemember((on) => !on)
+    }
+    if (key.name === "return") {
+      setSubmitted(true)
+    }
+  })
+  return (
+    <box
+      style={{
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 1,
+        width: "100%"
+      }}
+    >
+      <box style={{ flexDirection: "column", width: 40 }}>
+        <SectionReactTui look={look} surface="card" pad="4" gap="2">
+          <box style={{ flexDirection: "column" }}>
+            <TextReactTui look={look} weight="semibold">
+              Sign in to Weft
+            </TextReactTui>
+            <TextReactTui look={look} tone="muted">
+              Welcome back. Use your work email.
+            </TextReactTui>
+          </box>
+          <FieldReactTui
+            look={look}
+            label="Email"
+            type="email"
+            value={email}
+            invalid={emailError !== undefined}
+            error={emailError}
+            focused={focus === "email"}
+          />
+          <FieldReactTui
+            look={look}
+            label="Password"
+            type="password"
+            value={password}
+            focused={focus === "password"}
+          />
+          <box
+            style={{ flexDirection: "row", justifyContent: "space-between" }}
+          >
+            <CheckboxReactTui
+              look={look}
+              label="Remember me"
+              checked={remember}
+              focused={focus === "remember"}
+            />
+            <TextReactTui look={look} tone="accent">
+              Forgot password?
+            </TextReactTui>
+          </box>
+          <ButtonReactTui
+            look={look}
+            tone="primary"
+            fill
+            label="Sign in"
+            focused={focus === "submit"}
+          />
+          <TextReactTui look={look} tone="muted">
+            {`${"─".repeat(15)} or ${"─".repeat(15)}`}
+          </TextReactTui>
+          <box style={{ flexDirection: "row", gap: 2 }}>
+            <box style={{ flexGrow: 1, flexBasis: 0 }}>
+              <ButtonReactTui look={look} fill label="GitHub" />
+            </box>
+            <box style={{ flexGrow: 1, flexBasis: 0 }}>
+              <ButtonReactTui look={look} fill label="Google" />
+            </box>
+          </box>
+          <box style={{ flexDirection: "row", gap: 1 }}>
+            <TextReactTui look={look} tone="muted">
+              No account yet?
+            </TextReactTui>
+            <TextReactTui look={look} tone="accent">
+              Create one
+            </TextReactTui>
+          </box>
+        </SectionReactTui>
+      </box>
+      <TextReactTui look={look} tone="muted">
+        {"tab next field   space toggle   ⏎ sign in   ctrl+c quit"}
+      </TextReactTui>
+    </box>
+  )
+}

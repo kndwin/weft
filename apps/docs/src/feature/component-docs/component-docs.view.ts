@@ -4,12 +4,14 @@ import { Section } from "@weft/components/layout/section"
 import type { Html } from "@effect/ui/html"
 import type { Page } from "../../platform/content/content.schema.ts"
 import { ExampleBlock } from "../../platform/example/example.component.ts"
-import { examples } from "../../platform/example/registry.constant.ts"
+import { examples, reactExamples } from "../../platform/example/registry.constant.ts"
+import { mapReactSourceToCode } from "../../platform/example/example.pure.map.ts"
 import type { Look, Vars } from "../../platform/theme/theme.schema.ts"
 import type { Platform, Renderer } from "../../platform/platforms/platforms.schema.ts"
 import { ReactPreview } from "../../platform/react-preview/react-preview.command.ts"
-import { PlatformsSection, RecipeSection } from "../../platform/platforms/platforms.view.ts"
-import { platformEntries, recipeAliases } from "../../platform/platforms/platforms.constant.ts"
+import { PlatformsSection, RecipeCode } from "../../platform/platforms/platforms.view.ts"
+import { platformEntries, recipeAliases, recipeSources } from "../../platform/platforms/platforms.constant.ts"
+import { getRecipeFiles } from "../../platform/platforms/platforms.pure.ts"
 import { Text } from "@weft/components/text"
 import { Array, Match, Option } from "effect"
 import { Blocks } from "../../platform/ui/blocks.view.ts"
@@ -45,7 +47,6 @@ export const ComponentDocsPage = <Msg>(
     readonly vars: Vars
     readonly platform: Platform
     readonly renderer: Renderer
-    readonly onPlatform: (platform: Platform) => Msg
   }
 ) => {
   const pageExamples = examples.filter((e) => e.page === page.id)
@@ -55,6 +56,7 @@ export const ComponentDocsPage = <Msg>(
     Match.when("terminal", () => entry?.tui),
     Match.orElse(() => entry?.native)
   )
+  const recipe = entry?.recipe ?? recipeAliases[page.id] ?? page.id
   const listed = Match.value(platform).pipe(
     Match.when("web", () => pageExamples.slice(1)),
     Match.orElse(() => pageExamples)
@@ -69,12 +71,6 @@ export const ComponentDocsPage = <Msg>(
       onNone: () => Text(h.p, { tone: "muted" }).children("No React version yet."),
       onSome: (loom) =>
         Section(h.section, { surface: "card" }).children(
-          Section(h.div, { pad: "3", divided: true }).children(
-            Text(h.h3, { size: "2", weight: "medium" }).children("Playground"),
-            Text(h.p, { size: "1", tone: "muted" }).children(
-              `Rendered with React from ${loom.file.split("/").at(-1) ?? ""}.`
-            )
-          ),
           Section(h.div, { surface: "base", pad: "6" }).children(
             Center(h.div).children(h.div.onMount(ReactPreview({ file: loom.file })))
           )
@@ -95,7 +91,8 @@ export const ComponentDocsPage = <Msg>(
           })
         }).blocks,
         false
-      )
+      ),
+      ...RecipeCode(h, { platform, recipe })
     ),
     ...Match.value(listed.length).pipe(
       Match.when(0, () => []),
@@ -119,17 +116,27 @@ export const ComponentDocsPage = <Msg>(
       vars: options.vars,
       name: page.title,
       entry,
-      web: () => Match.value(options.renderer).pipe(Match.when("react", reactPreview), Match.orElse(effectUiPreview)),
-      onSelect: options.onPlatform
+      web: () => Match.value(options.renderer).pipe(Match.when("react", reactPreview), Match.orElse(effectUiPreview))
     }),
     ...Match.value(options.renderer).pipe(
       Match.when("react", () =>
-        getReactSections({ page, platform, specimen: entry?.showcase[0] ?? {} }).map((section) =>
-          DocsSection(h, page, "react", `react-${page.id}-${platform}-${section.heading}`, section)
-        )
+        getReactSections({
+          page,
+          platform,
+          specimen: entry?.showcase[0] ?? {},
+          recipes: getRecipeFiles({ recipe, platform, sources: recipeSources }),
+          ...Option.match(
+            Option.fromNullishOr(
+              reactExamples.find((e) => e.page === page.id && e.file.endsWith("/usage-react.component.tsx"))
+            ),
+            {
+              onNone: () => ({}),
+              onSome: (example) => ({ usage: mapReactSourceToCode({ source: example.source }) })
+            }
+          )
+        }).map((section) => DocsSection(h, page, "react", `react-${page.id}-${platform}-${section.heading}`, section))
       ),
       Match.orElse(() => effectUiSections)
-    ),
-    ...RecipeSection(h, { platform, recipe: entry?.recipe ?? recipeAliases[page.id] ?? page.id })
+    )
   ]
 }

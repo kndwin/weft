@@ -3,11 +3,14 @@ import { Record } from "effect"
 import { type ComponentProps, createElement, type ElementType, type ReactElement } from "react"
 import { getRecipeClasses } from "./classes.pure.ts"
 
-export type Props<C extends ElementType, P> = Omit<ComponentProps<C>, "className" | "as" | keyof P> &
-  P & { readonly as?: ElementType | undefined }
+export type Props<C extends ElementType, P, As extends ElementType = C> = Omit<
+  ComponentProps<As>,
+  "className" | "as" | keyof P
+> &
+  P & { readonly as?: As | undefined }
 
 export interface Component<C extends ElementType, P> {
-  (props: Props<C, P>): ReactElement
+  <As extends ElementType = C>(props: Props<C, P, As>): ReactElement
   readonly displayName: string
 }
 
@@ -22,7 +25,7 @@ export const make =
     const variants = new Set(Record.keys(recipe.variants))
     const forwarded = new Set<string>(options.forward ?? [])
     const slot = options.slot ?? ("root" as Slot)
-    const render = ({ as, ...props }: Props<C, P>) => {
+    const render = <As extends ElementType = C>({ as, ...props }: Props<C, P, As>) => {
       const entries = Object.entries(props)
       const rest = Object.fromEntries(entries.filter(([key]) => !variants.has(key) || forwarded.has(key)))
       const picked = Object.fromEntries(entries.filter(([key]) => variants.has(key)))
@@ -34,4 +37,5 @@ export const make =
     return Object.assign(render, { displayName: `${recipe.kit}.${slot}` })
   }
 
-export type PropsOf<S> = S extends Component<any, any> ? Parameters<S>[0] : never
+export type PropsOf<S> =
+  S extends Component<infer C, infer P> ? Omit<Props<C, P>, "as"> & { readonly as?: ElementType | undefined } : never

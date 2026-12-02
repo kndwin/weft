@@ -57,3 +57,37 @@ export const examples: ReadonlyArray<Example> = Array.sort(
   }),
   byOrder
 )
+
+const reactModules = import.meta.glob<Readonly<Record<string, unknown>>>("./catalog/*/*-react.component.tsx")
+const reactSources = import.meta.glob<string>("./catalog/*/*-react.component.tsx", {
+  eager: true,
+  query: "?raw",
+  import: "default"
+})
+
+export interface ReactExample {
+  readonly id: string
+  readonly page: string
+  readonly title: string
+  readonly order: number
+  readonly file: string
+  readonly source: string
+  readonly load: () => Promise<Readonly<Record<string, unknown>>>
+}
+
+const byReactOrder = Order.mapInput(Order.Number, (e: ReactExample) => e.order)
+
+export const reactExamples: ReadonlyArray<ReactExample> = Array.sort(
+  Array.map(Record.toEntries(reactSources), ([path, source]): ReactExample => {
+    const [, page, file] = path.match(/\.\/catalog\/([^/]+)\/([^/]+)-react\.component\.tsx$/)!
+    return {
+      id: `${page}-${file}-react`,
+      page: page!,
+      ...mapSourceToExampleMeta({ source, file: file! }),
+      file: path.slice(2),
+      source,
+      load: reactModules[path]!
+    }
+  }),
+  byReactOrder
+)

@@ -9,11 +9,12 @@ import { Text } from "@weft/components/text"
 import { Head } from "@effect/ui"
 import { type Html, HtmlHead } from "@effect/ui/html"
 import { Array, Match, Option, Schema } from "effect"
-import { RendererSchema } from "../platforms/platforms.schema.ts"
+import { PlatformSchema, RendererSchema } from "../platforms/platforms.schema.ts"
+import { platformTabs } from "../platforms/platforms.constant.ts"
 import { Blocks } from "../ui/blocks.view.ts"
 import { NoticeBlockSchema } from "../content/block.schema.ts"
 import { referenceReactNotice, templateReactNotice } from "./renderer-notice.constant.ts"
-import { AstryxMark, EffectMark, ReactMark, ShadcnMark } from "../ui/brand.view.ts"
+import { AstryxMark, EffectMark, PlatformMark, ReactMark, ShadcnMark } from "../ui/brand.view.ts"
 import { ComponentDocsPage } from "../../feature/component-docs/component-docs.view.ts"
 import { GetStartedPage } from "../../feature/get-started/get-started.view.ts"
 import { IntroductionPage } from "../../feature/introduction/introduction.view.ts"
@@ -23,6 +24,7 @@ import { getCustomThemeCommand } from "../../feature/theme-builder/customize.pur
 import { mapVarsToInlineStyle } from "../../feature/theme-builder/customize.pure.map.ts"
 import { isCustomized } from "../../feature/theme-builder/customize.pure.predicate.ts"
 import { TemplatePage } from "../../feature/templates/templates.view.ts"
+import { reactExamples } from "../example/registry.constant.ts"
 import { ThemingPage } from "../../feature/theming/theming.view.ts"
 import { LlmsPage } from "../../feature/llms/llms.view.ts"
 import { TokensPage } from "../../feature/tokens/tokens.view.ts"
@@ -65,6 +67,36 @@ const GitHubLink = (h: H) =>
     .attr("target", "_blank")
     .children("GitHub")
 
+const WideLabel = (h: H, label: string) => LayoutSlot(h.span, { show: "wide" }).children(label)
+
+const PlatformMenu = (h: H, model: AppModel) =>
+  Match.value(getPage({ route: model.route })).pipe(
+    Match.when(
+      (page) => page?.area === "Components" || page?.area === "Templates" || page?.id === "introduction",
+      () => [
+        Menu(h, {
+          key: "platform-menu",
+          size: "1",
+          open: model.platformMenu,
+          onOpenChange: ({ open }) => AppMessageSchema.ChangedPlatformMenu({ open }),
+          onPick: ({ value }) =>
+            Option.getOrUndefined(
+              Option.map(Schema.decodeUnknownOption(PlatformSchema)(value), (platform) =>
+                AppMessageSchema.PickedPlatform({ platform })
+              )
+            ),
+          trigger: [
+            PlatformMark(h, model.route.search.platform),
+            WideLabel(h, platformTabs.find((tab) => tab.value === model.route.search.platform)?.label ?? "Web")
+          ],
+          icon: (value) => PlatformMark(h, value).attr("style", "flex:none;margin-inline-end:0.5em"),
+          items: platformTabs.map(({ value, label }) => ({ value, label }))
+        })
+      ]
+    ),
+    Match.orElse(() => [])
+  )
+
 const Header = AppDef.fragment((h, model: AppModel) =>
   LayoutHeader(h.header).children(
     HStack(h.div, { gap: "2", align: "center" }).children(
@@ -101,6 +133,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
           Match.orElse(() => "☀")
         )
       }),
+      ...PlatformMenu(h, model),
       Menu(h, {
         key: "renderer-menu",
         size: "1",
@@ -113,8 +146,8 @@ const Header = AppDef.fragment((h, model: AppModel) =>
             )
           ),
         trigger: Match.value(model.route.search.renderer).pipe(
-          Match.when("react", () => [ReactMark(h), "React"]),
-          Match.orElse(() => [EffectMark(h), "Effect UI"])
+          Match.when("react", () => [ReactMark(h), WideLabel(h, "React")]),
+          Match.orElse(() => [EffectMark(h), WideLabel(h, "Effect UI")])
         ),
         icon: (value) =>
           Match.value(value)
@@ -146,7 +179,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
               Match.when("astryx", () => AstryxMark(h)),
               Match.orElse(() => ShadcnMark(h))
             ),
-            `Theme: ${model.route.search.theme}`
+            WideLabel(h, `Theme: ${model.route.search.theme}`)
           ])
         ),
         children: [
@@ -290,7 +323,11 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
           start: AppRoute.print(getPageRoute({ id: "get-started", route: model.route })),
           example: AppRoute.print(getPageRoute({ id: "dashboard", route: model.route }))
         },
-        model.route.search.renderer
+        {
+          renderer: model.route.search.renderer,
+          platform: model.route.search.platform,
+          onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
+        }
       ),
     GetStarted: () => GetStartedPage(h, model.route.search.renderer),
     Theming: () =>
@@ -328,26 +365,24 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
           ...getOverrides({ choices: model.choices, themes, theme: base, mode })
         },
         platform: model.route.search.platform,
-        renderer: model.route.search.renderer,
-        onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
+        renderer: model.route.search.renderer
       })
     },
     Template: () => {
       const { theme } = model.route.search
       const mode = getModelMode(model)
       const base = getTheme({ name: theme })
-      return withReactNotice(
-        h,
-        model,
-        templateReactNotice,
-        TemplatePage(h, page, getLook(model), {
-          vars: {
-            ...getThemeVars({ theme: base, mode }),
-            ...getOverrides({ choices: model.choices, themes, theme: base, mode })
-          },
-          platform: model.route.search.platform,
-          onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
-        })
+      const content = TemplatePage(h, page, getLook(model), {
+        vars: {
+          ...getThemeVars({ theme: base, mode }),
+          ...getOverrides({ choices: model.choices, themes, theme: base, mode })
+        },
+        platform: model.route.search.platform,
+        renderer: model.route.search.renderer
+      })
+      return Match.value(reactExamples.some((example) => example.page === page.id)).pipe(
+        Match.when(true, () => [content]),
+        Match.orElse(() => withReactNotice(h, model, templateReactNotice, content))
       )
     },
     Llms: () => LlmsPage(h, getLlmsIndex({ pages })),
@@ -443,7 +478,9 @@ export const view = AppDef.view((h, model) => {
             children: [Sidebar(h, model, getPage(model))]
           })
         ),
-      LayoutContent(h.main).children(Content(h, model))
+      LayoutContent(h.main, { wide: getPage({ route: model.route })?.id === "introduction" }).children(
+        Content(h, model)
+      )
     )
 })
 

@@ -56,22 +56,3 @@ export const reactNativeInstallation = {
   look: 'const look = { theme: shadcn, mode: "dark" } as const',
   mount: ['AppRegistry.registerComponent("App", () => App)']
 } as const
-
-export const reactWebUsage: Readonly<Record<string, string>> = {
-  button: `import { Button, ButtonLink } from "@/components/ui/button"
-
-export const Toolbar = ({ saving, onSave }: { saving: boolean; onSave: () => void }) => (
-  <div>
-    <Button tone="primary" loading={saving} onClick={onSave}>
-      Save
-    </Button>
-    <Button tone="neutral">Cancel</Button>
-    <Button tone="ghost" size="1" label="More actions">
-      ⋯
-    </Button>
-    <ButtonLink tone="ghost" href="/help">
-      Help
-    </ButtonLink>
-  </div>
-)`
-}
