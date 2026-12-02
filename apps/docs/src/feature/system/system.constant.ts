@@ -8,7 +8,7 @@ import buttonTuiComponent from "../../../../../packages/components/src/platform/
 import selectLoom from "../../../../../packages/components/src/feature/select/select.loom.ts?raw"
 import buttonReactLoom from "../../../../../packages/components/src/platform/button/button-react.loom.tsx?raw"
 import shadcnTuiTheme from "../../../../../packages/themes/shadcn/src/shadcn-tui.theme.ts?raw"
-import { effectUiBase, effectUiCommit, weftBase } from "@weft/cli/templates"
+import { effectVersion, weftBase } from "@weft/cli/templates"
 import { Schema } from "effect"
 import { sources } from "../../platform/content/content.constant.ts"
 import terminalFrame from "../../platform/content/engine-target.frame.json?raw"
@@ -188,7 +188,7 @@ cursor: "pointer"                           // a CSS string: use Web.Cursor.Poin
 export const componentFile = `import type * as Recipe from "@weft/design-system/recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
 import * as EffectUIStyle from "@weft/engine-html-css/effect-ui-style"
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { BadgeWebRecipe, CardWebRecipe } from "./card.component.recipe.web.ts"
 
 export type CardProps = Recipe.Props<typeof CardWebRecipe>
@@ -701,7 +701,7 @@ export const tuiResolve = `getTuiStyles({
 // }`
 
 export const nativeInstall = `${install(["design-system", "engine-native"])}
-pnpm add ${effectUiBase}/ui-native@${effectUiCommit}`
+pnpm add @effect/ui-native@${effectVersion}`
 
 export const nativeApp =
   nativeAppFixture
@@ -937,7 +937,7 @@ const sourcePages = {
         heading: "1. Install",
         blocks: [
           text(
-            "The design system and the terminal engine, from Weft's pkg.pr.new release, and OpenTUI. @effect/ui-opentui, the @effect/ui renderer for OpenTUI, comes from its own pkg.pr.new snapshot, which weft install already sets up."
+            "The design system and the terminal engine, from Weft's pkg.pr.new release, and OpenTUI. @effect/ui-opentui, the Effect UI renderer for OpenTUI, comes from npm at the Effect version Weft is built against."
           ),
           CodeBlockSchema.make({ code: tuiInstall, language: "shell" })
         ]
@@ -994,7 +994,7 @@ const sourcePages = {
         heading: "1. Install",
         blocks: [
           text(
-            "In an Expo or React Native app on the New Architecture, add the design system and the native engine from Weft's pkg.pr.new release, and @effect/ui-native from Effect UI's snapshot of the commit Weft is built against. Set the app up as the @effect/ui-native README describes: NativeApp.register in the entry module, and NativeMetro.withEffectUi in metro.config.ts."
+            "In an Expo or React Native app on the New Architecture, add the design system and the native engine from Weft's pkg.pr.new release, and @effect/ui-native from npm, at the Effect version Weft is built against. Set the app up as the @effect/ui-native README describes: NativeApp.register in the entry module, and NativeMetro.withEffectUi in metro.config.ts."
           ),
           CodeBlockSchema.make({ code: nativeInstall, language: "shell" })
         ]
@@ -2105,7 +2105,7 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
         heading: "Scenarios",
         blocks: [
           text(
-            "A step is either a message the component handles, sent straight to it, or a function that gets the rendered root, for real clicks and keys through HtmlLocator from @effect/ui/html/testing. A scenario can also be { args, steps } to start from different args, such as a disabled state."
+            "A step is either a message the component handles, sent straight to it, or a function that gets the rendered root, for real clicks and keys through HtmlLocator from effect/ui/html/testing. A scenario can also be { args, steps } to start from different args, such as a disabled state."
           ),
           CodeBlockSchema.make({ code: loomStepKinds, title: "select.loom.ts" }),
           text(

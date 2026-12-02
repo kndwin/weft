@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { Fieldset } from "./fieldset.component.ts"
 
 export const FieldsetLoom = Loom.make({

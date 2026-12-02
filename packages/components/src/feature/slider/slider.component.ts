@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Slider as KitSlider } from "@effect/ui-kit/Slider"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { Slider as KitSlider } from "effect/ui/kit/Slider"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Match } from "effect"
 import { SliderWebRecipe } from "./slider.component.recipe.web.ts"
 

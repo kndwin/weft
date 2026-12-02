@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { FileDrop as KitFileDrop } from "@effect/ui-kit/FileDrop"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { FileDrop as KitFileDrop } from "effect/ui/kit/FileDrop"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Match } from "effect"
 import { FileDropWebRecipe } from "./file-drop.component.recipe.web.ts"
 

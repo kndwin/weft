@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html"
-import type { Content } from "@effect/ui/View"
+import type { Html } from "effect/ui/html"
+import type { Content } from "effect/ui/View"
 import type { Args, ScenarioWithArgs } from "./loom.schema.ts"
 
 export type Step = unknown

@@ -1,6 +1,6 @@
 import { DatePicker } from "@weft/components/date-picker"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { DateTime, Schema } from "effect"
 
 export const title = "Departure"

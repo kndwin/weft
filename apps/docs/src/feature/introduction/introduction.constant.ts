@@ -61,12 +61,12 @@ import { BadgeWebRecipe } from "./badge.component.recipe.web.ts"
 
 export const Badge = EffectUIStyle.make(BadgeWebRecipe)
 
-// app.component.ts: use it in an @effect/ui view
+// app.component.ts: use it in an effect/ui view
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { HStack } from "@/components/ui/stack"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 const Msg = UiSchema.TaggedEnum({ Read: {} })

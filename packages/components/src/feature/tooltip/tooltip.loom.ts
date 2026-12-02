@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { Tooltip } from "./tooltip.component.ts"
 
 export const TooltipLoom = Loom.make({
@@ -21,7 +21,7 @@ export const TooltipLoom = Loom.make({
     "shows on hover": [
       (root: HTMLElement) =>
         HtmlLocator.getByRole(root, "button", { name: "Undo" }).dispatchEvent(
-          new MouseEvent("mouseenter", { bubbles: false })
+          new PointerEvent("pointerenter", { bubbles: false, pointerType: "mouse" })
         )
     ],
 

@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Checkbox as KitCheckbox } from "@effect/ui-kit/Checkbox"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { Checkbox as KitCheckbox } from "effect/ui/kit/Checkbox"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Match } from "effect"
 import { CheckboxWebRecipe } from "./checkbox.component.recipe.web.ts"
 

@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { Select } from "./select.component.ts"
 import { SelectMessageSchema } from "./select.schema.ts"
 

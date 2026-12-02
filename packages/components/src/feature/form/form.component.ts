@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Form as KitForm } from "@effect/ui-kit/Form"
-import type { Html } from "@effect/ui/html"
-import type { Child, Input } from "@effect/ui/View"
+import { Form as KitForm } from "effect/ui/kit/Form"
+import type { Html } from "effect/ui/html"
+import type { Child, Input } from "effect/ui/View"
 import { Match } from "effect"
 import { FormBaseRecipe } from "./form.component.recipe.ts"
 

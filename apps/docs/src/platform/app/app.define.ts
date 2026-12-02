@@ -1,4 +1,4 @@
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { AppMessageSchema, AppModelSchema, AppPropsSchema } from "./app.schema.ts"
 
 export const AppDef = Html.component({

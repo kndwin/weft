@@ -28,7 +28,7 @@ export const CheckboxNative = <Msg>(
     Match.when({ checked: true }, () => ["✓"]),
     Match.orElse((): ReadonlyArray<string> => [])
   )
-  return Pressable(h, { onPress: options.onToggle, props: { disabled: options.disabled } })
+  return Pressable(h, { ...(options.disabled !== true && { onPress: options.onToggle }) })
     .attr("role", "checkbox")
     .prop("accessibilityState", {
       checked: Match.value(indeterminate).pipe(

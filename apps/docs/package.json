@@ -12,23 +12,21 @@
     "test:loom": "bun loom-check.build.ts"
   },
   "dependencies": {
-    "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
-    "@effect/ui-kit": "link:../../vendor/effect-ui/packages/ui-kit",
-    "@effect/ui-native": "link:../../vendor/effect-ui/packages/ui-native",
+    "@effect/ui-native": "4.2.0",
     "@weft/cli": "workspace:*",
     "@weft/components": "workspace:*",
     "@weft/design-system": "workspace:*",
     "@weft/engine-html-css": "workspace:*",
     "@weft/theme-astryx": "workspace:*",
     "@weft/theme-shadcn": "workspace:*",
-    "effect": "4.1.7"
+    "effect": "4.2.0"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "2.0.0-beta.87",
     "@base-ui/react": "1.9.0",
-    "@effect/platform-node": "4.1.7",
-    "@effect/ui-opentui": "link:../../vendor/effect-ui/packages/ui-opentui",
-    "@effect/vitest": "4.1.7",
+    "@effect/platform-node": "4.2.0",
+    "@effect/ui-opentui": "4.2.0",
+    "@effect/vitest": "4.2.0",
     "@opentui/core": "0.9.9",
     "@opentui/react": "0.9.9",
     "@types/node": "^22.20.7",

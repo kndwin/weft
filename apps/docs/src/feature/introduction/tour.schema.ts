@@ -1,4 +1,4 @@
-import { UiSchema } from "@effect/ui"
+import { UiSchema } from "effect/ui"
 import { Schema } from "effect"
 import { PlatformSchema, RendererSchema } from "../../platform/platforms/platforms.schema.ts"
 import { ModeSchema } from "../../platform/theme/theme.schema.ts"

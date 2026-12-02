@@ -2,9 +2,9 @@ import { Button } from "../../platform/button/button.component.ts"
 import type { ToneSchema } from "../../platform/scale/scales.schema.ts"
 import type * as Recipe from "@weft/design-system/recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Popover as KitPopover } from "@effect/ui-kit/Popover"
-import type { Html } from "@effect/ui/html"
-import type { Child, Input } from "@effect/ui/View"
+import { Popover as KitPopover } from "effect/ui/kit/Popover"
+import type { Html } from "effect/ui/html"
+import type { Child, Input } from "effect/ui/View"
 import { Match } from "effect"
 import { PopoverWebRecipe } from "./popover.component.recipe.web.ts"
 
@@ -43,7 +43,7 @@ export const Popover = <Msg>(
           size: options.size,
           children: options.trigger
         }),
-        popover.portal(h.dialog)?.children(
+        popover.portal(h.div)?.children(
           popover.positioner(h.div.class(classes.positioner)).children(
             popover.popup(h.div.class(classes.popup)).children(
               Match.value(options.title).pipe(

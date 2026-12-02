@@ -1,7 +1,7 @@
 import { Tabs } from "@weft/components/tabs"
 import { Text } from "@weft/components/text"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Account settings"

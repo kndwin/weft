@@ -1,5 +1,5 @@
 import { VStack } from "@weft/components/layout/stack"
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { Match } from "effect"
 import type { SystemPageId } from "../../platform/content/system.schema.ts"
 import { Blocks } from "../../platform/ui/blocks.view.ts"

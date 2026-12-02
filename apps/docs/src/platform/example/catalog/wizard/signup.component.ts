@@ -9,8 +9,8 @@ import { RadioGroup } from "@weft/components/radio-group"
 import { Select } from "@weft/components/select"
 import { Separator } from "@weft/components/separator"
 import { Text } from "@weft/components/text"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Array, Match, Schema } from "effect"
 
 export const title = "Workspace setup"
@@ -258,7 +258,7 @@ export default Html.component({
                       .attr(
                         "aria-current",
                         Match.value(index === model.step).pipe(
-                          Match.when(true, () => "step"),
+                          Match.when(true, () => "step" as const),
                           Match.orElse(() => undefined)
                         )
                       )

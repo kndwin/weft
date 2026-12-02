@@ -36,7 +36,7 @@ describe("getInstallCommands", () => {
     // Act
     const [runtime, dev] = getInstallCommands(input)
     // Assert
-    assert.deepStrictEqual(runtime?.slice(0, 3), ["npm", "install", "effect@4.1.6"])
+    assert.deepStrictEqual(runtime?.slice(0, 3), ["npm", "install", "effect@4.2.0"])
     assert.include(runtime?.at(-2), "/@weft/design-system@a1b2c3d")
     assert.include(runtime?.at(-1), "/@weft/engine-html-css@a1b2c3d")
     assert.deepStrictEqual(dev?.slice(0, 3), ["npm", "install", "-D"])

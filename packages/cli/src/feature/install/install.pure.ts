@@ -1,14 +1,6 @@
 import { Array, Match, Option } from "effect"
 import type { PackageManager } from "../../platform/config/config.schema.ts"
-import {
-  effectUiBase,
-  effectUiCommit,
-  effectVersion,
-  reactPackages,
-  reactTypes,
-  weftBase,
-  weftConfig
-} from "./install.constant.ts"
+import { effectVersion, reactPackages, reactTypes, weftBase, weftConfig } from "./install.constant.ts"
 import type {
   GetInstallCommandsInput,
   GetPackageManagerInput,
@@ -66,17 +58,11 @@ export const getInstallCommands = ({
   return Match.value(renderer).pipe(
     Match.when("react", () => [
       [...add, `effect@${effectVersion}`, ...reactPackages, ...weft],
-      [...add, "-D", ...reactTypes, `${effectUiBase}/ui@${effectUiCommit}`, ...tools]
+      [...add, "-D", ...reactTypes, ...tools]
     ]),
     Match.orElse(() => [
-      [
-        ...add,
-        `effect@${effectVersion}`,
-        `${effectUiBase}/ui@${effectUiCommit}`,
-        `${effectUiBase}/ui-kit@${effectUiCommit}`,
-        ...weft
-      ],
-      [...add, "-D", `${effectUiBase}/ui-devtools@${effectUiCommit}`, ...tools]
+      [...add, `effect@${effectVersion}`, ...weft],
+      [...add, "-D", `@effect/ui-devtools@${effectVersion}`, ...tools]
     ])
   )
 }

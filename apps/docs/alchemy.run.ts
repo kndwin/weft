@@ -13,7 +13,7 @@ export default Alchemy.Stack(
       domain: "weft.kndwin.dev",
       assets: { notFoundHandling: "404-page" },
       memo: {
-        include: ["**/*", "../../packages/*/src/**", "../../vendor/effect-ui/packages/*/src/**"],
+        include: ["**/*", "../../packages/*/src/**"],
         lockfile: true
       }
     })

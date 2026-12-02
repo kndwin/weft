@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { RadioGroup } from "./radio-group.component.ts"
 
 export const RadioGroupLoom = Loom.make({

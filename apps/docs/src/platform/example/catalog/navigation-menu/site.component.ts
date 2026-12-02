@@ -1,5 +1,5 @@
 import { NavigationMenu } from "@weft/components/navigation-menu"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Site navigation"

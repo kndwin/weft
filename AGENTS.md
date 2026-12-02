@@ -1,13 +1,12 @@
 # Weft
 
-Weft is a themeable design system for `@effect/ui-kit`, styled at build time. It sits beside Warp and Reed, which share its tooling, conventions and docs layout.
+Weft is a themeable design system for Effect UI, styled at build time. It sits beside Warp and Reed, which share its tooling, conventions and docs layout.
 
 ## Layout
 
 - `packages/*`: the published `@weft/*` packages: `design-system`, `engine-html-css`, `engine-tui`,
   `engine-native`, `vite`, `loom`, `cli`, `components` and `themes/*`.
 - `apps/docs`: the docs at https://weft.kndwin.dev, with Loom at `/__weft/loom` in dev.
-- `vendor/effect-ui`: `@effect/ui` as a git submodule. Clone with `--recurse-submodules`.
 - `+reed/`: the rules this repo is checked with.
 
 Scripts run on Bun, installed as a dev dependency. Use pnpm (the version is pinned in `package.json`).

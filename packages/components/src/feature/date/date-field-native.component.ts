@@ -83,7 +83,7 @@ export const DateFieldNative = <Msg>(
       ...Match.value(options.trigger).pipe(
         Match.when(undefined, () => []),
         Match.orElse(() => [
-          Pressable(h, { onPress: options.onTrigger, props: { disabled: options.disabled } })
+          Pressable(h, { ...(options.disabled !== true && { onPress: options.onTrigger }) })
             .attr("role", "button")
             .attr("accessibilityLabel", "Choose date")
             .prop("accessibilityState", { expanded: open, disabled })

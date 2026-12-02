@@ -1,0 +1,12 @@
+diff --git a/dist/ui/Component.d.ts b/dist/ui/Component.d.ts
+--- a/dist/ui/Component.d.ts
++++ b/dist/ui/Component.d.ts
+@@ -956,7 +956,7 @@
+  * @since 4.2.0
+  */
+ export type Update<Model, Msg, Events, Props, L = {}, Cur = Msg, SR = {}, Rp = never> = UpdateBase<Model, Msg, Events, Props, L, Cur, SR, Rp> & CollectedHelpers<Rp>;
+-interface UpdateBase<in out Model, in out Msg, in out Events, out Props, L, out Cur, out SR, Rp> extends Step<Model, Msg, Events, never, L> {
++export interface UpdateBase<in out Model, in out Msg, in out Events, out Props, L, out Cur, out SR, Rp> extends Step<Model, Msg, Events, never, L> {
+     readonly props: Props;
+     /** The queries' results, as `h.queries` shows them for the Model before this `update`. */
+     readonly queries: QueryResults<L>;

@@ -1,6 +1,6 @@
 {
   "name": "@weft/engine-native",
-  "version": "0.1.0",
+  "version": "0.0.30",
   "description": "The Weft native engine: resolves recipes to React Native styles at runtime, for @effect/ui-native.",
   "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
@@ -45,12 +45,12 @@
     "@weft/design-system": "workspace:*"
   },
   "devDependencies": {
-    "@effect/vitest": "4.1.7",
+    "@effect/vitest": "4.2.0",
     "@types/node": "22",
-    "effect": "4.1.7",
+    "effect": "4.2.0",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "effect": "^4.1.6"
+    "effect": "^4.2.0"
   }
 }

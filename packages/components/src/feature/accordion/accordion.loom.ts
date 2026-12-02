@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { Accordion } from "./accordion.component.ts"
 
 export const AccordionLoom = Loom.make({
@@ -21,7 +21,7 @@ export const AccordionLoom = Loom.make({
       {
         value: "kit",
         title: "Which components does it cover?",
-        content: "Every @effect/ui-kit component, a batch at a time."
+        content: "Every Effect UI component, a batch at a time."
       }
     ]
   },

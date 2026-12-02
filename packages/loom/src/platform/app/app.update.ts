@@ -1,4 +1,4 @@
-import { Command, Router } from "@effect/ui"
+import { Command, Router } from "effect/ui"
 import { Match } from "effect"
 import { composePatch } from "../../feature/controls/controls.pure.ts"
 import { getSteppedAt } from "../../feature/timeline/timeline.pure.ts"

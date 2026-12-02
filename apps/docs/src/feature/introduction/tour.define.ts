@@ -1,4 +1,4 @@
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { TourEventsSchema, TourMessageSchema, TourModelSchema, TourPropsSchema } from "./tour.schema.ts"
 
 export const TourDef = Html.component({

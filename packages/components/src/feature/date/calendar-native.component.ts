@@ -86,7 +86,7 @@ export const CalendarNative = <Msg>(
       )
   }
   const arrow = (glyph: string, label: string, onPress: Msg | undefined) =>
-    Pressable(h, { onPress, props: { disabled: options.disabled } })
+    Pressable(h, { ...(options.disabled !== true && { onPress: onPress }) })
       .attr("role", "button")
       .attr("accessibilityLabel", label)
       .style({ ...(nav.view as UiNative.ViewStyle), alignItems: "center", justifyContent: "center" })

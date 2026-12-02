@@ -1,9 +1,9 @@
 import { Button } from "@weft/components/button"
 import { HStack } from "@weft/components/layout/stack"
 import { Toaster } from "@weft/components/toast"
-import { UiSchema } from "@effect/ui"
-import { ToastProvider } from "@effect/ui-kit/Toast"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { ToastProvider } from "effect/ui/kit/Toast"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Success and error"

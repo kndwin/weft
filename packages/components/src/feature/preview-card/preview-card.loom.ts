@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { PreviewCard } from "./preview-card.component.ts"
 
 export const PreviewCardLoom = Loom.make({
@@ -26,7 +26,7 @@ export const PreviewCardLoom = Loom.make({
     "opens on hover": [
       (root: HTMLElement) =>
         HtmlLocator.getByRole(root, "link", { name: "token contract" }).dispatchEvent(
-          new MouseEvent("mouseenter", { clientX: 10, clientY: 10 })
+          new PointerEvent("pointerenter", { clientX: 10, clientY: 10, pointerType: "mouse" })
         )
     ],
 

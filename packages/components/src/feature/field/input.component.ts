@@ -1,7 +1,7 @@
 import type * as Recipe from "@weft/design-system/recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Input as KitInput, type InputElement } from "@effect/ui-kit/Input"
-import { Html } from "@effect/ui/html"
+import { Input as KitInput, type InputElement } from "effect/ui/kit/Input"
+import { Html } from "effect/ui/html"
 import { InputWebRecipe } from "./input.component.recipe.web.ts"
 
 export type InputProps = Recipe.Props<typeof InputWebRecipe>

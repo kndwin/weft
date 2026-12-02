@@ -1,4 +1,4 @@
-import { UiSchema } from "@effect/ui"
+import { UiSchema } from "effect/ui"
 import { Schema } from "effect"
 import { ChoicesSchema } from "@weft/components/customize-schema"
 import { ModeSchema } from "../theme/theme.schema.ts"

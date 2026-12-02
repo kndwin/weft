@@ -4,6 +4,11 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- Effect 4.2: Weft is built on `effect@4.2.0`. Effect UI now ships inside `effect`, so imports are `effect/ui`, `effect/ui/html` and `effect/ui/kit/*` (was `@effect/ui` and `@effect/ui-kit`), and `@effect/ui-opentui`, `@effect/ui-native` and `@effect/ui-devtools` come from npm at 4.2.0. The vendored submodule is gone, and `weft install` and the docs install from npm instead of pkg.pr.new snapshots.
+- Dialog, Alert Dialog, Drawer and Popover portal into a `<div>` (Effect UI 4.2's top layer), with `role="dialog"` on the popup.
+- Native components set their accessibility state themselves when disabled, so a disabled Switch, Checkbox, Toggle, Tabs, Select, Radio Group, Accordion, Collapsible or Menu item still reports whether it is checked, selected or expanded.
+- `@weft/components` lists `@opentui/core` and `@effect/ui-opentui` as optional peers.
+- Every package is at 0.0.30, so a `v0.0.30` tag passes the release's version check.
 - Docs: template screens for the terminal and for iOS and Android are also written in React (OpenTUI React and React Native), typechecked by their own tsconfigs, and shown on the Templates pages with React picked.
 - Docs: with React picked, the introduction shows the Login screen written in React for the terminal (OpenTUI React) and for iOS and Android (React Native), with their entry files.
 - docs: the introduction's file tree shows the whole app for the picked platform and renderer: the Login template (`login.ts`, `login.tsx`, `login.tui.ts` or `login.native.ts`), the entry that mounts it (`main.ts`, `main.tsx` or `index.ts`) and the recipes it copies

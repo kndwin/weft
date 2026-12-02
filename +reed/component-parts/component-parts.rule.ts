@@ -15,7 +15,7 @@ export const ComponentPartsRule = Rule.make({
     title: "Component parts",
     category: "Client · effect-ui",
     summary:
-      "A stateful `@effect/ui` component is split by concern, one file kind each. `Component.define` (or `Html.component`) makes a definition, and the definition types every other part, so each file is small and checked on its own.",
+      "A stateful `effect/ui` component is split by concern, one file kind each. `Component.define` (or `Html.component`) makes a definition, and the definition types every other part, so each file is small and checked on its own.",
     table: {
       head: ["file", "holds", "built with", "named"],
       rows: [
@@ -55,7 +55,7 @@ export const ComponentPartsRule = Rule.make({
         title: "a Command in its own file",
         file: "packages/example/src/feature/copy/copy.command.ts",
         code: `
-          import { Command } from "@effect/ui"
+          import { Command } from "effect/ui"
           import { Effect } from "effect"
 
           export const CopyText = Command.make("weft/Copy", { args: {} }, () => Effect.void)
@@ -75,7 +75,7 @@ export const ComponentPartsRule = Rule.make({
         title: "a Command defined in an update",
         file: "packages/example/src/feature/copy/paste.update.ts",
         code: `
-          import { Command } from "@effect/ui"
+          import { Command } from "effect/ui"
           import { Effect } from "effect"
           import { CopyDef } from "./copy.define.ts"
 

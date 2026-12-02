@@ -1,7 +1,7 @@
 import type * as Recipe from "@weft/design-system/recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import type { Html } from "@effect/ui/html"
-import type { Content } from "@effect/ui/View"
+import type { Html } from "effect/ui/html"
+import type { Content } from "effect/ui/View"
 import { Match } from "effect"
 import { FileTreeWebRecipe } from "./file-tree.component.recipe.web.ts"
 import type { FileTreeNode } from "./file-tree.schema.ts"
@@ -72,7 +72,7 @@ export const FileTree = <Msg>(
       .attr(
         "aria-expanded",
         Match.value(folder).pipe(
-          Match.when(true, () => String(open)),
+          Match.when(true, () => `${open}` as const),
           Match.orElse(() => undefined)
         )
       )
@@ -80,7 +80,7 @@ export const FileTree = <Msg>(
         "aria-selected",
         Match.value(folder).pipe(
           Match.when(true, () => undefined),
-          Match.orElse(() => String(selected))
+          Match.orElse(() => `${selected}` as const)
         )
       )
       .children(

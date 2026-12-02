@@ -1,6 +1,6 @@
 {
   "name": "@weft/cli",
-  "version": "0.1.0",
+  "version": "0.0.30",
   "description": "weft install, weft add and weft theme, and WeftConfig for weft.config.ts.",
   "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
@@ -45,15 +45,15 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@effect/platform-node": "4.1.7",
+    "@effect/platform-node": "4.2.0",
     "@weft/components": "workspace:*",
     "@weft/design-system": "workspace:*",
     "@weft/theme-astryx": "workspace:*",
     "@weft/theme-shadcn": "workspace:*",
-    "effect": "4.1.7"
+    "effect": "4.2.0"
   },
   "devDependencies": {
-    "@effect/vitest": "4.1.7",
+    "@effect/vitest": "4.2.0",
     "@types/node": "^22.20.7",
     "vitest": "5.1.2"
   }

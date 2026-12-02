@@ -1,5 +1,5 @@
 import * as LoomReact from "@weft/loom/loom-react"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { Match } from "effect"
 import { useState, type ReactNode } from "react"
 import { MenubarReact } from "./menubar-react.component.tsx"

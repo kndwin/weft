@@ -42,7 +42,7 @@ export const RadioGroupNative = <Msg>(
           Match.when(true, () => [h.view.style(indicator.view as UiNative.ViewStyle)]),
           Match.orElse(() => [])
         )
-        return Pressable(h, { onPress: options.onPick?.(entry.value), props: { disabled } })
+        return Pressable(h, { ...(disabled !== true && { onPress: options.onPick?.(entry.value) }) })
           .attr("role", "radio")
           .prop("accessibilityState", { checked, disabled })
           .style({ ...(item.view as UiNative.ViewStyle), flexDirection: "row" })

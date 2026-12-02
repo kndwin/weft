@@ -1,6 +1,6 @@
 {
   "name": "@weft/design-system",
-  "version": "0.1.0",
+  "version": "0.0.30",
   "description": "Token kinds, Theme, Variant, Recipe and typed Style values for Weft. It knows no engine: engines read recipes and render them.",
   "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
@@ -130,11 +130,11 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "devDependencies": {
-    "@effect/vitest": "4.1.7",
-    "effect": "4.1.7",
+    "@effect/vitest": "4.2.0",
+    "effect": "4.2.0",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "effect": "^4.1.6"
+    "effect": "^4.2.0"
   }
 }

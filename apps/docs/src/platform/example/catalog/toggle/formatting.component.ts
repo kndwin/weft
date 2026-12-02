@@ -1,7 +1,7 @@
 import { HStack } from "@weft/components/layout/stack"
 import { Toggle } from "@weft/components/toggle"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Formatting toolbar"

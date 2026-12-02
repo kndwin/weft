@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { ExampleDef } from "./example.define.ts"
 import type { ExampleProps } from "./example.schema.ts"
 import { update } from "./example.update.ts"

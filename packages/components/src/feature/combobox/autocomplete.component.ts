@@ -1,9 +1,9 @@
 import { PopupScroll } from "../../platform/popup-scroll/popup-scroll.component.ts"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Autocomplete as KitAutocomplete } from "@effect/ui-kit/Autocomplete"
-import { Field as KitField } from "@effect/ui-kit/Field"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { Autocomplete as KitAutocomplete } from "effect/ui/kit/Autocomplete"
+import { Field as KitField } from "effect/ui/kit/Field"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Match } from "effect"
 import { ComboboxWebRecipe } from "./combobox.component.recipe.web.ts"
 

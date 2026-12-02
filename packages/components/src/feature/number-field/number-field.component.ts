@@ -1,8 +1,8 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Field as KitField } from "@effect/ui-kit/Field"
-import { NumberField as KitNumberField } from "@effect/ui-kit/NumberField"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { Field as KitField } from "effect/ui/kit/Field"
+import { NumberField as KitNumberField } from "effect/ui/kit/NumberField"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Match } from "effect"
 import { NumberFieldWebRecipe } from "./number-field.component.recipe.web.ts"
 

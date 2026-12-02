@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html"
-import type { Input } from "@effect/ui/View"
+import type { Html } from "effect/ui/html"
+import type { Input } from "effect/ui/View"
 import { Match } from "effect"
 import { mapNativeStyleToCss } from "../platforms/platforms.pure.map.ts"
 import { mapTerminalTextToRuns } from "../ui/terminal.pure.map.ts"

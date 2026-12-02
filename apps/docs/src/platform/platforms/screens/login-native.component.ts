@@ -1,4 +1,4 @@
-import { UiSchema } from "@effect/ui"
+import { UiSchema } from "effect/ui"
 import * as Native from "@effect/ui-native/Native"
 import { ButtonNative } from "@weft/components/button-native"
 import { CheckboxNative } from "@weft/components/checkbox-native"

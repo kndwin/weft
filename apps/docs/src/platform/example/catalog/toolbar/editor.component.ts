@@ -1,6 +1,6 @@
 import { Toolbar } from "@weft/components/toolbar"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Editor toolbar"

@@ -1,8 +1,4 @@
-export const effectVersion = "4.1.6"
-
-export const effectUiCommit = "3fa1e84"
-
-export const effectUiBase = "https://pkg.pr.new/Effect-TS/ui/@effect"
+export const effectVersion = "4.2.0"
 
 export const weftBase = "https://pkg.pr.new/kndwin/weft/@weft"
 

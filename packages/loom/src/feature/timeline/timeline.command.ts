@@ -1,4 +1,4 @@
-import { Mount } from "@effect/ui"
+import { Mount } from "effect/ui"
 import { Effect, Schema, Stream } from "effect"
 
 export const FollowPlayhead = Mount.makeStream(

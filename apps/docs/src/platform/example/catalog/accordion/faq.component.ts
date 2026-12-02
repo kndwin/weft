@@ -1,7 +1,7 @@
 import { Accordion } from "@weft/components/accordion"
 import { Text } from "@weft/components/text"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Questions"
@@ -21,7 +21,7 @@ const questions = [
   [
     "kit",
     "Which components does it cover?",
-    "Every @effect/ui-kit component, a batch at a time."
+    "Every Effect UI component, a batch at a time."
   ]
 ] as const
 const Msg = UiSchema.TaggedEnum({

@@ -1,8 +1,8 @@
 import { VStack } from "@weft/components/layout/stack"
 import { Slider } from "@weft/components/slider"
 import { Text } from "@weft/components/text"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Volume"

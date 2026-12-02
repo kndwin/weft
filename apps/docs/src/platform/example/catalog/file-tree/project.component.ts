@@ -1,8 +1,8 @@
 import { FileTree } from "@weft/components/file-tree"
 import { VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Array, Schema } from "effect"
 
 export const title = "Project files"

@@ -1,8 +1,8 @@
 import type * as Recipe from "@weft/design-system/recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Toggle as KitToggle, type ToggleElement } from "@effect/ui-kit/Toggle"
-import { Html } from "@effect/ui/html"
-import type * as View from "@effect/ui/View"
+import { Toggle as KitToggle, type ToggleElement } from "effect/ui/kit/Toggle"
+import { Html } from "effect/ui/html"
+import type * as View from "effect/ui/View"
 import { Match } from "effect"
 import { ToggleWebRecipe } from "./toggle.component.recipe.web.ts"
 

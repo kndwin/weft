@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Meter as KitMeter } from "@effect/ui-kit/Meter"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { Meter as KitMeter } from "effect/ui/kit/Meter"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Match } from "effect"
 import { ProgressWebRecipe } from "./progress.component.recipe.web.ts"
 

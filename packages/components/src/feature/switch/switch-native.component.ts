@@ -20,7 +20,7 @@ export const SwitchNative = <Msg>(
     ...look,
     states: { checked: options.checked, disabled: options.disabled === true }
   })
-  return Pressable(h, { onPress: options.onToggle, props: { disabled: options.disabled } })
+  return Pressable(h, { ...(options.disabled !== true && { onPress: options.onToggle }) })
     .attr("role", "switch")
     .prop("accessibilityState", { checked: options.checked, disabled: options.disabled === true })
     .style({ ...(root.view as UiNative.ViewStyle), flexDirection: "row" })

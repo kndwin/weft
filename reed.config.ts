@@ -5,7 +5,7 @@ export default ReedConfig.make({
     roots: ["packages/*", "packages/themes/*", "apps/*", "tools/*"],
     sourceDirs: ["src"],
     include: ["**/*.config.ts", "**/alchemy.run.ts", "apps/docs/*.build.ts", "**/+reed/**/*.ts"],
-    ignore: ["vendor/**"]
+    ignore: []
   },
   layout: {
     src: ["main.ts", "feature/<name>/**", "platform/<name>/**", "*.theme.ts"],

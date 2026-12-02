@@ -16,7 +16,7 @@ export const tourLead =
 export const tourMains = {
   web: {
     name: "main.ts",
-    code: `import { BrowserHost } from "@effect/ui/html"
+    code: `import { BrowserHost } from "effect/ui/html"
 import { Effect, Layer } from "effect"
 import Login from "./login.ts"
 

@@ -29,7 +29,7 @@ export const TabsNative = <Msg>(
           const active = item.value === options.value
           const disabled = item.disabled === true
           const { tab } = getNativeStyles({ recipe: TabsNativeRecipe, ...look, states: { active, disabled } })
-          return Pressable(h, { onPress: item.onPress, props: { disabled } })
+          return Pressable(h, { ...(disabled !== true && { onPress: item.onPress }) })
             .attr("role", "tab")
             .attr("accessibilityLabel", item.label)
             .prop("accessibilityState", { selected: active, disabled })

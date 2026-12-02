@@ -1,7 +1,7 @@
 import { Center } from "@weft/components/layout/center"
 import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Centred content"

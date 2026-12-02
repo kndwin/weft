@@ -1,6 +1,6 @@
 import { ScrollArea } from "@weft/components/scroll-area"
 import { Text } from "@weft/components/text"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "A long list"

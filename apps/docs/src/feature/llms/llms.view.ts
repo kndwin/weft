@@ -1,7 +1,7 @@
 import { CodeBlock } from "@weft/components/code-block"
 import { VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { Blocks } from "../../platform/ui/blocks.view.ts"
 import { Heading } from "../../platform/ui/ui.view.ts"
 import { llmsSections } from "./llms.constant.ts"

@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { SortableList } from "./sortable-list.component.ts"
 
 export const SortableListLoom = Loom.make({

@@ -25,7 +25,7 @@ export const ComponentFilesRule = Rule.make({
         title: "app component",
         file: "apps/docs/src/platform/app/docs.component.ts",
         code: `
-          import { Html } from "@effect/ui/html"
+          import { Html } from "effect/ui/html"
           export const Docs = Html.component({ name: "Docs" })
         `
       }),
@@ -33,7 +33,7 @@ export const ComponentFilesRule = Rule.make({
         title: "docs example",
         file: "apps/docs/src/platform/example/catalog/rule-test/sizes.component.ts",
         code: `
-          import { Html } from "@effect/ui/html"
+          import { Html } from "effect/ui/html"
 
           export const title = "Sizes"
           export const order = 1
@@ -51,7 +51,7 @@ export const ComponentFilesRule = Rule.make({
         title: "an example without its title and order",
         file: "apps/docs/src/platform/example/catalog/rule-test/untitled.component.ts",
         code: `
-          import { Html } from "@effect/ui/html"
+          import { Html } from "effect/ui/html"
 
           export default Html.component({ name: "Untitled" })
         `,

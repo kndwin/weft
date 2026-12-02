@@ -1,4 +1,4 @@
-import { Route } from "@effect/ui"
+import { Route } from "effect/ui"
 import { ThemeSearchSchema } from "../../platform/theme/theme.schema.ts"
 import { ComponentIdSchema } from "../../platform/content/component.schema.ts"
 

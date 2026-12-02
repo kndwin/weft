@@ -1,8 +1,8 @@
 import { Button } from "@weft/components/button"
 import { VStack } from "@weft/components/layout/stack"
 import { Progress } from "@weft/components/progress"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Number, Schema } from "effect"
 
 export const title = "Upload and a busy task"

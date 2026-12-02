@@ -1,8 +1,8 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { DateField as KitDateField } from "@effect/ui-kit/DateField"
-import { Field as KitField } from "@effect/ui-kit/Field"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { DateField as KitDateField } from "effect/ui/kit/DateField"
+import { Field as KitField } from "effect/ui/kit/Field"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { type DateTime, Match } from "effect"
 import { DateFieldWebRecipe } from "./date-field.component.recipe.web.ts"
 

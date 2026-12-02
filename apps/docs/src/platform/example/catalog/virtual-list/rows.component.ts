@@ -1,5 +1,5 @@
 import { VirtualList } from "@weft/components/virtual-list"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 
 export const title = "Ten thousand rows"

@@ -1,7 +1,7 @@
 import { Section } from "@weft/components/layout/section"
 import { VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { Match } from "effect"
 import { Heading } from "../ui/ui.view.ts"
 

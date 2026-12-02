@@ -1,6 +1,6 @@
 import { Section } from "@weft/components/layout/section"
 import { Text } from "@weft/components/text"
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 
 export const Heading = <Msg>(h: Html.H<Msg>, text: string) =>
   Text(h.h2, { size: "5", weight: "semibold" }).children(text)

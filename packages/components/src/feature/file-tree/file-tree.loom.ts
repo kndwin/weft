@@ -1,5 +1,5 @@
 import * as Loom from "@weft/loom/loom"
-import { HtmlLocator } from "@effect/ui/html/testing"
+import { HtmlLocator } from "effect/ui/html/testing"
 import { FileTree } from "./file-tree.component.ts"
 
 export const FileTreeLoom = Loom.make({

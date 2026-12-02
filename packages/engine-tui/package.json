@@ -1,6 +1,6 @@
 {
   "name": "@weft/engine-tui",
-  "version": "0.1.0",
+  "version": "0.0.30",
   "description": "The Weft terminal engine: resolves recipes to OpenTUI styles at runtime.",
   "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
@@ -41,17 +41,16 @@
     "@weft/design-system": "workspace:*"
   },
   "devDependencies": {
-    "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
-    "@effect/ui-opentui": "link:../../vendor/effect-ui/packages/ui-opentui",
-    "@effect/vitest": "4.1.7",
+    "@effect/ui-opentui": "4.2.0",
+    "@effect/vitest": "4.2.0",
     "@opentui/core": "0.9.9",
     "@types/node": "22",
-    "effect": "4.1.7",
+    "effect": "4.2.0",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "@effect/ui-opentui": "*",
+    "@effect/ui-opentui": "^4.2.0",
     "@opentui/core": "^0.9.9",
-    "effect": "^4.1.6"
+    "effect": "^4.2.0"
   }
 }

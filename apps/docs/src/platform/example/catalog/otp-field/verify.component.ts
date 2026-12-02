@@ -1,8 +1,8 @@
 import { OtpField } from "@weft/components/otp-field"
 import { Text } from "@weft/components/text"
 import { VStack } from "@weft/components/layout/stack"
-import { UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Match, Redacted, Schema } from "effect"
 
 export const title = "Verification code"

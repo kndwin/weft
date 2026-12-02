@@ -1,4 +1,4 @@
-import { Select as KitSelect } from "@effect/ui-kit/Select"
+import { Select as KitSelect } from "effect/ui/kit/Select"
 import { Match } from "effect"
 import { PopupScroll } from "../../platform/popup-scroll/popup-scroll.component.ts"
 import { SelectDef } from "./select.define.ts"

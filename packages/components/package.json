@@ -1,6 +1,6 @@
 {
   "name": "@weft/components",
-  "version": "0.1.0",
+  "version": "0.0.30",
   "description": "The Weft components as source: the recipes that weft add copies into your app.",
   "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
@@ -675,11 +675,9 @@
   },
   "devDependencies": {
     "@base-ui/react": "1.9.0",
-    "@effect/ui": "link:../../vendor/effect-ui/packages/ui",
-    "@effect/ui-kit": "link:../../vendor/effect-ui/packages/ui-kit",
-    "@effect/ui-native": "link:../../vendor/effect-ui/packages/ui-native",
-    "@effect/ui-opentui": "link:../../vendor/effect-ui/packages/ui-opentui",
-    "@effect/vitest": "4.1.7",
+    "@effect/ui-native": "4.2.0",
+    "@effect/ui-opentui": "4.2.0",
+    "@effect/vitest": "4.2.0",
     "@opentui/core": "0.9.9",
     "@opentui/react": "0.9.9",
     "@types/react": "19.3.3",
@@ -687,7 +685,7 @@
     "@weft/engine-native": "workspace:*",
     "@weft/engine-tui": "workspace:*",
     "@weft/loom": "workspace:*",
-    "effect": "4.1.7",
+    "effect": "4.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-native": "0.88.1",
@@ -695,6 +693,16 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "effect": "^4.1.6"
+    "@effect/ui-opentui": "^4.2.0",
+    "@opentui/core": "^0.9.9",
+    "effect": "^4.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@opentui/core": {
+      "optional": true
+    },
+    "@effect/ui-opentui": {
+      "optional": true
+    }
   }
 }

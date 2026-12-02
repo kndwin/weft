@@ -1,7 +1,7 @@
 import { HStack } from "@weft/components/layout/stack"
 import { Select } from "@weft/components/select"
 import { Text } from "@weft/components/text"
-import { Mount } from "@effect/ui"
+import { Mount } from "effect/ui"
 import { Match } from "effect"
 import { getSeqAt } from "../../feature/timeline/timeline.pure.ts"
 import { Timeline } from "../../feature/timeline/timeline.view.ts"

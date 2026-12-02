@@ -58,7 +58,7 @@ export const SelectNative = <Msg>(
       Match.when(undefined, () => []),
       Match.orElse((text) => [TextNative(h, look, { weight: "semibold", children: text })])
     ),
-    Pressable(h, { onPress: options.onToggle, props: { disabled: options.disabled } })
+    Pressable(h, { ...(options.disabled !== true && { onPress: options.onToggle }) })
       .attr("role", "combobox")
       .attr("accessibilityLabel", options.label ?? "")
       .prop("accessibilityState", { expanded: open, disabled: options.disabled === true })

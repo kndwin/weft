@@ -30,7 +30,7 @@ export const AccordionNative = <Msg>(
       })
       return h.view.style(item.view as UiNative.ViewStyle).children(
         h.view.style(header.view as UiNative.ViewStyle).children(
-          Pressable(h, { onPress: options.onToggle?.(entry.value), props: { disabled: entry.disabled } })
+          Pressable(h, { ...(entry.disabled !== true && { onPress: options.onToggle?.(entry.value) }) })
             .attr("role", "button")
             .prop("accessibilityState", { expanded: open, disabled: entry.disabled === true })
             .style(trigger.view as UiNative.ViewStyle)

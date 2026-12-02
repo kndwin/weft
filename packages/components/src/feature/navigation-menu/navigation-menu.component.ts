@@ -1,8 +1,8 @@
 import type * as Recipe from "@weft/design-system/recipe"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { NavigationMenu as KitNavigationMenu } from "@effect/ui-kit/NavigationMenu"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { NavigationMenu as KitNavigationMenu } from "effect/ui/kit/NavigationMenu"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Match } from "effect"
 import { NavigationMenuWebRecipe } from "./navigation-menu.component.recipe.web.ts"
 

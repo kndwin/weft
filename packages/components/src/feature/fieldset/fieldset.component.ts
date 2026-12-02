@@ -1,7 +1,7 @@
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Fieldset as KitFieldset } from "@effect/ui-kit/Fieldset"
-import type { Html } from "@effect/ui/html"
-import type { Child, Input } from "@effect/ui/View"
+import { Fieldset as KitFieldset } from "effect/ui/kit/Fieldset"
+import type { Html } from "effect/ui/html"
+import type { Child, Input } from "effect/ui/View"
 import { Match } from "effect"
 import { FieldsetWebRecipe } from "./fieldset.component.recipe.web.ts"
 

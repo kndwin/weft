@@ -1,8 +1,8 @@
 import { Button } from "../../platform/button/button.component.ts"
 import { getRecipeClasses } from "@weft/engine-html-css/classes"
-import { Toolbar as KitToolbar } from "@effect/ui-kit/Toolbar"
-import type { Html } from "@effect/ui/html"
-import type { Child } from "@effect/ui/View"
+import { Toolbar as KitToolbar } from "effect/ui/kit/Toolbar"
+import type { Html } from "effect/ui/html"
+import type { Child } from "effect/ui/View"
 import { Array, Match } from "effect"
 
 import { ToolbarWebRecipe } from "./toolbar.component.recipe.web.ts"
