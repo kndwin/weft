@@ -1,6 +1,6 @@
 {
   "name": "@weft/loom",
-  "version": "0.0.30",
+  "version": "0.0.32",
   "description": "Loom: a playground and message scenarios for each Weft component.",
   "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
