@@ -1,6 +1,12 @@
 import type { TourModel } from "./tour.schema.ts"
 
-export const initialTour: TourModel = { file: "", collapsed: [], theme: "shadcn", mode: "light", platformMenu: false }
+export const initialTour: TourModel = {
+  file: "",
+  collapsed: [],
+  theme: "shadcn",
+  mode: "light",
+  platformMenu: false
+}
 
 export const tourTemplate = "login"
 

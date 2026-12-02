@@ -4,6 +4,9 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- docs: the introduction's file tree groups the recipes: `recipes/` holds the shared ones, and `web/`, `terminal/` and `native/` hold each platform's overrides, with the picked platform's highlighted. The tree scrolls sideways in a Scroll Area so whole file names show.
+- feat(components): File Tree takes `tags: "start"` to put row tags before the name, and `highlighted` paths to mark rows.
+- feat(components): File Tree takes `names: "full"` to show whole file names instead of truncating them; the introduction's file tree uses it and scrolls sideways.
 - Effect 4.2: Weft is built on `effect@4.2.0`. Effect UI now ships inside `effect`, so imports are `effect/ui`, `effect/ui/html` and `effect/ui/kit/*` (was `@effect/ui` and `@effect/ui-kit`), and `@effect/ui-opentui`, `@effect/ui-native` and `@effect/ui-devtools` come from npm at 4.2.0. The vendored submodule is gone, and `weft install` and the docs install from npm instead of pkg.pr.new snapshots.
 - Dialog, Alert Dialog, Drawer and Popover portal into a `<div>` (Effect UI 4.2's top layer), with `role="dialog"` on the popup.
 - Native components set their accessibility state themselves when disabled, so a disabled Switch, Checkbox, Toggle, Tabs, Select, Radio Group, Accordion, Collapsible or Menu item still reports whether it is checked, selected or expanded.

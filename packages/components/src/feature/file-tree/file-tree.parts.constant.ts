@@ -6,7 +6,7 @@ const FileTreeDescriptor = Kit.make({
     root: { states: {} },
     group: { states: {} },
     item: { states: {} },
-    row: { states: { selected: "[data-selected]", open: "[data-open]" } },
+    row: { states: { selected: "[data-selected]", open: "[data-open]", highlighted: "[data-highlighted]" } },
     chevron: { states: {} },
     name: { states: {} },
     tag: { states: {} }

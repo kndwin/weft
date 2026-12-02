@@ -3,9 +3,10 @@ import { CodeBlock } from "@weft/components/code-block"
 import { FileTree } from "@weft/components/file-tree"
 import { HStack, VStack } from "@weft/components/layout/stack"
 import { Menu } from "@weft/components/menu"
+import { ScrollArea } from "@weft/components/scroll-area"
 import { Text } from "@weft/components/text"
 import type { Input } from "effect/ui/View"
-import { Array, Match, Option, Order, Record, Schema } from "effect"
+import { Array, Match, Option, Record, Schema } from "effect"
 import { examples, reactExamples } from "../../platform/example/registry.constant.ts"
 import {
   platformEntries,
@@ -42,12 +43,6 @@ const border = "1px solid var(--gray-6)"
 const zooms: Readonly<Record<Platform, string>> = { web: "1", terminal: "0.9", ios: "0.75", android: "0.75" }
 
 const getVars = (model: TourModel) => getThemeVars({ theme: getTheme({ name: model.theme }), mode: model.mode })
-
-const getFiles = (recipe: string, platform: Platform) =>
-  Array.sort(
-    getRecipeFiles({ recipe, platform, sources: recipeSources }),
-    Order.mapInput(Order.Boolean, (file: { readonly name: string }) => file.name === `${recipe}.component.recipe.ts`)
-  )
 
 const Pick = TourDef.fragment((h, active: boolean, label: string, onPress: typeof TourMessageSchema.Type) =>
   Button(h, {
@@ -155,7 +150,26 @@ const Stage = TourDef.fragment((h, model: TourModel) =>
     )
 )
 
-const getRecipeTree = (platform: Platform) => tourRecipes.flatMap((recipe) => Array.reverse(getFiles(recipe, platform)))
+const recipeGroups = [
+  { folder: "recipes", platform: "web", shared: true },
+  { folder: "web", platform: "web", shared: false },
+  { folder: "terminal", platform: "terminal", shared: false },
+  { folder: "native", platform: "ios", shared: false }
+] as const
+
+const getFolderOf = (platform: Platform) =>
+  Match.value(platform).pipe(
+    Match.when("web", () => "web"),
+    Match.when("terminal", () => "terminal"),
+    Match.orElse(() => "native")
+  )
+
+const getGroupFiles = (group: (typeof recipeGroups)[number]) =>
+  tourRecipes.flatMap((recipe) =>
+    getRecipeFiles({ recipe, platform: group.platform, sources: recipeSources })
+      .filter((file) => (file.name === `${recipe}.component.recipe.ts`) === group.shared)
+      .map((file) => ({ ...file, path: `${tourPath}${group.folder}/${file.name}` }))
+  )
 
 const getMain = (platform: Platform, renderer: string) =>
   Match.value({ platform, renderer }).pipe(
@@ -209,7 +223,7 @@ const getTemplate = (platform: Platform, renderer: string) =>
 const getAppFiles = (platform: Platform, renderer: string) => [
   ...Option.toArray(getTemplate(platform, renderer)).map((file) => ({ ...file, path: `src/${file.name}` })),
   ...[getMain(platform, renderer)].map((file) => ({ ...file, path: `src/${file.name}` })),
-  ...getRecipeTree(platform).map((file) => ({ ...file, path: `${tourPath}${file.name}` }))
+  ...recipeGroups.flatMap(getGroupFiles)
 ]
 
 const getSelected = (model: TourModel, platform: Platform, renderer: string) => {
@@ -225,27 +239,41 @@ const getSelected = (model: TourModel, platform: Platform, renderer: string) => 
 const Tree = TourDef.fragment((h, model: TourModel) => {
   const files = getAppFiles(h.props.platform, h.props.renderer)
   const top = files.filter((file) => !file.path.startsWith(tourPath))
-  return h.div.children(
-    FileTree(h, {
-      label: "Project files",
-      nodes: [
-        {
-          name: "src",
-          children: [
-            {
-              name: tourFolders[0].slice("src/".length),
-              children: files.filter((file) => file.path.startsWith(tourPath)).map((file) => ({ name: file.name }))
-            },
-            ...top.map((file) => ({ name: file.name }))
-          ]
-        }
-      ],
-      expanded: ["src", tourFolders[0]].filter((folder) => !model.collapsed.includes(folder)),
-      selected: getSelected(model, h.props.platform, h.props.renderer)?.path,
-      onToggle: ({ path, open }) => TourMessageSchema.ToggledFolder({ path, open }),
-      onSelect: ({ path }) => TourMessageSchema.PickedFile({ file: path })
-    })
-  )
+  const current = `${tourPath}${getFolderOf(h.props.platform)}/`
+  return ScrollArea(h, {
+    key: "tour-files",
+    bare: true,
+    maxHeight: "680px",
+    label: "Project files",
+    children: [
+      FileTree(h, {
+        label: "Project files",
+        names: "full",
+        nodes: [
+          {
+            name: "src",
+            children: [
+              {
+                name: tourFolders[0].slice("src/".length),
+                children: recipeGroups.map((group) => ({
+                  name: group.folder,
+                  children: getGroupFiles(group).map((file) => ({ name: file.name }))
+                }))
+              },
+              ...top.map((file) => ({ name: file.name }))
+            ]
+          }
+        ],
+        expanded: ["src", tourFolders[0], ...recipeGroups.map((group) => `${tourPath}${group.folder}`)].filter(
+          (folder) => !model.collapsed.includes(folder)
+        ),
+        selected: getSelected(model, h.props.platform, h.props.renderer)?.path,
+        highlighted: files.filter((file) => file.path.startsWith(current)).map((file) => file.path),
+        onToggle: ({ path, open }) => TourMessageSchema.ToggledFolder({ path, open }),
+        onSelect: ({ path }) => TourMessageSchema.PickedFile({ file: path })
+      })
+    ]
+  })
 })
 
 const RecipeCode = TourDef.fragment((h, model: TourModel) =>

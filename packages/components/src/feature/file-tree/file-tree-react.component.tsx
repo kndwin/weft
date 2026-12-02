@@ -2,7 +2,7 @@ import * as ReactStyle from "@weft/engine-html-css/react-style"
 import { Match } from "effect"
 import type { ReactNode } from "react"
 import { FileTreeWebRecipe } from "./file-tree.component.recipe.web.ts"
-import type { FileTreeNode } from "./file-tree.schema.ts"
+import type { FileTreeNamesSchema, FileTreeNode, FileTreeTagsSchema } from "./file-tree.schema.ts"
 
 const Root = ReactStyle.make(FileTreeWebRecipe)("ul")
 const Group = ReactStyle.make(FileTreeWebRecipe, { slot: "group" })("ul")
@@ -29,15 +29,21 @@ export const FileTreeReact = ({
   nodes,
   expanded,
   selected,
+  highlighted,
   onToggle,
-  onSelect
+  onSelect,
+  names,
+  tags
 }: {
   readonly label: string
   readonly nodes: ReadonlyArray<FileTreeNode>
   readonly expanded: ReadonlyArray<string>
   readonly selected?: string | undefined
+  readonly highlighted?: ReadonlyArray<string> | undefined
   readonly onToggle?: ((path: string, open: boolean) => void) | undefined
   readonly onSelect?: ((path: string) => void) | undefined
+  readonly names?: typeof FileTreeNamesSchema.Type | undefined
+  readonly tags?: typeof FileTreeTagsSchema.Type | undefined
 }) => {
   const renderNode = (node: FileTreeNode, parent: string, level: number): ReactNode => {
     const path = getPath(parent, node.name)
@@ -63,6 +69,7 @@ export const FileTreeReact = ({
           data-path={path}
           data-selected={flagOf(picked)}
           data-open={flagOf(open)}
+          data-highlighted={flagOf((highlighted ?? []).includes(path))}
           onClick={() =>
             Match.value(folder).pipe(
               Match.when(true, () => onToggle?.(path, !open)),
@@ -71,8 +78,11 @@ export const FileTreeReact = ({
           }
         >
           <Chevron aria-hidden="true">{(folder && ((open && "▾") || "▸")) || ""}</Chevron>
-          <Name title={node.name}>{node.name}</Name>
-          {node.tag !== undefined && <Tag>{node.tag}</Tag>}
+          {tags === "start" && node.tag !== undefined && <Tag tags={tags}>{node.tag}</Tag>}
+          <Name names={names} title={node.name}>
+            {node.name}
+          </Name>
+          {tags !== "start" && node.tag !== undefined && <Tag tags={tags}>{node.tag}</Tag>}
         </Row>
         {open && <Group role="group">{(node.children ?? []).map((child) => renderNode(child, path, level + 1))}</Group>}
       </Item>
