@@ -48,3 +48,39 @@ export const AstryxMark = <Msg>(h: Html.H<Msg>, size = 16) =>
       h.line.attr("x1", "4.2").attr("y1", "7.5").attr("x2", "19.8").attr("y2", "16.5"),
       h.line.attr("x1", "4.2").attr("y1", "16.5").attr("x2", "19.8").attr("y2", "7.5")
     )
+
+const outline = <Msg>(h: Html.H<Msg>, size: number) =>
+  mark(h, "0 0 24 24", size)
+    .attr("fill", "none")
+    .attr("stroke", "currentColor")
+    .attr("stroke-width", "2")
+    .attr("stroke-linecap", "round")
+    .attr("stroke-linejoin", "round")
+
+export const WebMark = <Msg>(h: Html.H<Msg>, size = 16) =>
+  outline(h, size).children(
+    h.circle.attr("cx", "12").attr("cy", "12").attr("r", "9"),
+    h.path.attr("d", "M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18")
+  )
+
+export const TerminalMark = <Msg>(h: Html.H<Msg>, size = 16) =>
+  outline(h, size).children(
+    h.rect.attr("x", "3").attr("y", "4").attr("width", "18").attr("height", "16").attr("rx", "2"),
+    h.path.attr("d", "M7 9l3 3-3 3M12 15h5")
+  )
+
+export const AppleMark = <Msg>(h: Html.H<Msg>, size = 16) =>
+  outline(h, size).children(
+    h.path.attr(
+      "d",
+      "M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"
+    ),
+    h.path.attr("d", "M10 2c1 .5 2 2 2 5")
+  )
+
+export const AndroidMark = <Msg>(h: Html.H<Msg>, size = 16) =>
+  outline(h, size).children(
+    h.path.attr("d", "M4 17a8 8 0 0 1 16 0ZM7.5 10.5 5.5 7M16.5 10.5l2-3.5"),
+    h.circle.attr("cx", "9").attr("cy", "13.5").attr("r", ".6").attr("fill", "currentColor"),
+    h.circle.attr("cx", "15").attr("cy", "13.5").attr("r", ".6").attr("fill", "currentColor")
+  )

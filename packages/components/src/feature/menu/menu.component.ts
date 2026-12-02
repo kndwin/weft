@@ -21,7 +21,7 @@ export const Menu = <Msg>(
     readonly key?: string | undefined
   }
 ): Child<Msg> => {
-  const classes = getRecipeClasses({ recipe: MenuWebRecipe, props: {} })
+  const classes = getRecipeClasses({ recipe: MenuWebRecipe, props: { size: options.size ?? "2" } })
   const items = Array.filter(options.items, (entry): entry is MenuItem => entry !== "separator")
   return KitMenu(h, {
     ...Match.value(options.key).pipe(

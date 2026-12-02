@@ -14,7 +14,16 @@ import { platformTabs } from "../platforms/platforms.constant.ts"
 import { Blocks } from "../ui/blocks.view.ts"
 import { NoticeBlockSchema } from "../content/block.schema.ts"
 import { referenceReactNotice, templateReactNotice } from "./renderer-notice.constant.ts"
-import { AstryxMark, EffectMark, ReactMark, ShadcnMark } from "../ui/brand.view.ts"
+import {
+  AndroidMark,
+  AppleMark,
+  AstryxMark,
+  EffectMark,
+  ReactMark,
+  ShadcnMark,
+  TerminalMark,
+  WebMark
+} from "../ui/brand.view.ts"
 import { ComponentDocsPage } from "../../feature/component-docs/component-docs.view.ts"
 import { GetStartedPage } from "../../feature/get-started/get-started.view.ts"
 import { IntroductionPage } from "../../feature/introduction/introduction.view.ts"
@@ -68,6 +77,14 @@ const GitHubLink = (h: H) =>
 
 const WideLabel = (h: H, label: string) => LayoutSlot(h.span, { show: "wide" }).children(label)
 
+const PlatformMark = (h: H, platform: string) =>
+  Match.value(platform).pipe(
+    Match.when("terminal", () => TerminalMark(h)),
+    Match.when("ios", () => AppleMark(h)),
+    Match.when("android", () => AndroidMark(h)),
+    Match.orElse(() => WebMark(h))
+  )
+
 const PlatformMenu = (h: H, model: AppModel) =>
   Match.value(getPage({ route: model.route })?.area).pipe(
     Match.when(
@@ -84,7 +101,11 @@ const PlatformMenu = (h: H, model: AppModel) =>
                 AppMessageSchema.PickedPlatform({ platform })
               )
             ),
-          trigger: platformTabs.find((tab) => tab.value === model.route.search.platform)?.label ?? "Web",
+          trigger: [
+            PlatformMark(h, model.route.search.platform),
+            WideLabel(h, platformTabs.find((tab) => tab.value === model.route.search.platform)?.label ?? "Web")
+          ],
+          icon: (value) => PlatformMark(h, value).attr("style", "flex:none;margin-inline-end:0.5em"),
           items: platformTabs.map(({ value, label }) => ({ value, label }))
         })
       ]
