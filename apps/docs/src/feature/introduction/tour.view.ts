@@ -70,8 +70,17 @@ const Handle = TourDef.fragment((h, handle: TourHandle) =>
     .attr("aria-orientation", "vertical")
     .attr("aria-label", `Resize the ${handle} panel`)
     .attr("data-tour-handle", handle)
-    .attr("style", "flex:none;width:6px;margin-inline:-3px;z-index:1;cursor:col-resize;touch-action:none")
+    .attr(
+      "style",
+      "flex:none;width:10px;margin-inline:-5px;z-index:1;cursor:col-resize;touch-action:none;display:flex;align-items:center;justify-content:center"
+    )
     .on("pointerdown", TourMessageSchema.StartedResize({ handle }))
+    .children(
+      h.div.attr(
+        "style",
+        "width:4px;height:36px;border-radius:999px;background:var(--gray-7);box-shadow:0 0 0 2px var(--gray-1);pointer-events:none"
+      )
+    )
 )
 
 const Heading = TourDef.fragment((h, text: string) =>

@@ -4,7 +4,7 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
-- docs: the introduction's demo drops its heading and its own theme and mode buttons, following the theme picked in the header instead, and its three panels resize by dragging the edges between them.
+- docs: the introduction's demo drops its heading and its own theme and mode buttons, following the theme picked in the header instead, and its three panels resize by dragging the grips on the edges between them.
 - docs: the introduction's file tree groups the recipes: `recipes/` holds the shared ones, and `web/`, `terminal/` and `native/` hold each platform's overrides, with the picked platform's highlighted. The tree scrolls sideways in a Scroll Area so whole file names show.
 - feat(components): File Tree takes `tags: "start"` to put row tags before the name, and `highlighted` paths to mark rows.
 - feat(components): File Tree takes `names: "full"` to show whole file names instead of truncating them; the introduction's file tree uses it and scrolls sideways.
