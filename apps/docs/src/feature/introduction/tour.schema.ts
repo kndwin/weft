@@ -7,20 +7,14 @@ export const TourPropsSchema = Schema.Struct({ renderer: RendererSchema })
 export type TourProps = typeof TourPropsSchema.Type
 
 export const TourModelSchema = Schema.Struct({
-  step: Schema.Number,
+  recipe: Schema.String,
   theme: Schema.String,
-  mode: ModeSchema,
-  presses: Schema.Number
+  mode: ModeSchema
 })
 export type TourModel = typeof TourModelSchema.Type
 
 export const TourMessageSchema = UiSchema.TaggedEnum({
-  PickedStep: { step: Schema.Number },
+  PickedRecipe: { recipe: Schema.String },
   PickedTheme: { theme: Schema.String },
-  PickedMode: { mode: ModeSchema },
-  Pressed: {},
-  Restarted: {}
+  PickedMode: { mode: ModeSchema }
 })
-
-export const TourStepSchema = Schema.Struct({ title: Schema.String, text: Schema.String })
-export type TourStep = typeof TourStepSchema.Type

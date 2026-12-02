@@ -490,7 +490,9 @@ export const view = AppDef.view((h, model) => {
             children: [Sidebar(h, model, getPage(model))]
           })
         ),
-      LayoutContent(h.main).children(Content(h, model))
+      LayoutContent(h.main, { wide: getPage({ route: model.route })?.id === "introduction" }).children(
+        Content(h, model)
+      )
     )
 })
 

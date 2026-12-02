@@ -1,171 +1,157 @@
 import { Button } from "@weft/components/button"
 import { CodeBlock } from "@weft/components/code-block"
 import { Grid } from "@weft/components/layout/grid"
-import { Section } from "@weft/components/layout/section"
 import { HStack, VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
+import type { Input } from "@effect/ui/View"
 import { Array, Match, Option } from "effect"
+import { examples, reactExamples } from "../../platform/example/registry.constant.ts"
 import { platformEntries, recipeSources } from "../../platform/platforms/platforms.constant.ts"
 import { getRecipeFiles } from "../../platform/platforms/platforms.pure.ts"
 import type { Platform } from "../../platform/platforms/platforms.schema.ts"
 import { PlatformPreview } from "../../platform/platforms/platforms.view.ts"
+import { ReactExamplePreview } from "../../platform/react-preview/react-preview.command.ts"
 import { getTheme, getThemeVars } from "../../platform/theme/theme.pure.ts"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { mapVarsToInlineStyle } from "../theme-builder/customize.pure.map.ts"
-import { effectUiUsage, reactUsage, themeConfigCode, tourSteps } from "./tour.constant.ts"
+import { tourLead, tourRecipes, tourTemplate, tourTitle } from "./tour.constant.ts"
 import { TourDef } from "./tour.define.ts"
 import { type TourModel, TourMessageSchema } from "./tour.schema.ts"
 
-const entry = platformEntries["button"]
-const specimens = (entry?.showcase ?? []).slice(0, 3)
+const entry = platformEntries[tourTemplate]
+const border = "1px solid var(--gray-6)"
 
 const getVars = (model: TourModel) => getThemeVars({ theme: getTheme({ name: model.theme }), mode: model.mode })
 
-const getOverride = (platform: Platform) =>
-  getRecipeFiles({ recipe: "button", platform, sources: recipeSources }).slice(0, 1)
-
-const StepPills = TourDef.fragment((h, model: TourModel) =>
-  HStack(h.div, { gap: "2", wrap: true }).children(
-    ...tourSteps.map((step, index) =>
-      Button(h, {
-        size: "1",
-        tone: Match.value(index === model.step).pipe(
-          Match.when(true, () => "primary" as const),
-          Match.orElse(() => "neutral" as const)
-        ),
-        pressed: index === model.step,
-        onPress: TourMessageSchema.PickedStep({ step: index }),
-        children: [Text(h.span, { tone: "muted", mono: true }).children(`${index + 1}`), ` ${step.title}`]
-      })
+const getFiles = (recipe: string) => [
+  ...getRecipeFiles({ recipe, platform: undefined, sources: recipeSources }),
+  ...(["web", "terminal", "ios"] as const).flatMap((platform) =>
+    getRecipeFiles({ recipe, platform, sources: recipeSources }).filter(
+      (file) => file.name !== `${recipe}.component.recipe.ts`
     )
   )
+]
+
+const Pick = TourDef.fragment((h, active: boolean, label: string, onPress: typeof TourMessageSchema.Type) =>
+  Button(h, {
+    size: "1",
+    tone: Match.value(active).pipe(
+      Match.when(true, () => "primary" as const),
+      Match.orElse(() => "ghost" as const)
+    ),
+    pressed: active,
+    onPress,
+    children: label
+  })
 )
 
-const ThemePicker = TourDef.fragment((h, model: TourModel) =>
-  HStack(h.div, { gap: "2", wrap: true, align: "center" }).children(
+const Controls = TourDef.fragment((h, model: TourModel) =>
+  HStack(h.div, { gap: "1", wrap: true, align: "center" }).children(
     ...themes.map((theme) =>
-      Button(h, {
-        size: "1",
-        tone: Match.value(theme.name === model.theme).pipe(
-          Match.when(true, () => "primary" as const),
-          Match.orElse(() => "neutral" as const)
-        ),
-        pressed: theme.name === model.theme,
-        onPress: TourMessageSchema.PickedTheme({ theme: theme.name }),
-        children: theme.name
+      Pick(h, theme.name === model.theme, theme.name, TourMessageSchema.PickedTheme({ theme: theme.name }))
+    ),
+    Text(h.span, { tone: "muted" }).children("·"),
+    ...(["light", "dark"] as const).map((mode) =>
+      Pick(h, mode === model.mode, mode, TourMessageSchema.PickedMode({ mode }))
+    )
+  )
+)
+
+const Label = TourDef.fragment((h, text: string) =>
+  Text(h.p, { size: "1", tone: "muted", mono: true, caps: true }).attr("style", "margin:0 0 12px").children(text)
+)
+
+const Cell = TourDef.fragment((h, label: string, content: Input<typeof TourMessageSchema.Type, never>) =>
+  h.div
+    .attr("style", "padding:16px;min-width:0;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--gray-6)")
+    .children(Label(h, label), content)
+)
+
+const Web = TourDef.fragment((h) =>
+  Match.value(h.props.renderer).pipe(
+    Match.when("react", () =>
+      Option.match(Option.fromNullishOr(reactExamples.find((e) => e.page === tourTemplate)), {
+        onNone: () => h.div,
+        onSome: (example) => h.div.onMount(ReactExamplePreview({ id: example.id }))
       })
     ),
-    ...(["light", "dark"] as const).map((mode) =>
-      Button(h, {
-        size: "1",
-        tone: Match.value(mode === model.mode).pipe(
-          Match.when(true, () => "primary" as const),
-          Match.orElse(() => "ghost" as const)
-        ),
-        pressed: mode === model.mode,
-        onPress: TourMessageSchema.PickedMode({ mode }),
-        children: mode
+    Match.orElse(() =>
+      Option.match(Option.fromNullishOr(examples.find((e) => e.page === tourTemplate)), {
+        onNone: () => h.div,
+        onSome: (example) => h.div.children(example.component(h, { key: `tour-${example.id}` }))
       })
     )
   )
 )
 
-const WebButtons = TourDef.fragment((h, model: TourModel) =>
-  VStack(h.div, { gap: "3", align: "center" }).children(
-    HStack(h.div, { gap: "2", wrap: true, justify: "center" }).children(
-      Button(h, { tone: "primary", onPress: TourMessageSchema.Pressed(), children: "Save" }),
-      Button(h, { tone: "neutral", children: "Cancel" }),
-      Button(h, { tone: "danger", children: "Delete" })
-    ),
-    Text(h.p, { size: "1", tone: "muted" }).children(`Saves: ${model.presses}`)
-  )
-)
-
-const Stage = TourDef.fragment((h, model: TourModel, platform: Platform) =>
-  Section(h.div, { surface: "base", pad: "6" })
+const Stage = TourDef.fragment((h, model: TourModel, platform: Platform, zoom: string) =>
+  h.div
+    .attr("data-tour-stage", platform)
     .attr(
       "style",
-      `${mapVarsToInlineStyle({ vars: getVars(model) })};height:100%;min-width:0;overflow:hidden;display:grid;place-items:center`
+      `${mapVarsToInlineStyle({ vars: getVars(model) })};flex:1;display:grid;place-items:center;background:var(--gray-2);border-radius:var(--radius-3,8px);padding:16px;min-width:0;overflow:hidden`
     )
-    .attr("data-tour-stage", platform)
     .children(
-      PlatformPreview(h, {
-        platform,
-        vars: getVars(model),
-        name: "Button",
-        entry,
-        specimens,
-        key: `tour-${platform}`,
-        page: "button",
-        web: () => WebButtons(h, model)
-      })
-    )
-)
-
-const zooms: Readonly<Record<Platform, string>> = { web: "1", terminal: "0.8", ios: "0.5", android: "0.5" }
-
-const Scaled = TourDef.fragment((h, model: TourModel, platform: Platform) =>
-  h.div.attr("style", `zoom:${zooms[platform]};min-width:0;height:100%`).children(Stage(h, model, platform))
-)
-
-const getCode = (model: TourModel, renderer: string) =>
-  Match.value(model.step).pipe(
-    Match.when(0, () => getRecipeFiles({ recipe: "button", platform: undefined, sources: recipeSources })),
-    Match.when(1, () => [...getOverride("web"), ...getOverride("terminal"), ...getOverride("ios")]),
-    Match.when(2, () => [{ name: "weft.config.ts", code: themeConfigCode }]),
-    Match.orElse(() =>
-      Match.value(renderer).pipe(
-        Match.when("react", () => [
-          { name: "actions.tsx", code: reactUsage },
-          { name: "actions.ts", code: effectUiUsage }
-        ]),
-        Match.orElse(() => [
-          { name: "actions.ts", code: effectUiUsage },
-          { name: "actions.tsx", code: reactUsage }
-        ])
+      h.div.attr("style", `zoom:${zoom};max-width:100%`).children(
+        PlatformPreview(h, {
+          platform,
+          vars: getVars(model),
+          name: "Login",
+          entry,
+          specimens: entry?.showcase ?? [],
+          page: tourTemplate,
+          key: `tour-${platform}`,
+          web: () => Web(h)
+        })
       )
     )
-  )
-
-const Preview = TourDef.fragment((h, model: TourModel) =>
-  Match.value(model.step).pipe(
-    Match.when(1, () =>
-      Grid(h.div, { columns: "3", gap: "3", stack: true }).children(
-        ...(["web", "terminal", "ios"] as const).map((platform) => Scaled(h, model, platform))
-      )
-    ),
-    Match.orElse(() => Stage(h, model, "web"))
-  )
 )
 
-export const view = TourDef.view((h, model) => {
-  const step = tourSteps[model.step] ?? tourSteps[0]!
-  const files = getCode(model, h.props.renderer)
-  return Section(h.section, { surface: "card" }).children(
-    Section(h.div, { pad: "4", gap: "3", divided: true }).children(
-      StepPills(h, model),
-      HStack(h.div, { justify: "between", align: "start", gap: "4" }).children(
-        Text(h.p).children(step.text),
-        Button(h, { size: "1", tone: "ghost", onPress: TourMessageSchema.Restarted(), children: "Start over ↺" })
-      ),
-      ...Match.value(model.step).pipe(
-        Match.when(2, () => [ThemePicker(h, model)]),
-        Match.orElse(() => [])
+const RecipeCode = TourDef.fragment((h, model: TourModel) => {
+  const files = getFiles(model.recipe)
+  return VStack(h.div, { gap: "3" }).children(
+    HStack(h.div, { gap: "1", wrap: true }).children(
+      ...tourRecipes.map(({ value, label }) =>
+        Pick(h, value === model.recipe, label, TourMessageSchema.PickedRecipe({ recipe: value }))
       )
     ),
-    Section(h.div, { pad: "4", gap: "4" }).children(
-      Preview(h, model),
-      Option.match(Array.head(files), {
-        onNone: () => h.div,
-        onSome: (first) =>
+    Option.match(Array.head(files), {
+      onNone: () => h.div,
+      onSome: (first) =>
+        h.div.attr("style", "max-height:760px;overflow:auto").children(
           CodeBlock(h, {
-            key: `tour-code-${model.step}-${h.props.renderer}`,
+            key: `tour-code-${model.recipe}`,
             code: first.code,
             files,
-            lineNumbers: true,
-            collapsible: true
+            lineNumbers: true
           })
-      })
-    )
+        )
+    })
   )
 })
+
+export const view = TourDef.view((h, model) =>
+  VStack(h.section, { gap: "3" })
+    .attr("data-tour", "")
+    .children(
+      HStack(h.div, { justify: "between", align: "end", gap: "4", wrap: true }).children(
+        VStack(h.div, { gap: "1" }).children(
+          Text(h.h2, { size: "5", weight: "semibold" }).children(tourTitle),
+          Text(h.p, { size: "2", tone: "muted" }).children(tourLead)
+        ),
+        Controls(h, model)
+      ),
+      Grid(h.div, { columns: "2", stack: true })
+        .attr("style", `background:var(--gray-1);border:${border};border-radius:var(--radius-4,12px);overflow:hidden`)
+        .children(
+          Cell(h, "Recipe", RecipeCode(h, model)),
+          h.div.children(
+            Grid(h.div, { columns: "2", stack: true }).children(
+              Cell(h, "Web", Stage(h, model, "web", "0.85")),
+              Cell(h, "iOS", Stage(h, model, "ios", "0.6"))
+            ),
+            Cell(h, "Terminal", Stage(h, model, "terminal", "0.8"))
+          )
+        )
+    )
+)
