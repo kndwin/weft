@@ -11,9 +11,7 @@ export const order = 1
 
 type Lane = "todo" | "doing" | "done"
 
-type Card = { id: string; label: string }
-
-type Board = Record<Lane, ReadonlyArray<Card>>
+type Board = Record<Lane, ReadonlyArray<{ id: string; label: string }>>
 
 const lanes: ReadonlyArray<{ id: Lane; title: string }> = [
   { id: "todo", title: "To do" },
@@ -34,7 +32,7 @@ const initialBoard: Board = {
   done: [{ id: "rename", label: "Rename to Weft" }]
 }
 
-const moveWithin = (cards: ReadonlyArray<Card>, from: number, to: number) => {
+const moveWithin = (cards: Board[Lane], from: number, to: number) => {
   const next = [...cards]
   const [card] = next.splice(from, 1)
   if (card === undefined) {

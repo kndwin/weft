@@ -9,17 +9,7 @@ import type { Look } from "@weft/design-system/resolve-schema"
 import { Fragment, useState } from "react"
 import { Pressable, View } from "react-native"
 
-type Message = {
-  readonly id: string
-  readonly from: string
-  readonly subject: string
-  readonly body: string
-  readonly time: string
-  readonly received: string
-  readonly unread: boolean
-}
-
-const initialMessages: ReadonlyArray<Message> = [
+const initialMessages = [
   {
     id: "1",
     from: "Grace Hopper",
@@ -57,6 +47,8 @@ const initialMessages: ReadonlyArray<Message> = [
     unread: false
   }
 ]
+
+type Message = (typeof initialMessages)[number]
 
 const getWeight = (unread: boolean) => (unread && "semibold") || "regular"
 

@@ -9,16 +9,7 @@ import { TextReactTui } from "@weft/components/text-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
 import { useState } from "react"
 
-type Message = {
-  readonly id: string
-  readonly from: string
-  readonly subject: string
-  readonly body: string
-  readonly time: string
-  readonly unread: boolean
-}
-
-const initialMessages: ReadonlyArray<Message> = [
+const initialMessages = [
   {
     id: "1",
     from: "Grace Hopper",
@@ -52,6 +43,8 @@ const initialMessages: ReadonlyArray<Message> = [
     unread: false
   }
 ]
+
+type Message = (typeof initialMessages)[number]
 
 const getGlyph = (on: boolean, glyph: string) => (on && glyph) || " "
 

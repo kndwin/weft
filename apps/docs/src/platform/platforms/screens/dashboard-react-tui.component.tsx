@@ -16,21 +16,7 @@ type Range = (typeof ranges)[number]
 
 type Tab = "all" | "mentions"
 
-type Stat = {
-  readonly label: string
-  readonly value: string
-  readonly delta: string
-  readonly up: boolean
-}
-
-type Event = {
-  readonly who: string
-  readonly what: string
-  readonly when: string
-  readonly mention: boolean
-}
-
-const stats: ReadonlyArray<Stat> = [
+const stats = [
   { label: "Revenue", value: "$54,120", delta: "+11.6%", up: true },
   { label: "Active users", value: "9,860", delta: "+6.1%", up: true },
   { label: "Conversion", value: "3.1%", delta: "+0.4%", up: true },
@@ -43,7 +29,7 @@ const goals = [
   { label: "Support replies under 1h", value: 91 }
 ]
 
-const activity: ReadonlyArray<Event> = [
+const activity = [
   {
     who: "Grace Hopper",
     what: "upgraded to the Team plan",
@@ -69,6 +55,10 @@ const activity: ReadonlyArray<Event> = [
     mention: true
   }
 ]
+
+type Stat = (typeof stats)[number]
+
+type Event = (typeof activity)[number]
 
 const otherTab: Record<Tab, Tab> = { all: "mentions", mentions: "all" }
 

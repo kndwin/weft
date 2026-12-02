@@ -30,15 +30,7 @@ type Sort = (typeof sorts)[number]["value"]
 
 type Tab = (typeof tabs)[number]
 
-type Product = {
-  readonly name: string
-  readonly category: Category
-  readonly label: string
-  readonly price: number
-  readonly inCart: number
-}
-
-const initialProducts: ReadonlyArray<Product> = [
+const initialProducts = [
   {
     name: "Weft tote bag",
     category: "accessories",
@@ -83,13 +75,15 @@ const initialProducts: ReadonlyArray<Product> = [
   }
 ]
 
+type Product = (typeof initialProducts)[number]
+
 const sorters: Record<
   Sort,
   (products: ReadonlyArray<Product>) => ReadonlyArray<Product>
 > = {
   featured: (products) => products,
-  low: (products) => [...products].sort((a, b) => a.price - b.price),
-  high: (products) => [...products].sort((a, b) => b.price - a.price)
+  low: (products) => products.toSorted((a, b) => a.price - b.price),
+  high: (products) => products.toSorted((a, b) => b.price - a.price)
 }
 
 const getVisible = (

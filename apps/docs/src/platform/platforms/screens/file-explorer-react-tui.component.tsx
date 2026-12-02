@@ -5,32 +5,18 @@ import { TextReactTui } from "@weft/components/text-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
 import { useState } from "react"
 
-type Entry = {
-  readonly name: string
-  readonly size: number
-  readonly folder: boolean
-  readonly modified: string
-}
-
-type Column = {
-  readonly name: string
-  readonly width: number
-  readonly grow: number
-  readonly entries: ReadonlyArray<Entry>
-}
-
 type Status = "idle" | "opened" | "downloaded"
 
 type State = "idle" | "open" | "selected"
 
-const folder = (name: string): Entry => ({
+const folder = (name: string) => ({
   name,
   size: 0,
   folder: true,
   modified: ""
 })
 
-const columns: ReadonlyArray<Column> = [
+const columns = [
   {
     name: "weft",
     width: 20,
@@ -67,6 +53,10 @@ const columns: ReadonlyArray<Column> = [
     ]
   }
 ]
+
+type Column = (typeof columns)[number]
+
+type Entry = Column["entries"][number]
 
 const path = ["packages", "components"]
 

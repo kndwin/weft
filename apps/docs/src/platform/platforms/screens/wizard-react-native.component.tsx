@@ -71,15 +71,6 @@ const Step = ({
   )
 }
 
-type Form = {
-  readonly fullName: string
-  readonly email: string
-  readonly workspaceName: string
-  readonly workspaceUrl: string
-  readonly teamSize: string
-  readonly plan: string
-}
-
 const Body = ({
   look,
   step,
@@ -87,7 +78,14 @@ const Body = ({
 }: {
   readonly look: Look
   readonly step: number
-  readonly form: Form
+  readonly form: {
+    readonly fullName: string
+    readonly email: string
+    readonly workspaceName: string
+    readonly workspaceUrl: string
+    readonly teamSize: string
+    readonly plan: string
+  }
 }) => {
   if (step === 0) {
     return (
@@ -162,7 +160,7 @@ const Body = ({
 }
 
 export const Wizard = ({ look }: { readonly look: Look }) => {
-  const form: Form = {
+  const form = {
     fullName: "Ada Lovelace",
     email: "ada@example.com",
     workspaceName: "",

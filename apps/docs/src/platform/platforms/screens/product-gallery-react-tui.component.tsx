@@ -25,14 +25,7 @@ type Category = (typeof categories)[number]["value"]
 
 type Sort = (typeof sorts)[number]["value"]
 
-type Product = {
-  readonly name: string
-  readonly category: Category
-  readonly price: number
-  readonly inCart: number
-}
-
-const initialProducts: ReadonlyArray<Product> = [
+const initialProducts = [
   { name: "Weft tote bag", category: "accessories", price: 24, inCart: 1 },
   { name: "Token contract poster", category: "prints", price: 18, inCart: 1 },
   { name: "Warp and weft tee", category: "apparel", price: 32, inCart: 0 },
@@ -40,6 +33,8 @@ const initialProducts: ReadonlyArray<Product> = [
   { name: "Dark mode hoodie", category: "apparel", price: 58, inCart: 0 },
   { name: "Woven grid print", category: "prints", price: 40, inCart: 0 }
 ]
+
+type Product = (typeof initialProducts)[number]
 
 const hints = [
   "←↑↓→ move",
@@ -54,8 +49,8 @@ const sorters: Record<
   (products: ReadonlyArray<Product>) => ReadonlyArray<Product>
 > = {
   featured: (products) => products,
-  low: (products) => [...products].sort((a, b) => a.price - b.price),
-  high: (products) => [...products].sort((a, b) => b.price - a.price)
+  low: (products) => products.toSorted((a, b) => a.price - b.price),
+  high: (products) => products.toSorted((a, b) => b.price - a.price)
 }
 
 const getVisible = (

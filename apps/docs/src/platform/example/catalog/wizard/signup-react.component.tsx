@@ -29,7 +29,11 @@ const plans = [
   { value: "business", label: "Business: $16 per person, with SSO" }
 ]
 
-type Form = {
+type Errors = Partial<
+  Record<"email" | "password" | "workspace" | "terms", string | undefined>
+>
+
+const initial: {
   step: number
   email: string
   password: string
@@ -40,13 +44,7 @@ type Form = {
   terms: boolean
   attempted: boolean
   done: boolean
-}
-
-type Errors = Partial<
-  Record<"email" | "password" | "workspace" | "terms", string | undefined>
->
-
-const initial: Form = {
+} = {
   step: 0,
   email: "",
   password: "",
@@ -58,6 +56,8 @@ const initial: Form = {
   attempted: false,
   done: false
 }
+
+type Form = typeof initial
 
 const errorsByStep: Record<number, (form: Form) => Errors> = {
   0: (form) => ({

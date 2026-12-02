@@ -5,20 +5,7 @@ import type { Look } from "@weft/design-system/resolve-schema"
 import { useState } from "react"
 import { Pressable, View } from "react-native"
 
-type Card = { readonly id: string; readonly label: string }
-
-type Lane = {
-  readonly id: string
-  readonly title: string
-  readonly cards: ReadonlyArray<Card>
-}
-
-type Board = {
-  readonly lanes: ReadonlyArray<Lane>
-  readonly moving: string
-}
-
-const initialLanes: ReadonlyArray<Lane> = [
+const initialLanes = [
   {
     id: "todo",
     title: "To do",
@@ -42,6 +29,12 @@ const initialLanes: ReadonlyArray<Lane> = [
     cards: [{ id: "rename", label: "Rename to Weft" }]
   }
 ]
+
+type Lane = (typeof initialLanes)[number]
+
+const initialBoard = { lanes: initialLanes, moving: "" }
+
+type Board = typeof initialBoard
 
 const getLaneIndex = (board: Board) =>
   Math.max(

@@ -143,7 +143,7 @@ export const ProductGallery = () => {
         (category === "all" || p.category === category) &&
         p.name.toLowerCase().includes(search)
     )
-    .sort(compare[sort] ?? compare.featured)
+    .toSorted(compare[sort] ?? compare.featured)
   const total = cart
     .map((id) => products.find((p) => p.id === id)?.price ?? 0)
     .reduce((sum, price) => sum + price, 0)

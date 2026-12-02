@@ -54,17 +54,19 @@ const getMovedTab = (tab: Tab, delta: number) =>
 const getToggled = (values: ReadonlyArray<boolean>, at: number) =>
   values.map((value, index) => (index === at) !== value)
 
-type PaneProps = {
+const Profile = ({
+  look,
+  focus,
+  displayName,
+  bio,
+  language
+}: {
   readonly look: Look
   readonly focus: number
   readonly displayName: string
   readonly bio: string
   readonly language: string
-  readonly checked: ReadonlyArray<boolean>
-  readonly density: string
-}
-
-const Profile = ({ look, focus, displayName, bio, language }: PaneProps) => (
+}) => (
   <>
     <box style={{ flexDirection: "row", gap: 2, alignItems: "center" }}>
       <AvatarReactTui look={look} name={displayName} />
@@ -108,7 +110,15 @@ const Profile = ({ look, focus, displayName, bio, language }: PaneProps) => (
   </>
 )
 
-const Notifications = ({ look, focus, checked }: PaneProps) => (
+const Notifications = ({
+  look,
+  focus,
+  checked
+}: {
+  readonly look: Look
+  readonly focus: number
+  readonly checked: ReadonlyArray<boolean>
+}) => (
   <>
     {notifications.map((item, index) => (
       <box key={item.label} style={{ flexDirection: "column" }}>
@@ -128,7 +138,13 @@ const Notifications = ({ look, focus, checked }: PaneProps) => (
   </>
 )
 
-const Appearance = ({ look, density }: PaneProps) => (
+const Appearance = ({
+  look,
+  density
+}: {
+  readonly look: Look
+  readonly density: string
+}) => (
   <RadioGroupReactTui
     look={look}
     label="Density"

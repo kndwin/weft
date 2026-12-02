@@ -10,23 +10,19 @@ const tabs = ["Recents", "Browse", "Shared"] as const
 
 type Tab = (typeof tabs)[number]
 
-type File = {
-  readonly name: string
-  readonly size: number
-  readonly modified: string
-}
-
 const folder = "components"
 
 const parent = "packages"
 
 const where = "weft/packages/components"
 
-const files: ReadonlyArray<File> = [
+const files = [
   { name: "button.component.ts", size: 2, modified: "Tue" },
   { name: "contract.token.ts", size: 3, modified: "Today, 11:02" },
   { name: "select.component.ts", size: 4, modified: "Mon" }
 ]
+
+type File = (typeof files)[number]
 
 const total = files.reduce((sum, entry) => sum + entry.size, 0)
 

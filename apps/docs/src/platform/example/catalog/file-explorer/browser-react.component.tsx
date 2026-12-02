@@ -13,15 +13,7 @@ import { Fragment, useState } from "react"
 export const title = "Column browser"
 export const order = 1
 
-type Node = {
-  name: string
-  parent: string | null
-  folder: boolean
-  size: string
-  modified: string
-}
-
-const folder = (name: string, parent: string | null): Node => ({
+const folder = (name: string, parent: string | null) => ({
   name,
   parent,
   folder: true,
@@ -34,9 +26,9 @@ const file = (
   parent: string,
   size: string,
   modified: string
-): Node => ({ name, parent, folder: false, size, modified })
+) => ({ name, parent, folder: false, size, modified })
 
-const nodes: Record<string, Node> = {
+const nodes: Record<string, ReturnType<typeof folder>> = {
   root: folder("weft", null),
   apps: folder("apps", "root"),
   packages: folder("packages", "root"),
@@ -60,7 +52,7 @@ const getName = (id: string) => nodes[id]?.name ?? ""
 const getChildren = (parent: string) =>
   Object.keys(nodes)
     .filter((id) => nodes[id]?.parent === parent)
-    .sort(
+    .toSorted(
       (a, b) =>
         Number(!nodes[a]?.folder) - Number(!nodes[b]?.folder) ||
         getName(a).localeCompare(getName(b))
