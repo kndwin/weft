@@ -1,16 +1,15 @@
 import { CodeBlock } from "@weft/components/code-block"
 import { DeviceFrame } from "@weft/components/device-frame"
 import { Center } from "@weft/components/layout/center"
-import { Tabs } from "@weft/components/tabs"
 import { Text } from "@weft/components/text"
 import type { Html } from "@effect/ui/html"
 import type { Child, Input } from "@effect/ui/View"
-import { Array, Match, Option, Schema } from "effect"
+import { Array, Match, Option } from "effect"
 import { LivePreview } from "../live-preview/live-preview.component.ts"
 import type { Vars } from "../theme/theme.schema.ts"
-import { platformEntries, platformTabs, recipeSources } from "./platforms.constant.ts"
+import { platformEntries, recipeSources } from "./platforms.constant.ts"
 import { getRecipeFiles } from "./platforms.pure.ts"
-import { type Platform, type PlatformEntry, PlatformSchema, type Specimen } from "./platforms.schema.ts"
+import { type Platform, type PlatformEntry, type Specimen } from "./platforms.schema.ts"
 
 const Placeholder = <Msg>(h: Html.H<Msg>, text: string) =>
   Center(h.div)
@@ -115,30 +114,18 @@ export const PlatformsSection = <Msg>(
     readonly name: string
     readonly entry: PlatformEntry | undefined
     readonly web: () => Input<Msg, never>
-    readonly onSelect: (platform: Platform) => Msg
   }
 ) =>
-  Tabs(h, {
-    key: "platform-tabs",
-    label: "Platform",
-    value: options.platform,
-    onSelect: ({ value }) =>
-      Option.getOrUndefined(Option.map(Schema.decodeUnknownOption(PlatformSchema)(value), options.onSelect)),
-    tabs: platformTabs.map(({ value, label }) => ({
-      value,
-      label,
-      content: [
-        PlatformPreview(h, {
-          platform: value,
-          vars: options.vars,
-          name: options.name,
-          entry: options.entry,
-          specimens: options.entry?.showcase ?? [],
-          web: options.web
-        })
-      ]
-    }))
-  })
+  h.div.children(
+    PlatformPreview(h, {
+      platform: options.platform,
+      vars: options.vars,
+      name: options.name,
+      entry: options.entry,
+      specimens: options.entry?.showcase ?? [],
+      web: options.web
+    })
+  )
 
 export const RecipeCode = <Msg>(h: Html.H<Msg>, options: { readonly platform: Platform; readonly recipe: string }) => {
   const files = getRecipeFiles({ recipe: options.recipe, platform: options.platform, sources: recipeSources })

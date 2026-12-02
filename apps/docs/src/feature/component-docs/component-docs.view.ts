@@ -46,7 +46,6 @@ export const ComponentDocsPage = <Msg>(
     readonly vars: Vars
     readonly platform: Platform
     readonly renderer: Renderer
-    readonly onPlatform: (platform: Platform) => Msg
   }
 ) => {
   const pageExamples = examples.filter((e) => e.page === page.id)
@@ -116,8 +115,7 @@ export const ComponentDocsPage = <Msg>(
       vars: options.vars,
       name: page.title,
       entry,
-      web: () => Match.value(options.renderer).pipe(Match.when("react", reactPreview), Match.orElse(effectUiPreview)),
-      onSelect: options.onPlatform
+      web: () => Match.value(options.renderer).pipe(Match.when("react", reactPreview), Match.orElse(effectUiPreview))
     }),
     ...Match.value(options.renderer).pipe(
       Match.when("react", () =>

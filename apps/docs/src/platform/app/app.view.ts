@@ -9,7 +9,8 @@ import { Text } from "@weft/components/text"
 import { Head } from "@effect/ui"
 import { type Html, HtmlHead } from "@effect/ui/html"
 import { Array, Match, Option, Schema } from "effect"
-import { RendererSchema } from "../platforms/platforms.schema.ts"
+import { PlatformSchema, RendererSchema } from "../platforms/platforms.schema.ts"
+import { platformTabs } from "../platforms/platforms.constant.ts"
 import { Blocks } from "../ui/blocks.view.ts"
 import { NoticeBlockSchema } from "../content/block.schema.ts"
 import { referenceReactNotice, templateReactNotice } from "./renderer-notice.constant.ts"
@@ -65,6 +66,32 @@ const GitHubLink = (h: H) =>
     .attr("target", "_blank")
     .children("GitHub")
 
+const WideLabel = (h: H, label: string) => LayoutSlot(h.span, { show: "wide" }).children(label)
+
+const PlatformMenu = (h: H, model: AppModel) =>
+  Match.value(getPage({ route: model.route })?.area).pipe(
+    Match.when(
+      (area) => area === "Components" || area === "Templates",
+      () => [
+        Menu(h, {
+          key: "platform-menu",
+          size: "1",
+          open: model.platformMenu,
+          onOpenChange: ({ open }) => AppMessageSchema.ChangedPlatformMenu({ open }),
+          onPick: ({ value }) =>
+            Option.getOrUndefined(
+              Option.map(Schema.decodeUnknownOption(PlatformSchema)(value), (platform) =>
+                AppMessageSchema.PickedPlatform({ platform })
+              )
+            ),
+          trigger: platformTabs.find((tab) => tab.value === model.route.search.platform)?.label ?? "Web",
+          items: platformTabs.map(({ value, label }) => ({ value, label }))
+        })
+      ]
+    ),
+    Match.orElse(() => [])
+  )
+
 const Header = AppDef.fragment((h, model: AppModel) =>
   LayoutHeader(h.header).children(
     HStack(h.div, { gap: "2", align: "center" }).children(
@@ -101,6 +128,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
           Match.orElse(() => "☀")
         )
       }),
+      ...PlatformMenu(h, model),
       Menu(h, {
         key: "renderer-menu",
         size: "1",
@@ -113,8 +141,8 @@ const Header = AppDef.fragment((h, model: AppModel) =>
             )
           ),
         trigger: Match.value(model.route.search.renderer).pipe(
-          Match.when("react", () => [ReactMark(h), "React"]),
-          Match.orElse(() => [EffectMark(h), "Effect UI"])
+          Match.when("react", () => [ReactMark(h), WideLabel(h, "React")]),
+          Match.orElse(() => [EffectMark(h), WideLabel(h, "Effect UI")])
         ),
         icon: (value) =>
           Match.value(value)
@@ -146,7 +174,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
               Match.when("astryx", () => AstryxMark(h)),
               Match.orElse(() => ShadcnMark(h))
             ),
-            `Theme: ${model.route.search.theme}`
+            WideLabel(h, `Theme: ${model.route.search.theme}`)
           ])
         ),
         children: [
@@ -328,8 +356,7 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
           ...getOverrides({ choices: model.choices, themes, theme: base, mode })
         },
         platform: model.route.search.platform,
-        renderer: model.route.search.renderer,
-        onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
+        renderer: model.route.search.renderer
       })
     },
     Template: () => {
@@ -342,8 +369,7 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
           ...getOverrides({ choices: model.choices, themes, theme: base, mode })
         },
         platform: model.route.search.platform,
-        renderer: model.route.search.renderer,
-        onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform })
+        renderer: model.route.search.renderer
       })
       return Match.value(hasReactTemplate(page.id)).pipe(
         Match.when(true, () => [content]),

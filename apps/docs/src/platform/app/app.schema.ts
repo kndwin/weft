@@ -15,6 +15,7 @@ export const AppModelSchema = Schema.Struct({
   copied: Schema.Boolean,
   menu: Schema.Boolean,
   rendererMenu: Schema.Boolean,
+  platformMenu: Schema.Boolean,
   system: ModeSchema
 })
 export type AppModel = typeof AppModelSchema.Type
@@ -30,6 +31,7 @@ export const AppMessageSchema = UiSchema.TaggedEnum({
   PickedPlatform: { platform: PlatformSchema },
   PickedRenderer: { renderer: RendererSchema },
   ChangedRendererMenu: { open: Schema.Boolean },
+  ChangedPlatformMenu: { open: Schema.Boolean },
   Chose: { choices: ChoicesSchema },
   ResetChoices: {},
   PressedCopyPage: {},

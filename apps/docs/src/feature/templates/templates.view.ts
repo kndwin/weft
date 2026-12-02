@@ -55,7 +55,6 @@ export const TemplatePage = <Msg>(
     readonly vars: Vars
     readonly platform: Platform
     readonly renderer: Renderer
-    readonly onPlatform: (platform: Platform) => Msg
   }
 ) => [
   PlatformsSection(h, {
@@ -73,8 +72,7 @@ export const TemplatePage = <Msg>(
             examples.filter((e) => e.page === page.id).map((e) => ExampleBlock(h, { id: e.id, ...look }))
           )
         )
-      ),
-    onSelect: options.onPlatform
+      )
   }),
   ...Match.value(
     Match.value(options.renderer).pipe(
