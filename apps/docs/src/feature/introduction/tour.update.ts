@@ -9,6 +9,7 @@ export const update = TourDef.update({
     collapsed: [...$.model.collapsed.filter((entry) => entry !== path), ...[path].filter(() => !open)]
   }),
   PickedPlatform: ($, { platform }) => $.emit(TourEventsSchema.PickedPlatform({ platform })),
+  PickedTemplate: ($, { template }) => ({ ...$.model, template, file: "" }),
   StartedResize: ($, { handle }) => ({ ...$.model, resizing: handle }),
   Resized: ($, { at }) =>
     Match.value($.model.resizing).pipe(

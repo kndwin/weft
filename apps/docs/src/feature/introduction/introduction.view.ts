@@ -8,7 +8,6 @@ import { Button } from "@weft/components/button"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { ThemeMark } from "../../platform/ui/brand.view.ts"
 import { ThemeSheet } from "../../platform/ui/theme-sheet.view.ts"
-import { Showcase } from "./showcase.component.ts"
 import { Tour } from "./tour.component.ts"
 import type { Platform, Renderer } from "../../platform/platforms/platforms.schema.ts"
 import type { Child } from "effect/ui/View"
@@ -34,14 +33,7 @@ const Hero = <Msg>(h: Html.H<Msg>, links: IntroductionLinks, renderer: Renderer)
       )
     )
 
-const Brands = <Msg>(
-  h: Html.H<Msg>,
-  theme: string,
-  vars: Vars,
-  onTheme: (theme: string) => Msg,
-  platform: Platform,
-  onPlatform: (platform: Platform) => Msg
-) =>
+const Brands = <Msg>(h: Html.H<Msg>, theme: string, vars: Vars, onTheme: (theme: string) => Msg) =>
   VStack(h.section, { gap: "6" })
     .attr("style", "padding-top:48px")
     .children(
@@ -64,12 +56,7 @@ const Brands = <Msg>(
           })
         )
       ),
-      ThemeSheet(h, theme, vars),
-      Showcase(h, {
-        key: "showcase",
-        props: { platform, vars },
-        onEmit: { PickedPlatform: ({ platform: picked }) => onPlatform(picked) }
-      }) as Child<Msg>
+      ThemeSheet(h, theme, vars)
     )
 
 export const IntroductionPage = <Msg>(
@@ -90,5 +77,5 @@ export const IntroductionPage = <Msg>(
     props: { renderer: options.renderer, platform: options.platform, vars: options.vars },
     onEmit: { PickedPlatform: ({ platform }) => options.onPlatform(platform) }
   }) as Child<Msg>,
-  Brands(h, options.theme, options.vars, options.onTheme, options.platform, options.onPlatform)
+  Brands(h, options.theme, options.vars, options.onTheme)
 ]
