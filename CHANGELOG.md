@@ -4,7 +4,7 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
-- docs: the introduction ends with "Any brand, every template": a row of theme chips with each theme's logo, the theme sheet, and live Login, Settings and Dashboard templates that follow the picked theme.
+- docs: the introduction ends with "Any brand, every template": a row of theme chips with each theme's logo, the theme sheet, and a live preview with a Template switcher (Login, Dashboard, Settings, Checkout, Kanban, Products, Files) and a Platform switcher (Web, Terminal, iOS, Android).
 - feat(components): a `display` font token (`Tokens.Font.Display`) for headings, filled in by every theme, and a `display` flag on Text. Brand themes use it for their serif or display faces (Tiempos/Lora, Quadrant/Newsreader, Instrument Serif).
 - docs: the Theming page opens with a theme sheet for the current theme: its logo, colour swatches with hex values, type scale, buttons, radii and spacing. The header and Theme picker show each theme's logo or monogram and accent, and the theme tabs show shadcn, astryx, the picked theme and custom.
 - feat(themes): 14 brand themes, each light and dark, in the style of Anthropic, Linear, Notion, PostHog, Whop, Clay, HQ, Stripe, Granola, Lovable, Mercury, Ramp, Grok Build and Wispr Flow (`@weft/theme-<name>`, e.g. `weft theme linear --name brand`). Each takes the brand's canvas, accent, radii, weights and fonts, with a free font after the brand's own. The docs' Theme picker lists them all.

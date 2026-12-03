@@ -1,3 +1,4 @@
+import type { ShowcaseModel } from "./showcase.schema.ts"
 export const heroTitle = "weft"
 
 export const heroTagline = "A themeable design system for Effect UI."
@@ -160,9 +161,15 @@ export const App = () => {
 
 export const brandsTitle = "Any brand, every template"
 export const brandsLead =
-  "Pick a theme and the same recipes take its colours, type, radii and spacing. The templates below are live: switch theme and they follow."
-export const brandTemplates = [
-  { id: "login-card", page: "login", title: "Login", wide: false },
-  { id: "settings-account", page: "settings", title: "Settings", wide: false },
-  { id: "dashboard-overview", page: "dashboard", title: "Dashboard", wide: true }
+  "Pick a theme and the same recipes take its colours, type, radii and spacing. The template below is live: switch theme, template or platform and it follows."
+export const showcaseTemplates = [
+  { page: "login", title: "Login" },
+  { page: "dashboard", title: "Dashboard" },
+  { page: "settings", title: "Settings" },
+  { page: "checkout", title: "Checkout" },
+  { page: "kanban", title: "Kanban" },
+  { page: "product-gallery", title: "Products" },
+  { page: "file-explorer", title: "Files" }
 ]
+
+export const initialShowcase: ShowcaseModel = { template: "login" }

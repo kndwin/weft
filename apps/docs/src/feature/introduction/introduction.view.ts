@@ -3,22 +3,12 @@ import { HStack, VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
 import type { Html } from "effect/ui/html"
 import { Logo } from "../../platform/ui/ui.view.ts"
-import {
-  brandTemplates,
-  brandsLead,
-  brandsTitle,
-  heroReactTagline,
-  heroTagline,
-  heroTitle
-} from "./introduction.constant.ts"
+import { brandsLead, brandsTitle, heroReactTagline, heroTagline, heroTitle } from "./introduction.constant.ts"
 import { Button } from "@weft/components/button"
-import { Grid } from "@weft/components/layout/grid"
-import { Center } from "@weft/components/layout/center"
-import { Section } from "@weft/components/layout/section"
-import { examples } from "../../platform/example/registry.constant.ts"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { ThemeMark } from "../../platform/ui/brand.view.ts"
 import { ThemeSheet } from "../../platform/ui/theme-sheet.view.ts"
+import { Showcase } from "./showcase.component.ts"
 import { Tour } from "./tour.component.ts"
 import type { Platform, Renderer } from "../../platform/platforms/platforms.schema.ts"
 import type { Child } from "effect/ui/View"
@@ -44,36 +34,13 @@ const Hero = <Msg>(h: Html.H<Msg>, links: IntroductionLinks, renderer: Renderer)
       )
     )
 
-const TemplateCard = <Msg>(h: Html.H<Msg>, template: (typeof brandTemplates)[number], href: string) =>
-  Section(h.div, { surface: "card" })
-    .attr("style", "border-radius:var(--radius-container)")
-    .children(
-      Section(h.div, { pad: "3", divided: true }).children(
-        HStack(h.div, { justify: "between", gap: "2" }).children(
-          Text(h.h3, { size: "2", weight: "medium" }).children(template.title),
-          Text(h.a, { size: "1", tone: "accent" }).attr("href", href).children("Open template")
-        )
-      ),
-      Section(h.div, { surface: "base", pad: "6", grow: true })
-        .attr(
-          "style",
-          "max-height:620px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent);mask-image:linear-gradient(to bottom,#000 85%,transparent)"
-        )
-        .children(
-          Center(h.div).children(
-            ...examples
-              .filter((example) => example.id === template.id)
-              .map((example) => example.component(h, { key: `brand-${example.id}` }))
-          )
-        )
-    )
-
 const Brands = <Msg>(
   h: Html.H<Msg>,
   theme: string,
   vars: Vars,
   onTheme: (theme: string) => Msg,
-  getHref: (page: string) => string
+  platform: Platform,
+  onPlatform: (platform: Platform) => Msg
 ) =>
   VStack(h.section, { gap: "6" })
     .attr("style", "padding-top:48px")
@@ -98,14 +65,11 @@ const Brands = <Msg>(
         )
       ),
       ThemeSheet(h, theme, vars),
-      Grid(h.div, { columns: "2", gap: "4" }).children(
-        ...brandTemplates
-          .filter((template) => !template.wide)
-          .map((template) => TemplateCard(h, template, getHref(template.page)))
-      ),
-      ...brandTemplates
-        .filter((template) => template.wide)
-        .map((template) => TemplateCard(h, template, getHref(template.page)))
+      Showcase(h, {
+        key: "showcase",
+        props: { platform, vars },
+        onEmit: { PickedPlatform: ({ platform: picked }) => onPlatform(picked) }
+      }) as Child<Msg>
     )
 
 export const IntroductionPage = <Msg>(
@@ -118,7 +82,6 @@ export const IntroductionPage = <Msg>(
     readonly vars: Vars
     readonly theme: string
     readonly onTheme: (theme: string) => Msg
-    readonly getHref: (page: string) => string
   }
 ) => [
   Hero(h, links, options.renderer),
@@ -127,5 +90,5 @@ export const IntroductionPage = <Msg>(
     props: { renderer: options.renderer, platform: options.platform, vars: options.vars },
     onEmit: { PickedPlatform: ({ platform }) => options.onPlatform(platform) }
   }) as Child<Msg>,
-  Brands(h, options.theme, options.vars, options.onTheme, options.getHref)
+  Brands(h, options.theme, options.vars, options.onTheme, options.platform, options.onPlatform)
 ]
