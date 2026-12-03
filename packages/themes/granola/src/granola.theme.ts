@@ -1,9 +1,11 @@
 import { Tokens } from "@weft/components/tokens"
 import * as Theme from "@weft/design-system/theme"
 import { Layer } from "effect"
+import { ButtonWebRecipe } from "./platform/button/button.component.recipe.web.ts"
 
 export const granola = Theme.make(Tokens, {
   name: "granola",
+  recipes: [ButtonWebRecipe],
   layer: Layer.mergeAll(
     Layer.succeed(Tokens.Gray, {
       1: "#f7f7f2",

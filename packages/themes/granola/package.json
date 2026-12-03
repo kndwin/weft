@@ -16,11 +16,13 @@
   ],
   "type": "module",
   "exports": {
-    ".": "./src/granola.theme.ts"
+    ".": "./src/granola.theme.ts",
+    "./button": "./src/platform/button/button.component.recipe.web.ts"
   },
   "publishConfig": {
     "exports": {
-      ".": "./dist/granola.theme.js"
+      ".": "./dist/granola.theme.js",
+      "./button": "./dist/platform/button/button.component.recipe.web.js"
     }
   },
   "scripts": {
@@ -28,7 +30,8 @@
   },
   "dependencies": {
     "@weft/components": "workspace:*",
-    "@weft/design-system": "workspace:*"
+    "@weft/design-system": "workspace:*",
+    "@weft/engine-html-css": "workspace:*"
   },
   "devDependencies": {
     "effect": "4.2.0"

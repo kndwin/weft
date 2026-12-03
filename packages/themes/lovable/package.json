@@ -16,11 +16,13 @@
   ],
   "type": "module",
   "exports": {
-    ".": "./src/lovable.theme.ts"
+    ".": "./src/lovable.theme.ts",
+    "./button": "./src/platform/button/button.component.recipe.web.ts"
   },
   "publishConfig": {
     "exports": {
-      ".": "./dist/lovable.theme.js"
+      ".": "./dist/lovable.theme.js",
+      "./button": "./dist/platform/button/button.component.recipe.web.js"
     }
   },
   "scripts": {
@@ -28,7 +30,8 @@
   },
   "dependencies": {
     "@weft/components": "workspace:*",
-    "@weft/design-system": "workspace:*"
+    "@weft/design-system": "workspace:*",
+    "@weft/engine-html-css": "workspace:*"
   },
   "devDependencies": {
     "effect": "4.2.0"

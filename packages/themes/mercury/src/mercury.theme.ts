@@ -1,9 +1,11 @@
 import { Tokens } from "@weft/components/tokens"
 import * as Theme from "@weft/design-system/theme"
 import { Layer } from "effect"
+import { ButtonWebRecipe } from "./platform/button/button.component.recipe.web.ts"
 
 export const mercury = Theme.make(Tokens, {
   name: "mercury",
+  recipes: [ButtonWebRecipe],
   layer: Layer.mergeAll(
     Layer.succeed(Tokens.Gray, {
       1: "#fbfbfd",
