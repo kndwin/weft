@@ -158,7 +158,7 @@ export const wisprFlow = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Radius, {
       check: 6,
-      control: 9999,
+      control: 12,
       avatarSquare: 8,
       container: 18,
       full: 9999

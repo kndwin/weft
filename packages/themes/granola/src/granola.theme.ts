@@ -158,7 +158,7 @@ export const granola = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Radius, {
       check: 4,
-      control: 9999,
+      control: 10,
       avatarSquare: 8,
       container: 16,
       full: 9999

@@ -158,7 +158,7 @@ export const mercury = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Radius, {
       check: 6,
-      control: 9999,
+      control: 10,
       avatarSquare: 8,
       container: 14,
       full: 9999

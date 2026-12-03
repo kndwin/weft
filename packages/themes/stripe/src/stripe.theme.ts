@@ -160,7 +160,7 @@ export const stripe = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Radius, {
       check: 4,
-      control: 9999,
+      control: 8,
       avatarSquare: 8,
       container: 12,
       full: 9999
