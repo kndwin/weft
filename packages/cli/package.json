@@ -1,6 +1,6 @@
 {
   "name": "@weft/cli",
-  "version": "0.0.34",
+  "version": "0.0.35",
   "description": "weft install, weft add and weft theme, and WeftConfig for weft.config.ts.",
   "homepage": "https://weft.kndwin.dev",
   "license": "MIT",
