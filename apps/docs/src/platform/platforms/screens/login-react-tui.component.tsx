@@ -3,6 +3,7 @@ import { ButtonReactTui } from "@weft/components/button-react-tui"
 import { CheckboxReactTui } from "@weft/components/checkbox-react-tui"
 import { FieldReactTui } from "@weft/components/field-react-tui"
 import { SectionReactTui } from "@weft/components/section-react-tui"
+import { SeparatorReactTui } from "@weft/components/separator-react-tui"
 import {
   HStackReactTui,
   StackItemReactTui,
@@ -87,9 +88,17 @@ export const Login = ({ look }: { readonly look: Look }) => {
               label="Sign in"
               focused={focus === "submit"}
             />
-            <TextReactTui look={look} tone="muted">
-              {`${"─".repeat(15)} or ${"─".repeat(15)}`}
-            </TextReactTui>
+            <HStackReactTui look={look} align="center" gap="2">
+              <StackItemReactTui look={look} even>
+                <SeparatorReactTui look={look} />
+              </StackItemReactTui>
+              <TextReactTui look={look} tone="muted">
+                or
+              </TextReactTui>
+              <StackItemReactTui look={look} even>
+                <SeparatorReactTui look={look} />
+              </StackItemReactTui>
+            </HStackReactTui>
             <HStackReactTui look={look} align="stretch" gap="4">
               <StackItemReactTui look={look} even>
                 <ButtonReactTui look={look} fill label="GitHub" />

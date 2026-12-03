@@ -5,6 +5,7 @@ import { ButtonTui } from "@weft/components/button-tui"
 import { CheckboxTui } from "@weft/components/checkbox-tui"
 import { FieldTui } from "@weft/components/field-tui"
 import { SectionTui } from "@weft/components/section-tui"
+import { SeparatorTui } from "@weft/components/separator-tui"
 import { HStackTui, StackItemTui, VStackTui } from "@weft/components/stack-tui"
 import { TextTui } from "@weft/components/text-tui"
 import { LookSchema } from "@weft/design-system/resolve-schema"
@@ -115,9 +116,20 @@ export const view = Screen.view((h, model) => {
                     label: "Sign in",
                     focused: model.focus === "submit"
                   }),
-                  TextTui(h, look, {
-                    tone: "muted",
-                    children: `${"─".repeat(15)} or ${"─".repeat(15)}`
+                  HStackTui(h, look, {
+                    align: "center",
+                    gap: "2",
+                    children: [
+                      StackItemTui(h, look, {
+                        even: true,
+                        children: [SeparatorTui(h, look)]
+                      }),
+                      TextTui(h, look, { tone: "muted", children: "or" }),
+                      StackItemTui(h, look, {
+                        even: true,
+                        children: [SeparatorTui(h, look)]
+                      })
+                    ]
                   }),
                   HStackTui(h, look, {
                     align: "stretch",
