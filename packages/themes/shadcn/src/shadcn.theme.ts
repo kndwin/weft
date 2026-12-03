@@ -180,7 +180,8 @@ export const shadcn = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Font, {
       body: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
-      mono: ["Geist Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+      mono: ["Geist Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      display: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"]
     }),
     Layer.succeed(Tokens.Weight, {
       regular: 400,

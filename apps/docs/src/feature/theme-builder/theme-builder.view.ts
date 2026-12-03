@@ -6,7 +6,7 @@ import { Input } from "@weft/components/input"
 import { Select } from "@weft/components/select"
 import { ToggleGroup } from "@weft/components/toggle-group"
 import { Match, Schema } from "effect"
-import { getTheme } from "../../platform/theme/theme.pure.ts"
+import { getTheme, getThemeVars } from "../../platform/theme/theme.pure.ts"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { ModeSchema } from "../../platform/theme/theme.schema.ts"
 import { type ControlOption, getControls } from "@weft/components/customize"
@@ -146,7 +146,14 @@ export const view = ThemeBuilderDef.view((h) => {
           Match.when(true, () => "custom"),
           Match.orElse(() => theme)
         ),
-        items: [...themes.map((t) => ({ value: t.name, label: t.name })), { value: "custom", label: "custom" }],
+        items: [
+          ...themes.map((t) => ({
+            value: t.name,
+            label: t.name,
+            color: getThemeVars({ theme: t, mode })["--accent-9"]
+          })),
+          { value: "custom", label: "custom" }
+        ],
         onPick: ({ value }) =>
           Match.value(value).pipe(
             Match.when(null, () => undefined),

@@ -179,7 +179,8 @@ export const lovable = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Font, {
       body: ["Camera Plain", "Inter", "system-ui", "sans-serif"],
-      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"]
+      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"],
+      display: ["Camera Plain", "Inter", "system-ui", "sans-serif"]
     }),
     Layer.succeed(Tokens.Weight, {
       regular: 400,

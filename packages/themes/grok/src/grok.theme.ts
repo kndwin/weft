@@ -179,7 +179,8 @@ export const grok = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Font, {
       body: ["Inter", "system-ui", "sans-serif"],
-      mono: ["Berkeley Mono", "JetBrains Mono", "ui-monospace", "Menlo", "monospace"]
+      mono: ["Berkeley Mono", "JetBrains Mono", "ui-monospace", "Menlo", "monospace"],
+      display: ["Newsreader", "Georgia", "serif"]
     }),
     Layer.succeed(Tokens.Weight, {
       regular: 400,

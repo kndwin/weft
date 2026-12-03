@@ -179,7 +179,8 @@ export const mercury = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Font, {
       body: ["Arcadia", "Inter", "system-ui", "sans-serif"],
-      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"]
+      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"],
+      display: ["Tiempos Headline", "Newsreader", "Georgia", "serif"]
     }),
     Layer.succeed(Tokens.Weight, {
       regular: 400,

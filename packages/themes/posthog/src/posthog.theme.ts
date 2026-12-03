@@ -179,7 +179,8 @@ export const posthog = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Font, {
       body: ["IBM Plex Sans", "system-ui", "sans-serif"],
-      mono: ["IBM Plex Mono", "ui-monospace", "Menlo", "monospace"]
+      mono: ["IBM Plex Mono", "ui-monospace", "Menlo", "monospace"],
+      display: ["IBM Plex Sans", "system-ui", "sans-serif"]
     }),
     Layer.succeed(Tokens.Weight, {
       regular: 400,

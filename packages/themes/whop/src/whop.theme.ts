@@ -179,7 +179,8 @@ export const whop = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Font, {
       body: ["Acid Grotesk", "Inter", "system-ui", "sans-serif"],
-      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"]
+      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"],
+      display: ["Acid Grotesk", "Inter", "system-ui", "sans-serif"]
     }),
     Layer.succeed(Tokens.Weight, {
       regular: 400,

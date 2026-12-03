@@ -4,6 +4,8 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- feat(components): a `display` font token (`Tokens.Font.Display`) for headings, filled in by every theme, and a `display` flag on Text. Brand themes use it for their serif or display faces (Tiempos/Lora, Quadrant/Newsreader, Instrument Serif).
+- docs: the Theming page opens with a theme sheet for the current theme: its logo, colour swatches with hex values, type scale, buttons, radii and spacing. The header and Theme picker show each theme's logo or monogram and accent, and the theme tabs show shadcn, astryx, the picked theme and custom.
 - feat(themes): 14 brand themes, each light and dark, in the style of Anthropic, Linear, Notion, PostHog, Whop, Clay, HQ, Stripe, Granola, Lovable, Mercury, Ramp, Grok Build and Wispr Flow (`@weft/theme-<name>`, e.g. `weft theme linear --name brand`). Each takes the brand's canvas, accent, radii, weights and fonts, with a free font after the brand's own. The docs' Theme picker lists them all.
 - docs: every terminal and iOS/Android template screen (Effect UI and React) lays out with `HStack`, `VStack`, `StackItem` and `Section` instead of raw `style` objects.
 - feat(components): Section takes `grow`, StackItem takes `size: "card"`, and themes have a `card` size (400px on web, 40 cells in the terminal).

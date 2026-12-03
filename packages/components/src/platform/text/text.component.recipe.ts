@@ -28,6 +28,7 @@ export const TextBaseRecipe = Recipe.make(TextParts)({
       semibold: { root: { fontWeight: Tokens.Weight.Semibold } }
     }),
     mono: Variant.makeFlag({ root: { fontFamily: Tokens.Font.Mono } }),
+    display: Variant.makeFlag({ root: { fontFamily: Tokens.Font.Display } }),
     truncate: Variant.makeFlag({
       root: {
         overflow: Style.Overflow.Hidden,

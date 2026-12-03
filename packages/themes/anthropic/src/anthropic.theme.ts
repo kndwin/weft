@@ -178,8 +178,9 @@ export const anthropic = Theme.make(Tokens, {
       code: "0.8125rem"
     }),
     Layer.succeed(Tokens.Font, {
-      body: ["Lora", "Georgia", "serif"],
-      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"]
+      body: ["Styrene B", "Poppins", "system-ui", "sans-serif"],
+      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"],
+      display: ["Tiempos Headline", "Lora", "Georgia", "serif"]
     }),
     Layer.succeed(Tokens.Weight, {
       regular: 400,

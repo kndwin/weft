@@ -793,7 +793,7 @@ export const packageTui = `getTuiStyles({ recipe: ButtonTuiRecipe, theme: shadcn
 export const kindColor = `Layer.succeed(Tokens.Accent, { 9: "#6e56cf", 10: "oklch(0.52 0.2 288)", contrast: "#ffffff" /* …every step */ })`
 export const kindLength = `Layer.succeed(Tokens.Spacing, { 1: 4, 2: "8px", 4: "1rem" })`
 export const kindDuration = `Layer.succeed(Tokens.Motion, { fast: "150 millis" })`
-export const kindFont = `Layer.succeed(Tokens.Font, { body: ["Geist", "system-ui", "sans-serif"], mono: ["Geist Mono", "monospace"] })`
+export const kindFont = `Layer.succeed(Tokens.Font, { body: ["Geist", "system-ui", "sans-serif"], mono: ["Geist Mono", "monospace"], display: ["Geist", "system-ui", "sans-serif"] })`
 export const kindShadow = `Layer.succeed(Tokens.Shadow, { control: "0 1px 2px rgb(0 0 0 / 0.05)", overlay: "none" })`
 export const kindWeight = `Layer.succeed(Tokens.Weight, { regular: 400, semibold: 600 })`
 

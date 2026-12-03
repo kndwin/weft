@@ -179,7 +179,8 @@ export const notion = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Font, {
       body: ["Inter", "system-ui", "sans-serif"],
-      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"]
+      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"],
+      display: ["Inter", "system-ui", "sans-serif"]
     }),
     Layer.succeed(Tokens.Weight, {
       regular: 400,

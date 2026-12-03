@@ -179,7 +179,8 @@ export const granola = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Font, {
       body: ["Melange", "Inter", "system-ui", "sans-serif"],
-      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"]
+      mono: ["JetBrains Mono", "ui-monospace", "Menlo", "monospace"],
+      display: ["Quadrant", "Newsreader", "Georgia", "serif"]
     }),
     Layer.succeed(Tokens.Weight, {
       regular: 400,

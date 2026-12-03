@@ -21,19 +21,21 @@ export const view = ThemeTabsDef.view((h, model) => {
     value: model.tab ?? fallback,
     onSelect: ({ value }) => ThemeTabsMessageSchema.PressedTab({ value }),
     tabs: [
-      ...themes.map((shipped) => ({
-        value: shipped.name,
-        label: shipped.name,
-        content: [
-          CodeBlock(h, {
-            code: sources.themes[shipped.name as keyof typeof sources.themes],
-            title: `packages/themes/${shipped.name}/src/${shipped.name}.theme.ts`,
-            lineNumbers: true,
-            collapsible: true,
-            key: `theme-${shipped.name}`
-          })
-        ]
-      })),
+      ...themes
+        .filter((shipped) => shipped.name === "shadcn" || shipped.name === "astryx" || shipped.name === theme)
+        .map((shipped) => ({
+          value: shipped.name,
+          label: shipped.name,
+          content: [
+            CodeBlock(h, {
+              code: sources.themes[shipped.name as keyof typeof sources.themes],
+              title: `packages/themes/${shipped.name}/src/${shipped.name}.theme.ts`,
+              lineNumbers: true,
+              collapsible: true,
+              key: `theme-${shipped.name}`
+            })
+          ]
+        })),
       {
         value: "custom",
         label: "custom",
