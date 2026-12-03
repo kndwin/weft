@@ -30,6 +30,7 @@ export const Target = EngineTarget.make("native", {
     "open",
     "success",
     "error",
+    "invalid",
     "active",
     "focusVisible"
   ]

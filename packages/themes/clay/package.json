@@ -19,14 +19,26 @@
     ".": "./src/clay.theme.ts",
     "./button": "./src/platform/button/button.component.recipe.web.ts",
     "./button-native": "./src/platform/button/button.component.recipe.native.ts",
-    "./button-tui": "./src/platform/button/button.component.recipe.tui.ts"
+    "./button-tui": "./src/platform/button/button.component.recipe.tui.ts",
+    "./input": "./src/platform/input/input.component.recipe.web.ts",
+    "./input-native": "./src/platform/input/input.component.recipe.native.ts",
+    "./input-tui": "./src/platform/input/input.component.recipe.tui.ts",
+    "./checkbox": "./src/platform/checkbox/checkbox.component.recipe.web.ts",
+    "./checkbox-native": "./src/platform/checkbox/checkbox.component.recipe.native.ts",
+    "./checkbox-tui": "./src/platform/checkbox/checkbox.component.recipe.tui.ts"
   },
   "publishConfig": {
     "exports": {
       ".": "./dist/clay.theme.js",
       "./button": "./dist/platform/button/button.component.recipe.web.js",
       "./button-native": "./dist/platform/button/button.component.recipe.native.js",
-      "./button-tui": "./dist/platform/button/button.component.recipe.tui.js"
+      "./button-tui": "./dist/platform/button/button.component.recipe.tui.js",
+      "./input": "./dist/platform/input/input.component.recipe.web.js",
+      "./input-native": "./dist/platform/input/input.component.recipe.native.js",
+      "./input-tui": "./dist/platform/input/input.component.recipe.tui.js",
+      "./checkbox": "./dist/platform/checkbox/checkbox.component.recipe.web.js",
+      "./checkbox-native": "./dist/platform/checkbox/checkbox.component.recipe.native.js",
+      "./checkbox-tui": "./dist/platform/checkbox/checkbox.component.recipe.tui.js"
     }
   },
   "scripts": {

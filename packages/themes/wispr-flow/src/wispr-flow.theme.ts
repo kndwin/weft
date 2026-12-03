@@ -3,11 +3,27 @@ import * as Theme from "@weft/design-system/theme"
 import { Layer } from "effect"
 import { ButtonNativeRecipe } from "./platform/button/button.component.recipe.native.ts"
 import { ButtonTuiRecipe } from "./platform/button/button.component.recipe.tui.ts"
+import { InputWebRecipe } from "./platform/input/input.component.recipe.web.ts"
+import { InputNativeRecipe } from "./platform/input/input.component.recipe.native.ts"
+import { InputTuiRecipe } from "./platform/input/input.component.recipe.tui.ts"
+import { CheckboxWebRecipe } from "./platform/checkbox/checkbox.component.recipe.web.ts"
+import { CheckboxNativeRecipe } from "./platform/checkbox/checkbox.component.recipe.native.ts"
+import { CheckboxTuiRecipe } from "./platform/checkbox/checkbox.component.recipe.tui.ts"
 import { ButtonWebRecipe } from "./platform/button/button.component.recipe.web.ts"
 
 export const wisprFlow = Theme.make(Tokens, {
   name: "wispr-flow",
-  recipes: [ButtonWebRecipe, ButtonNativeRecipe, ButtonTuiRecipe],
+  recipes: [
+    ButtonWebRecipe,
+    ButtonNativeRecipe,
+    ButtonTuiRecipe,
+    InputWebRecipe,
+    InputNativeRecipe,
+    InputTuiRecipe,
+    CheckboxWebRecipe,
+    CheckboxNativeRecipe,
+    CheckboxTuiRecipe
+  ],
   layer: Layer.mergeAll(
     Layer.succeed(Tokens.Gray, {
       1: "#fcfbf5",
