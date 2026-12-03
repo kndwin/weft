@@ -3,6 +3,11 @@ import { DialogReactTui } from "@weft/components/dialog-react-tui"
 import { FieldReactTui } from "@weft/components/field-react-tui"
 import { SectionReactTui } from "@weft/components/section-react-tui"
 import { SeparatorReactTui } from "@weft/components/separator-react-tui"
+import {
+  HStackReactTui,
+  StackItemReactTui,
+  VStackReactTui
+} from "@weft/components/stack-react-tui"
 import { SwitchReactTui } from "@weft/components/switch-react-tui"
 import { TextReactTui } from "@weft/components/text-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
@@ -78,19 +83,17 @@ const Pane = ({
   return (
     <>
       {toggles.map((toggle, index) => (
-        <box key={toggle.label} style={{ flexDirection: "column" }}>
+        <VStackReactTui key={toggle.label} look={look}>
           <SwitchReactTui
             look={look}
             label={toggle.label}
             checked={checked[index] === true}
             focused={index === focus}
           />
-          <box style={{ paddingLeft: 5 }}>
-            <TextReactTui look={look} tone="muted">
-              {toggle.description}
-            </TextReactTui>
-          </box>
-        </box>
+          <TextReactTui look={look} tone="muted">
+            {`     ${toggle.description}`}
+          </TextReactTui>
+        </VStackReactTui>
       ))}
     </>
   )
@@ -125,81 +128,77 @@ export const SettingsDialog = ({ look }: { readonly look: Look }) => {
     }
   })
   return (
-    <box style={{ flexDirection: "column", gap: 1, width: "100%" }}>
-      <SectionReactTui look={look} surface="muted">
-        <box
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            paddingX: 1
-          }}
-        >
-          <TextReactTui look={look} weight="semibold">
-            {"◆ weft  Inbox"}
-          </TextReactTui>
-          <TextReactTui look={look} tone="muted">
-            {getSavedText(saves)}
-          </TextReactTui>
-        </box>
-      </SectionReactTui>
-      <box style={{ flexDirection: "row", justifyContent: "center" }}>
-        <DialogReactTui
-          look={look}
-          wide
-          closable
-          title="Preferences"
-          description="Changes apply when you save."
-          actions={[
-            { label: "Cancel" },
-            { label: "Save", tone: "primary", focused: true }
-          ]}
-        >
-          <box
-            style={{ flexDirection: "row", gap: 2, alignItems: "flex-start" }}
+    <StackItemReactTui look={look} fill>
+      <VStackReactTui look={look} gap="2">
+        <SectionReactTui look={look} surface="muted">
+          <HStackReactTui
+            look={look}
+            justify="between"
+            align="stretch"
+            padX="2"
           >
-            <box style={{ flexDirection: "column", width: 24, flexShrink: 0 }}>
-              <FieldReactTui
-                look={look}
-                label="Search settings"
-                value=""
-                placeholder="e.g. digest"
-              />
-              <box style={{ flexDirection: "column", marginTop: 1 }}>
-                {sections.map((item, index) => (
-                  <SectionLink
-                    key={item.value}
+            <TextReactTui look={look} weight="semibold">
+              {"◆ weft  Inbox"}
+            </TextReactTui>
+            <TextReactTui look={look} tone="muted">
+              {getSavedText(saves)}
+            </TextReactTui>
+          </HStackReactTui>
+        </SectionReactTui>
+        <HStackReactTui look={look} justify="center" align="stretch">
+          <DialogReactTui
+            look={look}
+            wide
+            closable
+            title="Preferences"
+            description="Changes apply when you save."
+            actions={[
+              { label: "Cancel" },
+              { label: "Save", tone: "primary", focused: true }
+            ]}
+          >
+            <HStackReactTui look={look} gap="4" align="start">
+              <StackItemReactTui look={look} size="sidebar">
+                <VStackReactTui look={look} gap="2">
+                  <FieldReactTui
                     look={look}
-                    label={item.label}
-                    active={index === section}
+                    label="Search settings"
+                    value=""
+                    placeholder="e.g. digest"
                   />
-                ))}
-              </box>
-            </box>
-            <box
-              style={{
-                flexDirection: "column",
-                gap: 1,
-                flexGrow: 1,
-                flexBasis: 0
-              }}
-            >
-              <TextReactTui look={look} weight="semibold">
-                {sections[section]?.label ?? ""}
-              </TextReactTui>
-              <SeparatorReactTui look={look} />
-              <Pane
-                look={look}
-                section={section}
-                focus={focus}
-                checked={checked}
-              />
-            </box>
-          </box>
-        </DialogReactTui>
-      </box>
-      <TextReactTui look={look} tone="muted">
-        {"↑↓ section  tab next control  space toggle  ⏎ save"}
-      </TextReactTui>
-    </box>
+                  <VStackReactTui look={look}>
+                    {sections.map((item, index) => (
+                      <SectionLink
+                        key={item.value}
+                        look={look}
+                        label={item.label}
+                        active={index === section}
+                      />
+                    ))}
+                  </VStackReactTui>
+                </VStackReactTui>
+              </StackItemReactTui>
+              <StackItemReactTui look={look} even>
+                <VStackReactTui look={look} gap="2">
+                  <TextReactTui look={look} weight="semibold">
+                    {sections[section]?.label ?? ""}
+                  </TextReactTui>
+                  <SeparatorReactTui look={look} />
+                  <Pane
+                    look={look}
+                    section={section}
+                    focus={focus}
+                    checked={checked}
+                  />
+                </VStackReactTui>
+              </StackItemReactTui>
+            </HStackReactTui>
+          </DialogReactTui>
+        </HStackReactTui>
+        <TextReactTui look={look} tone="muted">
+          {"↑↓ section  tab next control  space toggle  ⏎ save"}
+        </TextReactTui>
+      </VStackReactTui>
+    </StackItemReactTui>
   )
 }

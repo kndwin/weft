@@ -3,6 +3,7 @@ import * as Native from "@effect/ui-native/Native"
 import { FieldNative } from "@weft/components/field-native"
 import { SectionNative } from "@weft/components/section-native"
 import { SeparatorNative } from "@weft/components/separator-native"
+import { HStackNative, VStackNative } from "@weft/components/stack-native"
 import { SwitchNative } from "@weft/components/switch-native"
 import { TextNative } from "@weft/components/text-native"
 import { ToggleGroupNative } from "@weft/components/toggle-group-native"
@@ -49,87 +50,101 @@ const Toggle = <Msg>(
   item: (typeof toggles)[number],
   checked: boolean
 ) =>
-  h.view.style({ flexDirection: "column", gap: 4 }).children(
-    SwitchNative(h, look, { label: item.label, checked }),
-    TextNative(h, look, {
-      size: "1",
-      tone: "muted",
-      children: item.description
-    })
-  )
+  VStackNative(h, look, {
+    gap: "1",
+    children: [
+      SwitchNative(h, look, { label: item.label, checked }),
+      TextNative(h, look, {
+        size: "1",
+        tone: "muted",
+        children: item.description
+      })
+    ]
+  })
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.view.style({ flexDirection: "column", gap: 20 }).children(
-    h.view
-      .style({
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center"
-      })
-      .children(
-        h.view
-          .on("press", () => Msg.Cancelled())
-          .children(
-            TextNative(h, look, { tone: "accent", children: "Cancel" })
-          ),
-        TextNative(h, look, { weight: "semibold", children: "Preferences" }),
-        h.view
-          .on("press", () => Msg.Saved())
-          .children(
-            TextNative(h, look, {
-              tone: "accent",
-              weight: "semibold",
-              children: "Save"
-            })
-          )
-      ),
-    FieldNative(h, look, { value: "", placeholder: "Search settings" }),
-    ToggleGroupNative(h, look, {
-      size: "1",
-      label: "Preference sections",
-      value: [model.section],
-      items: [
-        { value: "general", label: "General" },
-        { value: "notifications", label: "Alerts" },
-        { value: "privacy", label: "Privacy" },
-        { value: "shortcuts", label: "Keys" }
-      ]
-    }),
-    h.view.style({ flexDirection: "column", gap: 8 }).children(
-      h.view.style({ paddingHorizontal: 4 }).children(
-        TextNative(h, look, {
-          size: "1",
-          tone: "muted",
-          caps: true,
-          children: "Notifications"
-        })
-      ),
-      SectionNative(h, look, {
-        surface: "card",
-        pad: "4",
-        gap: "0",
-        children: toggles
-          .flatMap((item, index) => [
-            SeparatorNative(h, look),
-            h.view
-              .on("press", () => Msg.Toggled({ index }))
-              .children(Toggle(h, look, item, model.toggles[index] === true))
-          ])
-          .slice(1)
+  return VStackNative(h, look, {
+    gap: "4",
+    children: [
+      HStackNative(h, look, {
+        justify: "between",
+        children: [
+          h.view
+            .on("press", () => Msg.Cancelled())
+            .children(
+              TextNative(h, look, { tone: "accent", children: "Cancel" })
+            ),
+          TextNative(h, look, { weight: "semibold", children: "Preferences" }),
+          h.view
+            .on("press", () => Msg.Saved())
+            .children(
+              TextNative(h, look, {
+                tone: "accent",
+                weight: "semibold",
+                children: "Save"
+              })
+            )
+        ]
       }),
-      h.view.style({ paddingHorizontal: 4 }).children(
-        TextNative(h, look, {
-          size: "1",
-          tone: "muted",
-          children: Match.value(model.saved).pipe(
-            Match.when(true, () => "Changes saved."),
-            Match.orElse(() => "Changes apply when you save.")
-          )
-        })
-      )
-    )
-  )
+      FieldNative(h, look, { value: "", placeholder: "Search settings" }),
+      ToggleGroupNative(h, look, {
+        size: "1",
+        label: "Preference sections",
+        value: [model.section],
+        items: [
+          { value: "general", label: "General" },
+          { value: "notifications", label: "Alerts" },
+          { value: "privacy", label: "Privacy" },
+          { value: "shortcuts", label: "Keys" }
+        ]
+      }),
+      VStackNative(h, look, {
+        gap: "2",
+        children: [
+          VStackNative(h, look, {
+            padX: "1",
+            children: [
+              TextNative(h, look, {
+                size: "1",
+                tone: "muted",
+                caps: true,
+                children: "Notifications"
+              })
+            ]
+          }),
+          SectionNative(h, look, {
+            surface: "card",
+            pad: "4",
+            gap: "0",
+            children: toggles
+              .flatMap((item, index) => [
+                SeparatorNative(h, look),
+                h.view
+                  .on("press", () => Msg.Toggled({ index }))
+                  .children(
+                    Toggle(h, look, item, model.toggles[index] === true)
+                  )
+              ])
+              .slice(1)
+          }),
+          VStackNative(h, look, {
+            padX: "1",
+            children: [
+              TextNative(h, look, {
+                size: "1",
+                tone: "muted",
+                children: Match.value(model.saved).pipe(
+                  Match.when(true, () => "Changes saved."),
+                  Match.orElse(() => "Changes apply when you save.")
+                )
+              })
+            ]
+          })
+        ]
+      })
+    ]
+  })
 })
 
 export default Screen.make({

@@ -5,6 +5,11 @@ import { ProgressReactTui } from "@weft/components/progress-react-tui"
 import { RadioGroupReactTui } from "@weft/components/radio-group-react-tui"
 import { SectionReactTui } from "@weft/components/section-react-tui"
 import { SelectReactTui } from "@weft/components/select-react-tui"
+import {
+  HStackReactTui,
+  StackItemReactTui,
+  VStackReactTui
+} from "@weft/components/stack-react-tui"
 import { TextReactTui } from "@weft/components/text-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
 import { useState } from "react"
@@ -192,89 +197,77 @@ export const Wizard = ({ look }: { readonly look: Look }) => {
     }
   })
   return (
-    <box style={{ flexDirection: "column", gap: 1, width: "100%" }}>
-      <SectionReactTui look={look} surface="muted">
-        <box
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            paddingX: 1
-          }}
-        >
-          <TextReactTui look={look} weight="semibold">
-            {"◆ weft  New workspace"}
-          </TextReactTui>
-          <TextReactTui look={look} tone="muted">
-            {`Step ${step + 1} of ${steps.length}`}
-          </TextReactTui>
-        </box>
-      </SectionReactTui>
-      <box
-        style={{
-          flexDirection: "row",
-          gap: 2,
-          alignItems: "flex-start",
-          width: "100%"
-        }}
-      >
-        <box style={{ flexDirection: "column", width: 36, flexShrink: 0 }}>
-          <SectionReactTui
+    <StackItemReactTui look={look} fill>
+      <VStackReactTui look={look} gap="2">
+        <SectionReactTui look={look} surface="muted">
+          <HStackReactTui
             look={look}
-            surface="card"
-            pad="2"
-            gap="2"
-            title="Steps"
+            justify="between"
+            align="stretch"
+            padX="2"
           >
-            <box style={{ flexDirection: "column" }}>
-              {steps.map((name, index) => (
-                <Step
-                  key={name}
-                  look={look}
-                  current={step}
-                  name={name}
-                  index={index}
-                />
-              ))}
-            </box>
-            <ProgressReactTui
+            <TextReactTui look={look} weight="semibold">
+              {"◆ weft  New workspace"}
+            </TextReactTui>
+            <TextReactTui look={look} tone="muted">
+              {`Step ${step + 1} of ${steps.length}`}
+            </TextReactTui>
+          </HStackReactTui>
+        </SectionReactTui>
+        <HStackReactTui look={look} gap="4" align="start">
+          <StackItemReactTui look={look} size="panel">
+            <SectionReactTui
               look={look}
-              label="Setup"
-              value={((step + 1) / steps.length) * 100}
+              surface="card"
+              pad="2"
+              gap="2"
+              title="Steps"
+            >
+              <VStackReactTui look={look}>
+                {steps.map((name, index) => (
+                  <Step
+                    key={name}
+                    look={look}
+                    current={step}
+                    name={name}
+                    index={index}
+                  />
+                ))}
+              </VStackReactTui>
+              <ProgressReactTui
+                look={look}
+                label="Setup"
+                value={((step + 1) / steps.length) * 100}
+              />
+            </SectionReactTui>
+          </StackItemReactTui>
+          <StackItemReactTui look={look} even>
+            <SectionReactTui
+              look={look}
+              surface="card"
+              pad="2"
+              gap="2"
+              title={`${step + 1} · ${steps[step] ?? ""}`}
+            >
+              <Body look={look} step={step} focus={focus} form={form} />
+            </SectionReactTui>
+          </StackItemReactTui>
+        </HStackReactTui>
+        <HStackReactTui look={look} justify="between">
+          <TextReactTui look={look} tone="muted">
+            {"tab next field  ⏎ continue  esc back  ^c quit"}
+          </TextReactTui>
+          <HStackReactTui look={look} gap="2" align="stretch">
+            <ButtonReactTui look={look} label="Back" />
+            <ButtonReactTui
+              look={look}
+              tone="primary"
+              label={getNextLabel(step)}
+              focused
             />
-          </SectionReactTui>
-        </box>
-        <box style={{ flexDirection: "column", flexGrow: 1, flexBasis: 0 }}>
-          <SectionReactTui
-            look={look}
-            surface="card"
-            pad="2"
-            gap="2"
-            title={`${step + 1} · ${steps[step] ?? ""}`}
-          >
-            <Body look={look} step={step} focus={focus} form={form} />
-          </SectionReactTui>
-        </box>
-      </box>
-      <box
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
-        }}
-      >
-        <TextReactTui look={look} tone="muted">
-          {"tab next field  ⏎ continue  esc back  ^c quit"}
-        </TextReactTui>
-        <box style={{ flexDirection: "row", gap: 1 }}>
-          <ButtonReactTui look={look} label="Back" />
-          <ButtonReactTui
-            look={look}
-            tone="primary"
-            label={getNextLabel(step)}
-            focused
-          />
-        </box>
-      </box>
-    </box>
+          </HStackReactTui>
+        </HStackReactTui>
+      </VStackReactTui>
+    </StackItemReactTui>
   )
 }

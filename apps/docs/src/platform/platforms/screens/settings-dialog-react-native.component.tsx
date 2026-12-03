@@ -1,12 +1,16 @@
 import { FieldReactNative } from "@weft/components/field-react-native"
 import { SectionReactNative } from "@weft/components/section-react-native"
 import { SeparatorReactNative } from "@weft/components/separator-react-native"
+import {
+  HStackReactNative,
+  VStackReactNative
+} from "@weft/components/stack-react-native"
 import { SwitchReactNative } from "@weft/components/switch-react-native"
 import { TextReactNative } from "@weft/components/text-react-native"
 import { ToggleGroupReactNative } from "@weft/components/toggle-group-react-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { Fragment, useState } from "react"
-import { Pressable, View } from "react-native"
+import { Pressable } from "react-native"
 
 const toggles = [
   { label: "Email", description: "Replies and mentions, as they happen." },
@@ -31,14 +35,8 @@ export const SettingsDialog = ({ look }: { readonly look: Look }) => {
   const [checked, setChecked] = useState(defaults)
   const [saved, setSaved] = useState(false)
   return (
-    <View style={{ flexDirection: "column", gap: 20 }}>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
-        }}
-      >
+    <VStackReactNative look={look} gap="4">
+      <HStackReactNative look={look} justify="between">
         <Pressable
           onPress={() => {
             setChecked(defaults)
@@ -57,7 +55,7 @@ export const SettingsDialog = ({ look }: { readonly look: Look }) => {
             Save
           </TextReactNative>
         </Pressable>
-      </View>
+      </HStackReactNative>
       <FieldReactNative look={look} value="" placeholder="Search settings" />
       <ToggleGroupReactNative
         look={look}
@@ -71,17 +69,17 @@ export const SettingsDialog = ({ look }: { readonly look: Look }) => {
           { value: "shortcuts", label: "Keys" }
         ]}
       />
-      <View style={{ flexDirection: "column", gap: 8 }}>
-        <View style={{ paddingHorizontal: 4 }}>
+      <VStackReactNative look={look} gap="2">
+        <VStackReactNative look={look} padX="1">
           <TextReactNative look={look} size="1" tone="muted" caps>
             Notifications
           </TextReactNative>
-        </View>
+        </VStackReactNative>
         <SectionReactNative look={look} surface="card" pad="4" gap="0">
           {toggles.map((item, index) => (
             <Fragment key={item.label}>
               {index > 0 && <SeparatorReactNative look={look} />}
-              <View style={{ flexDirection: "column", gap: 4 }}>
+              <VStackReactNative look={look} gap="1">
                 <SwitchReactNative
                   look={look}
                   label={item.label}
@@ -94,16 +92,16 @@ export const SettingsDialog = ({ look }: { readonly look: Look }) => {
                 <TextReactNative look={look} size="1" tone="muted">
                   {item.description}
                 </TextReactNative>
-              </View>
+              </VStackReactNative>
             </Fragment>
           ))}
         </SectionReactNative>
-        <View style={{ paddingHorizontal: 4 }}>
+        <VStackReactNative look={look} padX="1">
           <TextReactNative look={look} size="1" tone="muted">
             {getSavedText(saved)}
           </TextReactNative>
-        </View>
-      </View>
-    </View>
+        </VStackReactNative>
+      </VStackReactNative>
+    </VStackReactNative>
   )
 }

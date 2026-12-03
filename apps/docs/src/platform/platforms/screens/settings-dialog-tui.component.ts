@@ -5,6 +5,7 @@ import { DialogTui } from "@weft/components/dialog-tui"
 import { FieldTui } from "@weft/components/field-tui"
 import { SectionTui } from "@weft/components/section-tui"
 import { SeparatorTui } from "@weft/components/separator-tui"
+import { HStackTui, StackItemTui, VStackTui } from "@weft/components/stack-tui"
 import { SwitchTui } from "@weft/components/switch-tui"
 import { TextTui } from "@weft/components/text-tui"
 import type { Look } from "@weft/design-system/resolve-schema"
@@ -75,18 +76,19 @@ const Pane = <Msg>(h: OpenTui.H<Msg>, look: Look, model: typeof Model.Type) =>
   Match.value(sections[model.section]?.value).pipe(
     Match.when("notifications", () =>
       toggles.map((toggle, index) =>
-        h.box.style({ flexDirection: "column" }).children(
-          SwitchTui(h, look, {
-            label: toggle.label,
-            checked: model.toggles[index] === true,
-            focused: index === model.focus
-          }),
-          h.box
-            .style({ paddingLeft: 5 })
-            .children(
-              TextTui(h, look, { tone: "muted", children: toggle.description })
-            )
-        )
+        VStackTui(h, look, {
+          children: [
+            SwitchTui(h, look, {
+              label: toggle.label,
+              checked: model.toggles[index] === true,
+              focused: index === model.focus
+            }),
+            TextTui(h, look, {
+              tone: "muted",
+              children: `     ${toggle.description}`
+            })
+          ]
+        })
       )
     ),
     Match.orElse(() => [
@@ -99,93 +101,111 @@ const Pane = <Msg>(h: OpenTui.H<Msg>, look: Look, model: typeof Model.Type) =>
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.box
-    .style({ flexDirection: "column", gap: 1, width: "100%" })
-    .children(
-      SectionTui(h, look, {
-        surface: "muted",
+  return StackItemTui(h, look, {
+    fill: true,
+    children: [
+      VStackTui(h, look, {
+        gap: "2",
         children: [
-          h.box
-            .style({
-              flexDirection: "row",
-              justifyContent: "space-between",
-              paddingX: 1
-            })
-            .children(
-              TextTui(h, look, {
-                weight: "semibold",
-                children: "◆ weft  Inbox"
-              }),
-              TextTui(h, look, {
-                tone: "muted",
-                children: Match.value(model.saves).pipe(
-                  Match.when(0, () => "Preferences not saved yet."),
-                  Match.when(1, () => "Preferences saved once."),
-                  Match.orElse((saves) => `Preferences saved ${saves} times.`)
-                )
-              })
-            )
-        ]
-      }),
-      h.box.style({ flexDirection: "row", justifyContent: "center" }).children(
-        DialogTui(h, look, {
-          wide: true,
-          closable: true,
-          title: "Preferences",
-          description: "Changes apply when you save.",
-          children: [
-            h.box
-              .style({ flexDirection: "row", gap: 2, alignItems: "flex-start" })
-              .children(
-                h.box
-                  .style({ flexDirection: "column", width: 24, flexShrink: 0 })
-                  .children(
-                    FieldTui(h, look, {
-                      label: "Search settings",
-                      value: "",
-                      placeholder: "e.g. digest"
-                    }),
-                    h.box
-                      .style({ flexDirection: "column", marginTop: 1 })
-                      .children(
-                        ...sections.map((section, index) =>
-                          SectionLink(
-                            h,
-                            look,
-                            section.label,
-                            index === model.section
-                          )
-                        )
+          SectionTui(h, look, {
+            surface: "muted",
+            children: [
+              HStackTui(h, look, {
+                justify: "between",
+                align: "stretch",
+                padX: "2",
+                children: [
+                  TextTui(h, look, {
+                    weight: "semibold",
+                    children: "◆ weft  Inbox"
+                  }),
+                  TextTui(h, look, {
+                    tone: "muted",
+                    children: Match.value(model.saves).pipe(
+                      Match.when(0, () => "Preferences not saved yet."),
+                      Match.when(1, () => "Preferences saved once."),
+                      Match.orElse(
+                        (saves) => `Preferences saved ${saves} times.`
                       )
-                  ),
-                h.box
-                  .style({
-                    flexDirection: "column",
-                    gap: 1,
-                    flexGrow: 1,
-                    flexBasis: 0
+                    )
                   })
-                  .children(
-                    TextTui(h, look, {
-                      weight: "semibold",
-                      children: sections[model.section]?.label ?? ""
-                    }),
-                    SeparatorTui(h, look),
-                    ...Pane(h, look, model)
-                  )
-              )
-          ],
-          actions: [
-            { label: "Cancel" },
-            { label: "Save", tone: "primary", focused: true }
-          ]
-        })
-      ),
-      TextTui(h, look, {
-        tone: "muted",
-        children: "↑↓ section  tab next control  space toggle  ⏎ save"
+                ]
+              })
+            ]
+          }),
+          HStackTui(h, look, {
+            justify: "center",
+            align: "stretch",
+            children: [
+              DialogTui(h, look, {
+                wide: true,
+                closable: true,
+                title: "Preferences",
+                description: "Changes apply when you save.",
+                children: [
+                  HStackTui(h, look, {
+                    gap: "4",
+                    align: "start",
+                    children: [
+                      StackItemTui(h, look, {
+                        size: "sidebar",
+                        children: [
+                          VStackTui(h, look, {
+                            gap: "2",
+                            children: [
+                              FieldTui(h, look, {
+                                label: "Search settings",
+                                value: "",
+                                placeholder: "e.g. digest"
+                              }),
+                              VStackTui(h, look, {
+                                children: sections.map((section, index) =>
+                                  SectionLink(
+                                    h,
+                                    look,
+                                    section.label,
+                                    index === model.section
+                                  )
+                                )
+                              })
+                            ]
+                          })
+                        ]
+                      }),
+                      StackItemTui(h, look, {
+                        even: true,
+                        children: [
+                          VStackTui(h, look, {
+                            gap: "2",
+                            children: [
+                              TextTui(h, look, {
+                                weight: "semibold",
+                                children: sections[model.section]?.label ?? ""
+                              }),
+                              SeparatorTui(h, look),
+                              ...Pane(h, look, model)
+                            ]
+                          })
+                        ]
+                      })
+                    ]
+                  })
+                ],
+                actions: [
+                  { label: "Cancel" },
+                  { label: "Save", tone: "primary", focused: true }
+                ]
+              })
+            ]
+          }),
+          TextTui(h, look, {
+            tone: "muted",
+            children: "↑↓ section  tab next control  space toggle  ⏎ save"
+          })
+        ]
       })
-    )
+    ]
+  })
 })
 
 export default Screen.make({
