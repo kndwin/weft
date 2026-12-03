@@ -6,6 +6,7 @@ import { FieldNative } from "@weft/components/field-native"
 import { RadioGroupNative } from "@weft/components/radio-group-native"
 import { SectionNative } from "@weft/components/section-native"
 import { SelectNative } from "@weft/components/select-native"
+import { HStackNative, VStackNative } from "@weft/components/stack-native"
 import { SwitchNative } from "@weft/components/switch-native"
 import { TextNative } from "@weft/components/text-native"
 import type { Look } from "@weft/design-system/resolve-schema"
@@ -64,17 +65,23 @@ const Group = <Msg>(
   title: string,
   children: ReadonlyArray<Native.NoTextInput<Msg, unknown>>
 ) =>
-  h.view.style({ flexDirection: "column", gap: 8 }).children(
-    h.view.style({ paddingHorizontal: 4 }).children(
-      TextNative(h, look, {
-        size: "1",
-        tone: "muted",
-        caps: true,
-        children: title
-      })
-    ),
-    SectionNative(h, look, { surface: "card", pad: "4", gap: "4", children })
-  )
+  VStackNative(h, look, {
+    gap: "2",
+    children: [
+      VStackNative(h, look, {
+        padX: "1",
+        children: [
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            caps: true,
+            children: title
+          })
+        ]
+      }),
+      SectionNative(h, look, { surface: "card", pad: "4", gap: "4", children })
+    ]
+  })
 
 const Toggle = <Msg>(
   h: Native.H<Msg>,
@@ -82,114 +89,129 @@ const Toggle = <Msg>(
   item: (typeof notifications)[number],
   checked: boolean
 ) =>
-  h.view.style({ flexDirection: "column", gap: 4 }).children(
-    SwitchNative(h, look, { label: item.label, checked }),
-    TextNative(h, look, {
-      size: "1",
-      tone: "muted",
-      children: item.description
-    })
-  )
+  VStackNative(h, look, {
+    gap: "1",
+    children: [
+      SwitchNative(h, look, { label: item.label, checked }),
+      TextNative(h, look, {
+        size: "1",
+        tone: "muted",
+        children: item.description
+      })
+    ]
+  })
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.view.style({ flexDirection: "column", gap: 20 }).children(
-    h.view
-      .style({
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center"
-      })
-      .children(
-        h.view.style({ flexDirection: "column" }).children(
-          TextNative(h, look, {
-            size: "6",
-            weight: "semibold",
-            children: "Settings"
-          }),
-          TextNative(h, look, {
-            size: "1",
-            tone: "muted",
-            children: Match.value(model.dirty).pipe(
-              Match.when(true, () => "Unsaved changes"),
-              Match.orElse(() => "All changes saved")
-            )
-          })
-        ),
-        h.view
-          .on("press", () => Msg.Saved())
-          .children(
-            ButtonNative(h, look, { tone: "primary", size: "1", label: "Save" })
-          )
-      ),
-    SectionNative(h, look, {
-      surface: "card",
-      pad: "4",
-      children: [
-        h.view
-          .style({ flexDirection: "row", gap: 12, alignItems: "center" })
-          .children(
-            AvatarNative(h, look, { name: model.displayName, size: "3" }),
-            h.view.style({ flexDirection: "column", gap: 2 }).children(
+  return VStackNative(h, look, {
+    gap: "6",
+    children: [
+      HStackNative(h, look, {
+        justify: "between",
+        children: [
+          VStackNative(h, look, {
+            children: [
               TextNative(h, look, {
+                size: "6",
                 weight: "semibold",
-                children: model.displayName
+                children: "Settings"
               }),
               TextNative(h, look, {
-                size: "2",
+                size: "1",
                 tone: "muted",
-                children: "ada@example.com"
+                children: Match.value(model.dirty).pipe(
+                  Match.when(true, () => "Unsaved changes"),
+                  Match.orElse(() => "All changes saved")
+                )
+              })
+            ]
+          }),
+          h.view
+            .on("press", () => Msg.Saved())
+            .children(
+              ButtonNative(h, look, {
+                tone: "primary",
+                size: "1",
+                label: "Save"
               })
             )
-          )
-      ]
-    }),
-    Group(h, look, "Profile", [
-      FieldNative(h, look, {
-        label: "Display name",
-        value: model.displayName,
-        focused: true
-      }),
-      FieldNative(h, look, {
-        label: "Bio",
-        value: model.bio,
-        description: "Shown on your profile and next to your comments."
-      }),
-      SelectNative(h, look, {
-        label: "Language",
-        value: model.language,
-        items: [
-          { value: "en", label: "English" },
-          { value: "fr", label: "Français" },
-          { value: "ja", label: "日本語" }
         ]
-      })
-    ]),
-    Group(
-      h,
-      look,
-      "Notifications",
-      notifications.map((item, index) =>
-        h.view
-          .on("press", () => Msg.Toggled({ index }))
-          .children(Toggle(h, look, item, model.notifications[index] === true))
-      )
-    ),
-    Group(h, look, "Appearance", [
-      h.view
-        .on("press", () => Msg.ToggledDensity())
-        .children(
-          RadioGroupNative(h, look, {
-            label: "Density",
-            value: model.density,
-            items: [
-              { value: "comfortable", label: "Comfortable" },
-              { value: "compact", label: "Compact" }
+      }),
+      SectionNative(h, look, {
+        surface: "card",
+        pad: "4",
+        children: [
+          HStackNative(h, look, {
+            gap: "3",
+            children: [
+              AvatarNative(h, look, { name: model.displayName, size: "3" }),
+              VStackNative(h, look, {
+                gap: "1",
+                children: [
+                  TextNative(h, look, {
+                    weight: "semibold",
+                    children: model.displayName
+                  }),
+                  TextNative(h, look, {
+                    size: "2",
+                    tone: "muted",
+                    children: "ada@example.com"
+                  })
+                ]
+              })
             ]
           })
+        ]
+      }),
+      Group(h, look, "Profile", [
+        FieldNative(h, look, {
+          label: "Display name",
+          value: model.displayName,
+          focused: true
+        }),
+        FieldNative(h, look, {
+          label: "Bio",
+          value: model.bio,
+          description: "Shown on your profile and next to your comments."
+        }),
+        SelectNative(h, look, {
+          label: "Language",
+          value: model.language,
+          items: [
+            { value: "en", label: "English" },
+            { value: "fr", label: "Français" },
+            { value: "ja", label: "日本語" }
+          ]
+        })
+      ]),
+      Group(
+        h,
+        look,
+        "Notifications",
+        notifications.map((item, index) =>
+          h.view
+            .on("press", () => Msg.Toggled({ index }))
+            .children(
+              Toggle(h, look, item, model.notifications[index] === true)
+            )
         )
-    ])
-  )
+      ),
+      Group(h, look, "Appearance", [
+        h.view
+          .on("press", () => Msg.ToggledDensity())
+          .children(
+            RadioGroupNative(h, look, {
+              label: "Density",
+              value: model.density,
+              items: [
+                { value: "comfortable", label: "Comfortable" },
+                { value: "compact", label: "Compact" }
+              ]
+            })
+          )
+      ])
+    ]
+  })
 })
 
 export default Screen.make({

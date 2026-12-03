@@ -5,6 +5,11 @@ import { FieldReactTui } from "@weft/components/field-react-tui"
 import { RadioGroupReactTui } from "@weft/components/radio-group-react-tui"
 import { SectionReactTui } from "@weft/components/section-react-tui"
 import { SelectReactTui } from "@weft/components/select-react-tui"
+import {
+  HStackReactTui,
+  StackItemReactTui,
+  VStackReactTui
+} from "@weft/components/stack-react-tui"
 import { SwitchReactTui } from "@weft/components/switch-react-tui"
 import { TabsReactTui } from "@weft/components/tabs-react-tui"
 import { TextReactTui } from "@weft/components/text-react-tui"
@@ -68,36 +73,36 @@ const Profile = ({
   readonly language: string
 }) => (
   <>
-    <box style={{ flexDirection: "row", gap: 2, alignItems: "center" }}>
+    <HStackReactTui look={look} gap="4">
       <AvatarReactTui look={look} name={displayName} />
-      <box style={{ flexDirection: "column" }}>
+      <VStackReactTui look={look}>
         <TextReactTui look={look} weight="semibold">
           {displayName}
         </TextReactTui>
         <TextReactTui look={look} tone="muted">
           ada@example.com
         </TextReactTui>
-      </box>
-    </box>
-    <box style={{ flexDirection: "row", gap: 4, width: "100%" }}>
-      <box
-        style={{ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 }}
-      >
-        <FieldReactTui
-          look={look}
-          label="Display name"
-          value={displayName}
-          focused={focus === 0}
-        />
-        <SelectReactTui
-          look={look}
-          label="Language"
-          value={language}
-          items={languages}
-          focused={focus === 1}
-        />
-      </box>
-      <box style={{ flexDirection: "column", flexGrow: 1, flexBasis: 0 }}>
+      </VStackReactTui>
+    </HStackReactTui>
+    <HStackReactTui look={look} align="stretch" gap="12">
+      <StackItemReactTui look={look} even>
+        <VStackReactTui look={look} gap="2">
+          <FieldReactTui
+            look={look}
+            label="Display name"
+            value={displayName}
+            focused={focus === 0}
+          />
+          <SelectReactTui
+            look={look}
+            label="Language"
+            value={language}
+            items={languages}
+            focused={focus === 1}
+          />
+        </VStackReactTui>
+      </StackItemReactTui>
+      <StackItemReactTui look={look} even>
         <FieldReactTui
           look={look}
           label="Bio"
@@ -105,8 +110,8 @@ const Profile = ({
           description="Shown on your profile and next to your comments."
           focused={focus === 2}
         />
-      </box>
-    </box>
+      </StackItemReactTui>
+    </HStackReactTui>
   </>
 )
 
@@ -121,19 +126,21 @@ const Notifications = ({
 }) => (
   <>
     {notifications.map((item, index) => (
-      <box key={item.label} style={{ flexDirection: "column" }}>
+      <VStackReactTui key={item.label} look={look}>
         <SwitchReactTui
           look={look}
           label={item.label}
           checked={checked[index] === true}
           focused={focus === index}
         />
-        <box style={{ paddingLeft: 5 }}>
-          <TextReactTui look={look} tone="muted">
-            {item.description}
-          </TextReactTui>
-        </box>
-      </box>
+        <VStackReactTui look={look} padX="12">
+          <VStackReactTui look={look} padX="2">
+            <TextReactTui look={look} tone="muted">
+              {item.description}
+            </TextReactTui>
+          </VStackReactTui>
+        </VStackReactTui>
+      </VStackReactTui>
     ))}
   </>
 )
@@ -220,65 +227,60 @@ export const Settings = ({ look }: { readonly look: Look }) => {
   })
   const Pane = panes[tab]
   return (
-    <box style={{ flexDirection: "column", gap: 1, width: "100%" }}>
-      <SectionReactTui look={look} surface="muted">
-        <box
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            paddingX: 1
-          }}
-        >
-          <TextReactTui look={look} weight="semibold">
-            {"◆ weft  Settings"}
-          </TextReactTui>
-          <SaveStatus look={look} dirty={dirty} />
-        </box>
-      </SectionReactTui>
-      <TabsReactTui
-        look={look}
-        value={tab}
-        tabs={[
-          {
-            value: "profile",
-            label: "Profile",
-            content: "Your name, bio and language, as teammates see them."
-          },
-          {
-            value: "notifications",
-            label: "Notifications",
-            content: "What reaches you, and how often."
-          },
-          {
-            value: "appearance",
-            label: "Appearance",
-            content: "How Weft looks on this device."
-          }
-        ]}
-      />
-      <SectionReactTui look={look} surface="card" pad="2" gap="2">
-        <Pane
+    <StackItemReactTui look={look} fill>
+      <VStackReactTui look={look} gap="2">
+        <SectionReactTui look={look} surface="muted">
+          <HStackReactTui
+            look={look}
+            align="stretch"
+            justify="between"
+            padX="2"
+          >
+            <TextReactTui look={look} weight="semibold">
+              {"◆ weft  Settings"}
+            </TextReactTui>
+            <SaveStatus look={look} dirty={dirty} />
+          </HStackReactTui>
+        </SectionReactTui>
+        <TabsReactTui
           look={look}
-          focus={focus}
-          displayName={displayName}
-          bio={bio}
-          language={language}
-          checked={checked}
-          density={density}
+          value={tab}
+          tabs={[
+            {
+              value: "profile",
+              label: "Profile",
+              content: "Your name, bio and language, as teammates see them."
+            },
+            {
+              value: "notifications",
+              label: "Notifications",
+              content: "What reaches you, and how often."
+            },
+            {
+              value: "appearance",
+              label: "Appearance",
+              content: "How Weft looks on this device."
+            }
+          ]}
         />
-      </SectionReactTui>
-      <box
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
-        }}
-      >
-        <TextReactTui look={look} tone="muted">
-          {"tab next field  ←→ section  space toggle  ^s save"}
-        </TextReactTui>
-        <ButtonReactTui look={look} tone="primary" label="Save" />
-      </box>
-    </box>
+        <SectionReactTui look={look} surface="card" pad="2" gap="2">
+          <Pane
+            look={look}
+            focus={focus}
+            displayName={displayName}
+            bio={bio}
+            language={language}
+            checked={checked}
+            density={density}
+          />
+        </SectionReactTui>
+        <HStackReactTui look={look} justify="between">
+          <TextReactTui look={look} tone="muted">
+            {"tab next field  ←→ section  space toggle  ^s save"}
+          </TextReactTui>
+          <ButtonReactTui look={look} tone="primary" label="Save" />
+        </HStackReactTui>
+      </VStackReactTui>
+    </StackItemReactTui>
   )
 }

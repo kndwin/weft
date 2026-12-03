@@ -5,6 +5,11 @@ import { FieldNative } from "@weft/components/field-native"
 import { SectionNative } from "@weft/components/section-native"
 import { SelectNative } from "@weft/components/select-native"
 import { SeparatorNative } from "@weft/components/separator-native"
+import {
+  HStackNative,
+  StackItemNative,
+  VStackNative
+} from "@weft/components/stack-native"
 import { TextNative } from "@weft/components/text-native"
 import { ToggleGroupNative } from "@weft/components/toggle-group-native"
 import type { Look } from "@weft/design-system/resolve-schema"
@@ -135,64 +140,74 @@ const getVisible = (model: Model) => {
 }
 
 const Card = (h: Native.H<Msg>, look: Look, product: Product) =>
-  h.view.style({ flexGrow: 1, flexBasis: 0 }).children(
-    SectionNative(h, look, {
-      surface: "card",
-      pad: "3",
-      gap: "2",
-      children: [
-        SectionNative(h, look, { surface: "muted", pad: "8" }),
-        h.view.style({ flexDirection: "column", gap: 2, flexGrow: 1 }).children(
-          TextNative(h, look, {
-            size: "2",
-            weight: "medium",
-            children: product.name
+  StackItemNative(h, look, {
+    even: true,
+    children: [
+      SectionNative(h, look, {
+        surface: "card",
+        pad: "3",
+        gap: "2",
+        children: [
+          SectionNative(h, look, { surface: "muted", pad: "8" }),
+          StackItemNative(h, look, {
+            grow: true,
+            children: [
+              VStackNative(h, look, {
+                gap: "1",
+                children: [
+                  TextNative(h, look, {
+                    size: "2",
+                    weight: "medium",
+                    children: product.name
+                  }),
+                  TextNative(h, look, {
+                    size: "1",
+                    tone: "muted",
+                    children: product.label
+                  })
+                ]
+              })
+            ]
           }),
-          TextNative(h, look, {
-            size: "1",
-            tone: "muted",
-            children: product.label
-          })
-        ),
-        h.view
-          .style({
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between"
-          })
-          .children(
-            TextNative(h, look, {
-              weight: "semibold",
-              children: `$${product.price}`
-            }),
-            h.view
-              .on("press", () => Msg.AddedToCart({ name: product.name }))
-              .children(
-                Match.value(product.inCart).pipe(
-                  Match.when(0, () =>
-                    ButtonNative(h, look, { size: "1", label: "Add" })
-                  ),
-                  Match.orElse((count) =>
-                    ButtonNative(h, look, {
-                      size: "1",
-                      tone: "primary",
-                      label: `✓ ${count}`
-                    })
+          HStackNative(h, look, {
+            justify: "between",
+            children: [
+              TextNative(h, look, {
+                weight: "semibold",
+                children: `$${product.price}`
+              }),
+              h.view
+                .on("press", () => Msg.AddedToCart({ name: product.name }))
+                .children(
+                  Match.value(product.inCart).pipe(
+                    Match.when(0, () =>
+                      ButtonNative(h, look, { size: "1", label: "Add" })
+                    ),
+                    Match.orElse((count) =>
+                      ButtonNative(h, look, {
+                        size: "1",
+                        tone: "primary",
+                        label: `✓ ${count}`
+                      })
+                    )
                   )
                 )
-              )
-          )
-      ]
-    }).style({ flexGrow: 1 })
-  )
+            ]
+          })
+        ]
+      }).style({ flexGrow: 1 })
+    ]
+  })
 
 const TabBar = (h: Native.H<Msg>, look: Look, model: Model, count: number) =>
-  h.view.style({ flexDirection: "column", gap: 8 }).children(
-    SeparatorNative(h, look),
-    h.view
-      .style({ flexDirection: "row", justifyContent: "space-around" })
-      .children(
-        ...tabs.map((tab) => {
+  VStackNative(h, look, {
+    gap: "2",
+    children: [
+      SeparatorNative(h, look),
+      HStackNative(h, look, {
+        align: "stretch",
+        justify: "around",
+        children: tabs.map((tab) => {
           const label = Match.value(tab).pipe(
             Match.when("Cart", () => `Cart (${count})`),
             Match.orElse(() => tab)
@@ -219,8 +234,9 @@ const TabBar = (h: Native.H<Msg>, look: Look, model: Model, count: number) =>
               )
             )
         })
-      )
-  )
+      })
+    ]
+  })
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
@@ -230,59 +246,65 @@ export const view = Screen.view((h, model) => {
     (sum, product) => sum + product.inCart * product.price,
     0
   )
-  return h.view.style({ flexDirection: "column", gap: 16 }).children(
-    h.view
-      .style({
-        flexDirection: "row",
-        alignItems: "flex-end",
-        justifyContent: "space-between"
-      })
-      .children(
-        h.view.style({ flexDirection: "column", gap: 2 }).children(
-          TextNative(h, look, {
-            size: "6",
-            weight: "semibold",
-            children: "Shop"
+  return VStackNative(h, look, {
+    gap: "4",
+    children: [
+      HStackNative(h, look, {
+        align: "end",
+        justify: "between",
+        children: [
+          VStackNative(h, look, {
+            gap: "1",
+            children: [
+              TextNative(h, look, {
+                size: "6",
+                weight: "semibold",
+                children: "Shop"
+              }),
+              TextNative(h, look, {
+                size: "2",
+                tone: "muted",
+                children: `${visible.length} of ${model.products.length} products`
+              })
+            ]
           }),
           TextNative(h, look, {
-            size: "2",
-            tone: "muted",
-            children: `${visible.length} of ${model.products.length} products`
+            tone: "accent",
+            weight: "medium",
+            children: `Cart · $${total}`
+          })
+        ]
+      }),
+      FieldNative(h, look, {
+        value: model.search,
+        placeholder: "Search products"
+      }),
+      ToggleGroupNative(h, look, {
+        label: "Category",
+        size: "1",
+        items: categories,
+        value: [model.category],
+        onToggle: (category) => Msg.CategorySelected({ category })
+      }),
+      h.view
+        .on("press", () => Msg.SortCycled())
+        .children(
+          SelectNative(h, look, {
+            label: "Sort by",
+            value: model.sort,
+            items: sorts
           })
         ),
-        TextNative(h, look, {
-          tone: "accent",
-          weight: "medium",
-          children: `Cart · $${total}`
+      ...Array.chunksOf(visible, 2).map((row) =>
+        HStackNative(h, look, {
+          align: "stretch",
+          gap: "3",
+          children: row.map((product) => Card(h, look, product))
         })
       ),
-    FieldNative(h, look, {
-      value: model.search,
-      placeholder: "Search products"
-    }),
-    ToggleGroupNative(h, look, {
-      label: "Category",
-      size: "1",
-      items: categories,
-      value: [model.category],
-      onToggle: (category) => Msg.CategorySelected({ category })
-    }),
-    h.view
-      .on("press", () => Msg.SortCycled())
-      .children(
-        SelectNative(h, look, {
-          label: "Sort by",
-          value: model.sort,
-          items: sorts
-        })
-      ),
-    ...Array.chunksOf(visible, 2).map((row) =>
-      h.view
-        .style({ flexDirection: "row", gap: 12 })
-        .children(...row.map((product) => Card(h, look, product)))
-    ),
-    TabBar(h, look, model, count)
-  )
+      TabBar(h, look, model, count)
+    ]
+  })
 })
 
 export default Screen.make({

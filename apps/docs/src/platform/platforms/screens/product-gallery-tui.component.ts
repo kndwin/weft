@@ -5,6 +5,7 @@ import { ButtonTui } from "@weft/components/button-tui"
 import { FieldTui } from "@weft/components/field-tui"
 import { SectionTui } from "@weft/components/section-tui"
 import { SelectTui } from "@weft/components/select-tui"
+import { HStackTui, StackItemTui, VStackTui } from "@weft/components/stack-tui"
 import { TextTui } from "@weft/components/text-tui"
 import { ToggleGroupTui } from "@weft/components/toggle-group-tui"
 import type { Look } from "@weft/design-system/resolve-schema"
@@ -120,47 +121,50 @@ const Card = <M>(
   product: Product,
   focused: boolean
 ) =>
-  h.box.style({ flexDirection: "column", flexGrow: 1, flexBasis: 0 }).children(
-    SectionTui(h, look, {
-      surface: "card",
-      pad: "2",
-      gap: "1",
-      children: [
-        SectionTui(h, look, { surface: "muted", pad: "3", items: [" "] }),
-        h.box.style({ flexDirection: "column", flexGrow: 1 }).children(
-          TextTui(h, look, { weight: "semibold", children: product.name }),
-          TextTui(h, look, {
-            tone: "muted",
-            children: getLabel(categories, product.category)
-          })
-        ),
-        h.box
-          .style({
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "center"
-          })
-          .children(
-            TextTui(h, look, {
-              weight: "semibold",
-              children: `$${product.price}`
-            }),
-            Match.value(product.inCart).pipe(
-              Match.when(0, () =>
-                ButtonTui(h, look, { label: "Add", focused })
-              ),
-              Match.orElse((count) =>
-                ButtonTui(h, look, {
-                  tone: "primary",
-                  label: `Added · ${count}`,
-                  focused
-                })
+  StackItemTui(h, look, {
+    even: true,
+    children: [
+      SectionTui(h, look, {
+        surface: "card",
+        pad: "2",
+        gap: "1",
+        children: [
+          SectionTui(h, look, { surface: "muted", pad: "3", items: [" "] }),
+          StackItemTui(h, look, {
+            grow: true,
+            children: [
+              TextTui(h, look, { weight: "semibold", children: product.name }),
+              TextTui(h, look, {
+                tone: "muted",
+                children: getLabel(categories, product.category)
+              })
+            ]
+          }),
+          HStackTui(h, look, {
+            justify: "between",
+            children: [
+              TextTui(h, look, {
+                weight: "semibold",
+                children: `$${product.price}`
+              }),
+              Match.value(product.inCart).pipe(
+                Match.when(0, () =>
+                  ButtonTui(h, look, { label: "Add", focused })
+                ),
+                Match.orElse((count) =>
+                  ButtonTui(h, look, {
+                    tone: "primary",
+                    label: `Added · ${count}`,
+                    focused
+                  })
+                )
               )
-            )
-          )
-      ]
-    }).style({ flexGrow: 1 })
-  )
+            ]
+          })
+        ]
+      }).style({ flexGrow: 1 })
+    ]
+  })
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
@@ -170,61 +174,81 @@ export const view = Screen.view((h, model) => {
     (sum, product) => sum + product.inCart * product.price,
     0
   )
-  return h.box
-    .style({ flexDirection: "column", gap: 1, width: "100%" })
-    .children(
-      h.box
-        .style({ flexDirection: "row", justifyContent: "space-between" })
-        .children(
-          h.box.style({ flexDirection: "row", gap: 2 }).children(
-            TextTui(h, look, { weight: "semibold", children: "Shop" }),
-            TextTui(h, look, {
-              tone: "muted",
-              children: `${visible.length} of ${model.products.length} products`
+  return StackItemTui(h, look, {
+    fill: true,
+    children: [
+      VStackTui(h, look, {
+        gap: "2",
+        children: [
+          HStackTui(h, look, {
+            align: "stretch",
+            justify: "between",
+            children: [
+              HStackTui(h, look, {
+                align: "stretch",
+                gap: "4",
+                children: [
+                  TextTui(h, look, { weight: "semibold", children: "Shop" }),
+                  TextTui(h, look, {
+                    tone: "muted",
+                    children: `${visible.length} of ${model.products.length} products`
+                  })
+                ]
+              }),
+              TextTui(h, look, {
+                tone: "accent",
+                weight: "semibold",
+                children: `Cart: ${count} · $${total}`
+              })
+            ]
+          }),
+          HStackTui(h, look, {
+            align: "end",
+            gap: "4",
+            children: [
+              StackItemTui(h, look, {
+                grow: true,
+                children: [
+                  FieldTui(h, look, {
+                    label: "Search",
+                    value: model.search,
+                    placeholder: "Product name",
+                    focused: model.focus < 0
+                  })
+                ]
+              }),
+              VStackTui(h, look, {
+                children: [
+                  TextTui(h, look, { weight: "semibold", children: "Sort by" }),
+                  SelectTui(h, look, { value: model.sort, items: sorts })
+                ]
+              })
+            ]
+          }),
+          HStackTui(h, look, {
+            align: "stretch",
+            children: [
+              ToggleGroupTui(h, look, {
+                label: "Category",
+                items: categories,
+                value: [model.category]
+              })
+            ]
+          }),
+          ...Array.chunksOf(visible, 3).map((row, rowIndex) =>
+            HStackTui(h, look, {
+              align: "stretch",
+              gap: "4",
+              children: row.map((product, index) =>
+                Card(h, look, product, model.focus === rowIndex * 3 + index)
+              )
             })
           ),
-          TextTui(h, look, {
-            tone: "accent",
-            weight: "semibold",
-            children: `Cart: ${count} · $${total}`
-          })
-        ),
-      h.box
-        .style({ flexDirection: "row", gap: 2, alignItems: "flex-end" })
-        .children(
-          h.box.style({ flexDirection: "column", flexGrow: 1 }).children(
-            FieldTui(h, look, {
-              label: "Search",
-              value: model.search,
-              placeholder: "Product name",
-              focused: model.focus < 0
-            })
-          ),
-          h.box
-            .style({ flexDirection: "column" })
-            .children(
-              TextTui(h, look, { weight: "semibold", children: "Sort by" }),
-              SelectTui(h, look, { value: model.sort, items: sorts })
-            )
-        ),
-      h.box.style({ flexDirection: "row" }).children(
-        ToggleGroupTui(h, look, {
-          label: "Category",
-          items: categories,
-          value: [model.category]
-        })
-      ),
-      ...Array.chunksOf(visible, 3).map((row, rowIndex) =>
-        h.box
-          .style({ flexDirection: "row", gap: 2 })
-          .children(
-            ...row.map((product, index) =>
-              Card(h, look, product, model.focus === rowIndex * 3 + index)
-            )
-          )
-      ),
-      TextTui(h, look, { tone: "muted", children: hints.join("   ") })
-    )
+          TextTui(h, look, { tone: "muted", children: hints.join("   ") })
+        ]
+      })
+    ]
+  })
 })
 
 export default Screen.make({
