@@ -1,7 +1,7 @@
 import type * as Recipe from "@weft/design-system/recipe"
 import { Array, Match, Option, Predicate, Record } from "effect"
 import { mapCssColorToHex } from "@weft/design-system/color"
-import { getModeVars, getSlotDeclarations } from "@weft/design-system/resolve"
+import { getModeVars, getSlotDeclarations, getThemeRecipe } from "@weft/design-system/resolve"
 import { mapVarRefsToValues } from "@weft/design-system/resolve-map"
 import { attributeBits } from "../../platform/target/tui.constant.ts"
 import type { Attribute, Border } from "../../platform/target/tui.schema.ts"
@@ -239,9 +239,11 @@ export const getTuiStyles = <Slot extends string, P>({
       Match.orElse((m) => ({ mode: m }))
     )
   })
-  const declarations = getSlotDeclarations({ recipe, props, states } as never) as Readonly<
-    Record<string, ReadonlyArray<readonly [string, unknown]>>
-  >
+  const declarations = getSlotDeclarations({
+    recipe: getThemeRecipe({ recipe, theme }),
+    props,
+    states
+  } as never) as Readonly<Record<string, ReadonlyArray<readonly [string, unknown]>>>
   return Record.fromEntries(
     Record.toEntries(declarations).map(([slot, entries]) => [
       slot,

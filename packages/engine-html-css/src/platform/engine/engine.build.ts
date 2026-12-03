@@ -89,8 +89,12 @@ const themeOf = (value: unknown): { readonly theme: string; readonly replaces: u
   if (!Predicate.isObject(value)) {
     return undefined
   }
-  const { theme, replaces } = value as { readonly theme?: unknown; readonly replaces?: unknown }
-  if (!Predicate.isString(theme) || replaces === undefined) {
+  const { theme, replaces, target } = value as {
+    readonly theme?: unknown
+    readonly replaces?: unknown
+    readonly target?: unknown
+  }
+  if (!Predicate.isString(theme) || replaces === undefined || target !== "web") {
     return undefined
   }
   return { theme, replaces }
