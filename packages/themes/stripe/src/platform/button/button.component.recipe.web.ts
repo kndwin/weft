@@ -61,11 +61,11 @@ export const ButtonWebRecipe = Recipe.makeForTheme(
       neutral: {
         root: {
           background: Tokens.Gray({ value: 1 }),
-          color: Tokens.Accent({ value: 11 }),
+          color: Tokens.Gray({ value: 12 }),
           boxShadow: Tokens.Shadow.Control,
           states: {
-            pressed: { background: Tokens.Accent({ value: 3 }) },
-            current: { background: Tokens.Accent({ value: 3 }) }
+            pressed: { background: Tokens.Accent({ value: 3 }), color: Tokens.Accent({ value: 11 }) },
+            current: { background: Tokens.Accent({ value: 3 }), color: Tokens.Accent({ value: 11 }) }
           }
         }
       },
@@ -79,11 +79,15 @@ export const ButtonWebRecipe = Recipe.makeForTheme(
       ghost: {
         root: {
           background: clear,
-          color: Tokens.Accent({ value: 11 }),
+          color: Tokens.Gray({ value: 11 }),
           states: {
-            hover: { background: Tokens.Accent({ value: 3 }), boxShadow: Web.BoxShadow.None },
-            pressed: { background: Tokens.Accent({ value: 3 }) },
-            current: { background: Tokens.Accent({ value: 3 }) }
+            hover: {
+              background: Tokens.Gray({ value: 3 }),
+              color: Tokens.Gray({ value: 12 }),
+              boxShadow: Web.BoxShadow.None
+            },
+            pressed: { background: Tokens.Accent({ value: 3 }), color: Tokens.Accent({ value: 11 }) },
+            current: { background: Tokens.Accent({ value: 3 }), color: Tokens.Accent({ value: 11 }) }
           }
         }
       }
