@@ -3,12 +3,16 @@ import { MeterReactNative } from "@weft/components/meter-react-native"
 import { ProgressReactNative } from "@weft/components/progress-react-native"
 import { SectionReactNative } from "@weft/components/section-react-native"
 import { SeparatorReactNative } from "@weft/components/separator-react-native"
+import {
+  HStackReactNative,
+  StackItemReactNative,
+  VStackReactNative
+} from "@weft/components/stack-react-native"
 import { TabsReactNative } from "@weft/components/tabs-react-native"
 import { TextReactNative } from "@weft/components/text-react-native"
 import { ToggleGroupReactNative } from "@weft/components/toggle-group-react-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { Fragment, useState } from "react"
-import { View } from "react-native"
 
 const ranges = ["7d", "30d", "90d"] as const
 
@@ -79,6 +83,10 @@ const pickRange = (current: Range, value: ReadonlyArray<string>) =>
 const toTab = (value: string): Tab =>
   (value === "mentions" && "mentions") || "all"
 
+const statRows = stats.flatMap(
+  (_, index) => (index % 2 === 0 && [stats.slice(index, index + 2)]) || []
+)
+
 const StatCard = ({
   look,
   stat
@@ -86,7 +94,7 @@ const StatCard = ({
   readonly look: Look
   readonly stat: Stat
 }) => (
-  <View style={{ flexBasis: "47%", flexGrow: 1 }}>
+  <StackItemReactNative look={look} even>
     <SectionReactNative look={look} surface="card" pad="3" gap="1">
       <TextReactNative look={look} size="1" tone="muted">
         {stat.label}
@@ -102,7 +110,7 @@ const StatCard = ({
         {stat.delta}
       </TextReactNative>
     </SectionReactNative>
-  </View>
+  </StackItemReactNative>
 )
 
 const EventRow = ({
@@ -112,35 +120,35 @@ const EventRow = ({
   readonly look: Look
   readonly event: Event
 }) => (
-  <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+  <HStackReactNative look={look} gap="3">
     <AvatarReactNative look={look} name={event.who} size="1" />
-    <View style={{ flexDirection: "column", flexGrow: 1, flexShrink: 1 }}>
+    <StackItemReactNative look={look} even>
       <TextReactNative look={look} size="2" weight="medium">
         {event.who}
       </TextReactNative>
       <TextReactNative look={look} size="1" tone="muted">
         {event.what}
       </TextReactNative>
-    </View>
+    </StackItemReactNative>
     <TextReactNative look={look} size="1" tone="muted">
       {event.when}
     </TextReactNative>
-  </View>
+  </HStackReactNative>
 )
 
 export const Dashboard = ({ look }: { readonly look: Look }) => {
   const [range, setRange] = useState<Range>("30d")
   const [tab, setTab] = useState<Tab>("all")
   return (
-    <View style={{ flexDirection: "column", gap: 16 }}>
-      <View style={{ flexDirection: "column", gap: 4 }}>
+    <VStackReactNative look={look} gap="4">
+      <VStackReactNative look={look} gap="1">
         <TextReactNative look={look} size="6" weight="semibold">
           Overview
         </TextReactNative>
         <TextReactNative look={look} size="2" tone="muted">
           How the business is doing, at a glance.
         </TextReactNative>
-      </View>
+      </VStackReactNative>
       <ToggleGroupReactNative
         look={look}
         label="Range"
@@ -148,11 +156,20 @@ export const Dashboard = ({ look }: { readonly look: Look }) => {
         items={rangeItems}
         onValueChange={(value) => setRange(pickRange(range, value))}
       />
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
-        {stats.map((stat) => (
-          <StatCard key={stat.label} look={look} stat={stat} />
+      <VStackReactNative look={look} gap="3">
+        {statRows.map((row) => (
+          <HStackReactNative
+            key={row[0]?.label}
+            look={look}
+            align="stretch"
+            gap="3"
+          >
+            {row.map((stat) => (
+              <StatCard key={stat.label} look={look} stat={stat} />
+            ))}
+          </HStackReactNative>
         ))}
-      </View>
+      </VStackReactNative>
       <SectionReactNative
         look={look}
         surface="card"
@@ -199,6 +216,6 @@ export const Dashboard = ({ look }: { readonly look: Look }) => {
           </Fragment>
         ))}
       </SectionReactNative>
-    </View>
+    </VStackReactNative>
   )
 }

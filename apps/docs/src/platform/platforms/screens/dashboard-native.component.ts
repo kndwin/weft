@@ -5,6 +5,11 @@ import { MeterNative } from "@weft/components/meter-native"
 import { ProgressNative } from "@weft/components/progress-native"
 import { SectionNative } from "@weft/components/section-native"
 import { SeparatorNative } from "@weft/components/separator-native"
+import {
+  HStackNative,
+  StackItemNative,
+  VStackNative
+} from "@weft/components/stack-native"
 import { TabsNative } from "@weft/components/tabs-native"
 import { TextNative } from "@weft/components/text-native"
 import { ToggleGroupNative } from "@weft/components/toggle-group-native"
@@ -101,43 +106,58 @@ const getEvents = (model: typeof Model.Type) =>
     Match.orElse(() => model.activity)
   )
 
-const StatCard = <Msg>(h: Native.H<Msg>, look: Look, stat: typeof Stat.Type) =>
-  h.view.style({ flexBasis: "47%", flexGrow: 1 }).children(
-    SectionNative(h, look, {
-      surface: "card",
-      pad: "3",
-      gap: "1",
-      children: [
-        TextNative(h, look, { size: "1", tone: "muted", children: stat.label }),
-        TextNative(h, look, {
-          size: "5",
-          weight: "semibold",
-          children: stat.value
-        }),
-        TextNative(h, look, {
-          size: "1",
-          tone: Match.value(stat.up).pipe(
-            Match.when(true, () => "accent" as const),
-            Match.orElse(() => "danger" as const)
-          ),
-          children: stat.delta
-        })
-      ]
-    })
+const getStatRows = (stats: ReadonlyArray<typeof Stat.Type>) =>
+  stats.flatMap((_, index) =>
+    Match.value(index % 2).pipe(
+      Match.when(0, () => [stats.slice(index, index + 2)]),
+      Match.orElse(() => [])
+    )
   )
+
+const StatCard = <Msg>(h: Native.H<Msg>, look: Look, stat: typeof Stat.Type) =>
+  StackItemNative(h, look, {
+    even: true,
+    children: [
+      SectionNative(h, look, {
+        surface: "card",
+        pad: "3",
+        gap: "1",
+        children: [
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            children: stat.label
+          }),
+          TextNative(h, look, {
+            size: "5",
+            weight: "semibold",
+            children: stat.value
+          }),
+          TextNative(h, look, {
+            size: "1",
+            tone: Match.value(stat.up).pipe(
+              Match.when(true, () => "accent" as const),
+              Match.orElse(() => "danger" as const)
+            ),
+            children: stat.delta
+          })
+        ]
+      })
+    ]
+  })
 
 const EventRow = <Msg>(
   h: Native.H<Msg>,
   look: Look,
   event: typeof Event.Type
 ) =>
-  h.view
-    .style({ flexDirection: "row", gap: 12, alignItems: "center" })
-    .children(
+  HStackNative(h, look, {
+    gap: "3",
+    children: [
       AvatarNative(h, look, { name: event.who, size: "1" }),
-      h.view
-        .style({ flexDirection: "column", flexGrow: 1, flexShrink: 1 })
-        .children(
+      StackItemNative(h, look, {
+        even: true,
+        children: [
           TextNative(h, look, {
             size: "2",
             weight: "medium",
@@ -148,85 +168,100 @@ const EventRow = <Msg>(
             tone: "muted",
             children: event.what
           })
-        ),
+        ]
+      }),
       TextNative(h, look, { size: "1", tone: "muted", children: event.when })
-    )
+    ]
+  })
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.view.style({ flexDirection: "column", gap: 16 }).children(
-    h.view.style({ flexDirection: "column", gap: 4 }).children(
-      TextNative(h, look, {
-        size: "6",
-        weight: "semibold",
-        children: "Overview"
+  return VStackNative(h, look, {
+    gap: "4",
+    children: [
+      VStackNative(h, look, {
+        gap: "1",
+        children: [
+          TextNative(h, look, {
+            size: "6",
+            weight: "semibold",
+            children: "Overview"
+          }),
+          TextNative(h, look, {
+            size: "2",
+            tone: "muted",
+            children: "How the business is doing, at a glance."
+          })
+        ]
       }),
-      TextNative(h, look, {
-        size: "2",
-        tone: "muted",
-        children: "How the business is doing, at a glance."
-      })
-    ),
-    h.view
-      .on("press", () => Msg.PickedNextRange())
-      .children(
-        ToggleGroupNative(h, look, {
-          label: "Range",
-          value: [model.range],
-          items: [
-            { value: "7d", label: "7 days" },
-            { value: "30d", label: "30 days" },
-            { value: "90d", label: "90 days" }
-          ]
-        })
-      ),
-    h.view
-      .style({ flexDirection: "row", flexWrap: "wrap", gap: 12 })
-      .children(...model.stats.map((stat) => StatCard(h, look, stat))),
-    SectionNative(h, look, {
-      surface: "card",
-      pad: "4",
-      gap: "4",
-      title: "Goals",
-      children: [
-        ...model.goals.map((goal) =>
-          ProgressNative(h, look, { label: goal.label, value: goal.value })
+      h.view
+        .on("press", () => Msg.PickedNextRange())
+        .children(
+          ToggleGroupNative(h, look, {
+            label: "Range",
+            value: [model.range],
+            items: [
+              { value: "7d", label: "7 days" },
+              { value: "30d", label: "30 days" },
+              { value: "90d", label: "90 days" }
+            ]
+          })
         ),
-        MeterNative(h, look, {
-          label: "Seats used",
-          value: 42,
-          max: 50,
-          valueText: "42 of 50"
-        })
-      ]
-    }),
-    SectionNative(h, look, {
-      surface: "card",
-      pad: "4",
-      gap: "3",
-      title: "Activity",
-      children: [
-        h.view
-          .on("press", () => Msg.SwitchedTab())
-          .children(
-            TabsNative(h, look, {
-              value: model.tab,
-              tabs: [
-                { value: "all", label: "All" },
-                { value: "mentions", label: "Mentions" }
-              ]
-            })
+      VStackNative(h, look, {
+        gap: "3",
+        children: getStatRows(model.stats).map((row) =>
+          HStackNative(h, look, {
+            align: "stretch",
+            gap: "3",
+            children: row.map((stat) => StatCard(h, look, stat))
+          })
+        )
+      }),
+      SectionNative(h, look, {
+        surface: "card",
+        pad: "4",
+        gap: "4",
+        title: "Goals",
+        children: [
+          ...model.goals.map((goal) =>
+            ProgressNative(h, look, { label: goal.label, value: goal.value })
           ),
-        ...getEvents(model).flatMap((event, index) => [
-          ...Match.value(index).pipe(
-            Match.when(0, () => []),
-            Match.orElse(() => [SeparatorNative(h, look)])
-          ),
-          EventRow(h, look, event)
-        ])
-      ]
-    })
-  )
+          MeterNative(h, look, {
+            label: "Seats used",
+            value: 42,
+            max: 50,
+            valueText: "42 of 50"
+          })
+        ]
+      }),
+      SectionNative(h, look, {
+        surface: "card",
+        pad: "4",
+        gap: "3",
+        title: "Activity",
+        children: [
+          h.view
+            .on("press", () => Msg.SwitchedTab())
+            .children(
+              TabsNative(h, look, {
+                value: model.tab,
+                tabs: [
+                  { value: "all", label: "All" },
+                  { value: "mentions", label: "Mentions" }
+                ]
+              })
+            ),
+          ...getEvents(model).flatMap((event, index) => [
+            ...Match.value(index).pipe(
+              Match.when(0, () => []),
+              Match.orElse(() => [SeparatorNative(h, look)])
+            ),
+            EventRow(h, look, event)
+          ])
+        ]
+      })
+    ]
+  })
 })
 
 export default Screen.make({

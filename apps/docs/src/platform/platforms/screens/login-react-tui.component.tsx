@@ -3,6 +3,11 @@ import { ButtonReactTui } from "@weft/components/button-react-tui"
 import { CheckboxReactTui } from "@weft/components/checkbox-react-tui"
 import { FieldReactTui } from "@weft/components/field-react-tui"
 import { SectionReactTui } from "@weft/components/section-react-tui"
+import {
+  HStackReactTui,
+  StackItemReactTui,
+  VStackReactTui
+} from "@weft/components/stack-react-tui"
 import { TextReactTui } from "@weft/components/text-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
 import { useState } from "react"
@@ -36,84 +41,77 @@ export const Login = ({ look }: { readonly look: Look }) => {
     }
   })
   return (
-    <box
-      style={{
-        flexDirection: "column",
-        alignItems: "center",
-        gap: 1,
-        width: "100%"
-      }}
-    >
-      <box style={{ flexDirection: "column", width: 40 }}>
-        <SectionReactTui look={look} surface="card" pad="4" gap="2">
-          <box style={{ flexDirection: "column" }}>
-            <TextReactTui look={look} weight="semibold">
-              Sign in to Weft
-            </TextReactTui>
-            <TextReactTui look={look} tone="muted">
-              Welcome back. Use your work email.
-            </TextReactTui>
-          </box>
-          <FieldReactTui
-            look={look}
-            label="Email"
-            type="email"
-            value={email}
-            invalid={emailError !== undefined}
-            error={emailError}
-            focused={focus === "email"}
-          />
-          <FieldReactTui
-            look={look}
-            label="Password"
-            type="password"
-            value={password}
-            focused={focus === "password"}
-          />
-          <box
-            style={{ flexDirection: "row", justifyContent: "space-between" }}
-          >
-            <CheckboxReactTui
+    <StackItemReactTui look={look} fill>
+      <VStackReactTui look={look} align="center" gap="2">
+        <box style={{ flexDirection: "column", width: 40 }}>
+          <SectionReactTui look={look} surface="card" pad="4" gap="2">
+            <VStackReactTui look={look}>
+              <TextReactTui look={look} weight="semibold">
+                Sign in to Weft
+              </TextReactTui>
+              <TextReactTui look={look} tone="muted">
+                Welcome back. Use your work email.
+              </TextReactTui>
+            </VStackReactTui>
+            <FieldReactTui
               look={look}
-              label="Remember me"
-              checked={remember}
-              focused={focus === "remember"}
+              label="Email"
+              type="email"
+              value={email}
+              invalid={emailError !== undefined}
+              error={emailError}
+              focused={focus === "email"}
             />
-            <TextReactTui look={look} tone="accent">
-              Forgot password?
-            </TextReactTui>
-          </box>
-          <ButtonReactTui
-            look={look}
-            tone="primary"
-            fill
-            label="Sign in"
-            focused={focus === "submit"}
-          />
-          <TextReactTui look={look} tone="muted">
-            {`${"─".repeat(15)} or ${"─".repeat(15)}`}
-          </TextReactTui>
-          <box style={{ flexDirection: "row", gap: 2 }}>
-            <box style={{ flexGrow: 1, flexBasis: 0 }}>
-              <ButtonReactTui look={look} fill label="GitHub" />
-            </box>
-            <box style={{ flexGrow: 1, flexBasis: 0 }}>
-              <ButtonReactTui look={look} fill label="Google" />
-            </box>
-          </box>
-          <box style={{ flexDirection: "row", gap: 1 }}>
+            <FieldReactTui
+              look={look}
+              label="Password"
+              type="password"
+              value={password}
+              focused={focus === "password"}
+            />
+            <HStackReactTui look={look} align="stretch" justify="between">
+              <CheckboxReactTui
+                look={look}
+                label="Remember me"
+                checked={remember}
+                focused={focus === "remember"}
+              />
+              <TextReactTui look={look} tone="accent">
+                Forgot password?
+              </TextReactTui>
+            </HStackReactTui>
+            <ButtonReactTui
+              look={look}
+              tone="primary"
+              fill
+              label="Sign in"
+              focused={focus === "submit"}
+            />
             <TextReactTui look={look} tone="muted">
-              No account yet?
+              {`${"─".repeat(15)} or ${"─".repeat(15)}`}
             </TextReactTui>
-            <TextReactTui look={look} tone="accent">
-              Create one
-            </TextReactTui>
-          </box>
-        </SectionReactTui>
-      </box>
-      <TextReactTui look={look} tone="muted">
-        {"tab next field   space toggle   ⏎ sign in   ctrl+c quit"}
-      </TextReactTui>
-    </box>
+            <HStackReactTui look={look} align="stretch" gap="4">
+              <StackItemReactTui look={look} even>
+                <ButtonReactTui look={look} fill label="GitHub" />
+              </StackItemReactTui>
+              <StackItemReactTui look={look} even>
+                <ButtonReactTui look={look} fill label="Google" />
+              </StackItemReactTui>
+            </HStackReactTui>
+            <HStackReactTui look={look} align="stretch" gap="2">
+              <TextReactTui look={look} tone="muted">
+                No account yet?
+              </TextReactTui>
+              <TextReactTui look={look} tone="accent">
+                Create one
+              </TextReactTui>
+            </HStackReactTui>
+          </SectionReactTui>
+        </box>
+        <TextReactTui look={look} tone="muted">
+          {"tab next field   space toggle   ⏎ sign in   ctrl+c quit"}
+        </TextReactTui>
+      </VStackReactTui>
+    </StackItemReactTui>
   )
 }

@@ -7,6 +7,7 @@ import { RadioGroupTui } from "@weft/components/radio-group-tui"
 import { SectionTui } from "@weft/components/section-tui"
 import { SelectTui } from "@weft/components/select-tui"
 import { SeparatorTui } from "@weft/components/separator-tui"
+import { HStackTui, StackItemTui, VStackTui } from "@weft/components/stack-tui"
 import { TextTui } from "@weft/components/text-tui"
 import { type Look, LookSchema } from "@weft/design-system/resolve-schema"
 import { Match, Schema } from "effect"
@@ -109,23 +110,28 @@ const getTotal = (model: typeof Model.Type) =>
 const getItemCount = (model: typeof Model.Type) =>
   model.products.reduce((sum, product) => sum + product.quantity, 0)
 
-const Row = <Msg>(h: OpenTui.H<Msg>, children: Children<Msg>) =>
-  h.box
-    .style({ flexDirection: "row", justifyContent: "space-between", gap: 2 })
-    .children(...children)
+const Row = <Msg>(h: OpenTui.H<Msg>, look: Look, children: Children<Msg>) =>
+  HStackTui(h, look, {
+    align: "stretch",
+    justify: "between",
+    gap: "4",
+    children
+  })
 
-const Inline = <Msg>(h: OpenTui.H<Msg>, children: Children<Msg>) =>
-  h.box.style({ flexDirection: "row", gap: 1 }).children(...children)
+const Inline = <Msg>(h: OpenTui.H<Msg>, look: Look, children: Children<Msg>) =>
+  HStackTui(h, look, { align: "stretch", gap: "2", children })
 
-const Column = <Msg>(h: OpenTui.H<Msg>, children: Children<Msg>) =>
-  h.box
-    .style({ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 })
-    .children(...children)
+const Column = <Msg>(h: OpenTui.H<Msg>, look: Look, children: Children<Msg>) =>
+  StackItemTui(h, look, {
+    even: true,
+    children: [VStackTui(h, look, { gap: "2", children })]
+  })
 
 const Half = <Msg>(
   h: OpenTui.H<Msg>,
+  look: Look,
   child: OpenTui.NoTextInput<Msg, unknown>
-) => h.box.style({ flexGrow: 1, flexBasis: 0 }).children(child)
+) => StackItemTui(h, look, { even: true, children: [child] })
 
 const Labelled = <Msg>(
   h: OpenTui.H<Msg>,
@@ -133,9 +139,9 @@ const Labelled = <Msg>(
   label: string,
   child: OpenTui.NoTextInput<Msg, unknown>
 ) =>
-  h.box
-    .style({ flexDirection: "column" })
-    .children(TextTui(h, look, { weight: "semibold", children: label }), child)
+  VStackTui(h, look, {
+    children: [TextTui(h, look, { weight: "semibold", children: label }), child]
+  })
 
 const Pane = <Msg>(
   h: OpenTui.H<Msg>,
@@ -149,7 +155,7 @@ const Bar = <Msg>(h: OpenTui.H<Msg>, look: Look, children: Children<Msg>) =>
   SectionTui(h, look, {
     surface: "muted",
     pad: "3",
-    children: [Row(h, children)]
+    children: [Row(h, look, children)]
   })
 
 const Line = <Msg>(
@@ -158,7 +164,7 @@ const Line = <Msg>(
   label: string,
   value: string
 ) =>
-  Row(h, [
+  Row(h, look, [
     TextTui(h, look, { tone: "muted", children: label }),
     TextTui(h, look, { children: value })
   ])
@@ -180,7 +186,7 @@ const Header = <Msg>(
   step: typeof Model.Type.step
 ) =>
   Bar(h, look, [
-    Inline(h, [
+    Inline(h, look, [
       TextTui(h, look, {
         tone: "accent",
         weight: "semibold",
@@ -189,7 +195,7 @@ const Header = <Msg>(
       TextTui(h, look, { tone: "muted", children: "·" }),
       TextTui(h, look, { weight: "semibold", children: "Checkout" })
     ]),
-    Inline(h, [
+    Inline(h, look, [
       Crumb(h, look, step === "cart", "Cart ›"),
       Crumb(h, look, step === "details", "Details"),
       Crumb(h, look, step === "pay", "› Pay")
@@ -198,16 +204,17 @@ const Header = <Msg>(
 
 const Footer = <Msg>(h: OpenTui.H<Msg>, look: Look, count: number) =>
   Bar(h, look, [
-    h.box
-      .style({ flexDirection: "row", flexWrap: "wrap", columnGap: 3 })
-      .children(
-        ...keys.map(({ key, action }) =>
-          Inline(h, [
-            TextTui(h, look, { weight: "semibold", children: key }),
-            TextTui(h, look, { tone: "muted", children: action })
-          ])
-        )
-      ),
+    HStackTui(h, look, {
+      align: "stretch",
+      wrap: true,
+      gap: "8",
+      children: keys.map(({ key, action }) =>
+        Inline(h, look, [
+          TextTui(h, look, { weight: "semibold", children: key }),
+          TextTui(h, look, { tone: "muted", children: action })
+        ])
+      )
+    }),
     TextTui(h, look, { tone: "muted", children: `${count} items` })
   ])
 
@@ -267,26 +274,32 @@ const Payment = <Msg>(
       value: model.card,
       focused: model.focus === "card"
     }),
-    h.box.style({ flexDirection: "row", gap: 2 }).children(
-      Half(
-        h,
-        FieldTui(h, look, {
-          label: "Expiry",
-          value: model.expiry,
-          placeholder: "MM/YY",
-          focused: model.focus === "expiry"
-        })
-      ),
-      Half(
-        h,
-        FieldTui(h, look, {
-          label: "CVC",
-          value: model.cvc,
-          placeholder: "123",
-          focused: model.focus === "cvc"
-        })
-      )
-    )
+    HStackTui(h, look, {
+      align: "stretch",
+      gap: "4",
+      children: [
+        Half(
+          h,
+          look,
+          FieldTui(h, look, {
+            label: "Expiry",
+            value: model.expiry,
+            placeholder: "MM/YY",
+            focused: model.focus === "expiry"
+          })
+        ),
+        Half(
+          h,
+          look,
+          FieldTui(h, look, {
+            label: "CVC",
+            value: model.cvc,
+            placeholder: "123",
+            focused: model.focus === "cvc"
+          })
+        )
+      ]
+    })
   ])
 
 const Summary = <Msg>(
@@ -295,30 +308,30 @@ const Summary = <Msg>(
   model: typeof Model.Type
 ) =>
   Pane(h, look, "Order summary", [
-    h.box
-      .style({ flexDirection: "column" })
-      .children(
-        ...model.products.map((product) =>
-          Line(
-            h,
-            look,
-            `${product.quantity} × ${product.name}`,
-            money(product.price)
-          )
+    VStackTui(h, look, {
+      children: model.products.map((product) =>
+        Line(
+          h,
+          look,
+          `${product.quantity} × ${product.name}`,
+          money(product.price)
         )
-      ),
+      )
+    }),
     SeparatorTui(h, look),
-    h.box.style({ flexDirection: "column" }).children(
-      Line(h, look, "Subtotal", money(getSubtotal(model))),
-      Line(h, look, "Delivery", getDeliveryLabel(model.delivery)),
-      Row(h, [
-        TextTui(h, look, { weight: "semibold", children: "Total" }),
-        TextTui(h, look, {
-          weight: "semibold",
-          children: money(getTotal(model))
-        })
-      ])
-    ),
+    VStackTui(h, look, {
+      children: [
+        Line(h, look, "Subtotal", money(getSubtotal(model))),
+        Line(h, look, "Delivery", getDeliveryLabel(model.delivery)),
+        Row(h, look, [
+          TextTui(h, look, { weight: "semibold", children: "Total" }),
+          TextTui(h, look, {
+            weight: "semibold",
+            children: money(getTotal(model))
+          })
+        ])
+      ]
+    }),
     ButtonTui(h, look, {
       tone: "primary",
       label: `Pay ${money(getTotal(model))}`
@@ -327,27 +340,38 @@ const Summary = <Msg>(
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.box
-    .style({ flexDirection: "column", gap: 1, width: "100%" })
-    .children(
-      Header(h, look, model.step),
-      h.box
-        .style({ flexDirection: "row", gap: 2, alignItems: "flex-start" })
-        .children(
-          Column(h, [
-            Pane(h, look, "Contact", [
-              FieldTui(h, look, {
-                label: "Email",
-                value: model.email,
-                focused: model.focus === "email"
-              })
-            ]),
-            Shipping(h, look, model)
-          ]),
-          Column(h, [Payment(h, look, model), Summary(h, look, model)])
-        ),
-      Footer(h, look, getItemCount(model))
-    )
+  return StackItemTui(h, look, {
+    fill: true,
+    children: [
+      VStackTui(h, look, {
+        gap: "2",
+        children: [
+          Header(h, look, model.step),
+          HStackTui(h, look, {
+            align: "start",
+            gap: "4",
+            children: [
+              Column(h, look, [
+                Pane(h, look, "Contact", [
+                  FieldTui(h, look, {
+                    label: "Email",
+                    value: model.email,
+                    focused: model.focus === "email"
+                  })
+                ]),
+                Shipping(h, look, model)
+              ]),
+              Column(h, look, [
+                Payment(h, look, model),
+                Summary(h, look, model)
+              ])
+            ]
+          }),
+          Footer(h, look, getItemCount(model))
+        ]
+      })
+    ]
+  })
 })
 
 export default Screen.make({
