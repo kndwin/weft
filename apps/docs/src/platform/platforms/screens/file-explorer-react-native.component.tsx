@@ -1,10 +1,15 @@
 import { ButtonReactNative } from "@weft/components/button-react-native"
 import { SectionReactNative } from "@weft/components/section-react-native"
 import { SeparatorReactNative } from "@weft/components/separator-react-native"
+import {
+  HStackReactNative,
+  StackItemReactNative,
+  VStackReactNative
+} from "@weft/components/stack-react-native"
 import { TextReactNative } from "@weft/components/text-react-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { useState } from "react"
-import { Pressable, View } from "react-native"
+import { Pressable } from "react-native"
 
 const tabs = ["Recents", "Browse", "Shared"] as const
 
@@ -38,26 +43,19 @@ const FileRow = ({
   readonly onPress: () => void
 }) => {
   const row = (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: 10
-      }}
-    >
-      <View style={{ flexDirection: "column", gap: 2 }}>
+    <HStackReactNative look={look} justify="between" padX="3" padY="2">
+      <VStackReactNative look={look} gap="1">
         <TextReactNative look={look} weight="medium">
           {file.name}
         </TextReactNative>
         <TextReactNative look={look} size="1" tone="muted">
           {`${file.size} KB · ${file.modified}`}
         </TextReactNative>
-      </View>
+      </VStackReactNative>
       <TextReactNative look={look} tone="muted">
         ›
       </TextReactNative>
-    </View>
+    </HStackReactNative>
   )
   if (selected) {
     return (
@@ -80,14 +78,12 @@ const Detail = ({
   readonly label: string
   readonly value: string
 }) => (
-  <View
-    style={{ flexDirection: "row", justifyContent: "space-between", gap: 12 }}
-  >
+  <HStackReactNative look={look} gap="3" align="stretch" justify="between">
     <TextReactNative look={look} tone="muted">
       {label}
     </TextReactNative>
     <TextReactNative look={look}>{value}</TextReactNative>
-  </View>
+  </HStackReactNative>
 )
 
 const TabLabel = ({
@@ -122,16 +118,16 @@ const TabBar = ({
   readonly active: Tab
   readonly onSelect: (tab: Tab) => void
 }) => (
-  <View style={{ flexDirection: "column", gap: 8 }}>
+  <VStackReactNative look={look} gap="2">
     <SeparatorReactNative look={look} />
-    <View style={{ flexDirection: "row", justifyContent: "space-around" }}>
+    <HStackReactNative look={look} align="stretch" justify="around">
       {tabs.map((tab) => (
         <Pressable key={tab} onPress={() => onSelect(tab)}>
           <TabLabel look={look} tab={tab} active={tab === active} />
         </Pressable>
       ))}
-    </View>
-  </View>
+    </HStackReactNative>
+  </VStackReactNative>
 )
 
 export const FileExplorer = ({ look }: { readonly look: Look }) => {
@@ -145,29 +141,23 @@ export const FileExplorer = ({ look }: { readonly look: Look }) => {
     { label: "Where", value: where }
   ]
   return (
-    <View style={{ flexDirection: "column", gap: 16 }}>
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between"
-        }}
-      >
+    <VStackReactNative look={look} gap="4">
+      <HStackReactNative look={look} justify="between">
         <TextReactNative look={look} tone="accent">
           {`‹ ${parent}`}
         </TextReactNative>
         <TextReactNative look={look} tone="accent">
           Select
         </TextReactNative>
-      </View>
-      <View style={{ flexDirection: "column", gap: 2 }}>
+      </HStackReactNative>
+      <VStackReactNative look={look} gap="1">
         <TextReactNative look={look} size="6" weight="semibold">
           {folder}
         </TextReactNative>
         <TextReactNative look={look} size="2" tone="muted">
           {`${files.length} files · ${total} KB`}
         </TextReactNative>
-      </View>
+      </VStackReactNative>
       <SectionReactNative look={look} surface="card" pad="1">
         {files.map((entry) => (
           <FileRow
@@ -191,16 +181,16 @@ export const FileExplorer = ({ look }: { readonly look: Look }) => {
             value={detail.value}
           />
         ))}
-        <View style={{ flexDirection: "row", gap: 8 }}>
-          <View style={{ flexGrow: 1 }}>
+        <HStackReactNative look={look} gap="2" align="stretch">
+          <StackItemReactNative look={look} grow>
             <ButtonReactNative look={look} tone="primary" label="Open" />
-          </View>
-          <View style={{ flexGrow: 1 }}>
+          </StackItemReactNative>
+          <StackItemReactNative look={look} grow>
             <ButtonReactNative look={look} label="Download" />
-          </View>
-        </View>
+          </StackItemReactNative>
+        </HStackReactNative>
       </SectionReactNative>
       <TabBar look={look} active={tab} onSelect={setTab} />
-    </View>
+    </VStackReactNative>
   )
 }

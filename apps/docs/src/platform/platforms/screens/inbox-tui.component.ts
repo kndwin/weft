@@ -7,6 +7,7 @@ import { FieldTui } from "@weft/components/field-tui"
 import { NavigationMenuTui } from "@weft/components/navigation-menu-tui"
 import { SectionTui } from "@weft/components/section-tui"
 import { SeparatorTui } from "@weft/components/separator-tui"
+import { HStackTui, StackItemTui, VStackTui } from "@weft/components/stack-tui"
 import { TextTui } from "@weft/components/text-tui"
 import { type Look, LookSchema } from "@weft/design-system/resolve-schema"
 import { Array as Arr, Match, Option, Schema } from "effect"
@@ -96,42 +97,53 @@ const Row = <Msg>(
   message: typeof Message.Type,
   selected: boolean
 ) =>
-  h.box.style({ flexDirection: "row", gap: 1 }).children(
-    TextTui(h, look, {
-      tone: "accent",
-      weight: "semibold",
-      children: Match.value(selected).pipe(
-        Match.when(true, () => "▌"),
-        Match.orElse(() => " ")
-      )
-    }),
-    h.box.style({ flexDirection: "column", flexGrow: 1 }).children(
-      h.box
-        .style({ flexDirection: "row", justifyContent: "space-between" })
-        .children(
-          TextTui(h, look, {
-            weight: Match.value(message.unread).pipe(
-              Match.when(true, () => "semibold" as const),
-              Match.orElse(() => "regular" as const)
-            ),
-            children: message.from
-          }),
-          TextTui(h, look, { tone: "muted", children: message.time })
-        ),
-      h.box
-        .style({ flexDirection: "row", justifyContent: "space-between" })
-        .children(
-          TextTui(h, look, { tone: "muted", children: message.subject }),
-          TextTui(h, look, {
-            tone: "accent",
-            children: Match.value(message.unread).pipe(
-              Match.when(true, () => "●"),
-              Match.orElse(() => " ")
-            )
-          })
+  HStackTui(h, look, {
+    gap: "2",
+    align: "stretch",
+    children: [
+      TextTui(h, look, {
+        tone: "accent",
+        weight: "semibold",
+        children: Match.value(selected).pipe(
+          Match.when(true, () => "▌"),
+          Match.orElse(() => " ")
         )
-    )
-  )
+      }),
+      StackItemTui(h, look, {
+        grow: true,
+        children: [
+          HStackTui(h, look, {
+            align: "stretch",
+            justify: "between",
+            children: [
+              TextTui(h, look, {
+                weight: Match.value(message.unread).pipe(
+                  Match.when(true, () => "semibold" as const),
+                  Match.orElse(() => "regular" as const)
+                ),
+                children: message.from
+              }),
+              TextTui(h, look, { tone: "muted", children: message.time })
+            ]
+          }),
+          HStackTui(h, look, {
+            align: "stretch",
+            justify: "between",
+            children: [
+              TextTui(h, look, { tone: "muted", children: message.subject }),
+              TextTui(h, look, {
+                tone: "accent",
+                children: Match.value(message.unread).pipe(
+                  Match.when(true, () => "●"),
+                  Match.orElse(() => " ")
+                )
+              })
+            ]
+          })
+        ]
+      })
+    ]
+  })
 
 const Reader = <Msg>(
   h: OpenTui.H<Msg>,
@@ -139,19 +151,25 @@ const Reader = <Msg>(
   message: typeof Message.Type,
   reply: string
 ) => [
-  h.box.style({ flexDirection: "row", gap: 1, alignItems: "center" }).children(
-    AvatarTui(h, look, { name: message.from, size: "1" }),
-    h.box
-      .style({
-        flexDirection: "row",
-        flexGrow: 1,
-        justifyContent: "space-between"
+  HStackTui(h, look, {
+    gap: "2",
+    children: [
+      AvatarTui(h, look, { name: message.from, size: "1" }),
+      StackItemTui(h, look, {
+        grow: true,
+        children: [
+          HStackTui(h, look, {
+            align: "stretch",
+            justify: "between",
+            children: [
+              TextTui(h, look, { weight: "semibold", children: message.from }),
+              TextTui(h, look, { tone: "muted", children: message.time })
+            ]
+          })
+        ]
       })
-      .children(
-        TextTui(h, look, { weight: "semibold", children: message.from }),
-        TextTui(h, look, { tone: "muted", children: message.time })
-      )
-  ),
+    ]
+  }),
   TextTui(h, look, { weight: "semibold", children: message.subject }),
   TextTui(h, look, { children: message.body }),
   SeparatorTui(h, look),
@@ -160,94 +178,116 @@ const Reader = <Msg>(
     value: reply,
     focused: true
   }),
-  h.box
-    .style({ flexDirection: "row", gap: 1, justifyContent: "flex-end" })
-    .children(
+  HStackTui(h, look, {
+    gap: "2",
+    align: "stretch",
+    justify: "end",
+    children: [
       ButtonTui(h, look, { tone: "ghost", label: "Mark unread" }),
       ButtonTui(h, look, { tone: "danger", label: "Archive" }),
       ButtonTui(h, look, { tone: "primary", label: "Send" })
-    )
+    ]
+  })
 ]
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.box
-    .style({ flexDirection: "column", gap: 1, width: "100%" })
-    .children(
-      h.box
-        .style({ flexDirection: "row", gap: 1, alignItems: "flex-start" })
-        .children(
-          h.box.style({ width: 36, flexShrink: 0 }).children(
-            SectionTui(h, look, {
-              surface: "card",
-              pad: "3",
-              gap: "2",
-              children: [
-                h.box
-                  .style({
-                    flexDirection: "row",
-                    justifyContent: "space-between"
+  return StackItemTui(h, look, {
+    fill: true,
+    children: [
+      VStackTui(h, look, {
+        gap: "2",
+        children: [
+          HStackTui(h, look, {
+            gap: "2",
+            align: "start",
+            children: [
+              StackItemTui(h, look, {
+                size: "panel",
+                children: [
+                  SectionTui(h, look, {
+                    surface: "card",
+                    pad: "3",
+                    gap: "2",
+                    children: [
+                      HStackTui(h, look, {
+                        align: "stretch",
+                        justify: "between",
+                        children: [
+                          TextTui(h, look, {
+                            weight: "semibold",
+                            children: "Inbox"
+                          }),
+                          TextTui(h, look, {
+                            tone: "muted",
+                            children: `${getUnreadCount(model)} unread`
+                          })
+                        ]
+                      }),
+                      FieldTui(h, look, {
+                        value: "",
+                        placeholder: "/ sender or subject"
+                      }),
+                      NavigationMenuTui(h, look, {
+                        label: "Show",
+                        links: [
+                          { href: "all", label: "All", active: true },
+                          { href: "unread", label: "Unread only" }
+                        ]
+                      }),
+                      ...model.messages.map((message) =>
+                        Row(h, look, message, message.id === model.selected)
+                      )
+                    ]
                   })
-                  .children(
-                    TextTui(h, look, { weight: "semibold", children: "Inbox" }),
-                    TextTui(h, look, {
-                      tone: "muted",
-                      children: `${getUnreadCount(model)} unread`
-                    })
-                  ),
-                FieldTui(h, look, {
-                  value: "",
-                  placeholder: "/ sender or subject"
-                }),
-                NavigationMenuTui(h, look, {
-                  label: "Show",
-                  links: [
-                    { href: "all", label: "All", active: true },
-                    { href: "unread", label: "Unread only" }
-                  ]
-                }),
-                ...model.messages.map((message) =>
-                  Row(h, look, message, message.id === model.selected)
-                )
-              ]
-            })
-          ),
-          h.box.style({ flexGrow: 1, flexBasis: 0 }).children(
-            SectionTui(h, look, {
-              surface: "card",
-              pad: "3",
-              gap: "2",
-              children: Option.match(
-                Arr.findFirst(
-                  model.messages,
-                  (message) => message.id === model.opened
-                ),
-                {
-                  onNone: () => [
-                    TextTui(h, look, {
-                      tone: "muted",
-                      children: "No message open."
-                    })
-                  ],
-                  onSome: (message) => Reader(h, look, message, model.reply)
-                }
-              )
-            })
-          )
-        ),
-      h.box
-        .style({ flexDirection: "row", justifyContent: "space-between" })
-        .children(
-          TextTui(h, look, {
-            tone: "muted",
-            children: "j/k move  ⏎ open  a archive  ctrl+c quit"
+                ]
+              }),
+              StackItemTui(h, look, {
+                even: true,
+                children: [
+                  SectionTui(h, look, {
+                    surface: "card",
+                    pad: "3",
+                    gap: "2",
+                    children: Option.match(
+                      Arr.findFirst(
+                        model.messages,
+                        (message) => message.id === model.opened
+                      ),
+                      {
+                        onNone: () => [
+                          TextTui(h, look, {
+                            tone: "muted",
+                            children: "No message open."
+                          })
+                        ],
+                        onSome: (message) =>
+                          Reader(h, look, message, model.reply)
+                      }
+                    )
+                  })
+                ]
+              })
+            ]
           }),
-          TextTui(h, look, {
-            tone: "muted",
-            children: `${model.messages.length} messages`
+          HStackTui(h, look, {
+            align: "stretch",
+            justify: "between",
+            children: [
+              TextTui(h, look, {
+                tone: "muted",
+                children: "j/k move  ⏎ open  a archive  ctrl+c quit"
+              }),
+              TextTui(h, look, {
+                tone: "muted",
+                children: `${model.messages.length} messages`
+              })
+            ]
           })
-        )
-    )
+        ]
+      })
+    ]
+  })
 })
 
 export default Screen.make({

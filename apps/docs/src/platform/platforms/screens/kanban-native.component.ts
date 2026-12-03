@@ -2,6 +2,7 @@ import { UiSchema } from "effect/ui"
 import * as Native from "@effect/ui-native/Native"
 import { MenuNative } from "@weft/components/menu-native"
 import { SortableListNative } from "@weft/components/sortable-list-native"
+import { HStackNative, VStackNative } from "@weft/components/stack-native"
 import { TextNative } from "@weft/components/text-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { LookSchema } from "@weft/design-system/resolve-schema"
@@ -113,60 +114,70 @@ const LaneColumn = (
   lane: Lane,
   index: number
 ) =>
-  h.view.style({ flexDirection: "column", gap: 8 }).children(
-    h.view
-      .style({
-        flexDirection: "row",
-        justifyContent: "space-between",
-        paddingHorizontal: 4
-      })
-      .children(
-        TextNative(h, look, {
-          size: "1",
-          tone: "muted",
-          weight: "semibold",
-          caps: true,
-          children: lane.title
-        }),
-        TextNative(h, look, {
-          size: "1",
-          tone: "muted",
-          children: String(lane.cards.length)
-        })
-      ),
-    h.view
-      .on("press", () => Msg.Selected({ card: getNextCard(model, lane) }))
-      .children(
-        SortableListNative(h, look, {
-          label: lane.title,
-          items: lane.cards,
-          moving: model.moving
-        })
-      ),
-    ...Match.value(index === getLaneIndex(model)).pipe(
-      Match.when(true, () => [MoveMenu(h, look, model)]),
-      Match.orElse(() => [])
-    )
-  )
+  VStackNative(h, look, {
+    gap: "2",
+    children: [
+      HStackNative(h, look, {
+        align: "stretch",
+        justify: "between",
+        padX: "1",
+        children: [
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            weight: "semibold",
+            caps: true,
+            children: lane.title
+          }),
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            children: String(lane.cards.length)
+          })
+        ]
+      }),
+      h.view
+        .on("press", () => Msg.Selected({ card: getNextCard(model, lane) }))
+        .children(
+          SortableListNative(h, look, {
+            label: lane.title,
+            items: lane.cards,
+            moving: model.moving
+          })
+        ),
+      ...Match.value(index === getLaneIndex(model)).pipe(
+        Match.when(true, () => [MoveMenu(h, look, model)]),
+        Match.orElse(() => [])
+      )
+    ]
+  })
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
   const count = model.lanes.reduce((sum, lane) => sum + lane.cards.length, 0)
-  return h.view.style({ flexDirection: "column", gap: 20 }).children(
-    h.view.style({ flexDirection: "column", gap: 4 }).children(
-      TextNative(h, look, {
-        size: "6",
-        weight: "semibold",
-        children: "Project board"
+  return VStackNative(h, look, {
+    gap: "6",
+    children: [
+      VStackNative(h, look, {
+        gap: "1",
+        children: [
+          TextNative(h, look, {
+            size: "6",
+            weight: "semibold",
+            children: "Project board"
+          }),
+          TextNative(h, look, {
+            size: "2",
+            tone: "muted",
+            children: `${count} cards across ${model.lanes.length} lanes`
+          })
+        ]
       }),
-      TextNative(h, look, {
-        size: "2",
-        tone: "muted",
-        children: `${count} cards across ${model.lanes.length} lanes`
-      })
-    ),
-    ...model.lanes.map((lane, index) => LaneColumn(h, look, model, lane, index))
-  )
+      ...model.lanes.map((lane, index) =>
+        LaneColumn(h, look, model, lane, index)
+      )
+    ]
+  })
 })
 
 export default Screen.make({

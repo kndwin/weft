@@ -1,6 +1,11 @@
 import { useKeyboard } from "@opentui/react"
 import { ButtonReactTui } from "@weft/components/button-react-tui"
 import { SectionReactTui } from "@weft/components/section-react-tui"
+import {
+  HStackReactTui,
+  StackItemReactTui,
+  VStackReactTui
+} from "@weft/components/stack-react-tui"
 import { TextReactTui } from "@weft/components/text-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
 import { useState } from "react"
@@ -19,8 +24,7 @@ const folder = (name: string) => ({
 const columns = [
   {
     name: "weft",
-    width: 20,
-    grow: 0,
+    fit: "content" as const,
     entries: [
       folder("apps"),
       folder("packages"),
@@ -30,8 +34,7 @@ const columns = [
   },
   {
     name: "packages",
-    width: 24,
-    grow: 0,
+    fit: "sidebar" as const,
     entries: [
       folder("components"),
       folder("design-system"),
@@ -40,8 +43,7 @@ const columns = [
   },
   {
     name: "components",
-    width: 30,
-    grow: 1,
+    fit: "rest" as const,
     entries: [
       { name: "button.component.ts", size: 2, folder: false, modified: "Tue" },
       {
@@ -61,6 +63,16 @@ type Entry = Column["entries"][number]
 const path = ["packages", "components"]
 
 const hints = ["↑↓ move", "⏎ open", "d download", "ctrl+c quit"]
+
+const paneRows = 4
+
+const labelWidth = 10
+
+const paneSizes = {
+  content: { fixed: true },
+  sidebar: { size: "sidebar" },
+  rest: { grow: true }
+} as const
 
 const files = columns.at(-1)?.entries ?? []
 
@@ -126,19 +138,18 @@ const Row = ({
   readonly state: State
 }) => {
   const line = (
-    <box
-      style={{
-        flexDirection: "row",
-        justifyContent: "space-between",
-        gap: 1,
-        paddingX: 1
-      }}
+    <HStackReactTui
+      look={look}
+      gap="2"
+      align="stretch"
+      justify="between"
+      padX="2"
     >
       <Name look={look} entry={entry} state={state} />
       <TextReactTui look={look} tone="muted">
         {getSize(entry)}
       </TextReactTui>
-    </box>
+    </HStackReactTui>
   )
   if (state === "idle") {
     return line
@@ -161,21 +172,14 @@ const Pane = ({
   readonly column: Column
   readonly index: number
 }) => (
-  <box
-    style={{
-      flexDirection: "column",
-      flexBasis: column.width,
-      flexGrow: column.grow,
-      flexShrink: 0
-    }}
-  >
+  <StackItemReactTui look={look} {...paneSizes[column.fit]}>
     <SectionReactTui look={look} surface="card">
-      <box style={{ paddingX: 1 }}>
+      <VStackReactTui look={look} padX="2">
         <TextReactTui look={look} tone="muted" weight="semibold">
           {column.name}
         </TextReactTui>
-      </box>
-      <box style={{ flexDirection: "column", minHeight: 4 }}>
+      </VStackReactTui>
+      <VStackReactTui look={look}>
         {column.entries.map((entry) => (
           <Row
             key={entry.name}
@@ -184,9 +188,17 @@ const Pane = ({
             state={getState(selected, index, entry)}
           />
         ))}
-      </box>
+        {Array.from(
+          { length: Math.max(0, paneRows - column.entries.length) },
+          (_, row) => (
+            <TextReactTui key={row} look={look}>
+              {" "}
+            </TextReactTui>
+          )
+        )}
+      </VStackReactTui>
     </SectionReactTui>
-  </box>
+  </StackItemReactTui>
 )
 
 const Detail = ({
@@ -198,14 +210,12 @@ const Detail = ({
   readonly label: string
   readonly value: string
 }) => (
-  <box style={{ flexDirection: "row" }}>
-    <box style={{ width: 10 }}>
-      <TextReactTui look={look} tone="muted">
-        {label}
-      </TextReactTui>
-    </box>
+  <HStackReactTui look={look} align="stretch">
+    <TextReactTui look={look} tone="muted">
+      {label.padEnd(labelWidth)}
+    </TextReactTui>
     <TextReactTui look={look}>{value}</TextReactTui>
-  </box>
+  </HStackReactTui>
 )
 
 export const FileExplorer = ({ look }: { readonly look: Look }) => {
@@ -235,73 +245,69 @@ export const FileExplorer = ({ look }: { readonly look: Look }) => {
     }
   })
   return (
-    <box style={{ flexDirection: "column", gap: 1, width: "100%" }}>
-      <box style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <box style={{ flexDirection: "row", gap: 1 }}>
+    <StackItemReactTui look={look} fill>
+      <VStackReactTui look={look} gap="2">
+        <HStackReactTui look={look} align="stretch" justify="between">
+          <HStackReactTui look={look} gap="2" align="stretch">
+            <TextReactTui look={look} tone="muted">
+              {`${trail.slice(0, -1).join(" › ")} ›`}
+            </TextReactTui>
+            <TextReactTui look={look} weight="semibold">
+              {trail.at(-1) ?? ""}
+            </TextReactTui>
+          </HStackReactTui>
           <TextReactTui look={look} tone="muted">
-            {`${trail.slice(0, -1).join(" › ")} ›`}
+            {getSummary(status, selected)}
           </TextReactTui>
-          <TextReactTui look={look} weight="semibold">
-            {trail.at(-1) ?? ""}
-          </TextReactTui>
-        </box>
+        </HStackReactTui>
+        <HStackReactTui look={look} gap="2" align="stretch">
+          {columns.map((column, index) => (
+            <Pane
+              key={column.name}
+              look={look}
+              selected={selected}
+              column={column}
+              index={index}
+            />
+          ))}
+        </HStackReactTui>
+        <SectionReactTui look={look} surface="card" pad="3" gap="1">
+          <HStackReactTui look={look} justify="between">
+            <TextReactTui look={look} weight="semibold">
+              {selected}
+            </TextReactTui>
+            <HStackReactTui look={look} gap="4" align="stretch">
+              <ButtonReactTui look={look} tone="primary" label="Open" />
+              <ButtonReactTui look={look} label="Download" />
+            </HStackReactTui>
+          </HStackReactTui>
+          <HStackReactTui look={look} gap="12" align="stretch">
+            <VStackReactTui look={look}>
+              {details.slice(0, 2).map((detail) => (
+                <Detail
+                  key={detail.label}
+                  look={look}
+                  label={detail.label}
+                  value={detail.value}
+                />
+              ))}
+            </VStackReactTui>
+            <VStackReactTui look={look}>
+              {details.slice(2).map((detail) => (
+                <Detail
+                  key={detail.label}
+                  look={look}
+                  label={detail.label}
+                  value={detail.value}
+                />
+              ))}
+            </VStackReactTui>
+          </HStackReactTui>
+        </SectionReactTui>
         <TextReactTui look={look} tone="muted">
-          {getSummary(status, selected)}
+          {hints.join("   ")}
         </TextReactTui>
-      </box>
-      <box style={{ flexDirection: "row", gap: 1 }}>
-        {columns.map((column, index) => (
-          <Pane
-            key={column.name}
-            look={look}
-            selected={selected}
-            column={column}
-            index={index}
-          />
-        ))}
-      </box>
-      <SectionReactTui look={look} surface="card" pad="3" gap="1">
-        <box
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "center"
-          }}
-        >
-          <TextReactTui look={look} weight="semibold">
-            {selected}
-          </TextReactTui>
-          <box style={{ flexDirection: "row", gap: 2 }}>
-            <ButtonReactTui look={look} tone="primary" label="Open" />
-            <ButtonReactTui look={look} label="Download" />
-          </box>
-        </box>
-        <box style={{ flexDirection: "row", gap: 4 }}>
-          <box style={{ flexDirection: "column" }}>
-            {details.slice(0, 2).map((detail) => (
-              <Detail
-                key={detail.label}
-                look={look}
-                label={detail.label}
-                value={detail.value}
-              />
-            ))}
-          </box>
-          <box style={{ flexDirection: "column" }}>
-            {details.slice(2).map((detail) => (
-              <Detail
-                key={detail.label}
-                look={look}
-                label={detail.label}
-                value={detail.value}
-              />
-            ))}
-          </box>
-        </box>
-      </SectionReactTui>
-      <TextReactTui look={look} tone="muted">
-        {hints.join("   ")}
-      </TextReactTui>
-    </box>
+      </VStackReactTui>
+    </StackItemReactTui>
   )
 }

@@ -3,6 +3,11 @@ import * as Native from "@effect/ui-native/Native"
 import { ButtonNative } from "@weft/components/button-native"
 import { SectionNative } from "@weft/components/section-native"
 import { SeparatorNative } from "@weft/components/separator-native"
+import {
+  HStackNative,
+  StackItemNative,
+  VStackNative
+} from "@weft/components/stack-native"
 import { TextNative } from "@weft/components/text-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { LookSchema } from "@weft/design-system/resolve-schema"
@@ -57,24 +62,25 @@ export const initial: Model = {
 }
 
 const FileRow = (h: Native.H<Msg>, look: Look, model: Model, file: File) => {
-  const row = h.view
-    .style({
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
-      padding: 10
-    })
-    .children(
-      h.view.style({ flexDirection: "column", gap: 2 }).children(
-        TextNative(h, look, { weight: "medium", children: file.name }),
-        TextNative(h, look, {
-          size: "1",
-          tone: "muted",
-          children: `${file.size} KB · ${file.modified}`
-        })
-      ),
+  const row = HStackNative(h, look, {
+    justify: "between",
+    padX: "3",
+    padY: "2",
+    children: [
+      VStackNative(h, look, {
+        gap: "1",
+        children: [
+          TextNative(h, look, { weight: "medium", children: file.name }),
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            children: `${file.size} KB · ${file.modified}`
+          })
+        ]
+      }),
       TextNative(h, look, { tone: "muted", children: "›" })
-    )
+    ]
+  })
   return h.view
     .on("press", () => Msg.FileSelected({ name: file.name }))
     .children(
@@ -88,20 +94,25 @@ const FileRow = (h: Native.H<Msg>, look: Look, model: Model, file: File) => {
 }
 
 const Detail = <M>(h: Native.H<M>, look: Look, label: string, value: string) =>
-  h.view
-    .style({ flexDirection: "row", justifyContent: "space-between", gap: 12 })
-    .children(
+  HStackNative(h, look, {
+    gap: "3",
+    align: "stretch",
+    justify: "between",
+    children: [
       TextNative(h, look, { tone: "muted", children: label }),
       TextNative(h, look, { children: value })
-    )
+    ]
+  })
 
 const TabBar = (h: Native.H<Msg>, look: Look, model: Model) =>
-  h.view.style({ flexDirection: "column", gap: 8 }).children(
-    SeparatorNative(h, look),
-    h.view
-      .style({ flexDirection: "row", justifyContent: "space-around" })
-      .children(
-        ...tabs.map((tab) =>
+  VStackNative(h, look, {
+    gap: "2",
+    children: [
+      SeparatorNative(h, look),
+      HStackNative(h, look, {
+        align: "stretch",
+        justify: "around",
+        children: tabs.map((tab) =>
           h.view
             .on("press", () => Msg.TabSelected({ tab }))
             .children(
@@ -124,8 +135,9 @@ const TabBar = (h: Native.H<Msg>, look: Look, model: Model) =>
               )
             )
         )
-      )
-  )
+      })
+    ]
+  })
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
@@ -137,60 +149,72 @@ export const view = Screen.view((h, model) => {
     { label: "Modified", value: file?.modified ?? "" },
     { label: "Where", value: model.where }
   ]
-  return h.view.style({ flexDirection: "column", gap: 16 }).children(
-    h.view
-      .style({
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between"
-      })
-      .children(
-        TextNative(h, look, { tone: "accent", children: `‹ ${model.parent}` }),
-        TextNative(h, look, { tone: "accent", children: "Select" })
-      ),
-    h.view.style({ flexDirection: "column", gap: 2 }).children(
-      TextNative(h, look, {
-        size: "6",
-        weight: "semibold",
-        children: model.folder
+  return VStackNative(h, look, {
+    gap: "4",
+    children: [
+      HStackNative(h, look, {
+        justify: "between",
+        children: [
+          TextNative(h, look, {
+            tone: "accent",
+            children: `‹ ${model.parent}`
+          }),
+          TextNative(h, look, { tone: "accent", children: "Select" })
+        ]
       }),
-      TextNative(h, look, {
-        size: "2",
-        tone: "muted",
-        children: `${model.files.length} files · ${total} KB`
-      })
-    ),
-    SectionNative(h, look, {
-      surface: "card",
-      pad: "1",
-      children: model.files.map((entry) => FileRow(h, look, model, entry))
-    }),
-    SectionNative(h, look, {
-      surface: "card",
-      pad: "4",
-      gap: "2",
-      children: [
-        TextNative(h, look, {
-          weight: "semibold",
-          children: model.selected
-        }),
-        ...details.map((detail) => Detail(h, look, detail.label, detail.value)),
-        h.view
-          .style({ flexDirection: "row", gap: 8 })
-          .children(
-            h.view
-              .style({ flexGrow: 1 })
-              .children(
-                ButtonNative(h, look, { tone: "primary", label: "Open" })
-              ),
-            h.view
-              .style({ flexGrow: 1 })
-              .children(ButtonNative(h, look, { label: "Download" }))
-          )
-      ]
-    }),
-    TabBar(h, look, model)
-  )
+      VStackNative(h, look, {
+        gap: "1",
+        children: [
+          TextNative(h, look, {
+            size: "6",
+            weight: "semibold",
+            children: model.folder
+          }),
+          TextNative(h, look, {
+            size: "2",
+            tone: "muted",
+            children: `${model.files.length} files · ${total} KB`
+          })
+        ]
+      }),
+      SectionNative(h, look, {
+        surface: "card",
+        pad: "1",
+        children: model.files.map((entry) => FileRow(h, look, model, entry))
+      }),
+      SectionNative(h, look, {
+        surface: "card",
+        pad: "4",
+        gap: "2",
+        children: [
+          TextNative(h, look, {
+            weight: "semibold",
+            children: model.selected
+          }),
+          ...details.map((detail) =>
+            Detail(h, look, detail.label, detail.value)
+          ),
+          HStackNative(h, look, {
+            gap: "2",
+            align: "stretch",
+            children: [
+              StackItemNative(h, look, {
+                grow: true,
+                children: [
+                  ButtonNative(h, look, { tone: "primary", label: "Open" })
+                ]
+              }),
+              StackItemNative(h, look, {
+                grow: true,
+                children: [ButtonNative(h, look, { label: "Download" })]
+              })
+            ]
+          })
+        ]
+      }),
+      TabBar(h, look, model)
+    ]
+  })
 })
 
 export default Screen.make({
