@@ -79,7 +79,7 @@ export const getThemeSelector = ({ name, isDefault, mode }: GetThemeSelectorInpu
   )
 }
 
-const themeOutput = (theme: Theme): Output => ({
+const themeOutput = ({ recipes: _recipes, ...theme }: Theme): Output => ({
   runtime: { ...theme },
   globals: [
     {

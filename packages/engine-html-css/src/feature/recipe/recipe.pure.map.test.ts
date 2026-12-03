@@ -34,4 +34,22 @@ describe("compileRecipe", () => {
     // Assert
     assert.deepStrictEqual(classes, [runtime.base, runtime.variants.size!["3"], runtime.compound[0]!.className])
   })
+
+  it("scopes a theme's replacement to the theme and keeps the base classes", () => {
+    // Arrange
+    const base = mapRecipeToCompiledRecipe({ recipe: source, scope: "card.ts", debug: true })
+    // Act
+    const { css, runtime } = mapRecipeToCompiledRecipe({ recipe: source, scope: "card.ts", debug: true, theme: "ink" })
+    // Assert
+    const at = (cls: string) => `[data-theme="ink"] .${cls}.${cls}.${cls}`
+    const large = runtime.variants.size!["3"]!
+    assert.deepStrictEqual(runtime, base.runtime)
+    assert.deepStrictEqual(css, [
+      `${at(runtime.base)}{all:unset}`,
+      `${at(runtime.base)}{color:red}`,
+      `${at(runtime.variants.size!["1"]!)}{padding:4px}`,
+      `${at(large)}{padding:16px}`,
+      `${at(large)}{font-weight:600}`
+    ])
+  })
 })

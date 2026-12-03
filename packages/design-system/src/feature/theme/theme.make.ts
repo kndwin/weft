@@ -17,6 +17,7 @@ export interface Theme<Name extends string = string, Mode extends string = strin
     readonly base: Readonly<Record<string, string>>
     readonly modes: Readonly<Record<Mode, Readonly<Record<string, string>>>>
   }
+  readonly recipes?: ReadonlyArray<unknown>
 }
 
 export class InvalidTokensError extends Data.TaggedError("InvalidTokensError")<{
@@ -90,6 +91,7 @@ export const make = <const T extends Contract, const Name extends string, const 
     readonly name: Name
     readonly default?: boolean
     readonly modes?: { readonly [M in Mode]: Layer.Layer<never> }
+    readonly recipes?: ReadonlyArray<unknown>
   } & (
     | { readonly extends?: undefined; readonly layer: Layer.Layer<Services<T>> }
     | { readonly extends: Theme<string, string>; readonly layer: Layer.Layer<never> }
@@ -118,6 +120,10 @@ export const make = <const T extends Contract, const Name extends string, const 
     name,
     default: options.default === true,
     modes: Record.keys(modes) as Array<Mode>,
-    vars: { base, modes: modes as Record<Mode, Record<string, string>> }
+    vars: { base, modes: modes as Record<Mode, Record<string, string>> },
+    ...Match.value(options.recipes).pipe(
+      Match.when(undefined, () => ({})),
+      Match.orElse((recipes) => ({ recipes }))
+    )
   }
 }

@@ -29,6 +29,8 @@ export interface Definition {
     { readonly when: Readonly<Record<string, unknown>> } & Readonly<Record<string, unknown>>
   >
   readonly target?: string
+  readonly theme?: string
+  readonly replaces?: Definition
 }
 
 export const make =
@@ -127,6 +129,34 @@ export const makeOverride =
       variants: Record.map(def.variants, (variant, name) => mergeVariant(variant, variants[name])),
       compound: mergeCompound(def.compound, (spec.compound ?? []) as Definition["compound"]),
       target: target.name
+    }
+    return definition as unknown as Recipe<Name, Slot, P, K>
+  }
+
+const replaceVariant = (
+  variant: Variant<any, any>,
+  styles: Readonly<Record<string, any>> | undefined
+): Variant<any, any> => ({ ...variant, styles: styles ?? {} })
+
+export const makeForTheme =
+  <Name extends string, Slot extends string, P, K, const T extends EngineTarget>(
+    recipe: Recipe<Name, Slot, P, K>,
+    theme: string,
+    target: T
+  ) =>
+  (spec: OverrideSpec<K, P, T>): Recipe<Name, Slot, P, K> => {
+    const def = recipe as unknown as Definition
+    const variants = (spec.variants ?? {}) as Readonly<Record<string, Readonly<Record<string, any>>>>
+    const definition: Definition = {
+      "~weft": "Recipe",
+      kit: def.kit,
+      slots: def.slots,
+      base: (spec.base ?? {}) as Definition["base"],
+      variants: Record.map(def.variants, (variant, name) => replaceVariant(variant, variants[name])),
+      compound: (spec.compound ?? []) as Definition["compound"],
+      target: target.name,
+      theme,
+      replaces: def
     }
     return definition as unknown as Recipe<Name, Slot, P, K>
   }

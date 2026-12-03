@@ -63,6 +63,19 @@ const loaderOf = (env: RunnableDevEnvironment) =>
           return module
         },
         catch: (cause) => new EvaluationError({ file: id, cause })
+      }),
+    originOf: (value) =>
+      Effect.sync(() => {
+        for (const [file, nodes] of env.runner.evaluatedModules.fileToModulesMap) {
+          for (const node of nodes) {
+            const exports: Readonly<Record<string, unknown>> = node.exports ?? {}
+            const found = Object.entries(exports).find(([, exported]) => exported === value)
+            if (found !== undefined) {
+              return { scope: relative(env.config.root, file), exportName: found[0] }
+            }
+          }
+        }
+        return undefined
       })
   })
 

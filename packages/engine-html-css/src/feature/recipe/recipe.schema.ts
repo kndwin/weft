@@ -8,6 +8,7 @@ export type CompiledRecipe = typeof CompiledRecipeSchema.Type
 export const MapRecipeToCompiledRecipeInputSchema = Schema.Struct({
   recipe: RecipeSchema,
   scope: Schema.String,
-  debug: Schema.Boolean
+  debug: Schema.Boolean,
+  theme: Schema.optionalKey(Schema.String)
 })
 export type MapRecipeToCompiledRecipeInput = typeof MapRecipeToCompiledRecipeInputSchema.Type
