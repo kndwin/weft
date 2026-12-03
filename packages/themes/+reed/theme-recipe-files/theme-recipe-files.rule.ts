@@ -1,9 +1,9 @@
 import * as Rule from "@kndwin/reed/Rule"
 import * as RuleDescription from "@kndwin/reed/RuleDescription"
 import * as RuleExample from "@kndwin/reed/RuleExample"
-import { ThemeRecipeWebFileKind } from "./theme-recipe-web.rule-file-kind.ts"
-import { ThemeRecipeTuiFileKind } from "./theme-recipe-tui.rule-file-kind.ts"
-import { ThemeRecipeNativeFileKind } from "./theme-recipe-native.rule-file-kind.ts"
+import { ThemeRecipeWebFileKind } from "./component-recipe-web.rule-file-kind.ts"
+import { ThemeRecipeTuiFileKind } from "./component-recipe-tui.rule-file-kind.ts"
+import { ThemeRecipeNativeFileKind } from "./component-recipe-native.rule-file-kind.ts"
 import { ExportsLint } from "./exports.rule-lint.ts"
 import { ImportsLint } from "./imports.rule-lint.ts"
 
