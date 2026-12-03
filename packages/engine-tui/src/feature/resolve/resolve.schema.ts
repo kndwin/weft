@@ -8,7 +8,9 @@ export const BoxStyleSchema = Schema.Struct({
   flexDirection: Schema.optionalKey(Schema.Literals(["row", "column"])),
   alignItems: Schema.optionalKey(Schema.Literals(["flex-start", "center", "flex-end", "stretch", "baseline"])),
   alignSelf: Schema.optionalKey(Schema.Literals(["flex-start", "center", "flex-end", "stretch", "baseline"])),
-  justifyContent: Schema.optionalKey(Schema.Literals(["flex-start", "center", "flex-end", "space-between"])),
+  justifyContent: Schema.optionalKey(
+    Schema.Literals(["flex-start", "center", "flex-end", "space-between", "space-around"])
+  ),
   position: Schema.optionalKey(Schema.Literals(["relative", "absolute"])),
   top: Schema.optionalKey(SizeSchema),
   right: Schema.optionalKey(SizeSchema),

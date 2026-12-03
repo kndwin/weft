@@ -4,7 +4,7 @@ import type { Look } from "@weft/engine-tui/styles-schema"
 import type { ReactNode } from "react"
 import { TuiBox } from "../../platform/opentui-react/opentui-react.component.tsx"
 import { SectionReactTui } from "./section-react-tui.component.tsx"
-import { StackTuiRecipe } from "./stack.component.recipe.tui.ts"
+import { StackItemTuiRecipe, StackTuiRecipe } from "./stack.component.recipe.tui.ts"
 
 export const StackReactTui = ({
   look,
@@ -23,4 +23,22 @@ export const StackReactTui = ({
       {options.children}
     </TuiBox>
   )
+}
+
+export type StackReactTuiProps = Omit<Recipe.Props<typeof StackTuiRecipe>, "direction"> & {
+  readonly look: Look
+  readonly children?: ReactNode
+}
+
+export const HStackReactTui = (props: StackReactTuiProps) => <StackReactTui align="center" {...props} direction="row" />
+
+export const VStackReactTui = (props: StackReactTuiProps) => <StackReactTui {...props} direction="column" />
+
+export const StackItemReactTui = ({
+  look,
+  children,
+  ...props
+}: Recipe.Props<typeof StackItemTuiRecipe> & { readonly look: Look; readonly children?: ReactNode }) => {
+  const { root } = getTuiStyles({ recipe: StackItemTuiRecipe, ...look, props })
+  return <TuiBox style={{ ...root.box, flexDirection: "column" }}>{children}</TuiBox>
 }

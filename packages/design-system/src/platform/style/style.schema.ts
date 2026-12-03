@@ -19,7 +19,7 @@ export const AlignSchema = Schema.TaggedStruct("Align", {
 export type Align = typeof AlignSchema.Type
 
 export const JustifySchema = Schema.TaggedStruct("Justify", {
-  value: Schema.Literals(["flex-start", "center", "flex-end", "space-between"])
+  value: Schema.Literals(["flex-start", "center", "flex-end", "space-between", "space-around"])
 })
 export type Justify = typeof JustifySchema.Type
 
