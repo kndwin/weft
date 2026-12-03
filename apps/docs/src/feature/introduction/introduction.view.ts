@@ -74,7 +74,7 @@ export const IntroductionPage = <Msg>(
   Hero(h, links, options.renderer),
   Tour(h, {
     key: "tour",
-    props: { renderer: options.renderer, platform: options.platform, vars: options.vars },
+    props: { renderer: options.renderer, platform: options.platform, vars: options.vars, theme: options.theme },
     onEmit: { PickedPlatform: ({ platform }) => options.onPlatform(platform) }
   }) as Child<Msg>,
   Brands(h, options.theme, options.vars, options.onTheme)

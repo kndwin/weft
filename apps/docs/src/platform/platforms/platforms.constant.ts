@@ -25,6 +25,11 @@ export const recipeSources = import.meta.glob<string>(
   { eager: true, query: "?raw", import: "default" }
 )
 
+export const themeRecipeSources = import.meta.glob<string>(
+  "../../../../../packages/themes/*/src/platform/*/*.component.recipe{,.web,.tui,.native}.ts",
+  { eager: true, query: "?raw", import: "default" }
+)
+
 export const recipeAliases: Readonly<Record<string, string>> = {
   autocomplete: "combobox",
   meter: "progress",

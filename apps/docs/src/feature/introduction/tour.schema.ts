@@ -3,7 +3,12 @@ import { Schema } from "effect"
 import { PlatformSchema, RendererSchema } from "../../platform/platforms/platforms.schema.ts"
 import { VarsSchema } from "../../platform/theme/theme.schema.ts"
 
-export const TourPropsSchema = Schema.Struct({ renderer: RendererSchema, platform: PlatformSchema, vars: VarsSchema })
+export const TourPropsSchema = Schema.Struct({
+  renderer: RendererSchema,
+  platform: PlatformSchema,
+  vars: VarsSchema,
+  theme: Schema.String
+})
 export type TourProps = typeof TourPropsSchema.Type
 
 export const TourHandleSchema = Schema.Literals(["files", "code"])

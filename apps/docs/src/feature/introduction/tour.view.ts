@@ -11,6 +11,7 @@ import {
   platformTabs,
   reactScreenSources,
   recipeSources,
+  themeRecipeSources,
   screenSources
 } from "../../platform/platforms/platforms.constant.ts"
 import { mapScreenSourceToCode } from "../../platform/platforms/platforms.pure.map.ts"
@@ -204,13 +205,6 @@ const getFolderOf = (platform: Platform) =>
     Match.orElse(() => "native")
   )
 
-const getGroupFiles = (group: (typeof recipeGroups)[number], template: string) =>
-  getRecipes(template).flatMap((recipe) =>
-    getRecipeFiles({ recipe, platform: group.platform, sources: recipeSources })
-      .filter((file) => (file.name === `${recipe}.component.recipe.ts`) === group.shared)
-      .map((file) => ({ ...file, path: `${tourPath}${group.folder}/${file.name}` }))
-  )
-
 const getKind = (path: string) =>
   Match.value(path).pipe(
     Match.when(
@@ -226,6 +220,26 @@ const getKind = (path: string) =>
       () => "entry"
     ),
     Match.orElse(() => "template")
+  )
+
+const getThemed = (theme: string, file: { readonly name: string; readonly code: string; readonly path: string }) =>
+  Option.match(
+    Option.fromNullishOr(
+      Object.entries(themeRecipeSources).find(
+        ([path]) => path.includes(`/themes/${theme}/src/`) && path.endsWith(`/${file.name}`)
+      )
+    ),
+    {
+      onNone: () => ({ ...file, tag: getKind(file.path) }),
+      onSome: ([, code]) => ({ ...file, code, tag: theme })
+    }
+  )
+
+const getGroupFiles = (group: (typeof recipeGroups)[number], template: string, theme: string) =>
+  getRecipes(template).flatMap((recipe) =>
+    getRecipeFiles({ recipe, platform: group.platform, sources: recipeSources })
+      .filter((file) => (file.name === `${recipe}.component.recipe.ts`) === group.shared)
+      .map((file) => getThemed(theme, { ...file, path: `${tourPath}${group.folder}/${file.name}` }))
   )
 
 const getMainFile = (platform: Platform, renderer: string) =>
@@ -290,14 +304,22 @@ const getTemplate = (platform: Platform, renderer: string, template: string) =>
     )
   )
 
-const getAppFiles = (platform: Platform, renderer: string, template: string) => [
-  ...Option.toArray(getTemplate(platform, renderer, template)).map((file) => ({ ...file, path: `src/${file.name}` })),
-  ...[getMain(platform, renderer, template)].map((file) => ({ ...file, path: `src/${file.name}` })),
-  ...recipeGroups.flatMap((group) => getGroupFiles(group, template))
+const getAppFiles = (platform: Platform, renderer: string, template: string, theme: string) => [
+  ...Option.toArray(getTemplate(platform, renderer, template)).map((file) => ({
+    ...file,
+    path: `src/${file.name}`,
+    tag: getKind(`src/${file.name}`)
+  })),
+  ...[getMain(platform, renderer, template)].map((file) => ({
+    ...file,
+    path: `src/${file.name}`,
+    tag: getKind(`src/${file.name}`)
+  })),
+  ...recipeGroups.flatMap((group) => getGroupFiles(group, template, theme))
 ]
 
-const getSelected = (model: TourModel, platform: Platform, renderer: string) => {
-  const files = getAppFiles(platform, renderer, model.template)
+const getSelected = (model: TourModel, platform: Platform, renderer: string, theme: string) => {
+  const files = getAppFiles(platform, renderer, model.template, theme)
   return Option.getOrUndefined(
     Option.orElse(
       Array.findFirst(files, (file) => file.path === model.file),
@@ -307,7 +329,7 @@ const getSelected = (model: TourModel, platform: Platform, renderer: string) => 
 }
 
 const Tree = TourDef.fragment((h, model: TourModel) => {
-  const files = getAppFiles(h.props.platform, h.props.renderer, model.template)
+  const files = getAppFiles(h.props.platform, h.props.renderer, model.template, h.props.theme)
   const top = files.filter((file) => !file.path.startsWith(tourPath))
   const current = `${tourPath}${getFolderOf(h.props.platform)}/`
   return h.div.attr("style", "max-height:680px;overflow-y:auto;min-width:0").children(
@@ -321,9 +343,9 @@ const Tree = TourDef.fragment((h, model: TourModel) => {
               name: tourFolders[0].slice("src/".length),
               children: recipeGroups.map((group) => ({
                 name: group.folder,
-                children: getGroupFiles(group, model.template).map((file) => ({
+                children: getGroupFiles(group, model.template, h.props.theme).map((file) => ({
                   name: file.name,
-                  tag: getKind(file.path)
+                  tag: file.tag
                 }))
               }))
             },
@@ -334,7 +356,7 @@ const Tree = TourDef.fragment((h, model: TourModel) => {
       expanded: ["src", tourFolders[0], ...recipeGroups.map((group) => `${tourPath}${group.folder}`)].filter(
         (folder) => !model.collapsed.includes(folder)
       ),
-      selected: getSelected(model, h.props.platform, h.props.renderer)?.path,
+      selected: getSelected(model, h.props.platform, h.props.renderer, h.props.theme)?.path,
       highlighted: files.filter((file) => file.path.startsWith(current)).map((file) => file.path),
       onToggle: ({ path, open }) => TourMessageSchema.ToggledFolder({ path, open }),
       onSelect: ({ path }) => TourMessageSchema.PickedFile({ file: path })
@@ -343,7 +365,7 @@ const Tree = TourDef.fragment((h, model: TourModel) => {
 })
 
 const RecipeCode = TourDef.fragment((h, model: TourModel) =>
-  Option.match(Option.fromNullishOr(getSelected(model, h.props.platform, h.props.renderer)), {
+  Option.match(Option.fromNullishOr(getSelected(model, h.props.platform, h.props.renderer, h.props.theme)), {
     onNone: () => h.div,
     onSome: (file) =>
       h.div.attr("style", "min-width:0;max-height:680px;overflow:auto;padding:0 12px 12px").children(
@@ -358,13 +380,13 @@ const RecipeCode = TourDef.fragment((h, model: TourModel) =>
 )
 
 const CodeTitle = TourDef.fragment((h, model: TourModel) =>
-  Option.match(Option.fromNullishOr(getSelected(model, h.props.platform, h.props.renderer)), {
+  Option.match(Option.fromNullishOr(getSelected(model, h.props.platform, h.props.renderer, h.props.theme)), {
     onNone: () => [Label(h, "Code")],
     onSome: (file) => [
       Text(h.span, { size: "2", weight: "semibold", mono: true })
         .attr("style", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis")
         .children(file.name),
-      Text(h.span, { size: "1", tone: "accent", mono: true }).children(getKind(file.path))
+      Text(h.span, { size: "1", tone: "accent", mono: true }).children(file.tag)
     ]
   })
 )
