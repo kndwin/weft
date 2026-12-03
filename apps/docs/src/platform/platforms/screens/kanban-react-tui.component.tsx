@@ -1,6 +1,11 @@
 import { useKeyboard } from "@opentui/react"
 import { MenuPopupReactTui } from "@weft/components/menu-react-tui"
 import { SortableListReactTui } from "@weft/components/sortable-list-react-tui"
+import {
+  HStackReactTui,
+  StackItemReactTui,
+  VStackReactTui
+} from "@weft/components/stack-react-tui"
 import { TextReactTui } from "@weft/components/text-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
 import { useState } from "react"
@@ -86,7 +91,7 @@ const MoveMenu = ({
   readonly look: Look
   readonly board: Board
 }) => (
-  <box style={{ flexDirection: "column", paddingX: 1 }}>
+  <VStackReactTui look={look} padX="2">
     <TextReactTui look={look} tone="muted">
       Move to…
     </TextReactTui>
@@ -101,7 +106,7 @@ const MoveMenu = ({
         }))
         .filter((_, index) => index !== getLaneIndex(board))}
     />
-  </box>
+  </VStackReactTui>
 )
 
 const LaneColumn = ({
@@ -117,31 +122,27 @@ const LaneColumn = ({
   readonly lifted: boolean
   readonly index: number
 }) => (
-  <box style={{ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 }}>
-    <box
-      style={{
-        flexDirection: "row",
-        justifyContent: "space-between",
-        paddingX: 1
-      }}
-    >
-      <TextReactTui look={look} weight="semibold" caps>
-        {lane.title}
-      </TextReactTui>
-      <TextReactTui look={look} tone="muted">
-        {String(lane.cards.length)}
-      </TextReactTui>
-    </box>
-    <SortableListReactTui
-      look={look}
-      label={lane.title}
-      items={lane.cards}
-      moving={board.moving}
-    />
-    {lifted && index === getLaneIndex(board) && (
-      <MoveMenu look={look} board={board} />
-    )}
-  </box>
+  <StackItemReactTui look={look} even>
+    <VStackReactTui look={look} gap="2">
+      <HStackReactTui look={look} align="stretch" justify="between" padX="2">
+        <TextReactTui look={look} weight="semibold" caps>
+          {lane.title}
+        </TextReactTui>
+        <TextReactTui look={look} tone="muted">
+          {String(lane.cards.length)}
+        </TextReactTui>
+      </HStackReactTui>
+      <SortableListReactTui
+        look={look}
+        label={lane.title}
+        items={lane.cards}
+        moving={board.moving}
+      />
+      {lifted && index === getLaneIndex(board) && (
+        <MoveMenu look={look} board={board} />
+      )}
+    </VStackReactTui>
+  </StackItemReactTui>
 )
 
 export const Kanban = ({ look }: { readonly look: Look }) => {
@@ -186,35 +187,37 @@ export const Kanban = ({ look }: { readonly look: Look }) => {
     })
   })
   return (
-    <box style={{ flexDirection: "column", gap: 1, width: "100%" }}>
-      <box style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <TextReactTui look={look} weight="semibold">
-          Project board
-        </TextReactTui>
-        <TextReactTui look={look} tone="muted">
-          {`${count} cards · ${lanes.length} lanes`}
-        </TextReactTui>
-      </box>
-      <box style={{ flexDirection: "row", gap: 1, alignItems: "flex-start" }}>
-        {lanes.map((lane, index) => (
-          <LaneColumn
-            key={lane.id}
-            look={look}
-            board={board}
-            lane={lane}
-            lifted={lifted}
-            index={index}
-          />
-        ))}
-      </box>
-      <box style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <TextReactTui look={look} tone="muted">
-          {"←→ lane  ↑↓ card  space lift  m move  ctrl+c quit"}
-        </TextReactTui>
-        <TextReactTui look={look} tone="accent">
-          {status}
-        </TextReactTui>
-      </box>
-    </box>
+    <StackItemReactTui look={look} fill>
+      <VStackReactTui look={look} gap="2">
+        <HStackReactTui look={look} align="stretch" justify="between">
+          <TextReactTui look={look} weight="semibold">
+            Project board
+          </TextReactTui>
+          <TextReactTui look={look} tone="muted">
+            {`${count} cards · ${lanes.length} lanes`}
+          </TextReactTui>
+        </HStackReactTui>
+        <HStackReactTui look={look} gap="2" align="start">
+          {lanes.map((lane, index) => (
+            <LaneColumn
+              key={lane.id}
+              look={look}
+              board={board}
+              lane={lane}
+              lifted={lifted}
+              index={index}
+            />
+          ))}
+        </HStackReactTui>
+        <HStackReactTui look={look} align="stretch" justify="between">
+          <TextReactTui look={look} tone="muted">
+            {"←→ lane  ↑↓ card  space lift  m move  ctrl+c quit"}
+          </TextReactTui>
+          <TextReactTui look={look} tone="accent">
+            {status}
+          </TextReactTui>
+        </HStackReactTui>
+      </VStackReactTui>
+    </StackItemReactTui>
   )
 }

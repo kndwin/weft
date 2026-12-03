@@ -3,9 +3,8 @@ import type { TourModel } from "./tour.schema.ts"
 export const initialTour: TourModel = {
   file: "",
   collapsed: [],
-  platformMenu: false,
-  files: 0.2,
-  code: 0.4
+  files: 0.26,
+  code: 0.36
 }
 
 export const tourTemplate = "login"

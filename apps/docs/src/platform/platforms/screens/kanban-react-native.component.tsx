@@ -1,9 +1,13 @@
 import { MenuReactNative } from "@weft/components/menu-react-native"
 import { SortableListReactNative } from "@weft/components/sortable-list-react-native"
+import {
+  HStackReactNative,
+  VStackReactNative
+} from "@weft/components/stack-react-native"
 import { TextReactNative } from "@weft/components/text-react-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { useState } from "react"
-import { Pressable, View } from "react-native"
+import { Pressable } from "react-native"
 
 const initialLanes = [
   {
@@ -112,23 +116,22 @@ export const Kanban = ({ look }: { readonly look: Look }) => {
     setLanes(getMoved(board, lane))
   }
   return (
-    <View style={{ flexDirection: "column", gap: 20 }}>
-      <View style={{ flexDirection: "column", gap: 4 }}>
+    <VStackReactNative look={look} gap="6">
+      <VStackReactNative look={look} gap="1">
         <TextReactNative look={look} size="6" weight="semibold">
           Project board
         </TextReactNative>
         <TextReactNative look={look} size="2" tone="muted">
           {`${count} cards across ${lanes.length} lanes`}
         </TextReactNative>
-      </View>
+      </VStackReactNative>
       {lanes.map((lane, index) => (
-        <View key={lane.id} style={{ flexDirection: "column", gap: 8 }}>
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              paddingHorizontal: 4
-            }}
+        <VStackReactNative key={lane.id} look={look} gap="2">
+          <HStackReactNative
+            look={look}
+            align="stretch"
+            justify="between"
+            padX="1"
           >
             <TextReactNative
               look={look}
@@ -142,7 +145,7 @@ export const Kanban = ({ look }: { readonly look: Look }) => {
             <TextReactNative look={look} size="1" tone="muted">
               {String(lane.cards.length)}
             </TextReactNative>
-          </View>
+          </HStackReactNative>
           <Pressable onPress={() => setMoving(getNextCard(board, lane))}>
             <SortableListReactNative
               look={look}
@@ -160,8 +163,8 @@ export const Kanban = ({ look }: { readonly look: Look }) => {
               onMove={move}
             />
           )}
-        </View>
+        </VStackReactNative>
       ))}
-    </View>
+    </VStackReactNative>
   )
 }

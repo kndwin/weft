@@ -4,11 +4,15 @@ import { RadioGroupReactNative } from "@weft/components/radio-group-react-native
 import { SectionReactNative } from "@weft/components/section-react-native"
 import { SelectReactNative } from "@weft/components/select-react-native"
 import { SeparatorReactNative } from "@weft/components/separator-react-native"
+import {
+  HStackReactNative,
+  StackItemReactNative,
+  VStackReactNative
+} from "@weft/components/stack-react-native"
 import { TextReactNative } from "@weft/components/text-react-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import type { ReactNode } from "react"
 import { useState } from "react"
-import { View } from "react-native"
 
 type Delivery = "standard" | "express"
 
@@ -45,21 +49,28 @@ const itemCount = products.reduce((sum, product) => sum + product.quantity, 0)
 const getPayLabel = (paid: boolean, total: number) =>
   `${(paid && "Paid") || "Pay"} ${money(total)}`
 
-const Row = ({ children }: { readonly children: ReactNode }) => (
-  <View
-    style={{
-      flexDirection: "row",
-      justifyContent: "space-between",
-      alignItems: "center",
-      gap: 12
-    }}
-  >
+const Row = ({
+  look,
+  children
+}: {
+  readonly look: Look
+  readonly children: ReactNode
+}) => (
+  <HStackReactNative look={look} justify="between" gap="3">
     {children}
-  </View>
+  </HStackReactNative>
 )
 
-const Stack = ({ children }: { readonly children: ReactNode }) => (
-  <View style={{ flexDirection: "column", gap: 8 }}>{children}</View>
+const Stack = ({
+  look,
+  children
+}: {
+  readonly look: Look
+  readonly children: ReactNode
+}) => (
+  <VStackReactNative look={look} gap="2">
+    {children}
+  </VStackReactNative>
 )
 
 const Group = ({
@@ -71,16 +82,16 @@ const Group = ({
   readonly title: string
   readonly children: ReactNode
 }) => (
-  <View style={{ flexDirection: "column", gap: 8 }}>
-    <View style={{ paddingHorizontal: 4 }}>
+  <VStackReactNative look={look} gap="2">
+    <VStackReactNative look={look} padX="1">
       <TextReactNative look={look} size="1" tone="muted" weight="medium" caps>
         {title}
       </TextReactNative>
-    </View>
+    </VStackReactNative>
     <SectionReactNative look={look} surface="card" pad="4" gap="4">
       {children}
     </SectionReactNative>
-  </View>
+  </VStackReactNative>
 )
 
 const Line = ({
@@ -92,7 +103,7 @@ const Line = ({
   readonly label: string
   readonly value: string
 }) => (
-  <Row>
+  <Row look={look}>
     <TextReactNative look={look} tone="muted">
       {label}
     </TextReactNative>
@@ -105,8 +116,8 @@ export const Checkout = ({ look }: { readonly look: Look }) => {
   const [paid, setPaid] = useState(false)
   const total = subtotal + deliveryCosts[delivery]
   return (
-    <View style={{ flexDirection: "column", gap: 20 }}>
-      <Row>
+    <VStackReactNative look={look} gap="4">
+      <Row look={look}>
         <TextReactNative look={look} tone="accent">
           ‹ Cart
         </TextReactNative>
@@ -133,7 +144,7 @@ export const Checkout = ({ look }: { readonly look: Look }) => {
           value="gb"
           items={countries}
         />
-        <Stack>
+        <Stack look={look}>
           <TextReactNative look={look} weight="semibold">
             Delivery
           </TextReactNative>
@@ -153,27 +164,27 @@ export const Checkout = ({ look }: { readonly look: Look }) => {
           value="4242 4242 4242"
           focused
         />
-        <View style={{ flexDirection: "row", gap: 12 }}>
-          <View style={{ flex: 1 }}>
+        <HStackReactNative look={look} align="stretch" gap="3">
+          <StackItemReactNative look={look} even>
             <FieldReactNative
               look={look}
               label="Expiry"
               value=""
               placeholder="MM/YY"
             />
-          </View>
-          <View style={{ flex: 1 }}>
+          </StackItemReactNative>
+          <StackItemReactNative look={look} even>
             <FieldReactNative
               look={look}
               label="CVC"
               value=""
               placeholder="123"
             />
-          </View>
-        </View>
+          </StackItemReactNative>
+        </HStackReactNative>
       </Group>
       <Group look={look} title="Order summary">
-        <Stack>
+        <Stack look={look}>
           {products.map((product) => (
             <Line
               key={product.name}
@@ -184,7 +195,7 @@ export const Checkout = ({ look }: { readonly look: Look }) => {
           ))}
         </Stack>
         <SeparatorReactNative look={look} />
-        <Stack>
+        <Stack look={look}>
           <Line look={look} label="Subtotal" value={money(subtotal)} />
           <Line
             look={look}
@@ -194,7 +205,7 @@ export const Checkout = ({ look }: { readonly look: Look }) => {
         </Stack>
       </Group>
       <SectionReactNative look={look} surface="muted" pad="4" gap="3">
-        <Row>
+        <Row look={look}>
           <TextReactNative look={look} weight="semibold">
             Total
           </TextReactNative>
@@ -209,6 +220,6 @@ export const Checkout = ({ look }: { readonly look: Look }) => {
           onPress={() => setPaid(true)}
         />
       </SectionReactNative>
-    </View>
+    </VStackReactNative>
   )
 }

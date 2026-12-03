@@ -36,7 +36,8 @@ export const Size = TokenLength.make("size", [
   "popup",
   "dialog",
   "drawer",
-  "tooltip"
+  "tooltip",
+  "card"
 ])
 export const Radius = TokenLength.make("radius", ["control", "check", "avatarSquare", "container", "full"])
 export const Stroke = TokenLength.make("stroke", ["border", "focus", "focusOffset"])

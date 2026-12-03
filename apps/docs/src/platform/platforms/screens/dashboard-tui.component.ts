@@ -7,6 +7,7 @@ import { MeterTui } from "@weft/components/meter-tui"
 import { NavigationMenuTui } from "@weft/components/navigation-menu-tui"
 import { ProgressTui } from "@weft/components/progress-tui"
 import { SectionTui } from "@weft/components/section-tui"
+import { HStackTui, StackItemTui, VStackTui } from "@weft/components/stack-tui"
 import { TabsTui } from "@weft/components/tabs-tui"
 import { TextTui } from "@weft/components/text-tui"
 import { type Look, LookSchema } from "@weft/design-system/resolve-schema"
@@ -120,145 +121,174 @@ const getTabSummary = (model: typeof Model.Type) =>
   )
 
 const StatCard = <Msg>(h: OpenTui.H<Msg>, look: Look, stat: typeof Stat.Type) =>
-  h.box.style({ flexGrow: 1, flexBasis: 0 }).children(
-    SectionTui(h, look, {
-      surface: "card",
-      pad: "3",
-      children: [
-        TextTui(h, look, { tone: "muted", children: stat.label }),
-        TextTui(h, look, { weight: "semibold", children: stat.value }),
-        TextTui(h, look, {
-          tone: Match.value(stat.up).pipe(
-            Match.when(true, () => "accent" as const),
-            Match.orElse(() => "danger" as const)
-          ),
-          children: `${stat.delta} vs prev`
-        })
-      ]
-    })
-  )
+  StackItemTui(h, look, {
+    even: true,
+    children: [
+      SectionTui(h, look, {
+        surface: "card",
+        pad: "3",
+        children: [
+          TextTui(h, look, { tone: "muted", children: stat.label }),
+          TextTui(h, look, { weight: "semibold", children: stat.value }),
+          TextTui(h, look, {
+            tone: Match.value(stat.up).pipe(
+              Match.when(true, () => "accent" as const),
+              Match.orElse(() => "danger" as const)
+            ),
+            children: `${stat.delta} vs prev`
+          })
+        ]
+      })
+    ]
+  })
 
 const EventRow = <Msg>(
   h: OpenTui.H<Msg>,
   look: Look,
   event: typeof Event.Type
 ) =>
-  h.box
-    .style({ flexDirection: "row", gap: 1, alignItems: "flex-start" })
-    .children(
+  HStackTui(h, look, {
+    align: "start",
+    gap: "2",
+    children: [
       AvatarTui(h, look, { name: event.who, size: "1" }),
-      h.box
-        .style({ flexDirection: "column", flexGrow: 1 })
-        .children(
+      StackItemTui(h, look, {
+        grow: true,
+        children: [
           TextTui(h, look, { weight: "semibold", children: event.who }),
           TextTui(h, look, { tone: "muted", children: event.what })
-        ),
+        ]
+      }),
       TextTui(h, look, { tone: "muted", children: event.when })
-    )
+    ]
+  })
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.box
-    .style({ flexDirection: "column", gap: 1, width: "100%" })
-    .children(
-      h.box
-        .style({
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
-        })
-        .children(
-          h.box.style({ flexDirection: "column" }).children(
-            TextTui(h, look, { weight: "semibold", children: "Overview" }),
-            TextTui(h, look, {
-              tone: "muted",
-              children: "How the business is doing, at a glance."
-            })
-          ),
-          h.box
-            .style({ flexDirection: "row", gap: 2, alignItems: "center" })
-            .children(
-              NavigationMenuTui(h, look, {
-                label: "Range",
-                links: ranges.map((range) => ({
-                  href: range,
-                  label: range,
-                  active: range === model.range
-                }))
-              }),
-              ButtonTui(h, look, {
-                label: Match.value(model.exported).pipe(
-                  Match.when(true, () => "Exported"),
-                  Match.orElse(() => "Export")
-                )
-              })
-            )
-        ),
-      h.box
-        .style({ flexDirection: "row", gap: 1 })
-        .children(...model.stats.map((stat) => StatCard(h, look, stat))),
-      h.box
-        .style({ flexDirection: "row", gap: 1, alignItems: "stretch" })
-        .children(
-          h.box.style({ flexGrow: 1, flexBasis: 0 }).children(
-            SectionTui(h, look, {
-              surface: "card",
-              pad: "3",
-              gap: "2",
-              title: "Goals",
-              children: [
-                ...model.goals.map((goal) =>
-                  ProgressTui(h, look, {
-                    label: goal.label,
-                    value: goal.value
+  return StackItemTui(h, look, {
+    fill: true,
+    children: [
+      VStackTui(h, look, {
+        gap: "2",
+        children: [
+          HStackTui(h, look, {
+            justify: "between",
+            children: [
+              VStackTui(h, look, {
+                children: [
+                  TextTui(h, look, {
+                    weight: "semibold",
+                    children: "Overview"
+                  }),
+                  TextTui(h, look, {
+                    tone: "muted",
+                    children: "How the business is doing, at a glance."
                   })
-                ),
-                MeterTui(h, look, {
-                  label: "Seats used",
-                  value: 42,
-                  max: 50,
-                  valueText: "42 of 50"
-                })
-              ]
-            })
-          ),
-          h.box.style({ flexGrow: 1, flexBasis: 0 }).children(
-            SectionTui(h, look, {
-              surface: "card",
-              pad: "3",
-              gap: "2",
-              title: "Activity",
-              children: [
-                TabsTui(h, look, {
-                  value: model.tab,
-                  tabs: [
-                    {
-                      value: "all",
-                      label: "All",
-                      content: getTabSummary(model)
-                    },
-                    {
-                      value: "mentions",
-                      label: "Mentions",
-                      content: getTabSummary(model)
-                    }
-                  ]
-                }),
-                ...getEvents(model).map((event) => EventRow(h, look, event))
-              ]
-            })
-          )
-        ),
-      h.box
-        .style({ flexDirection: "row", justifyContent: "space-between" })
-        .children(
-          TextTui(h, look, {
-            tone: "muted",
-            children: "←→ range  tab activity  e export  ctrl+c quit"
+                ]
+              }),
+              HStackTui(h, look, {
+                gap: "4",
+                children: [
+                  NavigationMenuTui(h, look, {
+                    label: "Range",
+                    links: ranges.map((range) => ({
+                      href: range,
+                      label: range,
+                      active: range === model.range
+                    }))
+                  }),
+                  ButtonTui(h, look, {
+                    label: Match.value(model.exported).pipe(
+                      Match.when(true, () => "Exported"),
+                      Match.orElse(() => "Export")
+                    )
+                  })
+                ]
+              })
+            ]
           }),
-          TextTui(h, look, { tone: "muted", children: "updated 09:41" })
-        )
-    )
+          HStackTui(h, look, {
+            align: "stretch",
+            gap: "2",
+            children: model.stats.map((stat) => StatCard(h, look, stat))
+          }),
+          HStackTui(h, look, {
+            align: "stretch",
+            gap: "2",
+            children: [
+              StackItemTui(h, look, {
+                even: true,
+                children: [
+                  SectionTui(h, look, {
+                    surface: "card",
+                    pad: "3",
+                    gap: "2",
+                    title: "Goals",
+                    children: [
+                      ...model.goals.map((goal) =>
+                        ProgressTui(h, look, {
+                          label: goal.label,
+                          value: goal.value
+                        })
+                      ),
+                      MeterTui(h, look, {
+                        label: "Seats used",
+                        value: 42,
+                        max: 50,
+                        valueText: "42 of 50"
+                      })
+                    ]
+                  })
+                ]
+              }),
+              StackItemTui(h, look, {
+                even: true,
+                children: [
+                  SectionTui(h, look, {
+                    surface: "card",
+                    pad: "3",
+                    gap: "2",
+                    title: "Activity",
+                    children: [
+                      TabsTui(h, look, {
+                        value: model.tab,
+                        tabs: [
+                          {
+                            value: "all",
+                            label: "All",
+                            content: getTabSummary(model)
+                          },
+                          {
+                            value: "mentions",
+                            label: "Mentions",
+                            content: getTabSummary(model)
+                          }
+                        ]
+                      }),
+                      ...getEvents(model).map((event) =>
+                        EventRow(h, look, event)
+                      )
+                    ]
+                  })
+                ]
+              })
+            ]
+          }),
+          HStackTui(h, look, {
+            align: "stretch",
+            justify: "between",
+            children: [
+              TextTui(h, look, {
+                tone: "muted",
+                children: "←→ range  tab activity  e export  ctrl+c quit"
+              }),
+              TextTui(h, look, { tone: "muted", children: "updated 09:41" })
+            ]
+          })
+        ]
+      })
+    ]
+  })
 })
 
 export default Screen.make({

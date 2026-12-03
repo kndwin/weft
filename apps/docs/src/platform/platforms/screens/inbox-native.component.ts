@@ -5,6 +5,11 @@ import { ButtonNative } from "@weft/components/button-native"
 import { FieldNative } from "@weft/components/field-native"
 import { SectionNative } from "@weft/components/section-native"
 import { SeparatorNative } from "@weft/components/separator-native"
+import {
+  HStackNative,
+  StackItemNative,
+  VStackNative
+} from "@weft/components/stack-native"
 import { TextNative } from "@weft/components/text-native"
 import { ToggleGroupNative } from "@weft/components/toggle-group-native"
 import { type Look, LookSchema } from "@weft/design-system/resolve-schema"
@@ -94,54 +99,61 @@ const getUnreadCount = (model: typeof Model.Type) =>
   model.messages.filter((message) => message.unread).length
 
 const Row = <Msg>(h: Native.H<Msg>, look: Look, message: typeof Message.Type) =>
-  h.view
-    .style({
-      flexDirection: "row",
-      gap: 12,
-      alignItems: "center",
-      paddingVertical: 2
-    })
-    .children(
+  HStackNative(h, look, {
+    gap: "3",
+    padY: "1",
+    children: [
       AvatarNative(h, look, { name: message.from, size: "2" }),
-      h.view
-        .style({ flexDirection: "column", flexGrow: 1, flexShrink: 1, gap: 2 })
-        .children(
-          h.view
-            .style({ flexDirection: "row", justifyContent: "space-between" })
-            .children(
-              TextNative(h, look, {
-                size: "2",
-                weight: Match.value(message.unread).pipe(
-                  Match.when(true, () => "semibold" as const),
-                  Match.orElse(() => "regular" as const)
-                ),
-                children: message.from
+      StackItemNative(h, look, {
+        even: true,
+        children: [
+          VStackNative(h, look, {
+            gap: "1",
+            children: [
+              HStackNative(h, look, {
+                align: "stretch",
+                justify: "between",
+                children: [
+                  TextNative(h, look, {
+                    size: "2",
+                    weight: Match.value(message.unread).pipe(
+                      Match.when(true, () => "semibold" as const),
+                      Match.orElse(() => "regular" as const)
+                    ),
+                    children: message.from
+                  }),
+                  TextNative(h, look, {
+                    size: "1",
+                    tone: "muted",
+                    children: message.time
+                  })
+                ]
               }),
-              TextNative(h, look, {
-                size: "1",
-                tone: "muted",
-                children: message.time
+              HStackNative(h, look, {
+                align: "stretch",
+                justify: "between",
+                children: [
+                  TextNative(h, look, {
+                    size: "1",
+                    tone: "muted",
+                    children: message.subject
+                  }),
+                  TextNative(h, look, {
+                    size: "1",
+                    tone: "accent",
+                    children: Match.value(message.unread).pipe(
+                      Match.when(true, () => "●"),
+                      Match.orElse(() => " ")
+                    )
+                  })
+                ]
               })
-            ),
-          h.view
-            .style({ flexDirection: "row", justifyContent: "space-between" })
-            .children(
-              TextNative(h, look, {
-                size: "1",
-                tone: "muted",
-                children: message.subject
-              }),
-              TextNative(h, look, {
-                size: "1",
-                tone: "accent",
-                children: Match.value(message.unread).pipe(
-                  Match.when(true, () => "●"),
-                  Match.orElse(() => " ")
-                )
-              })
-            )
-        )
-    )
+            ]
+          })
+        ]
+      })
+    ]
+  })
 
 const Reader = <Msg>(
   h: Native.H<Msg>,
@@ -150,19 +162,23 @@ const Reader = <Msg>(
   reply: string,
   archive: Native.NoTextInput<Msg, unknown>
 ) => [
-  h.view
-    .style({ flexDirection: "row", gap: 12, alignItems: "center" })
-    .children(
+  HStackNative(h, look, {
+    gap: "3",
+    children: [
       AvatarNative(h, look, { name: message.from }),
-      h.view.style({ flexDirection: "column", flexGrow: 1 }).children(
-        TextNative(h, look, { weight: "semibold", children: message.from }),
-        TextNative(h, look, {
-          size: "1",
-          tone: "muted",
-          children: message.received
-        })
-      )
-    ),
+      StackItemNative(h, look, {
+        grow: true,
+        children: [
+          TextNative(h, look, { weight: "semibold", children: message.from }),
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            children: message.received
+          })
+        ]
+      })
+    ]
+  }),
   TextNative(h, look, {
     size: "4",
     weight: "semibold",
@@ -175,100 +191,107 @@ const Reader = <Msg>(
     value: reply,
     focused: true
   }),
-  h.view
-    .style({ flexDirection: "row", gap: 8, justifyContent: "flex-end" })
-    .children(
+  HStackNative(h, look, {
+    gap: "2",
+    align: "stretch",
+    justify: "end",
+    children: [
       archive,
       ButtonNative(h, look, { tone: "primary", size: "1", label: "Send" })
-    )
+    ]
+  })
 ]
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.view.style({ flexDirection: "column", gap: 16 }).children(
-    h.view
-      .style({
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "flex-end"
-      })
-      .children(
-        TextNative(h, look, {
-          size: "6",
-          weight: "semibold",
-          children: "Inbox"
-        }),
-        TextNative(h, look, {
-          size: "1",
-          tone: "muted",
-          children: `${getUnreadCount(model)} unread`
-        })
-      ),
-    FieldNative(h, look, {
-      value: "",
-      placeholder: "Search sender or subject"
-    }),
-    h.view
-      .on("press", () => Msg.ToggledUnreadOnly())
-      .children(
-        ToggleGroupNative(h, look, {
-          label: "Show",
-          size: "1",
-          value: Match.value(model.unreadOnly).pipe(
-            Match.when(true, () => ["unread"]),
-            Match.orElse(() => [])
-          ),
-          items: [{ value: "unread", label: "Unread only" }]
-        })
-      ),
-    SectionNative(h, look, {
-      surface: "card",
-      pad: "3",
-      gap: "2",
-      children: getVisible(model).flatMap((message, index) => [
-        ...Match.value(index).pipe(
-          Match.when(0, () => []),
-          Match.orElse(() => [SeparatorNative(h, look)])
+  return VStackNative(h, look, {
+    gap: "4",
+    children: [
+      HStackNative(h, look, {
+        align: "end",
+        justify: "between",
+        children: [
+          TextNative(h, look, {
+            size: "6",
+            weight: "semibold",
+            children: "Inbox"
+          }),
+          TextNative(h, look, {
+            size: "1",
+            tone: "muted",
+            children: `${getUnreadCount(model)} unread`
+          })
+        ]
+      }),
+      FieldNative(h, look, {
+        value: "",
+        placeholder: "Search sender or subject"
+      }),
+      h.view
+        .on("press", () => Msg.ToggledUnreadOnly())
+        .children(
+          ToggleGroupNative(h, look, {
+            label: "Show",
+            size: "1",
+            value: Match.value(model.unreadOnly).pipe(
+              Match.when(true, () => ["unread"]),
+              Match.orElse(() => [])
+            ),
+            items: [{ value: "unread", label: "Unread only" }]
+          })
         ),
-        h.view
-          .on("press", () => Msg.Opened({ id: message.id }))
-          .children(Row(h, look, message))
-      ])
-    }),
-    SectionNative(h, look, {
-      surface: "card",
-      pad: "4",
-      gap: "3",
-      children: Option.match(
-        Arr.findFirst(model.messages, (message) => message.id === model.opened),
-        {
-          onNone: () => [
-            TextNative(h, look, {
-              size: "2",
-              tone: "muted",
-              children: "No message open."
-            })
-          ],
-          onSome: (message) =>
-            Reader(
-              h,
-              look,
-              message,
-              model.reply,
-              h.view
-                .on("press", () => Msg.Archived())
-                .children(
-                  ButtonNative(h, look, {
-                    tone: "danger",
-                    size: "1",
-                    label: "Archive"
-                  })
-                )
-            )
-        }
-      )
-    })
-  )
+      SectionNative(h, look, {
+        surface: "card",
+        pad: "3",
+        gap: "2",
+        children: getVisible(model).flatMap((message, index) => [
+          ...Match.value(index).pipe(
+            Match.when(0, () => []),
+            Match.orElse(() => [SeparatorNative(h, look)])
+          ),
+          h.view
+            .on("press", () => Msg.Opened({ id: message.id }))
+            .children(Row(h, look, message))
+        ])
+      }),
+      SectionNative(h, look, {
+        surface: "card",
+        pad: "4",
+        gap: "3",
+        children: Option.match(
+          Arr.findFirst(
+            model.messages,
+            (message) => message.id === model.opened
+          ),
+          {
+            onNone: () => [
+              TextNative(h, look, {
+                size: "2",
+                tone: "muted",
+                children: "No message open."
+              })
+            ],
+            onSome: (message) =>
+              Reader(
+                h,
+                look,
+                message,
+                model.reply,
+                h.view
+                  .on("press", () => Msg.Archived())
+                  .children(
+                    ButtonNative(h, look, {
+                      tone: "danger",
+                      size: "1",
+                      label: "Archive"
+                    })
+                  )
+              )
+          }
+        )
+      })
+    ]
+  })
 })
 
 export default Screen.make({

@@ -29,7 +29,8 @@ export const shadcnTui = Theme.make(Tokens, {
       popup: 30,
       dialog: 48,
       drawer: 38,
-      tooltip: 24
+      tooltip: 24,
+      card: 40
     }),
     Layer.succeed(Tokens.Stroke, { border: 1, focus: 1, focusOffset: 0 })
   )

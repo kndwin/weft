@@ -3,6 +3,7 @@ import * as OpenTui from "@effect/ui-opentui/OpenTui"
 import * as OpenTuiSubscription from "@effect/ui-opentui/OpenTuiSubscription"
 import { MenuPopupTui } from "@weft/components/menu-tui"
 import { SortableListTui } from "@weft/components/sortable-list-tui"
+import { HStackTui, StackItemTui, VStackTui } from "@weft/components/stack-tui"
 import { TextTui } from "@weft/components/text-tui"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { LookSchema } from "@weft/design-system/resolve-schema"
@@ -108,24 +109,27 @@ const getLaneStep = (model: Model, delta: number) => {
 }
 
 const MoveMenu = <M>(h: OpenTui.H<M>, look: Look, model: Model) =>
-  h.box.style({ flexDirection: "column", paddingX: 1 }).children(
-    TextTui(h, look, { tone: "muted", children: "Move to…" }),
-    MenuPopupTui(h, look, {
-      highlighted: getTarget(model),
-      items: model.lanes.flatMap((lane, index) =>
-        Match.value(index === getLaneIndex(model)).pipe(
-          Match.when(true, () => []),
-          Match.orElse(() => [
-            {
-              value: lane.id,
-              label: lane.title,
-              shortcut: String(index + 1)
-            }
-          ])
+  VStackTui(h, look, {
+    padX: "2",
+    children: [
+      TextTui(h, look, { tone: "muted", children: "Move to…" }),
+      MenuPopupTui(h, look, {
+        highlighted: getTarget(model),
+        items: model.lanes.flatMap((lane, index) =>
+          Match.value(index === getLaneIndex(model)).pipe(
+            Match.when(true, () => []),
+            Match.orElse(() => [
+              {
+                value: lane.id,
+                label: lane.title,
+                shortcut: String(index + 1)
+              }
+            ])
+          )
         )
-      )
-    })
-  )
+      })
+    ]
+  })
 
 const LaneColumn = <M>(
   h: OpenTui.H<M>,
@@ -134,77 +138,95 @@ const LaneColumn = <M>(
   lane: Lane,
   index: number
 ) =>
-  h.box
-    .style({ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 })
-    .children(
-      h.box
-        .style({
-          flexDirection: "row",
-          justifyContent: "space-between",
-          paddingX: 1
-        })
-        .children(
-          TextTui(h, look, {
-            weight: "semibold",
-            caps: true,
-            children: lane.title
+  StackItemTui(h, look, {
+    even: true,
+    children: [
+      VStackTui(h, look, {
+        gap: "2",
+        children: [
+          HStackTui(h, look, {
+            align: "stretch",
+            justify: "between",
+            padX: "2",
+            children: [
+              TextTui(h, look, {
+                weight: "semibold",
+                caps: true,
+                children: lane.title
+              }),
+              TextTui(h, look, {
+                tone: "muted",
+                children: String(lane.cards.length)
+              })
+            ]
           }),
-          TextTui(h, look, {
-            tone: "muted",
-            children: String(lane.cards.length)
-          })
-        ),
-      SortableListTui(h, look, {
-        label: lane.title,
-        items: lane.cards,
-        moving: model.moving
-      }),
-      ...Match.value(model.lifted && index === getLaneIndex(model)).pipe(
-        Match.when(true, () => [MoveMenu(h, look, model)]),
-        Match.orElse(() => [])
-      )
-    )
+          SortableListTui(h, look, {
+            label: lane.title,
+            items: lane.cards,
+            moving: model.moving
+          }),
+          ...Match.value(model.lifted && index === getLaneIndex(model)).pipe(
+            Match.when(true, () => [MoveMenu(h, look, model)]),
+            Match.orElse(() => [])
+          )
+        ]
+      })
+    ]
+  })
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
   const count = model.lanes.reduce((sum, lane) => sum + lane.cards.length, 0)
   const label =
     getCards(model).find((card) => card.id === model.moving)?.label ?? ""
-  return h.box
-    .style({ flexDirection: "column", gap: 1, width: "100%" })
-    .children(
-      h.box
-        .style({ flexDirection: "row", justifyContent: "space-between" })
-        .children(
-          TextTui(h, look, { weight: "semibold", children: "Project board" }),
-          TextTui(h, look, {
-            tone: "muted",
-            children: `${count} cards · ${model.lanes.length} lanes`
-          })
-        ),
-      h.box
-        .style({ flexDirection: "row", gap: 1, alignItems: "flex-start" })
-        .children(
-          ...model.lanes.map((lane, index) =>
-            LaneColumn(h, look, model, lane, index)
-          )
-        ),
-      h.box
-        .style({ flexDirection: "row", justifyContent: "space-between" })
-        .children(
-          TextTui(h, look, {
-            tone: "muted",
-            children: "←→ lane  ↑↓ card  space lift  m move  ctrl+c quit"
+  return StackItemTui(h, look, {
+    fill: true,
+    children: [
+      VStackTui(h, look, {
+        gap: "2",
+        children: [
+          HStackTui(h, look, {
+            align: "stretch",
+            justify: "between",
+            children: [
+              TextTui(h, look, {
+                weight: "semibold",
+                children: "Project board"
+              }),
+              TextTui(h, look, {
+                tone: "muted",
+                children: `${count} cards · ${model.lanes.length} lanes`
+              })
+            ]
           }),
-          TextTui(h, look, {
-            tone: "accent",
-            children: Match.value(model.lifted).pipe(
-              Match.when(true, () => `moving: ${label}`),
-              Match.orElse(() => `selected: ${label}`)
+          HStackTui(h, look, {
+            gap: "2",
+            align: "start",
+            children: model.lanes.map((lane, index) =>
+              LaneColumn(h, look, model, lane, index)
             )
+          }),
+          HStackTui(h, look, {
+            align: "stretch",
+            justify: "between",
+            children: [
+              TextTui(h, look, {
+                tone: "muted",
+                children: "←→ lane  ↑↓ card  space lift  m move  ctrl+c quit"
+              }),
+              TextTui(h, look, {
+                tone: "accent",
+                children: Match.value(model.lifted).pipe(
+                  Match.when(true, () => `moving: ${label}`),
+                  Match.orElse(() => `selected: ${label}`)
+                )
+              })
+            ]
           })
-        )
-    )
+        ]
+      })
+    ]
+  })
 })
 
 export default Screen.make({

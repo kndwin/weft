@@ -3,11 +3,16 @@ import { FieldReactNative } from "@weft/components/field-react-native"
 import { SectionReactNative } from "@weft/components/section-react-native"
 import { SelectReactNative } from "@weft/components/select-react-native"
 import { SeparatorReactNative } from "@weft/components/separator-react-native"
+import {
+  HStackReactNative,
+  StackItemReactNative,
+  VStackReactNative
+} from "@weft/components/stack-react-native"
 import { TextReactNative } from "@weft/components/text-react-native"
 import { ToggleGroupReactNative } from "@weft/components/toggle-group-react-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { useState } from "react"
-import { Pressable, View } from "react-native"
+import { Pressable } from "react-native"
 
 const categories = [
   { value: "all", label: "All" },
@@ -145,31 +150,27 @@ const Card = ({
   readonly product: Product
   readonly onAdd: () => void
 }) => (
-  <View style={{ flexGrow: 1, flexBasis: 0 }}>
-    <SectionReactNative look={look} surface="card" pad="3" gap="2">
+  <StackItemReactNative look={look} even>
+    <SectionReactNative look={look} surface="card" grow pad="3" gap="2">
       <SectionReactNative look={look} surface="muted" pad="8" />
-      <View style={{ flexDirection: "column", gap: 2, flexGrow: 1 }}>
-        <TextReactNative look={look} size="2" weight="medium">
-          {product.name}
-        </TextReactNative>
-        <TextReactNative look={look} size="1" tone="muted">
-          {product.label}
-        </TextReactNative>
-      </View>
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between"
-        }}
-      >
+      <StackItemReactNative look={look} grow>
+        <VStackReactNative look={look} gap="1">
+          <TextReactNative look={look} size="2" weight="medium">
+            {product.name}
+          </TextReactNative>
+          <TextReactNative look={look} size="1" tone="muted">
+            {product.label}
+          </TextReactNative>
+        </VStackReactNative>
+      </StackItemReactNative>
+      <HStackReactNative look={look} justify="between">
         <TextReactNative look={look} weight="semibold">
           {`$${product.price}`}
         </TextReactNative>
         <CartButton look={look} count={product.inCart} onPress={onAdd} />
-      </View>
+      </HStackReactNative>
     </SectionReactNative>
-  </View>
+  </StackItemReactNative>
 )
 
 const TabLabel = ({
@@ -206,9 +207,9 @@ const TabBar = ({
   readonly count: number
   readonly onSelect: (tab: Tab) => void
 }) => (
-  <View style={{ flexDirection: "column", gap: 8 }}>
+  <VStackReactNative look={look} gap="2">
     <SeparatorReactNative look={look} />
-    <View style={{ flexDirection: "row", justifyContent: "space-around" }}>
+    <HStackReactNative look={look} align="stretch" justify="around">
       {tabs.map((entry) => (
         <Pressable key={entry} onPress={() => onSelect(entry)}>
           <TabLabel
@@ -218,8 +219,8 @@ const TabBar = ({
           />
         </Pressable>
       ))}
-    </View>
-  </View>
+    </HStackReactNative>
+  </VStackReactNative>
 )
 
 export const ProductGallery = ({ look }: { readonly look: Look }) => {
@@ -246,26 +247,20 @@ export const ProductGallery = ({ look }: { readonly look: Look }) => {
       )
     )
   return (
-    <View style={{ flexDirection: "column", gap: 16 }}>
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "flex-end",
-          justifyContent: "space-between"
-        }}
-      >
-        <View style={{ flexDirection: "column", gap: 2 }}>
+    <VStackReactNative look={look} gap="4">
+      <HStackReactNative look={look} align="end" justify="between">
+        <VStackReactNative look={look} gap="1">
           <TextReactNative look={look} size="6" weight="semibold">
             Shop
           </TextReactNative>
           <TextReactNative look={look} size="2" tone="muted">
             {`${visible.length} of ${products.length} products`}
           </TextReactNative>
-        </View>
+        </VStackReactNative>
         <TextReactNative look={look} tone="accent" weight="medium">
           {`Cart · $${total}`}
         </TextReactNative>
-      </View>
+      </HStackReactNative>
       <FieldReactNative
         look={look}
         value={search}
@@ -287,7 +282,7 @@ export const ProductGallery = ({ look }: { readonly look: Look }) => {
         onOpenChange={() => setSort(getNextSort(sort))}
       />
       {getRows(visible, 2).map((row, rowIndex) => (
-        <View key={rowIndex} style={{ flexDirection: "row", gap: 12 }}>
+        <HStackReactNative key={rowIndex} look={look} align="stretch" gap="3">
           {row.map((product) => (
             <Card
               key={product.name}
@@ -296,9 +291,9 @@ export const ProductGallery = ({ look }: { readonly look: Look }) => {
               onAdd={() => addToCart(product.name)}
             />
           ))}
-        </View>
+        </HStackReactNative>
       ))}
       <TabBar look={look} tab={tab} count={count} onSelect={setTab} />
-    </View>
+    </VStackReactNative>
   )
 }

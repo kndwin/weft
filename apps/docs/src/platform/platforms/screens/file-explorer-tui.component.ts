@@ -3,6 +3,7 @@ import * as OpenTui from "@effect/ui-opentui/OpenTui"
 import * as OpenTuiSubscription from "@effect/ui-opentui/OpenTuiSubscription"
 import { ButtonTui } from "@weft/components/button-tui"
 import { SectionTui } from "@weft/components/section-tui"
+import { HStackTui, StackItemTui, VStackTui } from "@weft/components/stack-tui"
 import { TextTui } from "@weft/components/text-tui"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { LookSchema } from "@weft/design-system/resolve-schema"
@@ -23,8 +24,7 @@ const Entry = Schema.Struct({
 
 const Column = Schema.Struct({
   name: Schema.String,
-  width: Schema.Number,
-  grow: Schema.Number,
+  fit: Schema.Literals(["content", "sidebar", "rest"]),
   entries: Schema.Array(Entry)
 })
 
@@ -59,8 +59,7 @@ export const initial: Model = {
   columns: [
     {
       name: "weft",
-      width: 20,
-      grow: 0,
+      fit: "content",
       entries: [
         folder("apps"),
         folder("packages"),
@@ -70,8 +69,7 @@ export const initial: Model = {
     },
     {
       name: "packages",
-      width: 24,
-      grow: 0,
+      fit: "sidebar",
       entries: [
         folder("components"),
         folder("design-system"),
@@ -80,8 +78,7 @@ export const initial: Model = {
     },
     {
       name: "components",
-      width: 30,
-      grow: 1,
+      fit: "rest",
       entries: [
         {
           name: "button.component.ts",
@@ -104,6 +101,16 @@ export const initial: Model = {
 }
 
 const hints = ["↑↓ move", "⏎ open", "d download", "ctrl+c quit"]
+
+const paneRows = 4
+
+const labelWidth = 10
+
+const paneSizes = {
+  content: { fixed: true },
+  sidebar: { size: "sidebar" },
+  rest: { grow: true }
+} as const
 
 const getFiles = (model: Model) => model.columns.at(-1)?.entries ?? []
 
@@ -139,14 +146,12 @@ const Row = <M>(
     Match.when(true, () => "▸"),
     Match.orElse(() => " ")
   )
-  const line = h.box
-    .style({
-      flexDirection: "row",
-      justifyContent: "space-between",
-      gap: 1,
-      paddingX: 1
-    })
-    .children(
+  const line = HStackTui(h, look, {
+    gap: "2",
+    align: "stretch",
+    justify: "between",
+    padX: "2",
+    children: [
       Match.value(state).pipe(
         Match.when("selected", () =>
           TextTui(h, look, {
@@ -160,7 +165,8 @@ const Row = <M>(
         )
       ),
       TextTui(h, look, { tone: "muted", children: getSize(entry) })
-    )
+    ]
+  })
   return Match.value(state).pipe(
     Match.when("idle", () => line),
     Match.orElse(() =>
@@ -176,44 +182,46 @@ const Pane = <M>(
   column: Column,
   index: number
 ) =>
-  h.box
-    .style({
-      flexDirection: "column",
-      flexBasis: column.width,
-      flexGrow: column.grow,
-      flexShrink: 0
-    })
-    .children(
+  StackItemTui(h, look, {
+    ...paneSizes[column.fit],
+    children: [
       SectionTui(h, look, {
         surface: "card",
         children: [
-          h.box.style({ paddingX: 1 }).children(
-            TextTui(h, look, {
-              tone: "muted",
-              weight: "semibold",
-              children: column.name
-            })
-          ),
-          h.box
-            .style({ flexDirection: "column", minHeight: 4 })
-            .children(
+          VStackTui(h, look, {
+            padX: "2",
+            children: [
+              TextTui(h, look, {
+                tone: "muted",
+                weight: "semibold",
+                children: column.name
+              })
+            ]
+          }),
+          VStackTui(h, look, {
+            children: [
               ...column.entries.map((entry) =>
                 Row(h, look, entry, getState(model, index, entry))
+              ),
+              ...Array.from(
+                { length: Math.max(0, paneRows - column.entries.length) },
+                () => TextTui(h, look, { children: " " })
               )
-            )
+            ]
+          })
         ]
       })
-    )
+    ]
+  })
 
 const Detail = <M>(h: OpenTui.H<M>, look: Look, label: string, value: string) =>
-  h.box
-    .style({ flexDirection: "row" })
-    .children(
-      h.box
-        .style({ width: 10 })
-        .children(TextTui(h, look, { tone: "muted", children: label })),
+  HStackTui(h, look, {
+    align: "stretch",
+    children: [
+      TextTui(h, look, { tone: "muted", children: label.padEnd(labelWidth) }),
       TextTui(h, look, { children: value })
-    )
+    ]
+  })
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
@@ -236,80 +244,89 @@ export const view = Screen.view((h, model) => {
     Match.when("downloaded", () => `downloaded ${model.selected}`),
     Match.exhaustive
   )
-  return h.box
-    .style({ flexDirection: "column", gap: 1, width: "100%" })
-    .children(
-      h.box
-        .style({ flexDirection: "row", justifyContent: "space-between" })
-        .children(
-          h.box.style({ flexDirection: "row", gap: 1 }).children(
-            TextTui(h, look, {
-              tone: "muted",
-              children: `${trail.slice(0, -1).join(" › ")} ›`
-            }),
-            TextTui(h, look, {
-              weight: "semibold",
-              children: trail.at(-1) ?? ""
-            })
-          ),
-          TextTui(h, look, { tone: "muted", children: summary })
-        ),
-      h.box
-        .style({ flexDirection: "row", gap: 1 })
-        .children(
-          ...model.columns.map((column, index) =>
-            Pane(h, look, model, column, index)
-          )
-        ),
-      SectionTui(h, look, {
-        surface: "card",
-        pad: "3",
-        gap: "1",
+  return StackItemTui(h, look, {
+    fill: true,
+    children: [
+      VStackTui(h, look, {
+        gap: "2",
         children: [
-          h.box
-            .style({
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "center"
-            })
-            .children(
-              TextTui(h, look, {
-                weight: "semibold",
-                children: model.selected
+          HStackTui(h, look, {
+            align: "stretch",
+            justify: "between",
+            children: [
+              HStackTui(h, look, {
+                gap: "2",
+                align: "stretch",
+                children: [
+                  TextTui(h, look, {
+                    tone: "muted",
+                    children: `${trail.slice(0, -1).join(" › ")} ›`
+                  }),
+                  TextTui(h, look, {
+                    weight: "semibold",
+                    children: trail.at(-1) ?? ""
+                  })
+                ]
               }),
-              h.box
-                .style({ flexDirection: "row", gap: 2 })
-                .children(
-                  ButtonTui(h, look, { tone: "primary", label: "Open" }),
-                  ButtonTui(h, look, { label: "Download" })
-                )
-            ),
-          h.box
-            .style({ flexDirection: "row", gap: 4 })
-            .children(
-              h.box
-                .style({ flexDirection: "column" })
-                .children(
-                  ...details
-                    .slice(0, 2)
-                    .map((detail) =>
-                      Detail(h, look, detail.label, detail.value)
-                    )
-                ),
-              h.box
-                .style({ flexDirection: "column" })
-                .children(
-                  ...details
-                    .slice(2)
-                    .map((detail) =>
-                      Detail(h, look, detail.label, detail.value)
-                    )
-                )
+              TextTui(h, look, { tone: "muted", children: summary })
+            ]
+          }),
+          HStackTui(h, look, {
+            gap: "2",
+            align: "stretch",
+            children: model.columns.map((column, index) =>
+              Pane(h, look, model, column, index)
             )
+          }),
+          SectionTui(h, look, {
+            surface: "card",
+            pad: "3",
+            gap: "1",
+            children: [
+              HStackTui(h, look, {
+                justify: "between",
+                children: [
+                  TextTui(h, look, {
+                    weight: "semibold",
+                    children: model.selected
+                  }),
+                  HStackTui(h, look, {
+                    gap: "4",
+                    align: "stretch",
+                    children: [
+                      ButtonTui(h, look, { tone: "primary", label: "Open" }),
+                      ButtonTui(h, look, { label: "Download" })
+                    ]
+                  })
+                ]
+              }),
+              HStackTui(h, look, {
+                gap: "12",
+                align: "stretch",
+                children: [
+                  VStackTui(h, look, {
+                    children: details
+                      .slice(0, 2)
+                      .map((detail) =>
+                        Detail(h, look, detail.label, detail.value)
+                      )
+                  }),
+                  VStackTui(h, look, {
+                    children: details
+                      .slice(2)
+                      .map((detail) =>
+                        Detail(h, look, detail.label, detail.value)
+                      )
+                  })
+                ]
+              })
+            ]
+          }),
+          TextTui(h, look, { tone: "muted", children: hints.join("   ") })
         ]
-      }),
-      TextTui(h, look, { tone: "muted", children: hints.join("   ") })
-    )
+      })
+    ]
+  })
 })
 
 export default Screen.make({

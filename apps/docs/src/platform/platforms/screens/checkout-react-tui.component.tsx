@@ -5,6 +5,11 @@ import { RadioGroupReactTui } from "@weft/components/radio-group-react-tui"
 import { SectionReactTui } from "@weft/components/section-react-tui"
 import { SelectReactTui } from "@weft/components/select-react-tui"
 import { SeparatorReactTui } from "@weft/components/separator-react-tui"
+import {
+  HStackReactTui,
+  StackItemReactTui,
+  VStackReactTui
+} from "@weft/components/stack-react-tui"
 import { TextReactTui } from "@weft/components/text-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
 import type { ReactNode } from "react"
@@ -69,22 +74,71 @@ const itemCount = products.reduce((sum, product) => sum + product.quantity, 0)
 const getNext = (focus: Focus) =>
   fields[(fields.indexOf(focus) + 1) % fields.length] ?? "email"
 
-const Row = ({ children }: { readonly children: ReactNode }) => (
-  <box
-    style={{ flexDirection: "row", justifyContent: "space-between", gap: 2 }}
-  >
+const Row = ({
+  look,
+  children
+}: {
+  readonly look: Look
+  readonly children: ReactNode
+}) => (
+  <HStackReactTui look={look} align="stretch" justify="between" gap="4">
     {children}
-  </box>
+  </HStackReactTui>
 )
 
-const Inline = ({ children }: { readonly children: ReactNode }) => (
-  <box style={{ flexDirection: "row", gap: 1 }}>{children}</box>
+const Inline = ({
+  look,
+  children
+}: {
+  readonly look: Look
+  readonly children: ReactNode
+}) => (
+  <HStackReactTui look={look} align="stretch" gap="2">
+    {children}
+  </HStackReactTui>
 )
 
-const Column = ({ children }: { readonly children: ReactNode }) => (
-  <box style={{ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 }}>
+const Column = ({
+  look,
+  children
+}: {
+  readonly look: Look
+  readonly children: ReactNode
+}) => (
+  <StackItemReactTui look={look} even>
+    <VStackReactTui look={look} gap="2">
+      {children}
+    </VStackReactTui>
+  </StackItemReactTui>
+)
+
+const Half = ({
+  look,
+  children
+}: {
+  readonly look: Look
+  readonly children: ReactNode
+}) => (
+  <StackItemReactTui look={look} even>
     {children}
-  </box>
+  </StackItemReactTui>
+)
+
+const Labelled = ({
+  look,
+  label,
+  children
+}: {
+  readonly look: Look
+  readonly label: string
+  readonly children: ReactNode
+}) => (
+  <VStackReactTui look={look}>
+    <TextReactTui look={look} weight="semibold">
+      {label}
+    </TextReactTui>
+    {children}
+  </VStackReactTui>
 )
 
 const Pane = ({
@@ -109,7 +163,7 @@ const Bar = ({
   readonly children: ReactNode
 }) => (
   <SectionReactTui look={look} surface="muted" pad="3">
-    <Row>{children}</Row>
+    <Row look={look}>{children}</Row>
   </SectionReactTui>
 )
 
@@ -122,7 +176,7 @@ const Line = ({
   readonly label: string
   readonly value: string
 }) => (
-  <Row>
+  <Row look={look}>
     <TextReactTui look={look} tone="muted">
       {label}
     </TextReactTui>
@@ -174,157 +228,156 @@ export const Checkout = ({ look }: { readonly look: Look }) => {
     }
   })
   return (
-    <box style={{ flexDirection: "column", gap: 1, width: "100%" }}>
-      <Bar look={look}>
-        <Inline>
-          <TextReactTui look={look} tone="accent" weight="semibold">
-            weft shop
-          </TextReactTui>
-          <TextReactTui look={look} tone="muted">
-            ·
-          </TextReactTui>
-          <TextReactTui look={look} weight="semibold">
-            Checkout
-          </TextReactTui>
-        </Inline>
-        <Inline>
-          <Crumb look={look} active={step === "cart"}>
-            Cart ›
-          </Crumb>
-          <Crumb look={look} active={step === "details"}>
-            Details
-          </Crumb>
-          <Crumb look={look} active={step === "pay"}>
-            › Pay
-          </Crumb>
-        </Inline>
-      </Bar>
-      <box style={{ flexDirection: "row", gap: 2, alignItems: "flex-start" }}>
-        <Column>
-          <Pane look={look} title="Contact">
-            <FieldReactTui
-              look={look}
-              label="Email"
-              value="ada@example.com"
-              focused={focus === "email"}
-            />
-          </Pane>
-          <Pane look={look} title="Shipping">
-            <FieldReactTui
-              look={look}
-              label="Full name"
-              value="Ada Lovelace"
-              focused={focus === "name"}
-            />
-            <FieldReactTui
-              look={look}
-              label="Address"
-              value="12 St James's Square, London"
-              focused={focus === "address"}
-            />
-            <SelectReactTui
-              look={look}
-              label="Country"
-              value="gb"
-              focused={focus === "country"}
-              items={countries}
-            />
-            <box style={{ flexDirection: "column" }}>
-              <TextReactTui look={look} weight="semibold">
-                Delivery
-              </TextReactTui>
-              <RadioGroupReactTui
+    <StackItemReactTui look={look} fill>
+      <VStackReactTui look={look} gap="2">
+        <Bar look={look}>
+          <Inline look={look}>
+            <TextReactTui look={look} tone="accent" weight="semibold">
+              weft shop
+            </TextReactTui>
+            <TextReactTui look={look} tone="muted">
+              ·
+            </TextReactTui>
+            <TextReactTui look={look} weight="semibold">
+              Checkout
+            </TextReactTui>
+          </Inline>
+          <Inline look={look}>
+            <Crumb look={look} active={step === "cart"}>
+              Cart ›
+            </Crumb>
+            <Crumb look={look} active={step === "details"}>
+              Details
+            </Crumb>
+            <Crumb look={look} active={step === "pay"}>
+              › Pay
+            </Crumb>
+          </Inline>
+        </Bar>
+        <HStackReactTui look={look} align="start" gap="4">
+          <Column look={look}>
+            <Pane look={look} title="Contact">
+              <FieldReactTui
                 look={look}
-                label="Delivery"
-                value={delivery}
-                focused={(focus === "delivery" && delivery) || undefined}
-                items={deliveryItems}
+                label="Email"
+                value="ada@example.com"
+                focused={focus === "email"}
               />
-            </box>
-          </Pane>
-        </Column>
-        <Column>
-          <Pane look={look} title="Payment">
-            <FieldReactTui
-              look={look}
-              label="Card number"
-              value="4242 4242 4242"
-              focused={focus === "card"}
-            />
-            <box style={{ flexDirection: "row", gap: 2 }}>
-              <box style={{ flexGrow: 1, flexBasis: 0 }}>
-                <FieldReactTui
+            </Pane>
+            <Pane look={look} title="Shipping">
+              <FieldReactTui
+                look={look}
+                label="Full name"
+                value="Ada Lovelace"
+                focused={focus === "name"}
+              />
+              <FieldReactTui
+                look={look}
+                label="Address"
+                value="12 St James's Square, London"
+                focused={focus === "address"}
+              />
+              <SelectReactTui
+                look={look}
+                label="Country"
+                value="gb"
+                focused={focus === "country"}
+                items={countries}
+              />
+              <Labelled look={look} label="Delivery">
+                <RadioGroupReactTui
                   look={look}
-                  label="Expiry"
-                  value=""
-                  placeholder="MM/YY"
-                  focused={focus === "expiry"}
+                  label="Delivery"
+                  value={delivery}
+                  focused={(focus === "delivery" && delivery) || undefined}
+                  items={deliveryItems}
                 />
-              </box>
-              <box style={{ flexGrow: 1, flexBasis: 0 }}>
-                <FieldReactTui
-                  look={look}
-                  label="CVC"
-                  value=""
-                  placeholder="123"
-                  focused={focus === "cvc"}
-                />
-              </box>
-            </box>
-          </Pane>
-          <Pane look={look} title="Order summary">
-            <box style={{ flexDirection: "column" }}>
-              {products.map((product) => (
+              </Labelled>
+            </Pane>
+          </Column>
+          <Column look={look}>
+            <Pane look={look} title="Payment">
+              <FieldReactTui
+                look={look}
+                label="Card number"
+                value="4242 4242 4242"
+                focused={focus === "card"}
+              />
+              <HStackReactTui look={look} align="stretch" gap="4">
+                <Half look={look}>
+                  <FieldReactTui
+                    look={look}
+                    label="Expiry"
+                    value=""
+                    placeholder="MM/YY"
+                    focused={focus === "expiry"}
+                  />
+                </Half>
+                <Half look={look}>
+                  <FieldReactTui
+                    look={look}
+                    label="CVC"
+                    value=""
+                    placeholder="123"
+                    focused={focus === "cvc"}
+                  />
+                </Half>
+              </HStackReactTui>
+            </Pane>
+            <Pane look={look} title="Order summary">
+              <VStackReactTui look={look}>
+                {products.map((product) => (
+                  <Line
+                    key={product.name}
+                    look={look}
+                    label={`${product.quantity} × ${product.name}`}
+                    value={money(product.price)}
+                  />
+                ))}
+              </VStackReactTui>
+              <SeparatorReactTui look={look} />
+              <VStackReactTui look={look}>
+                <Line look={look} label="Subtotal" value={money(subtotal)} />
                 <Line
-                  key={product.name}
                   look={look}
-                  label={`${product.quantity} × ${product.name}`}
-                  value={money(product.price)}
+                  label="Delivery"
+                  value={getDeliveryLabel(delivery)}
                 />
-              ))}
-            </box>
-            <SeparatorReactTui look={look} />
-            <box style={{ flexDirection: "column" }}>
-              <Line look={look} label="Subtotal" value={money(subtotal)} />
-              <Line
+                <Row look={look}>
+                  <TextReactTui look={look} weight="semibold">
+                    Total
+                  </TextReactTui>
+                  <TextReactTui look={look} weight="semibold">
+                    {money(total)}
+                  </TextReactTui>
+                </Row>
+              </VStackReactTui>
+              <ButtonReactTui
                 look={look}
-                label="Delivery"
-                value={getDeliveryLabel(delivery)}
+                tone="primary"
+                label={`Pay ${money(total)}`}
               />
-              <Row>
+            </Pane>
+          </Column>
+        </HStackReactTui>
+        <Bar look={look}>
+          <HStackReactTui look={look} align="stretch" wrap gap="8">
+            {keys.map(({ key, action }) => (
+              <Inline key={key} look={look}>
                 <TextReactTui look={look} weight="semibold">
-                  Total
+                  {key}
                 </TextReactTui>
-                <TextReactTui look={look} weight="semibold">
-                  {money(total)}
+                <TextReactTui look={look} tone="muted">
+                  {action}
                 </TextReactTui>
-              </Row>
-            </box>
-            <ButtonReactTui
-              look={look}
-              tone="primary"
-              label={`Pay ${money(total)}`}
-            />
-          </Pane>
-        </Column>
-      </box>
-      <Bar look={look}>
-        <box style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 3 }}>
-          {keys.map(({ key, action }) => (
-            <Inline key={key}>
-              <TextReactTui look={look} weight="semibold">
-                {key}
-              </TextReactTui>
-              <TextReactTui look={look} tone="muted">
-                {action}
-              </TextReactTui>
-            </Inline>
-          ))}
-        </box>
-        <TextReactTui look={look} tone="muted">
-          {`${itemCount} items`}
-        </TextReactTui>
-      </Bar>
-    </box>
+              </Inline>
+            ))}
+          </HStackReactTui>
+          <TextReactTui look={look} tone="muted">
+            {`${itemCount} items`}
+          </TextReactTui>
+        </Bar>
+      </VStackReactTui>
+    </StackItemReactTui>
   )
 }

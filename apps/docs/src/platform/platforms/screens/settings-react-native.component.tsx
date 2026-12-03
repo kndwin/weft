@@ -4,12 +4,15 @@ import { FieldReactNative } from "@weft/components/field-react-native"
 import { RadioGroupReactNative } from "@weft/components/radio-group-react-native"
 import { SectionReactNative } from "@weft/components/section-react-native"
 import { SelectReactNative } from "@weft/components/select-react-native"
+import {
+  HStackReactNative,
+  VStackReactNative
+} from "@weft/components/stack-react-native"
 import { SwitchReactNative } from "@weft/components/switch-react-native"
 import { TextReactNative } from "@weft/components/text-react-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import type { ReactNode } from "react"
 import { useState } from "react"
-import { View } from "react-native"
 
 const notifications = [
   {
@@ -45,16 +48,16 @@ const Group = ({
   readonly title: string
   readonly children: ReactNode
 }) => (
-  <View style={{ flexDirection: "column", gap: 8 }}>
-    <View style={{ paddingHorizontal: 4 }}>
+  <VStackReactNative look={look} gap="2">
+    <VStackReactNative look={look} padX="1">
       <TextReactNative look={look} size="1" tone="muted" caps>
         {title}
       </TextReactNative>
-    </View>
+    </VStackReactNative>
     <SectionReactNative look={look} surface="card" pad="4" gap="4">
       {children}
     </SectionReactNative>
-  </View>
+  </VStackReactNative>
 )
 
 export const Settings = ({ look }: { readonly look: Look }) => {
@@ -69,22 +72,16 @@ export const Settings = ({ look }: { readonly look: Look }) => {
   const [density, setDensity] = useState("comfortable")
   const [dirty, setDirty] = useState(true)
   return (
-    <View style={{ flexDirection: "column", gap: 20 }}>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
-        }}
-      >
-        <View style={{ flexDirection: "column" }}>
+    <VStackReactNative look={look} gap="6">
+      <HStackReactNative look={look} justify="between">
+        <VStackReactNative look={look}>
           <TextReactNative look={look} size="6" weight="semibold">
             Settings
           </TextReactNative>
           <TextReactNative look={look} size="1" tone="muted">
             {getStatus(dirty)}
           </TextReactNative>
-        </View>
+        </VStackReactNative>
         <ButtonReactNative
           look={look}
           tone="primary"
@@ -92,19 +89,19 @@ export const Settings = ({ look }: { readonly look: Look }) => {
           label="Save"
           onPress={() => setDirty(false)}
         />
-      </View>
+      </HStackReactNative>
       <SectionReactNative look={look} surface="card" pad="4">
-        <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+        <HStackReactNative look={look} gap="3">
           <AvatarReactNative look={look} name={displayName} size="3" />
-          <View style={{ flexDirection: "column", gap: 2 }}>
+          <VStackReactNative look={look} gap="1">
             <TextReactNative look={look} weight="semibold">
               {displayName}
             </TextReactNative>
             <TextReactNative look={look} size="2" tone="muted">
               ada@example.com
             </TextReactNative>
-          </View>
-        </View>
+          </VStackReactNative>
+        </HStackReactNative>
       </SectionReactNative>
       <Group look={look} title="Profile">
         <FieldReactNative
@@ -132,7 +129,7 @@ export const Settings = ({ look }: { readonly look: Look }) => {
       </Group>
       <Group look={look} title="Notifications">
         {notifications.map((item, index) => (
-          <View key={item.label} style={{ flexDirection: "column", gap: 4 }}>
+          <VStackReactNative key={item.label} look={look} gap="1">
             <SwitchReactNative
               look={look}
               label={item.label}
@@ -145,7 +142,7 @@ export const Settings = ({ look }: { readonly look: Look }) => {
             <TextReactNative look={look} size="1" tone="muted">
               {item.description}
             </TextReactNative>
-          </View>
+          </VStackReactNative>
         ))}
       </Group>
       <Group look={look} title="Appearance">
@@ -163,6 +160,6 @@ export const Settings = ({ look }: { readonly look: Look }) => {
           }}
         />
       </Group>
-    </View>
+    </VStackReactNative>
   )
 }

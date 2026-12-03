@@ -6,6 +6,11 @@ import { ProgressNative } from "@weft/components/progress-native"
 import { RadioGroupNative } from "@weft/components/radio-group-native"
 import { SectionNative } from "@weft/components/section-native"
 import { SelectNative } from "@weft/components/select-native"
+import {
+  HStackNative,
+  StackItemNative,
+  VStackNative
+} from "@weft/components/stack-native"
 import { TextNative } from "@weft/components/text-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { LookSchema } from "@weft/design-system/resolve-schema"
@@ -147,61 +152,79 @@ const Body = <Msg>(h: Native.H<Msg>, look: Look, model: typeof Model.Type) =>
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.view.style({ flexDirection: "column", gap: 20 }).children(
-    h.view
-      .style({
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center"
-      })
-      .children(
-        h.view
-          .on("press", () => Msg.Cancelled())
-          .children(
-            TextNative(h, look, { tone: "accent", children: "Cancel" })
-          ),
-        TextNative(h, look, { weight: "semibold", children: "New workspace" }),
-        TextNative(h, look, {
-          tone: "muted",
-          children: `${model.step + 1} of ${steps.length}`
-        })
-      ),
-    h.view.style({ flexDirection: "column", gap: 8 }).children(
-      ProgressNative(h, look, {
-        label: steps[model.step] ?? "",
-        value: ((model.step + 1) / steps.length) * 100
+  return VStackNative(h, look, {
+    gap: "4",
+    children: [
+      HStackNative(h, look, {
+        justify: "between",
+        children: [
+          h.view
+            .on("press", () => Msg.Cancelled())
+            .children(
+              TextNative(h, look, { tone: "accent", children: "Cancel" })
+            ),
+          TextNative(h, look, {
+            weight: "semibold",
+            children: "New workspace"
+          }),
+          TextNative(h, look, {
+            tone: "muted",
+            children: `${model.step + 1} of ${steps.length}`
+          })
+        ]
       }),
-      h.view
-        .style({ flexDirection: "row", justifyContent: "space-between" })
-        .children(
-          ...steps.map((name, index) => Step(h, look, model.step, name, index))
-        )
-    ),
-    SectionNative(h, look, {
-      surface: "card",
-      pad: "4",
-      gap: "4",
-      children: Body(h, look, model)
-    }),
-    h.view.style({ flexDirection: "row", gap: 12 }).children(
-      h.view
-        .style({ flex: 1 })
-        .on("press", () => Msg.SteppedBack())
-        .children(ButtonNative(h, look, { label: "Back" })),
-      h.view
-        .style({ flex: 1 })
-        .on("press", () => Msg.SteppedNext())
-        .children(
-          ButtonNative(h, look, {
-            tone: "primary",
-            label: Match.value(model.step === steps.length - 1).pipe(
-              Match.when(true, () => "Create"),
-              Match.orElse(() => "Next")
+      VStackNative(h, look, {
+        gap: "2",
+        children: [
+          ProgressNative(h, look, {
+            label: steps[model.step] ?? "",
+            value: ((model.step + 1) / steps.length) * 100
+          }),
+          HStackNative(h, look, {
+            justify: "between",
+            align: "stretch",
+            children: steps.map((name, index) =>
+              Step(h, look, model.step, name, index)
             )
           })
-        )
-    )
-  )
+        ]
+      }),
+      SectionNative(h, look, {
+        surface: "card",
+        pad: "4",
+        gap: "4",
+        children: Body(h, look, model)
+      }),
+      HStackNative(h, look, {
+        gap: "3",
+        align: "stretch",
+        children: [
+          StackItemNative(h, look, {
+            even: true,
+            children: [
+              ButtonNative(h, look, {
+                label: "Back",
+                onPress: Msg.SteppedBack()
+              })
+            ]
+          }),
+          StackItemNative(h, look, {
+            even: true,
+            children: [
+              ButtonNative(h, look, {
+                tone: "primary",
+                label: Match.value(model.step === steps.length - 1).pipe(
+                  Match.when(true, () => "Create"),
+                  Match.orElse(() => "Next")
+                ),
+                onPress: Msg.SteppedNext()
+              })
+            ]
+          })
+        ]
+      })
+    ]
+  })
 })
 
 export default Screen.make({

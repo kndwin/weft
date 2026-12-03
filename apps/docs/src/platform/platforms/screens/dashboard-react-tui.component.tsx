@@ -5,6 +5,11 @@ import { MeterReactTui } from "@weft/components/meter-react-tui"
 import { NavigationMenuReactTui } from "@weft/components/navigation-menu-react-tui"
 import { ProgressReactTui } from "@weft/components/progress-react-tui"
 import { SectionReactTui } from "@weft/components/section-react-tui"
+import {
+  HStackReactTui,
+  StackItemReactTui,
+  VStackReactTui
+} from "@weft/components/stack-react-tui"
 import { TabsReactTui } from "@weft/components/tabs-react-tui"
 import { TextReactTui } from "@weft/components/text-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
@@ -83,7 +88,7 @@ const StatCard = ({
   readonly look: Look
   readonly stat: Stat
 }) => (
-  <box style={{ flexGrow: 1, flexBasis: 0 }}>
+  <StackItemReactTui look={look} even>
     <SectionReactTui look={look} surface="card" pad="3">
       <TextReactTui look={look} tone="muted">
         {stat.label}
@@ -95,7 +100,7 @@ const StatCard = ({
         {`${stat.delta} vs prev`}
       </TextReactTui>
     </SectionReactTui>
-  </box>
+  </StackItemReactTui>
 )
 
 const EventRow = ({
@@ -105,20 +110,20 @@ const EventRow = ({
   readonly look: Look
   readonly event: Event
 }) => (
-  <box style={{ flexDirection: "row", gap: 1, alignItems: "flex-start" }}>
+  <HStackReactTui look={look} align="start" gap="2">
     <AvatarReactTui look={look} name={event.who} size="1" />
-    <box style={{ flexDirection: "column", flexGrow: 1 }}>
+    <StackItemReactTui look={look} grow>
       <TextReactTui look={look} weight="semibold">
         {event.who}
       </TextReactTui>
       <TextReactTui look={look} tone="muted">
         {event.what}
       </TextReactTui>
-    </box>
+    </StackItemReactTui>
     <TextReactTui look={look} tone="muted">
       {event.when}
     </TextReactTui>
-  </box>
+  </HStackReactTui>
 )
 
 export const Dashboard = ({ look }: { readonly look: Look }) => {
@@ -140,103 +145,99 @@ export const Dashboard = ({ look }: { readonly look: Look }) => {
     }
   })
   return (
-    <box style={{ flexDirection: "column", gap: 1, width: "100%" }}>
-      <box
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
-        }}
-      >
-        <box style={{ flexDirection: "column" }}>
-          <TextReactTui look={look} weight="semibold">
-            Overview
+    <StackItemReactTui look={look} fill>
+      <VStackReactTui look={look} gap="2">
+        <HStackReactTui look={look} justify="between">
+          <VStackReactTui look={look}>
+            <TextReactTui look={look} weight="semibold">
+              Overview
+            </TextReactTui>
+            <TextReactTui look={look} tone="muted">
+              How the business is doing, at a glance.
+            </TextReactTui>
+          </VStackReactTui>
+          <HStackReactTui look={look} gap="4">
+            <NavigationMenuReactTui
+              look={look}
+              label="Range"
+              links={ranges.map((item) => ({
+                href: item,
+                label: item,
+                active: item === range
+              }))}
+            />
+            <ButtonReactTui
+              look={look}
+              label={(exported && "Exported") || "Export"}
+            />
+          </HStackReactTui>
+        </HStackReactTui>
+        <HStackReactTui look={look} align="stretch" gap="2">
+          {stats.map((stat) => (
+            <StatCard key={stat.label} look={look} stat={stat} />
+          ))}
+        </HStackReactTui>
+        <HStackReactTui look={look} align="stretch" gap="2">
+          <StackItemReactTui look={look} even>
+            <SectionReactTui
+              look={look}
+              surface="card"
+              pad="3"
+              gap="2"
+              title="Goals"
+            >
+              {goals.map((goal) => (
+                <ProgressReactTui
+                  key={goal.label}
+                  look={look}
+                  label={goal.label}
+                  value={goal.value}
+                />
+              ))}
+              <MeterReactTui
+                look={look}
+                label="Seats used"
+                value={42}
+                max={50}
+                valueText="42 of 50"
+              />
+            </SectionReactTui>
+          </StackItemReactTui>
+          <StackItemReactTui look={look} even>
+            <SectionReactTui
+              look={look}
+              surface="card"
+              pad="3"
+              gap="2"
+              title="Activity"
+            >
+              <TabsReactTui
+                look={look}
+                value={tab}
+                tabs={[
+                  { value: "all", label: "All", content: getTabSummary(tab) },
+                  {
+                    value: "mentions",
+                    label: "Mentions",
+                    content: getTabSummary(tab)
+                  }
+                ]}
+              />
+              {getEvents(tab).map((event) => (
+                <EventRow key={event.who} look={look} event={event} />
+              ))}
+            </SectionReactTui>
+          </StackItemReactTui>
+        </HStackReactTui>
+        <HStackReactTui look={look} align="stretch" justify="between">
+          <TextReactTui look={look} tone="muted">
+            {"←→ range  tab activity  e export  ctrl+c quit"}
           </TextReactTui>
           <TextReactTui look={look} tone="muted">
-            How the business is doing, at a glance.
+            updated 09:41
           </TextReactTui>
-        </box>
-        <box style={{ flexDirection: "row", gap: 2, alignItems: "center" }}>
-          <NavigationMenuReactTui
-            look={look}
-            label="Range"
-            links={ranges.map((item) => ({
-              href: item,
-              label: item,
-              active: item === range
-            }))}
-          />
-          <ButtonReactTui
-            look={look}
-            label={(exported && "Exported") || "Export"}
-          />
-        </box>
-      </box>
-      <box style={{ flexDirection: "row", gap: 1 }}>
-        {stats.map((stat) => (
-          <StatCard key={stat.label} look={look} stat={stat} />
-        ))}
-      </box>
-      <box style={{ flexDirection: "row", gap: 1, alignItems: "stretch" }}>
-        <box style={{ flexGrow: 1, flexBasis: 0 }}>
-          <SectionReactTui
-            look={look}
-            surface="card"
-            pad="3"
-            gap="2"
-            title="Goals"
-          >
-            {goals.map((goal) => (
-              <ProgressReactTui
-                key={goal.label}
-                look={look}
-                label={goal.label}
-                value={goal.value}
-              />
-            ))}
-            <MeterReactTui
-              look={look}
-              label="Seats used"
-              value={42}
-              max={50}
-              valueText="42 of 50"
-            />
-          </SectionReactTui>
-        </box>
-        <box style={{ flexGrow: 1, flexBasis: 0 }}>
-          <SectionReactTui
-            look={look}
-            surface="card"
-            pad="3"
-            gap="2"
-            title="Activity"
-          >
-            <TabsReactTui
-              look={look}
-              value={tab}
-              tabs={[
-                { value: "all", label: "All", content: getTabSummary(tab) },
-                {
-                  value: "mentions",
-                  label: "Mentions",
-                  content: getTabSummary(tab)
-                }
-              ]}
-            />
-            {getEvents(tab).map((event) => (
-              <EventRow key={event.who} look={look} event={event} />
-            ))}
-          </SectionReactTui>
-        </box>
-      </box>
-      <box style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <TextReactTui look={look} tone="muted">
-          {"←→ range  tab activity  e export  ctrl+c quit"}
-        </TextReactTui>
-        <TextReactTui look={look} tone="muted">
-          updated 09:41
-        </TextReactTui>
-      </box>
-    </box>
+        </HStackReactTui>
+      </VStackReactTui>
+    </StackItemReactTui>
   )
 }

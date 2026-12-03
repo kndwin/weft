@@ -7,6 +7,7 @@ import { FieldTui } from "@weft/components/field-tui"
 import { RadioGroupTui } from "@weft/components/radio-group-tui"
 import { SectionTui } from "@weft/components/section-tui"
 import { SelectTui } from "@weft/components/select-tui"
+import { HStackTui, StackItemTui, VStackTui } from "@weft/components/stack-tui"
 import { SwitchTui } from "@weft/components/switch-tui"
 import { TabsTui } from "@weft/components/tabs-tui"
 import { TextTui } from "@weft/components/text-tui"
@@ -79,48 +80,60 @@ const Profile = <Msg>(
   look: Look,
   model: typeof Model.Type
 ) => [
-  h.box
-    .style({ flexDirection: "row", gap: 2, alignItems: "center" })
-    .children(
+  HStackTui(h, look, {
+    gap: "4",
+    children: [
       AvatarTui(h, look, { name: model.displayName }),
-      h.box
-        .style({ flexDirection: "column" })
-        .children(
+      VStackTui(h, look, {
+        children: [
           TextTui(h, look, { weight: "semibold", children: model.displayName }),
           TextTui(h, look, { tone: "muted", children: "ada@example.com" })
-        )
-    ),
-  h.box.style({ flexDirection: "row", gap: 4, width: "100%" }).children(
-    h.box
-      .style({ flexDirection: "column", gap: 1, flexGrow: 1, flexBasis: 0 })
-      .children(
-        FieldTui(h, look, {
-          label: "Display name",
-          value: model.displayName,
-          focused: model.focus === 0
-        }),
-        SelectTui(h, look, {
-          label: "Language",
-          value: model.language,
-          items: [
-            { value: "en", label: "English" },
-            { value: "fr", label: "Français" },
-            { value: "ja", label: "日本語" }
-          ],
-          focused: model.focus === 1
-        })
-      ),
-    h.box
-      .style({ flexDirection: "column", flexGrow: 1, flexBasis: 0 })
-      .children(
-        FieldTui(h, look, {
-          label: "Bio",
-          value: model.bio,
-          description: "Shown on your profile and next to your comments.",
-          focused: model.focus === 2
-        })
-      )
-  )
+        ]
+      })
+    ]
+  }),
+  HStackTui(h, look, {
+    align: "stretch",
+    gap: "12",
+    children: [
+      StackItemTui(h, look, {
+        even: true,
+        children: [
+          VStackTui(h, look, {
+            gap: "2",
+            children: [
+              FieldTui(h, look, {
+                label: "Display name",
+                value: model.displayName,
+                focused: model.focus === 0
+              }),
+              SelectTui(h, look, {
+                label: "Language",
+                value: model.language,
+                items: [
+                  { value: "en", label: "English" },
+                  { value: "fr", label: "Français" },
+                  { value: "ja", label: "日本語" }
+                ],
+                focused: model.focus === 1
+              })
+            ]
+          })
+        ]
+      }),
+      StackItemTui(h, look, {
+        even: true,
+        children: [
+          FieldTui(h, look, {
+            label: "Bio",
+            value: model.bio,
+            description: "Shown on your profile and next to your comments.",
+            focused: model.focus === 2
+          })
+        ]
+      })
+    ]
+  })
 ]
 
 const Notifications = <Msg>(
@@ -129,18 +142,26 @@ const Notifications = <Msg>(
   model: typeof Model.Type
 ) =>
   notifications.map((item, index) =>
-    h.box.style({ flexDirection: "column" }).children(
-      SwitchTui(h, look, {
-        label: item.label,
-        checked: model.notifications[index] === true,
-        focused: model.focus === index
-      }),
-      h.box
-        .style({ paddingLeft: 5 })
-        .children(
-          TextTui(h, look, { tone: "muted", children: item.description })
-        )
-    )
+    VStackTui(h, look, {
+      children: [
+        SwitchTui(h, look, {
+          label: item.label,
+          checked: model.notifications[index] === true,
+          focused: model.focus === index
+        }),
+        VStackTui(h, look, {
+          padX: "12",
+          children: [
+            VStackTui(h, look, {
+              padX: "2",
+              children: [
+                TextTui(h, look, { tone: "muted", children: item.description })
+              ]
+            })
+          ]
+        })
+      ]
+    })
   )
 
 const Appearance = <Msg>(
@@ -158,84 +179,86 @@ const Appearance = <Msg>(
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.box
-    .style({ flexDirection: "column", gap: 1, width: "100%" })
-    .children(
-      SectionTui(h, look, {
-        surface: "muted",
-        children: [
-          h.box
-            .style({
-              flexDirection: "row",
-              justifyContent: "space-between",
-              paddingX: 1
-            })
-            .children(
-              TextTui(h, look, {
-                weight: "semibold",
-                children: "◆ weft  Settings"
-              }),
-              Match.value(model.dirty).pipe(
-                Match.when(true, () =>
-                  TextTui(h, look, {
-                    tone: "accent",
-                    children: "● Unsaved changes"
-                  })
-                ),
-                Match.orElse(() =>
-                  TextTui(h, look, {
-                    tone: "muted",
-                    children: "✓ All changes saved"
-                  })
-                )
-              )
-            )
-        ]
-      }),
-      TabsTui(h, look, {
-        value: model.tab,
-        tabs: [
-          {
-            value: "profile",
-            label: "Profile",
-            content: "Your name, bio and language, as teammates see them."
-          },
-          {
-            value: "notifications",
-            label: "Notifications",
-            content: "What reaches you, and how often."
-          },
-          {
-            value: "appearance",
-            label: "Appearance",
-            content: "How Weft looks on this device."
-          }
-        ]
-      }),
-      SectionTui(h, look, {
-        surface: "card",
-        pad: "2",
+  return StackItemTui(h, look, {
+    fill: true,
+    children: [
+      VStackTui(h, look, {
         gap: "2",
-        children: Match.value(model.tab).pipe(
-          Match.when("profile", () => Profile(h, look, model)),
-          Match.when("notifications", () => Notifications(h, look, model)),
-          Match.orElse(() => Appearance(h, look, model))
-        )
-      }),
-      h.box
-        .style({
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
-        })
-        .children(
-          TextTui(h, look, {
-            tone: "muted",
-            children: "tab next field  ←→ section  space toggle  ^s save"
+        children: [
+          SectionTui(h, look, {
+            surface: "muted",
+            children: [
+              HStackTui(h, look, {
+                align: "stretch",
+                justify: "between",
+                padX: "2",
+                children: [
+                  TextTui(h, look, {
+                    weight: "semibold",
+                    children: "◆ weft  Settings"
+                  }),
+                  Match.value(model.dirty).pipe(
+                    Match.when(true, () =>
+                      TextTui(h, look, {
+                        tone: "accent",
+                        children: "● Unsaved changes"
+                      })
+                    ),
+                    Match.orElse(() =>
+                      TextTui(h, look, {
+                        tone: "muted",
+                        children: "✓ All changes saved"
+                      })
+                    )
+                  )
+                ]
+              })
+            ]
           }),
-          ButtonTui(h, look, { tone: "primary", label: "Save" })
-        )
-    )
+          TabsTui(h, look, {
+            value: model.tab,
+            tabs: [
+              {
+                value: "profile",
+                label: "Profile",
+                content: "Your name, bio and language, as teammates see them."
+              },
+              {
+                value: "notifications",
+                label: "Notifications",
+                content: "What reaches you, and how often."
+              },
+              {
+                value: "appearance",
+                label: "Appearance",
+                content: "How Weft looks on this device."
+              }
+            ]
+          }),
+          SectionTui(h, look, {
+            surface: "card",
+            pad: "2",
+            gap: "2",
+            children: Match.value(model.tab).pipe(
+              Match.when("profile", () => Profile(h, look, model)),
+              Match.when("notifications", () => Notifications(h, look, model)),
+              Match.orElse(() => Appearance(h, look, model))
+            )
+          }),
+          HStackTui(h, look, {
+            justify: "between",
+            children: [
+              TextTui(h, look, {
+                tone: "muted",
+                children: "tab next field  ←→ section  space toggle  ^s save"
+              }),
+              ButtonTui(h, look, { tone: "primary", label: "Save" })
+            ]
+          })
+        ]
+      })
+    ]
+  })
 })
 
 export default Screen.make({

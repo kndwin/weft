@@ -3,11 +3,16 @@ import { ButtonReactNative } from "@weft/components/button-react-native"
 import { FieldReactNative } from "@weft/components/field-react-native"
 import { SectionReactNative } from "@weft/components/section-react-native"
 import { SeparatorReactNative } from "@weft/components/separator-react-native"
+import {
+  HStackReactNative,
+  StackItemReactNative,
+  VStackReactNative
+} from "@weft/components/stack-react-native"
 import { TextReactNative } from "@weft/components/text-react-native"
 import { ToggleGroupReactNative } from "@weft/components/toggle-group-react-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { Fragment, useState } from "react"
-import { Pressable, View } from "react-native"
+import { Pressable } from "react-native"
 
 const initialMessages = [
   {
@@ -59,40 +64,33 @@ const Row = ({
   readonly look: Look
   readonly message: Message
 }) => (
-  <View
-    style={{
-      flexDirection: "row",
-      gap: 12,
-      alignItems: "center",
-      paddingVertical: 2
-    }}
-  >
+  <HStackReactNative look={look} gap="3" padY="1">
     <AvatarReactNative look={look} name={message.from} size="2" />
-    <View
-      style={{ flexDirection: "column", flexGrow: 1, flexShrink: 1, gap: 2 }}
-    >
-      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <TextReactNative
-          look={look}
-          size="2"
-          weight={getWeight(message.unread)}
-        >
-          {message.from}
-        </TextReactNative>
-        <TextReactNative look={look} size="1" tone="muted">
-          {message.time}
-        </TextReactNative>
-      </View>
-      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <TextReactNative look={look} size="1" tone="muted">
-          {message.subject}
-        </TextReactNative>
-        <TextReactNative look={look} size="1" tone="accent">
-          {(message.unread && "●") || " "}
-        </TextReactNative>
-      </View>
-    </View>
-  </View>
+    <StackItemReactNative look={look} even>
+      <VStackReactNative look={look} gap="1">
+        <HStackReactNative look={look} align="stretch" justify="between">
+          <TextReactNative
+            look={look}
+            size="2"
+            weight={getWeight(message.unread)}
+          >
+            {message.from}
+          </TextReactNative>
+          <TextReactNative look={look} size="1" tone="muted">
+            {message.time}
+          </TextReactNative>
+        </HStackReactNative>
+        <HStackReactNative look={look} align="stretch" justify="between">
+          <TextReactNative look={look} size="1" tone="muted">
+            {message.subject}
+          </TextReactNative>
+          <TextReactNative look={look} size="1" tone="accent">
+            {(message.unread && "●") || " "}
+          </TextReactNative>
+        </HStackReactNative>
+      </VStackReactNative>
+    </StackItemReactNative>
+  </HStackReactNative>
 )
 
 const Reader = ({
@@ -115,17 +113,17 @@ const Reader = ({
   }
   return (
     <>
-      <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+      <HStackReactNative look={look} gap="3">
         <AvatarReactNative look={look} name={message.from} />
-        <View style={{ flexDirection: "column", flexGrow: 1 }}>
+        <StackItemReactNative look={look} grow>
           <TextReactNative look={look} weight="semibold">
             {message.from}
           </TextReactNative>
           <TextReactNative look={look} size="1" tone="muted">
             {message.received}
           </TextReactNative>
-        </View>
-      </View>
+        </StackItemReactNative>
+      </HStackReactNative>
       <TextReactNative look={look} size="4" weight="semibold">
         {message.subject}
       </TextReactNative>
@@ -139,9 +137,7 @@ const Reader = ({
         value={reply}
         focused
       />
-      <View
-        style={{ flexDirection: "row", gap: 8, justifyContent: "flex-end" }}
-      >
+      <HStackReactNative look={look} gap="2" align="stretch" justify="end">
         <ButtonReactNative
           look={look}
           tone="danger"
@@ -150,7 +146,7 @@ const Reader = ({
           onPress={onArchive}
         />
         <ButtonReactNative look={look} tone="primary" size="1" label="Send" />
-      </View>
+      </HStackReactNative>
     </>
   )
 }
@@ -179,21 +175,15 @@ export const Inbox = ({ look }: { readonly look: Look }) => {
     setReply("")
   }
   return (
-    <View style={{ flexDirection: "column", gap: 16 }}>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "flex-end"
-        }}
-      >
+    <VStackReactNative look={look} gap="4">
+      <HStackReactNative look={look} align="end" justify="between">
         <TextReactNative look={look} size="6" weight="semibold">
           Inbox
         </TextReactNative>
         <TextReactNative look={look} size="1" tone="muted">
           {`${unreadCount} unread`}
         </TextReactNative>
-      </View>
+      </HStackReactNative>
       <FieldReactNative
         look={look}
         value=""
@@ -225,6 +215,6 @@ export const Inbox = ({ look }: { readonly look: Look }) => {
           onArchive={archive}
         />
       </SectionReactNative>
-    </View>
+    </VStackReactNative>
   )
 }

@@ -7,6 +7,7 @@ import { ProgressTui } from "@weft/components/progress-tui"
 import { RadioGroupTui } from "@weft/components/radio-group-tui"
 import { SectionTui } from "@weft/components/section-tui"
 import { SelectTui } from "@weft/components/select-tui"
+import { HStackTui, StackItemTui, VStackTui } from "@weft/components/stack-tui"
 import { TextTui } from "@weft/components/text-tui"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { LookSchema } from "@weft/design-system/resolve-schema"
@@ -159,97 +160,100 @@ const Body = <Msg>(h: OpenTui.H<Msg>, look: Look, model: typeof Model.Type) =>
 
 export const view = Screen.view((h, model) => {
   const { look } = h.props
-  return h.box
-    .style({ flexDirection: "column", gap: 1, width: "100%" })
-    .children(
-      SectionTui(h, look, {
-        surface: "muted",
+  return StackItemTui(h, look, {
+    fill: true,
+    children: [
+      VStackTui(h, look, {
+        gap: "2",
         children: [
-          h.box
-            .style({
-              flexDirection: "row",
-              justifyContent: "space-between",
-              paddingX: 1
-            })
-            .children(
-              TextTui(h, look, {
-                weight: "semibold",
-                children: "◆ weft  New workspace"
-              }),
-              TextTui(h, look, {
-                tone: "muted",
-                children: `Step ${model.step + 1} of ${steps.length}`
-              })
-            )
-        ]
-      }),
-      h.box
-        .style({
-          flexDirection: "row",
-          gap: 2,
-          alignItems: "flex-start",
-          width: "100%"
-        })
-        .children(
-          h.box
-            .style({ flexDirection: "column", width: 36, flexShrink: 0 })
-            .children(
-              SectionTui(h, look, {
-                surface: "card",
-                pad: "2",
-                gap: "2",
-                title: "Steps",
+          SectionTui(h, look, {
+            surface: "muted",
+            children: [
+              HStackTui(h, look, {
+                justify: "between",
+                align: "stretch",
+                padX: "2",
                 children: [
-                  h.box
-                    .style({ flexDirection: "column" })
-                    .children(
-                      ...steps.map((name, index) =>
-                        Step(h, look, model.step, name, index)
-                      )
-                    ),
-                  ProgressTui(h, look, {
-                    label: "Setup",
-                    value: ((model.step + 1) / steps.length) * 100
+                  TextTui(h, look, {
+                    weight: "semibold",
+                    children: "◆ weft  New workspace"
+                  }),
+                  TextTui(h, look, {
+                    tone: "muted",
+                    children: `Step ${model.step + 1} of ${steps.length}`
                   })
                 ]
               })
-            ),
-          h.box
-            .style({ flexDirection: "column", flexGrow: 1, flexBasis: 0 })
-            .children(
-              SectionTui(h, look, {
-                surface: "card",
-                pad: "2",
-                gap: "2",
-                title: `${model.step + 1} · ${steps[model.step]}`,
-                children: Body(h, look, model)
-              })
-            )
-        ),
-      h.box
-        .style({
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
-        })
-        .children(
-          TextTui(h, look, {
-            tone: "muted",
-            children: "tab next field  ⏎ continue  esc back  ^c quit"
+            ]
           }),
-          h.box.style({ flexDirection: "row", gap: 1 }).children(
-            ButtonTui(h, look, { label: "Back" }),
-            ButtonTui(h, look, {
-              tone: "primary",
-              label: Match.value(model.step === steps.length - 1).pipe(
-                Match.when(true, () => "Create"),
-                Match.orElse(() => "Next")
-              ),
-              focused: true
-            })
-          )
-        )
-    )
+          HStackTui(h, look, {
+            gap: "4",
+            align: "start",
+            children: [
+              StackItemTui(h, look, {
+                size: "panel",
+                children: [
+                  SectionTui(h, look, {
+                    surface: "card",
+                    pad: "2",
+                    gap: "2",
+                    title: "Steps",
+                    children: [
+                      VStackTui(h, look, {
+                        children: steps.map((name, index) =>
+                          Step(h, look, model.step, name, index)
+                        )
+                      }),
+                      ProgressTui(h, look, {
+                        label: "Setup",
+                        value: ((model.step + 1) / steps.length) * 100
+                      })
+                    ]
+                  })
+                ]
+              }),
+              StackItemTui(h, look, {
+                even: true,
+                children: [
+                  SectionTui(h, look, {
+                    surface: "card",
+                    pad: "2",
+                    gap: "2",
+                    title: `${model.step + 1} · ${steps[model.step]}`,
+                    children: Body(h, look, model)
+                  })
+                ]
+              })
+            ]
+          }),
+          HStackTui(h, look, {
+            justify: "between",
+            children: [
+              TextTui(h, look, {
+                tone: "muted",
+                children: "tab next field  ⏎ continue  esc back  ^c quit"
+              }),
+              HStackTui(h, look, {
+                gap: "2",
+                align: "stretch",
+                children: [
+                  ButtonTui(h, look, { label: "Back" }),
+                  ButtonTui(h, look, {
+                    tone: "primary",
+                    label: Match.value(model.step === steps.length - 1).pipe(
+                      Match.when(true, () => "Create"),
+                      Match.orElse(() => "Next")
+                    ),
+                    focused: true
+                  })
+                ]
+              })
+            ]
+          })
+        ]
+      })
+    ]
+  })
 })
 
 export default Screen.make({

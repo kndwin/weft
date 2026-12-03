@@ -71,7 +71,8 @@ export const Justify = {
   Start: JustifySchema.make({ value: "flex-start" }),
   Center: JustifySchema.make({ value: "center" }),
   End: JustifySchema.make({ value: "flex-end" }),
-  Between: JustifySchema.make({ value: "space-between" })
+  Between: JustifySchema.make({ value: "space-between" }),
+  Around: JustifySchema.make({ value: "space-around" })
 }
 
 export const Position = {

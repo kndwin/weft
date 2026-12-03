@@ -5,6 +5,11 @@ import { FieldReactTui } from "@weft/components/field-react-tui"
 import { NavigationMenuReactTui } from "@weft/components/navigation-menu-react-tui"
 import { SectionReactTui } from "@weft/components/section-react-tui"
 import { SeparatorReactTui } from "@weft/components/separator-react-tui"
+import {
+  HStackReactTui,
+  StackItemReactTui,
+  VStackReactTui
+} from "@weft/components/stack-react-tui"
 import { TextReactTui } from "@weft/components/text-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
 import { useState } from "react"
@@ -69,29 +74,29 @@ const Row = ({
   readonly message: Message
   readonly selected: boolean
 }) => (
-  <box style={{ flexDirection: "row", gap: 1 }}>
+  <HStackReactTui look={look} gap="2" align="stretch">
     <TextReactTui look={look} tone="accent" weight="semibold">
       {getGlyph(selected, "▌")}
     </TextReactTui>
-    <box style={{ flexDirection: "column", flexGrow: 1 }}>
-      <box style={{ flexDirection: "row", justifyContent: "space-between" }}>
+    <StackItemReactTui look={look} grow>
+      <HStackReactTui look={look} align="stretch" justify="between">
         <TextReactTui look={look} weight={getWeight(message.unread)}>
           {message.from}
         </TextReactTui>
         <TextReactTui look={look} tone="muted">
           {message.time}
         </TextReactTui>
-      </box>
-      <box style={{ flexDirection: "row", justifyContent: "space-between" }}>
+      </HStackReactTui>
+      <HStackReactTui look={look} align="stretch" justify="between">
         <TextReactTui look={look} tone="muted">
           {message.subject}
         </TextReactTui>
         <TextReactTui look={look} tone="accent">
           {getGlyph(message.unread, "●")}
         </TextReactTui>
-      </box>
-    </box>
-  </box>
+      </HStackReactTui>
+    </StackItemReactTui>
+  </HStackReactTui>
 )
 
 const Reader = ({
@@ -112,23 +117,19 @@ const Reader = ({
   }
   return (
     <>
-      <box style={{ flexDirection: "row", gap: 1, alignItems: "center" }}>
+      <HStackReactTui look={look} gap="2">
         <AvatarReactTui look={look} name={message.from} size="1" />
-        <box
-          style={{
-            flexDirection: "row",
-            flexGrow: 1,
-            justifyContent: "space-between"
-          }}
-        >
-          <TextReactTui look={look} weight="semibold">
-            {message.from}
-          </TextReactTui>
-          <TextReactTui look={look} tone="muted">
-            {message.time}
-          </TextReactTui>
-        </box>
-      </box>
+        <StackItemReactTui look={look} grow>
+          <HStackReactTui look={look} align="stretch" justify="between">
+            <TextReactTui look={look} weight="semibold">
+              {message.from}
+            </TextReactTui>
+            <TextReactTui look={look} tone="muted">
+              {message.time}
+            </TextReactTui>
+          </HStackReactTui>
+        </StackItemReactTui>
+      </HStackReactTui>
       <TextReactTui look={look} weight="semibold">
         {message.subject}
       </TextReactTui>
@@ -140,11 +141,11 @@ const Reader = ({
         value={reply}
         focused
       />
-      <box style={{ flexDirection: "row", gap: 1, justifyContent: "flex-end" }}>
+      <HStackReactTui look={look} gap="2" align="stretch" justify="end">
         <ButtonReactTui look={look} tone="ghost" label="Mark unread" />
         <ButtonReactTui look={look} tone="danger" label="Archive" />
         <ButtonReactTui look={look} tone="primary" label="Send" />
-      </box>
+      </HStackReactTui>
     </>
   )
 }
@@ -188,61 +189,61 @@ export const Inbox = ({ look }: { readonly look: Look }) => {
     }
   })
   return (
-    <box style={{ flexDirection: "column", gap: 1, width: "100%" }}>
-      <box style={{ flexDirection: "row", gap: 1, alignItems: "flex-start" }}>
-        <box style={{ width: 36, flexShrink: 0 }}>
-          <SectionReactTui look={look} surface="card" pad="3" gap="2">
-            <box
-              style={{ flexDirection: "row", justifyContent: "space-between" }}
-            >
-              <TextReactTui look={look} weight="semibold">
-                Inbox
-              </TextReactTui>
-              <TextReactTui look={look} tone="muted">
-                {`${unreadCount} unread`}
-              </TextReactTui>
-            </box>
-            <FieldReactTui
-              look={look}
-              value=""
-              placeholder="/ sender or subject"
-            />
-            <NavigationMenuReactTui
-              look={look}
-              label="Show"
-              links={[
-                { href: "all", label: "All", active: true },
-                { href: "unread", label: "Unread only" }
-              ]}
-            />
-            {messages.map((message) => (
-              <Row
-                key={message.id}
+    <StackItemReactTui look={look} fill>
+      <VStackReactTui look={look} gap="2">
+        <HStackReactTui look={look} gap="2" align="start">
+          <StackItemReactTui look={look} size="panel">
+            <SectionReactTui look={look} surface="card" pad="3" gap="2">
+              <HStackReactTui look={look} align="stretch" justify="between">
+                <TextReactTui look={look} weight="semibold">
+                  Inbox
+                </TextReactTui>
+                <TextReactTui look={look} tone="muted">
+                  {`${unreadCount} unread`}
+                </TextReactTui>
+              </HStackReactTui>
+              <FieldReactTui
                 look={look}
-                message={message}
-                selected={message.id === selected}
+                value=""
+                placeholder="/ sender or subject"
               />
-            ))}
-          </SectionReactTui>
-        </box>
-        <box style={{ flexGrow: 1, flexBasis: 0 }}>
-          <SectionReactTui look={look} surface="card" pad="3" gap="2">
-            <Reader
-              look={look}
-              message={messages.find((message) => message.id === opened)}
-              reply={reply}
-            />
-          </SectionReactTui>
-        </box>
-      </box>
-      <box style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <TextReactTui look={look} tone="muted">
-          {"j/k move  ⏎ open  a archive  ctrl+c quit"}
-        </TextReactTui>
-        <TextReactTui look={look} tone="muted">
-          {`${messages.length} messages`}
-        </TextReactTui>
-      </box>
-    </box>
+              <NavigationMenuReactTui
+                look={look}
+                label="Show"
+                links={[
+                  { href: "all", label: "All", active: true },
+                  { href: "unread", label: "Unread only" }
+                ]}
+              />
+              {messages.map((message) => (
+                <Row
+                  key={message.id}
+                  look={look}
+                  message={message}
+                  selected={message.id === selected}
+                />
+              ))}
+            </SectionReactTui>
+          </StackItemReactTui>
+          <StackItemReactTui look={look} even>
+            <SectionReactTui look={look} surface="card" pad="3" gap="2">
+              <Reader
+                look={look}
+                message={messages.find((message) => message.id === opened)}
+                reply={reply}
+              />
+            </SectionReactTui>
+          </StackItemReactTui>
+        </HStackReactTui>
+        <HStackReactTui look={look} align="stretch" justify="between">
+          <TextReactTui look={look} tone="muted">
+            {"j/k move  ⏎ open  a archive  ctrl+c quit"}
+          </TextReactTui>
+          <TextReactTui look={look} tone="muted">
+            {`${messages.length} messages`}
+          </TextReactTui>
+        </HStackReactTui>
+      </VStackReactTui>
+    </StackItemReactTui>
   )
 }

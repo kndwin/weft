@@ -4,6 +4,10 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- docs: every terminal and iOS/Android template screen (Effect UI and React) lays out with `HStack`, `VStack`, `StackItem` and `Section` instead of raw `style` objects.
+- feat(components): Section takes `grow`, StackItem takes `size: "card"`, and themes have a `card` size (400px on web, 40 cells in the terminal).
+- feat(components): terminal and native Stacks get `HStack…`, `VStack…` and `StackItem…` (Effect UI and React), Stack takes `justify: "around"`, `padX` and `padY`, and StackItem takes `even` (equal columns) and `size` (`column`, `sidebar`, `panel`).
+- docs: the introduction's demo is styled like Reed's: one card with panes split by lines, a `templates/login` label over a file tree whose rows carry their kind (`recipe`, `override`, `template`, `entry`), the open file's name and kind over its code, and a window bar with platform tabs over the live preview.
 - docs: the introduction's demo drops its heading and its own theme and mode buttons, following the theme picked in the header instead, and its three panels resize by dragging the grips on the edges between them.
 - docs: the introduction's file tree groups the recipes: `recipes/` holds the shared ones, and `web/`, `terminal/` and `native/` hold each platform's overrides, with the picked platform's highlighted. The tree scrolls sideways in a Scroll Area so whole file names show.
 - feat(components): File Tree takes `tags: "start"` to put row tags before the name, and `highlighted` paths to mark rows.

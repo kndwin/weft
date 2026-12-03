@@ -3,6 +3,11 @@ import { ButtonReactTui } from "@weft/components/button-react-tui"
 import { FieldReactTui } from "@weft/components/field-react-tui"
 import { SectionReactTui } from "@weft/components/section-react-tui"
 import { SelectReactTui } from "@weft/components/select-react-tui"
+import {
+  HStackReactTui,
+  StackItemReactTui,
+  VStackReactTui
+} from "@weft/components/stack-react-tui"
 import { TextReactTui } from "@weft/components/text-react-tui"
 import { ToggleGroupReactTui } from "@weft/components/toggle-group-react-tui"
 import type { Look } from "@weft/engine-tui/styles-schema"
@@ -108,31 +113,25 @@ const Card = ({
   readonly product: Product
   readonly focused: boolean
 }) => (
-  <box style={{ flexDirection: "column", flexGrow: 1, flexBasis: 0 }}>
-    <SectionReactTui look={look} surface="card" pad="2" gap="1">
+  <StackItemReactTui look={look} even>
+    <SectionReactTui look={look} surface="card" grow pad="2" gap="1">
       <SectionReactTui look={look} surface="muted" pad="3" items={[" "]} />
-      <box style={{ flexDirection: "column", flexGrow: 1 }}>
+      <StackItemReactTui look={look} grow>
         <TextReactTui look={look} weight="semibold">
           {product.name}
         </TextReactTui>
         <TextReactTui look={look} tone="muted">
           {getLabel(categories, product.category)}
         </TextReactTui>
-      </box>
-      <box
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
-        }}
-      >
+      </StackItemReactTui>
+      <HStackReactTui look={look} justify="between">
         <TextReactTui look={look} weight="semibold">
           {`$${product.price}`}
         </TextReactTui>
         <CartButton look={look} count={product.inCart} focused={focused} />
-      </box>
+      </HStackReactTui>
     </SectionReactTui>
-  </box>
+  </StackItemReactTui>
 )
 
 export const ProductGallery = ({ look }: { readonly look: Look }) => {
@@ -204,60 +203,62 @@ export const ProductGallery = ({ look }: { readonly look: Look }) => {
     }
   })
   return (
-    <box style={{ flexDirection: "column", gap: 1, width: "100%" }}>
-      <box style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <box style={{ flexDirection: "row", gap: 2 }}>
-          <TextReactTui look={look} weight="semibold">
-            Shop
+    <StackItemReactTui look={look} fill>
+      <VStackReactTui look={look} gap="2">
+        <HStackReactTui look={look} align="stretch" justify="between">
+          <HStackReactTui look={look} align="stretch" gap="4">
+            <TextReactTui look={look} weight="semibold">
+              Shop
+            </TextReactTui>
+            <TextReactTui look={look} tone="muted">
+              {`${visible.length} of ${products.length} products`}
+            </TextReactTui>
+          </HStackReactTui>
+          <TextReactTui look={look} tone="accent" weight="semibold">
+            {`Cart: ${count} · $${total}`}
           </TextReactTui>
-          <TextReactTui look={look} tone="muted">
-            {`${visible.length} of ${products.length} products`}
-          </TextReactTui>
-        </box>
-        <TextReactTui look={look} tone="accent" weight="semibold">
-          {`Cart: ${count} · $${total}`}
-        </TextReactTui>
-      </box>
-      <box style={{ flexDirection: "row", gap: 2, alignItems: "flex-end" }}>
-        <box style={{ flexDirection: "column", flexGrow: 1 }}>
-          <FieldReactTui
-            look={look}
-            label="Search"
-            value={search}
-            placeholder="Product name"
-            focused={focus < 0}
-          />
-        </box>
-        <box style={{ flexDirection: "column" }}>
-          <TextReactTui look={look} weight="semibold">
-            Sort by
-          </TextReactTui>
-          <SelectReactTui look={look} value={sort} items={sorts} />
-        </box>
-      </box>
-      <box style={{ flexDirection: "row" }}>
-        <ToggleGroupReactTui
-          look={look}
-          label="Category"
-          items={categories}
-          value={[category]}
-        />
-      </box>
-      {getRows(visible, 3).map((row, rowIndex) => (
-        <box key={rowIndex} style={{ flexDirection: "row", gap: 2 }}>
-          {row.map((product, index) => (
-            <Card
-              key={product.name}
+        </HStackReactTui>
+        <HStackReactTui look={look} align="end" gap="4">
+          <StackItemReactTui look={look} grow>
+            <FieldReactTui
               look={look}
-              product={product}
-              focused={focus === rowIndex * 3 + index}
+              label="Search"
+              value={search}
+              placeholder="Product name"
+              focused={focus < 0}
             />
-          ))}
-        </box>
-      ))}
-      <TextReactTui look={look} tone="muted">
-        {hints.join("   ")}
-      </TextReactTui>
-    </box>
+          </StackItemReactTui>
+          <VStackReactTui look={look}>
+            <TextReactTui look={look} weight="semibold">
+              Sort by
+            </TextReactTui>
+            <SelectReactTui look={look} value={sort} items={sorts} />
+          </VStackReactTui>
+        </HStackReactTui>
+        <HStackReactTui look={look} align="stretch">
+          <ToggleGroupReactTui
+            look={look}
+            label="Category"
+            items={categories}
+            value={[category]}
+          />
+        </HStackReactTui>
+        {getRows(visible, 3).map((row, rowIndex) => (
+          <HStackReactTui key={rowIndex} look={look} align="stretch" gap="4">
+            {row.map((product, index) => (
+              <Card
+                key={product.name}
+                look={look}
+                product={product}
+                focused={focus === rowIndex * 3 + index}
+              />
+            ))}
+          </HStackReactTui>
+        ))}
+        <TextReactTui look={look} tone="muted">
+          {hints.join("   ")}
+        </TextReactTui>
+      </VStackReactTui>
+    </StackItemReactTui>
   )
 }

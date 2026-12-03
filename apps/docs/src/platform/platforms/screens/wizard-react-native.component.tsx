@@ -4,10 +4,15 @@ import { ProgressReactNative } from "@weft/components/progress-react-native"
 import { RadioGroupReactNative } from "@weft/components/radio-group-react-native"
 import { SectionReactNative } from "@weft/components/section-react-native"
 import { SelectReactNative } from "@weft/components/select-react-native"
+import {
+  HStackReactNative,
+  StackItemReactNative,
+  VStackReactNative
+} from "@weft/components/stack-react-native"
 import { TextReactNative } from "@weft/components/text-react-native"
 import type { Look } from "@weft/design-system/resolve-schema"
 import { useState } from "react"
-import { Pressable, View } from "react-native"
+import { Pressable } from "react-native"
 
 const steps = ["Account", "Workspace", "Plan", "Review"]
 
@@ -170,14 +175,8 @@ export const Wizard = ({ look }: { readonly look: Look }) => {
   }
   const [step, setStep] = useState(1)
   return (
-    <View style={{ flexDirection: "column", gap: 20 }}>
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center"
-        }}
-      >
+    <VStackReactNative look={look} gap="4">
+      <HStackReactNative look={look} justify="between">
         <Pressable onPress={() => setStep(0)}>
           <TextReactNative look={look} tone="accent">
             Cancel
@@ -189,14 +188,14 @@ export const Wizard = ({ look }: { readonly look: Look }) => {
         <TextReactNative look={look} tone="muted">
           {`${step + 1} of ${steps.length}`}
         </TextReactNative>
-      </View>
-      <View style={{ flexDirection: "column", gap: 8 }}>
+      </HStackReactNative>
+      <VStackReactNative look={look} gap="2">
         <ProgressReactNative
           look={look}
           label={steps[step] ?? ""}
           value={((step + 1) / steps.length) * 100}
         />
-        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+        <HStackReactNative look={look} justify="between" align="stretch">
           {steps.map((name, index) => (
             <Step
               key={name}
@@ -206,28 +205,28 @@ export const Wizard = ({ look }: { readonly look: Look }) => {
               index={index}
             />
           ))}
-        </View>
-      </View>
+        </HStackReactNative>
+      </VStackReactNative>
       <SectionReactNative look={look} surface="card" pad="4" gap="4">
         <Body look={look} step={step} form={form} />
       </SectionReactNative>
-      <View style={{ flexDirection: "row", gap: 12 }}>
-        <View style={{ flex: 1 }}>
+      <HStackReactNative look={look} gap="3" align="stretch">
+        <StackItemReactNative look={look} even>
           <ButtonReactNative
             look={look}
             label="Back"
             onPress={() => setStep((at) => Math.max(at - 1, 0))}
           />
-        </View>
-        <View style={{ flex: 1 }}>
+        </StackItemReactNative>
+        <StackItemReactNative look={look} even>
           <ButtonReactNative
             look={look}
             tone="primary"
             label={getNextLabel(step)}
             onPress={() => setStep((at) => Math.min(at + 1, steps.length - 1))}
           />
-        </View>
-      </View>
-    </View>
+        </StackItemReactNative>
+      </HStackReactNative>
+    </VStackReactNative>
   )
 }
