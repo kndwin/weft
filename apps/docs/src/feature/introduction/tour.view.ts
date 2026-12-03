@@ -180,6 +180,7 @@ const Stage = TourDef.fragment((h, template: string) =>
         PlatformPreview(h, {
           platform: h.props.platform,
           vars: h.props.vars,
+          theme: h.props.theme,
           name: getTitle(template),
           entry: platformEntries[template],
           specimens: platformEntries[template]?.showcase ?? [],

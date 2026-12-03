@@ -67,7 +67,7 @@ describe("getModeVars", () => {
     // Arrange
     const Phone = EngineTarget.make("phone", { extensions: Schema.Struct({}) })
     const BadgePhone = Recipe.makeOverride(BadgeRecipe, Phone)({})
-    const Inked = Recipe.makeForTheme(BadgePhone, "ink", Phone)({ base: { root: { color: "var(--gray-1)" } } })
+    const Inked = Recipe.makeForTheme(BadgePhone, "ink", Phone)({ base: { root: { color: "var(--gray-1)" } } } as never)
     const theme = { vars: { base: {}, modes: {} }, recipes: [Inked] }
     // Act
     const swapped = getThemeRecipe({ recipe: BadgePhone, theme })

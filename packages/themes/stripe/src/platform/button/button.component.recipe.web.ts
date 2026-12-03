@@ -5,8 +5,6 @@ import * as Web from "@weft/engine-html-css/web"
 import { ButtonWebRecipe as ButtonBase } from "@weft/components/button-web-recipe"
 import { Tokens } from "@weft/components/tokens"
 
-const none = Style.Length.Px({ value: 0 })
-const lift = Web.TranslateY({ value: Style.Length.Px({ value: -1 }) })
 const clear = TokenColor.makeAlpha({ color: Tokens.Gray({ value: 12 }), percent: 0 })
 
 export const ButtonWebRecipe = Recipe.makeForTheme(
@@ -19,23 +17,22 @@ export const ButtonWebRecipe = Recipe.makeForTheme(
       display: Style.Display.InlineFlex,
       alignItems: Style.Align.Center,
       justifyContent: Style.Justify.Center,
-      gap: Tokens.Spacing({ value: 1 }),
+      gap: Tokens.Spacing({ value: 2 }),
       boxSizing: Web.BoxSizing.BorderBox,
       fontFamily: Tokens.Font.Body,
       fontSize: Tokens.Text({ value: 2 }),
-      fontWeight: Tokens.Weight.Semibold,
+      fontWeight: Tokens.Weight.Medium,
       whiteSpace: Style.WhiteSpace.NoWrap,
       textDecoration: Style.TextDecoration.None,
       borderStyle: Style.BorderStyle.Solid,
-      borderWidth: none,
-      borderColor: clear,
-      borderRadius: Tokens.Radius.Full,
+      borderWidth: Style.Length.Px({ value: 1 }),
+      borderRadius: Style.Length.Px({ value: 4 }),
       cursor: Web.Cursor.Pointer,
-      transitionProperty: Web.TransitionProperty({ value: ["transform", "box-shadow", "opacity"] }),
+      transitionProperty: Web.TransitionProperty({
+        value: ["transform", "background-color", "border-color", "color", "opacity"]
+      }),
       transitionDuration: Tokens.Motion.Fast,
       states: {
-        hover: { transform: lift, boxShadow: Tokens.Shadow.Overlay },
-        active: { transform: Web.TranslateY({ value: none }), boxShadow: Tokens.Shadow.Control },
         disabled: { opacity: Style.Opacity({ value: 0.5 }), cursor: Web.Cursor.NotAllowed },
         focusVisible: {
           outlineStyle: Web.OutlineStyle.Solid,
@@ -50,20 +47,19 @@ export const ButtonWebRecipe = Recipe.makeForTheme(
     tone: {
       primary: {
         root: {
-          backgroundImage: Web.LinearGradient({
-            direction: "to bottom",
-            stops: [Tokens.Accent({ value: 9 }), Tokens.Accent({ value: 10 })]
-          }),
+          background: Tokens.Accent({ value: 9 }),
           color: Tokens.Accent.Contrast,
-          boxShadow: Tokens.Shadow.Control
+          borderColor: Tokens.Accent({ value: 9 }),
+          states: { hover: { background: Tokens.Accent({ value: 10 }), borderColor: Tokens.Accent({ value: 10 }) } }
         }
       },
       neutral: {
         root: {
-          background: Tokens.Gray({ value: 1 }),
+          background: clear,
           color: Tokens.Gray({ value: 12 }),
-          boxShadow: Tokens.Shadow.Control,
+          borderColor: Tokens.Accent({ value: 5 }),
           states: {
+            hover: { background: Tokens.Accent({ value: 2 }), borderColor: Tokens.Accent({ value: 5 }) },
             pressed: { background: Tokens.Accent({ value: 3 }), color: Tokens.Accent({ value: 11 }) },
             current: { background: Tokens.Accent({ value: 3 }), color: Tokens.Accent({ value: 11 }) }
           }
@@ -73,19 +69,16 @@ export const ButtonWebRecipe = Recipe.makeForTheme(
         root: {
           background: Tokens.Danger({ value: 9 }),
           color: Tokens.Danger.Contrast,
-          boxShadow: Tokens.Shadow.Control
+          borderColor: Tokens.Danger({ value: 9 })
         }
       },
       ghost: {
         root: {
           background: clear,
           color: Tokens.Gray({ value: 11 }),
+          borderColor: clear,
           states: {
-            hover: {
-              background: Tokens.Gray({ value: 3 }),
-              color: Tokens.Gray({ value: 12 }),
-              boxShadow: Web.BoxShadow.None
-            },
+            hover: { background: Tokens.Gray({ value: 3 }), color: Tokens.Gray({ value: 12 }) },
             pressed: { background: Tokens.Accent({ value: 3 }), color: Tokens.Accent({ value: 11 }) },
             current: { background: Tokens.Accent({ value: 3 }), color: Tokens.Accent({ value: 11 }) }
           }
@@ -94,8 +87,8 @@ export const ButtonWebRecipe = Recipe.makeForTheme(
     },
     fill: { true: { root: { width: Style.Length.Fill, justifyContent: Style.Justify.Start } } },
     size: {
-      1: { root: { height: Tokens.Size.Control1, paddingInline: Tokens.Spacing({ value: 3 }) } },
-      2: { root: { height: Tokens.Size.Control2, paddingInline: Tokens.Spacing({ value: 6 }) } }
+      1: { root: { height: Style.Length.Px({ value: 32 }), paddingInline: Style.Length.Px({ value: 12 }) } },
+      2: { root: { height: Style.Length.Px({ value: 40 }), paddingInline: Style.Length.Px({ value: 20 }) } }
     }
   }
 })

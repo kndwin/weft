@@ -1,11 +1,13 @@
 import { Tokens } from "@weft/components/tokens"
 import * as Theme from "@weft/design-system/theme"
 import { Layer } from "effect"
+import { ButtonNativeRecipe } from "./platform/button/button.component.recipe.native.ts"
+import { ButtonTuiRecipe } from "./platform/button/button.component.recipe.tui.ts"
 import { ButtonWebRecipe } from "./platform/button/button.component.recipe.web.ts"
 
 export const anthropic = Theme.make(Tokens, {
   name: "anthropic",
-  recipes: [ButtonWebRecipe],
+  recipes: [ButtonWebRecipe, ButtonNativeRecipe, ButtonTuiRecipe],
   layer: Layer.mergeAll(
     Layer.succeed(Tokens.Gray, {
       1: "#faf9f5",

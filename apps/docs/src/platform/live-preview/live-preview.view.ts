@@ -7,6 +7,7 @@ import { platformEntries, terminalCells } from "../platforms/platforms.constant.
 import { getTerminalVars } from "../platforms/platforms.pure.ts"
 import type { PlatformRenderer, Specimen } from "../platforms/platforms.schema.ts"
 import type { Vars } from "../theme/theme.schema.ts"
+import { themes } from "../theme/themes.constant.ts"
 import { LivePreviewDef } from "./live-preview.define.ts"
 import { getCurrentPreviewState, getKeyedPreviewState, getShownSpecimens } from "./live-preview.pure.ts"
 import { LivePreviewMessageSchema } from "./live-preview.schema.ts"
@@ -29,7 +30,9 @@ const nativeH = MockHost.make(["view", "text", "image", "scrollView", "textInput
 const hexOf = (color: string | undefined, fallback: string) =>
   Option.getOrElse(mapCssColorToHex({ color: color ?? "" }), () => fallback)
 
-const lookOf = (vars: Vars) => ({ theme: { vars: { base: vars, modes: {} } } })
+const lookOf = (vars: Vars, name: string | undefined) => ({
+  theme: { vars: { base: vars, modes: {} }, recipes: themes.find((theme) => theme.name === name)?.recipes ?? [] }
+})
 
 export const view = LivePreviewDef.view((h, model) => {
   const { page, platform, layout, specimens } = h.props
@@ -107,7 +110,7 @@ export const view = LivePreviewDef.view((h, model) => {
         Match.when(true, () => {
           const screen = hexOf(vars["--gray-1"], "#000000")
           const fg = hexOf(vars["--gray-12"], "#ffffff")
-          const look = lookOf(vars)
+          const look = lookOf(vars, h.props.theme)
           return Text(h.div, { mono: true, size: "1" })
             .attr(
               "style",
@@ -161,7 +164,7 @@ export const view = LivePreviewDef.view((h, model) => {
             )
         }),
         Match.orElse(() => {
-          const look = lookOf(vars)
+          const look = lookOf(vars, h.props.theme)
           const nodes = shown.flatMap((specimen, index) =>
             NativeTree(h, MockHost.makeTree(draw(nativeH, look, found, specimen, index)), pressOf(index))
           )

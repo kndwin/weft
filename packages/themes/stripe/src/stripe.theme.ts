@@ -1,11 +1,13 @@
 import { Tokens } from "@weft/components/tokens"
 import * as Theme from "@weft/design-system/theme"
 import { Layer } from "effect"
+import { ButtonNativeRecipe } from "./platform/button/button.component.recipe.native.ts"
+import { ButtonTuiRecipe } from "./platform/button/button.component.recipe.tui.ts"
 import { ButtonWebRecipe } from "./platform/button/button.component.recipe.web.ts"
 
 export const stripe = Theme.make(Tokens, {
   name: "stripe",
-  recipes: [ButtonWebRecipe],
+  recipes: [ButtonWebRecipe, ButtonNativeRecipe, ButtonTuiRecipe],
   layer: Layer.mergeAll(
     Layer.succeed(Tokens.Gray, {
       1: "#f6f9fc",

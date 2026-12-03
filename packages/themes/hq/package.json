@@ -17,12 +17,16 @@
   "type": "module",
   "exports": {
     ".": "./src/hq.theme.ts",
-    "./button": "./src/platform/button/button.component.recipe.web.ts"
+    "./button": "./src/platform/button/button.component.recipe.web.ts",
+    "./button-native": "./src/platform/button/button.component.recipe.native.ts",
+    "./button-tui": "./src/platform/button/button.component.recipe.tui.ts"
   },
   "publishConfig": {
     "exports": {
       ".": "./dist/hq.theme.js",
-      "./button": "./dist/platform/button/button.component.recipe.web.js"
+      "./button": "./dist/platform/button/button.component.recipe.web.js",
+      "./button-native": "./dist/platform/button/button.component.recipe.native.js",
+      "./button-tui": "./dist/platform/button/button.component.recipe.tui.js"
     }
   },
   "scripts": {
@@ -31,7 +35,9 @@
   "dependencies": {
     "@weft/components": "workspace:*",
     "@weft/design-system": "workspace:*",
-    "@weft/engine-html-css": "workspace:*"
+    "@weft/engine-html-css": "workspace:*",
+    "@weft/engine-native": "workspace:*",
+    "@weft/engine-tui": "workspace:*"
   },
   "devDependencies": {
     "effect": "4.2.0"

@@ -31,7 +31,7 @@ export const ButtonWebRecipe = Recipe.makeForTheme(
       borderStyle: Style.BorderStyle.Solid,
       borderWidth: edge,
       borderBottomWidth: ledge,
-      borderColor: Tokens.Gray({ value: 12 }),
+      borderColor: Tokens.Accent({ value: 11 }),
       borderRadius: Tokens.Radius.Control,
       cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["transform", "background-color", "color"] }),
