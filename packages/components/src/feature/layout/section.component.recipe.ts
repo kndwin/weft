@@ -11,6 +11,7 @@ export const SectionBaseRecipe = Recipe.make(SectionParts)({
     root: { display: Style.Display.Flex, flexDirection: Style.FlexDirection.Column, minWidth: Style.Length.Zero }
   },
   variants: {
+    grow: Variant.makeFlag({ root: { flexGrow: Style.FlexFactor({ value: 1 }) } }),
     gap: Variant.make(SpaceSchema, composeSpaceVariants({ property: "gap" }), { default: "0" }),
     pad: Variant.make(SpaceSchema, composeSpaceVariants({ property: "padding" }), { default: "0" }),
     surface: Variant.make(

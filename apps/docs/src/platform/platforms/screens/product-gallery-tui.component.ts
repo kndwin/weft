@@ -126,6 +126,7 @@ const Card = <M>(
     children: [
       SectionTui(h, look, {
         surface: "card",
+        grow: true,
         pad: "2",
         gap: "1",
         children: [
@@ -162,7 +163,7 @@ const Card = <M>(
             ]
           })
         ]
-      }).style({ flexGrow: 1 })
+      })
     ]
   })
 

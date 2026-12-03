@@ -43,7 +43,7 @@ export const Login = ({ look }: { readonly look: Look }) => {
   return (
     <StackItemReactTui look={look} fill>
       <VStackReactTui look={look} align="center" gap="2">
-        <box style={{ flexDirection: "column", width: 40 }}>
+        <StackItemReactTui look={look} size="card">
           <SectionReactTui look={look} surface="card" pad="4" gap="2">
             <VStackReactTui look={look}>
               <TextReactTui look={look} weight="semibold">
@@ -107,7 +107,7 @@ export const Login = ({ look }: { readonly look: Look }) => {
               </TextReactTui>
             </HStackReactTui>
           </SectionReactTui>
-        </box>
+        </StackItemReactTui>
         <TextReactTui look={look} tone="muted">
           {"tab next field   space toggle   ⏎ sign in   ctrl+c quit"}
         </TextReactTui>

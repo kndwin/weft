@@ -151,7 +151,7 @@ const Card = ({
   readonly onAdd: () => void
 }) => (
   <StackItemReactNative look={look} even>
-    <SectionReactNative look={look} surface="card" pad="3" gap="2">
+    <SectionReactNative look={look} surface="card" grow pad="3" gap="2">
       <SectionReactNative look={look} surface="muted" pad="8" />
       <StackItemReactNative look={look} grow>
         <VStackReactNative look={look} gap="1">

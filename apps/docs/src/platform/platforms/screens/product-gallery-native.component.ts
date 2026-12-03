@@ -145,6 +145,7 @@ const Card = (h: Native.H<Msg>, look: Look, product: Product) =>
     children: [
       SectionNative(h, look, {
         surface: "card",
+        grow: true,
         pad: "3",
         gap: "2",
         children: [
@@ -195,7 +196,7 @@ const Card = (h: Native.H<Msg>, look: Look, product: Product) =>
             ]
           })
         ]
-      }).style({ flexGrow: 1 })
+      })
     ]
   })
 

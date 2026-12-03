@@ -114,7 +114,7 @@ const Card = ({
   readonly focused: boolean
 }) => (
   <StackItemReactTui look={look} even>
-    <SectionReactTui look={look} surface="card" pad="2" gap="1">
+    <SectionReactTui look={look} surface="card" grow pad="2" gap="1">
       <SectionReactTui look={look} surface="muted" pad="3" items={[" "]} />
       <StackItemReactTui look={look} grow>
         <TextReactTui look={look} weight="semibold">

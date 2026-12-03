@@ -154,7 +154,8 @@ export const shadcn = Theme.make(Tokens, {
       popup: 300,
       dialog: 480,
       drawer: 380,
-      tooltip: 240
+      tooltip: 240,
+      card: 400
     }),
     Layer.succeed(Tokens.Radius, {
       check: 4,

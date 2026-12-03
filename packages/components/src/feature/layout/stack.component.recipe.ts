@@ -48,6 +48,7 @@ export const StackItemBaseRecipe = Recipe.make(StackItemParts)({
     even: Variant.makeFlag({ root: { flexGrow: Style.FlexFactor({ value: 1 }), flexBasis: Style.Length.Zero } }),
     size: Variant.make(StackItemSizeSchema, {
       column: { root: { width: Tokens.Size.Column, flexShrink: Style.FlexFactor({ value: 0 }) } },
+      card: { root: { width: Tokens.Size.Card, flexShrink: Style.FlexFactor({ value: 0 }) } },
       sidebar: { root: { width: Tokens.Size.Sidebar, flexShrink: Style.FlexFactor({ value: 0 }) } },
       panel: { root: { width: Tokens.Size.Panel, flexShrink: Style.FlexFactor({ value: 0 }) } }
     })
