@@ -5,9 +5,9 @@ import { HStack, VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
 import type { Html } from "effect/ui/html"
 import type { Input } from "effect/ui/View"
-import type { Vars } from "../../platform/theme/theme.schema.ts"
-import { ThemeMark } from "../../platform/ui/brand.view.ts"
-import { sheetRadii, sheetSpacing, sheetSwatches } from "./theming.constant.ts"
+import type { Vars } from "../theme/theme.schema.ts"
+import { ThemeMark } from "./brand.view.ts"
+import { sheetRadii, sheetSpacing, sheetSwatches } from "./theme-sheet.constant.ts"
 
 const getFirstFont = (value: string | undefined) => (value ?? "").split(",")[0]!.replaceAll('"', "").trim()
 

@@ -29,19 +29,3 @@ export const themingSections: ReadonlyArray<ContentSection> = [
 
 export const themesIntro =
   "shadcn and astryx ship with Weft, beside 14 themes in the style of Anthropic, Linear, Notion, PostHog, Whop, Clay, HQ, Stripe, Granola, Lovable, Mercury, Ramp, Grok Build and Wispr Flow. They aren't made by or affiliated with those companies, and list each brand's font first with a free one after it. Custom is what you build in the Theme panel."
-
-export const sheetSwatches = [
-  { label: "Canvas", token: "--gray-1" },
-  { label: "Ink", token: "--gray-12" },
-  { label: "Surface", token: "--gray-4" },
-  { label: "Accent", token: "--accent-9" }
-]
-
-export const sheetRadii = [
-  { label: "Check", token: "--radius-check" },
-  { label: "Control", token: "--radius-control" },
-  { label: "Container", token: "--radius-container" },
-  { label: "Full", token: "--radius-full" }
-]
-
-export const sheetSpacing = ["1", "2", "3", "4", "6", "8", "12"]

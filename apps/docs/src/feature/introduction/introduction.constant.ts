@@ -157,3 +157,12 @@ export const App = () => {
     </HStack>
   )
 }`
+
+export const brandsTitle = "Any brand, every template"
+export const brandsLead =
+  "Pick a theme and the same recipes take its colours, type, radii and spacing. The templates below are live: switch theme and they follow."
+export const brandTemplates = [
+  { id: "login-card", page: "login", title: "Login", wide: false },
+  { id: "settings-account", page: "settings", title: "Settings", wide: false },
+  { id: "dashboard-overview", page: "dashboard", title: "Dashboard", wide: true }
+]

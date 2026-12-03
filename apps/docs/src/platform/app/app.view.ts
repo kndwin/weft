@@ -333,7 +333,10 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
           renderer: model.route.search.renderer,
           platform: model.route.search.platform,
           onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform }),
-          vars: getPageVars(model)
+          vars: getPageVars(model),
+          theme: model.route.search.theme,
+          onTheme: (theme) => AppMessageSchema.PickedTheme({ theme }),
+          getHref: (id) => AppRoute.print(getPageRoute({ id, route: model.route }))
         }
       ),
     GetStarted: () => GetStartedPage(h, model.route.search.renderer),
