@@ -19,7 +19,7 @@ export const TextBaseRecipe = Recipe.make(TextParts)({
     tone: Variant.make(TextToneSchema, {
       default: { root: { color: Tokens.Gray({ value: 12 }) } },
       muted: { root: { color: Tokens.Gray({ value: 11 }) } },
-      accent: { root: { color: Tokens.Accent({ value: 9 }) } },
+      accent: { root: { color: Tokens.Accent({ value: 11 }) } },
       danger: { root: { color: Tokens.Danger({ value: 9 }) } }
     }),
     weight: Variant.make(TextWeightSchema, {

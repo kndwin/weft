@@ -1,0 +1,39 @@
+{
+  "name": "@weft/theme-anthropic",
+  "version": "0.0.35",
+  "description": "A Weft theme in the style of Anthropic, light and dark. weft theme anthropic copies it into your app.",
+  "homepage": "https://weft.kndwin.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kndwin/weft.git",
+    "directory": "packages/themes/anthropic"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/anthropic.theme.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/anthropic.theme.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@weft/components": "workspace:*",
+    "@weft/design-system": "workspace:*"
+  },
+  "devDependencies": {
+    "effect": "4.2.0"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.0"
+  }
+}

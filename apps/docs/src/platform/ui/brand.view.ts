@@ -50,6 +50,11 @@ export const AstryxMark = <Msg>(h: Html.H<Msg>, size = 16) =>
       h.line.attr("x1", "4.2").attr("y1", "16.5").attr("x2", "19.8").attr("y2", "7.5")
     )
 
+export const SwatchMark = <Msg>(h: Html.H<Msg>, size = 16) =>
+  mark(h, "0 0 16 16", size).children(
+    h.circle.attr("cx", "8").attr("cy", "8").attr("r", "6").attr("fill", "var(--accent-9)")
+  )
+
 const outline = <Msg>(h: Html.H<Msg>, size: number) =>
   mark(h, "0 0 24 24", size)
     .attr("fill", "none")

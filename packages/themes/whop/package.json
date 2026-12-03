@@ -1,0 +1,39 @@
+{
+  "name": "@weft/theme-whop",
+  "version": "0.0.35",
+  "description": "A Weft theme in the style of Whop, light and dark. weft theme whop copies it into your app.",
+  "homepage": "https://weft.kndwin.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kndwin/weft.git",
+    "directory": "packages/themes/whop"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/whop.theme.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/whop.theme.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@weft/components": "workspace:*",
+    "@weft/design-system": "workspace:*"
+  },
+  "devDependencies": {
+    "effect": "4.2.0"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.0"
+  }
+}

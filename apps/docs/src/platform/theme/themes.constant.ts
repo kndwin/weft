@@ -1,5 +1,36 @@
 import type { Theme } from "@weft/design-system/theme"
 import { astryx } from "@weft/theme-astryx"
+import { anthropic } from "@weft/theme-anthropic"
+import { linear } from "@weft/theme-linear"
+import { notion } from "@weft/theme-notion"
+import { posthog } from "@weft/theme-posthog"
+import { whop } from "@weft/theme-whop"
+import { clay } from "@weft/theme-clay"
+import { hq } from "@weft/theme-hq"
+import { stripe } from "@weft/theme-stripe"
+import { granola } from "@weft/theme-granola"
+import { lovable } from "@weft/theme-lovable"
+import { mercury } from "@weft/theme-mercury"
+import { ramp } from "@weft/theme-ramp"
+import { grok } from "@weft/theme-grok"
+import { wisprFlow } from "@weft/theme-wispr-flow"
 import { shadcn } from "@weft/theme-shadcn"
 
-export const themes: ReadonlyArray<Theme> = [shadcn, astryx]
+export const themes: ReadonlyArray<Theme> = [
+  shadcn,
+  astryx,
+  anthropic,
+  linear,
+  notion,
+  posthog,
+  whop,
+  clay,
+  hq,
+  stripe,
+  granola,
+  lovable,
+  mercury,
+  ramp,
+  grok,
+  wisprFlow
+]

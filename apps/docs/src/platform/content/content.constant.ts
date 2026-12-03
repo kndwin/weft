@@ -1,5 +1,19 @@
 import contract from "../../../../../packages/components/src/platform/token/contract.token.ts?raw"
 import astryxTheme from "../../../../../packages/themes/astryx/src/astryx.theme.ts?raw"
+import anthropicTheme from "../../../../../packages/themes/anthropic/src/anthropic.theme.ts?raw"
+import linearTheme from "../../../../../packages/themes/linear/src/linear.theme.ts?raw"
+import notionTheme from "../../../../../packages/themes/notion/src/notion.theme.ts?raw"
+import posthogTheme from "../../../../../packages/themes/posthog/src/posthog.theme.ts?raw"
+import whopTheme from "../../../../../packages/themes/whop/src/whop.theme.ts?raw"
+import clayTheme from "../../../../../packages/themes/clay/src/clay.theme.ts?raw"
+import hqTheme from "../../../../../packages/themes/hq/src/hq.theme.ts?raw"
+import stripeTheme from "../../../../../packages/themes/stripe/src/stripe.theme.ts?raw"
+import granolaTheme from "../../../../../packages/themes/granola/src/granola.theme.ts?raw"
+import lovableTheme from "../../../../../packages/themes/lovable/src/lovable.theme.ts?raw"
+import mercuryTheme from "../../../../../packages/themes/mercury/src/mercury.theme.ts?raw"
+import rampTheme from "../../../../../packages/themes/ramp/src/ramp.theme.ts?raw"
+import grokTheme from "../../../../../packages/themes/grok/src/grok.theme.ts?raw"
+import wisprFlowTheme from "../../../../../packages/themes/wispr-flow/src/wispr-flow.theme.ts?raw"
 import shadcnTheme from "../../../../../packages/themes/shadcn/src/shadcn.theme.ts?raw"
 import { Array, Match, Option, Order } from "effect"
 import { type ComponentId, ComponentIdSchema } from "./component.schema.ts"
@@ -623,4 +637,24 @@ export const pages: ReadonlyArray<Page> = [
   }
 ]
 
-export const sources = { contract, themes: { shadcn: shadcnTheme, astryx: astryxTheme } }
+export const sources = {
+  contract,
+  themes: {
+    shadcn: shadcnTheme,
+    astryx: astryxTheme,
+    anthropic: anthropicTheme,
+    linear: linearTheme,
+    notion: notionTheme,
+    posthog: posthogTheme,
+    whop: whopTheme,
+    clay: clayTheme,
+    hq: hqTheme,
+    stripe: stripeTheme,
+    granola: granolaTheme,
+    lovable: lovableTheme,
+    mercury: mercuryTheme,
+    ramp: rampTheme,
+    grok: grokTheme,
+    "wispr-flow": wisprFlowTheme
+  }
+}
