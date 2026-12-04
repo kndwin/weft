@@ -30,8 +30,9 @@ export const CheckboxWebRecipe = Recipe.makeForTheme(
       borderStyle: Style.BorderStyle.Solid,
       borderColor: Tokens.Gray({ value: 7 }),
       transitionDuration: Tokens.Motion.Fast,
-      display: Web.Display.InlineGrid,
-      placeItems: Web.PlaceItems.Center,
+      display: Style.Display.InlineFlex,
+      alignItems: Style.Align.Center,
+      justifyContent: Style.Justify.Center,
       borderRadius: Style.Length.Px({ value: 4 }),
       cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["background-color", "border-color"] }),
@@ -52,7 +53,7 @@ export const CheckboxWebRecipe = Recipe.makeForTheme(
       display: Style.Display.None,
       width: Style.Length.Fill,
       height: Style.Length.Fill,
-      states: { checked: { display: Style.Display.Block }, indeterminate: { display: Style.Display.Block } }
+      states: { checked: { display: Style.Display.Flex }, indeterminate: { display: Style.Display.Flex } }
     }
   }
 })
