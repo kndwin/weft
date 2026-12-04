@@ -1,5 +1,6 @@
 import * as Web from "@weft/engine-html-css/web"
 import * as Recipe from "@weft/design-system/recipe"
+import * as Style from "@weft/design-system/style"
 import * as Tokens from "../../platform/token/contract.token.ts"
 import { CheckboxBaseRecipe } from "./checkbox.component.recipe.ts"
 
@@ -10,8 +11,9 @@ export const CheckboxWebRecipe = Recipe.makeOverride(
   base: {
     root: { cursor: Web.Cursor.Pointer },
     box: {
-      display: Web.Display.InlineGrid,
-      placeItems: Web.PlaceItems.Center,
+      display: Style.Display.InlineFlex,
+      alignItems: Style.Align.Center,
+      justifyContent: Style.Justify.Center,
       borderRadius: Tokens.Radius.Check,
       cursor: Web.Cursor.Pointer,
       transitionProperty: Web.TransitionProperty({ value: ["background-color", "border-color"] }),
@@ -24,6 +26,9 @@ export const CheckboxWebRecipe = Recipe.makeOverride(
         },
         disabled: { cursor: Web.Cursor.NotAllowed }
       }
+    },
+    indicator: {
+      states: { checked: { display: Style.Display.Flex }, indeterminate: { display: Style.Display.Flex } }
     }
   }
 })
