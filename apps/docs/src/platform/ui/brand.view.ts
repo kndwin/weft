@@ -1,6 +1,6 @@
 import type { Html } from "effect/ui/html"
 import { Match } from "effect"
-import { effectMark } from "./brand.constant.ts"
+import { brandLogos, brandMonograms, effectMark } from "./brand.constant.ts"
 
 const mark = <Msg>(h: Html.H<Msg>, viewBox: string, size: number) =>
   h.svg
@@ -49,6 +49,60 @@ export const AstryxMark = <Msg>(h: Html.H<Msg>, size = 16) =>
       h.line.attr("x1", "4.2").attr("y1", "7.5").attr("x2", "19.8").attr("y2", "16.5"),
       h.line.attr("x1", "4.2").attr("y1", "16.5").attr("x2", "19.8").attr("y2", "7.5")
     )
+
+export const SwatchMark = <Msg>(h: Html.H<Msg>, size = 16) =>
+  mark(h, "0 0 16 16", size).children(
+    h.circle.attr("cx", "8").attr("cy", "8").attr("r", "6").attr("fill", "var(--accent-9)")
+  )
+
+const LogoMark = <Msg>(h: Html.H<Msg>, path: string, size: number) =>
+  mark(h, "0 0 24 24", size).attr("fill", "currentColor").children(h.path.attr("d", path))
+
+const MonogramMark = <Msg>(h: Html.H<Msg>, letters: string, size: number) =>
+  mark(h, "0 0 24 24", size).children(
+    h.rect
+      .attr("x", "1.5")
+      .attr("y", "1.5")
+      .attr("width", "21")
+      .attr("height", "21")
+      .attr("rx", "6")
+      .attr("fill", "none")
+      .attr("stroke", "currentColor")
+      .attr("stroke-width", "2"),
+    h.svgText
+      .attr("x", "12")
+      .attr("y", "16.2")
+      .attr("text-anchor", "middle")
+      .attr("fill", "currentColor")
+      .attr(
+        "font-size",
+        Match.value(letters.length).pipe(
+          Match.when(1, () => "12.5"),
+          Match.orElse(() => "9")
+        )
+      )
+      .attr("font-weight", "700")
+      .attr("font-family", "system-ui, sans-serif")
+      .children(letters)
+  )
+
+export const ThemeMark = <Msg>(h: Html.H<Msg>, name: string, size = 16) => {
+  if (name === "shadcn") {
+    return ShadcnMark(h, size)
+  }
+  if (name === "astryx") {
+    return AstryxMark(h, size)
+  }
+  const logo = brandLogos[name]
+  if (logo !== undefined) {
+    return LogoMark(h, logo, size)
+  }
+  const letters = brandMonograms[name]
+  if (letters !== undefined) {
+    return MonogramMark(h, letters, size)
+  }
+  return SwatchMark(h, size)
+}
 
 const outline = <Msg>(h: Html.H<Msg>, size: number) =>
   mark(h, "0 0 24 24", size)

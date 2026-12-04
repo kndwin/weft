@@ -63,7 +63,9 @@ const add = Command.make(
 const theme = Command.make(
   "theme",
   {
-    base: Argument.String("base").pipe(Argument.withDescription("The theme to start from: shadcn or astryx.")),
+    base: Argument.String("base").pipe(
+      Argument.withDescription("The theme to start from: shadcn, astryx or a brand theme such as linear or stripe.")
+    ),
     name: Flag.String("name").pipe(Flag.withDescription("Your theme's name."), Flag.withDefault("brand")),
     dir: Flag.String("dir").pipe(
       Flag.withDescription("Where the theme file goes. Defaults to paths.themes in weft.config.ts, then src."),
@@ -122,4 +124,4 @@ const install = Command.make(
 
 const weft = Command.make("weft").pipe(Command.withSubcommands([install, add, theme]))
 
-Command.run(weft, { version: "0.0.34" }).pipe(Effect.provide(NodeServices.layer), NodeRuntime.runMain)
+Command.run(weft, { version: "0.0.35" }).pipe(Effect.provide(NodeServices.layer), NodeRuntime.runMain)

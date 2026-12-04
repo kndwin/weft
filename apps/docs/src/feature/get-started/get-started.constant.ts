@@ -204,7 +204,7 @@ export const getStartedSteps: ReadonlyArray<ContentSection> = [
     heading: "Create your theme",
     blocks: [
       text(
-        "weft theme copies shadcn or astryx into your app under your name. Or design one in the Theme panel and copy its command from Theming. A missing token or bad value fails the build."
+        "weft theme copies shadcn, astryx or a brand theme such as linear into your app under your name. Or design one in the Theme panel and copy its command from Theming. A missing token or bad value fails the build."
       ),
       CodeBlockSchema.make({ code: themeCommand, language: "shell" }),
       CodeBlockSchema.make({ code: themeFile, title: "src/brand.theme.ts", collapsible: true })
@@ -319,7 +319,7 @@ export const reactGetStartedSteps: ReadonlyArray<ContentSection> = [
     heading: "Create your theme",
     blocks: [
       text(
-        "weft theme copies shadcn or astryx into your app under your name. Or design one in the Theme panel and copy its command from Theming. A missing token or bad value fails the build."
+        "weft theme copies shadcn, astryx or a brand theme such as linear into your app under your name. Or design one in the Theme panel and copy its command from Theming. A missing token or bad value fails the build."
       ),
       CodeBlockSchema.make({ code: themeCommand, language: "shell" }),
       CodeBlockSchema.make({ code: themeFile, title: "src/brand.theme.ts", collapsible: true })

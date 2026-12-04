@@ -81,12 +81,54 @@ importers:
       '@weft/engine-html-css':
         specifier: workspace:*
         version: link:../../packages/engine-html-css
+      '@weft/theme-anthropic':
+        specifier: workspace:*
+        version: link:../../packages/themes/anthropic
       '@weft/theme-astryx':
         specifier: workspace:*
         version: link:../../packages/themes/astryx
+      '@weft/theme-clay':
+        specifier: workspace:*
+        version: link:../../packages/themes/clay
+      '@weft/theme-granola':
+        specifier: workspace:*
+        version: link:../../packages/themes/granola
+      '@weft/theme-grok':
+        specifier: workspace:*
+        version: link:../../packages/themes/grok
+      '@weft/theme-hq':
+        specifier: workspace:*
+        version: link:../../packages/themes/hq
+      '@weft/theme-linear':
+        specifier: workspace:*
+        version: link:../../packages/themes/linear
+      '@weft/theme-lovable':
+        specifier: workspace:*
+        version: link:../../packages/themes/lovable
+      '@weft/theme-mercury':
+        specifier: workspace:*
+        version: link:../../packages/themes/mercury
+      '@weft/theme-notion':
+        specifier: workspace:*
+        version: link:../../packages/themes/notion
+      '@weft/theme-posthog':
+        specifier: workspace:*
+        version: link:../../packages/themes/posthog
+      '@weft/theme-ramp':
+        specifier: workspace:*
+        version: link:../../packages/themes/ramp
       '@weft/theme-shadcn':
         specifier: workspace:*
         version: link:../../packages/themes/shadcn
+      '@weft/theme-stripe':
+        specifier: workspace:*
+        version: link:../../packages/themes/stripe
+      '@weft/theme-whop':
+        specifier: workspace:*
+        version: link:../../packages/themes/whop
+      '@weft/theme-wispr-flow':
+        specifier: workspace:*
+        version: link:../../packages/themes/wispr-flow
       effect:
         specifier: 4.2.0
         version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
@@ -163,12 +205,54 @@ importers:
       '@weft/design-system':
         specifier: workspace:*
         version: link:../design-system
+      '@weft/theme-anthropic':
+        specifier: workspace:*
+        version: link:../themes/anthropic
       '@weft/theme-astryx':
         specifier: workspace:*
         version: link:../themes/astryx
+      '@weft/theme-clay':
+        specifier: workspace:*
+        version: link:../themes/clay
+      '@weft/theme-granola':
+        specifier: workspace:*
+        version: link:../themes/granola
+      '@weft/theme-grok':
+        specifier: workspace:*
+        version: link:../themes/grok
+      '@weft/theme-hq':
+        specifier: workspace:*
+        version: link:../themes/hq
+      '@weft/theme-linear':
+        specifier: workspace:*
+        version: link:../themes/linear
+      '@weft/theme-lovable':
+        specifier: workspace:*
+        version: link:../themes/lovable
+      '@weft/theme-mercury':
+        specifier: workspace:*
+        version: link:../themes/mercury
+      '@weft/theme-notion':
+        specifier: workspace:*
+        version: link:../themes/notion
+      '@weft/theme-posthog':
+        specifier: workspace:*
+        version: link:../themes/posthog
+      '@weft/theme-ramp':
+        specifier: workspace:*
+        version: link:../themes/ramp
       '@weft/theme-shadcn':
         specifier: workspace:*
         version: link:../themes/shadcn
+      '@weft/theme-stripe':
+        specifier: workspace:*
+        version: link:../themes/stripe
+      '@weft/theme-whop':
+        specifier: workspace:*
+        version: link:../themes/whop
+      '@weft/theme-wispr-flow':
+        specifier: workspace:*
+        version: link:../themes/wispr-flow
       effect:
         specifier: 4.2.0
         version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
@@ -380,6 +464,28 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
 
+  packages/themes/anthropic:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
   packages/themes/astryx:
     dependencies:
       '@weft/components':
@@ -393,6 +499,226 @@ importers:
         specifier: 4.2.0
         version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
 
+  packages/themes/clay:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/granola:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/grok:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/hq:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/linear:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/lovable:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/mercury:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/notion:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/posthog:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/ramp:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
   packages/themes/shadcn:
     dependencies:
       '@weft/components':
@@ -401,6 +727,72 @@ importers:
       '@weft/design-system':
         specifier: workspace:*
         version: link:../../design-system
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/stripe:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/whop:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
+    devDependencies:
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+
+  packages/themes/wispr-flow:
+    dependencies:
+      '@weft/components':
+        specifier: workspace:*
+        version: link:../../components
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../../design-system
+      '@weft/engine-html-css':
+        specifier: workspace:*
+        version: link:../../engine-html-css
+      '@weft/engine-native':
+        specifier: workspace:*
+        version: link:../../engine-native
+      '@weft/engine-tui':
+        specifier: workspace:*
+        version: link:../../engine-tui
     devDependencies:
       effect:
         specifier: 4.2.0

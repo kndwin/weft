@@ -79,8 +79,16 @@ export const getThemeSelector = ({ name, isDefault, mode }: GetThemeSelectorInpu
   )
 }
 
-const themeOutput = (theme: Theme): Output => ({
-  runtime: { ...theme },
+const getPortableRecipes = (recipes: ReadonlyArray<unknown>) =>
+  recipes
+    .filter((recipe) => isRecipeDefinition({ value: recipe }) && (recipe as Recipe.Definition).target !== Web.name)
+    .map((recipe) => {
+      const { replaces: _replaces, ...rest } = recipe as Recipe.Definition
+      return rest
+    })
+
+const themeOutput = ({ recipes, ...theme }: Theme): Output => ({
+  runtime: { ...theme, recipes: getPortableRecipes(recipes ?? []) },
   globals: [
     {
       kind: "global",

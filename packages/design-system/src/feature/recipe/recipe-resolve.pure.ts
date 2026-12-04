@@ -1,6 +1,6 @@
-import { Match, Record } from "effect"
+import { Match, Predicate, Record } from "effect"
 import type { Definition, Recipe } from "./recipe.make.ts"
-import type { Declaration, GetSlotDeclarationsInput, Look, Vars } from "./recipe-resolve.schema.ts"
+import type { Declaration, GetSlotDeclarationsInput, GetThemeRecipeInput, Look, Vars } from "./recipe-resolve.schema.ts"
 
 type Decl = Readonly<Record<string, unknown>>
 type Rule = Decl & { readonly states?: Readonly<Record<string, Decl>>; readonly media?: unknown }
@@ -64,3 +64,20 @@ export const getModeVars = ({ theme, mode }: Look): Vars => ({
     Match.orElse((name) => theme.vars.modes[name] ?? {})
   )
 })
+
+const getRecipeKey = (value: unknown): string => {
+  if (!Predicate.isObject(value)) {
+    return ""
+  }
+  const { kit, target } = value as { readonly kit?: { readonly name?: unknown }; readonly target?: unknown }
+  return `${String(kit?.name)}\u0000${String(target)}`
+}
+
+export const getThemeRecipe = <R>({ recipe, theme }: GetThemeRecipeInput & { readonly recipe: R }): R => {
+  const key = getRecipeKey(recipe)
+  const found = (theme.recipes ?? []).find((candidate) => getRecipeKey(candidate) === key)
+  return Match.value(found).pipe(
+    Match.when(undefined, (): unknown => recipe),
+    Match.orElse((replacement): unknown => replacement)
+  ) as R
+}

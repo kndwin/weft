@@ -5,7 +5,8 @@ export type Vars = typeof VarsSchema.Type
 
 export const LookSchema = Schema.Struct({
   theme: Schema.Struct({
-    vars: Schema.Struct({ base: VarsSchema, modes: Schema.Record(Schema.String, VarsSchema) })
+    vars: Schema.Struct({ base: VarsSchema, modes: Schema.Record(Schema.String, VarsSchema) }),
+    recipes: Schema.optionalKey(Schema.Array(Schema.Unknown))
   }),
   mode: Schema.optionalKey(Schema.String)
 })
@@ -23,3 +24,6 @@ export type GetSlotDeclarationsInput = typeof GetSlotDeclarationsInputSchema.Typ
 
 export const MapVarRefsToValuesInputSchema = Schema.Struct({ value: Schema.String, vars: VarsSchema })
 export type MapVarRefsToValuesInput = typeof MapVarRefsToValuesInputSchema.Type
+
+export const GetThemeRecipeInputSchema = Schema.Struct({ recipe: Schema.Unknown, theme: LookSchema.fields.theme })
+export type GetThemeRecipeInput = typeof GetThemeRecipeInputSchema.Type

@@ -4,12 +4,21 @@ export const initialTour: TourModel = {
   file: "",
   collapsed: [],
   files: 0.26,
-  code: 0.36
+  code: 0.36,
+  template: "login"
 }
 
-export const tourTemplate = "login"
-
-export const tourRecipes = ["button", "checkbox", "field", "separator"] as const
+export const tourTemplates = [
+  { wide: false, page: "login", title: "Login" },
+  { wide: true, page: "dashboard", title: "Dashboard" },
+  { wide: false, page: "settings", title: "Settings" },
+  { wide: true, page: "checkout", title: "Checkout" },
+  { wide: true, page: "inbox", title: "Inbox" },
+  { wide: true, page: "kanban", title: "Kanban board" },
+  { wide: true, page: "product-gallery", title: "Product gallery" },
+  { wide: true, page: "file-explorer", title: "File explorer" },
+  { wide: true, page: "settings-dialog", title: "Settings dialog" }
+]
 
 export const tourFolders = ["src/components/ui"] as const
 

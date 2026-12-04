@@ -19,7 +19,7 @@ export const TextBaseRecipe = Recipe.make(TextParts)({
     tone: Variant.make(TextToneSchema, {
       default: { root: { color: Tokens.Gray({ value: 12 }) } },
       muted: { root: { color: Tokens.Gray({ value: 11 }) } },
-      accent: { root: { color: Tokens.Accent({ value: 9 }) } },
+      accent: { root: { color: Tokens.Accent({ value: 11 }) } },
       danger: { root: { color: Tokens.Danger({ value: 9 }) } }
     }),
     weight: Variant.make(TextWeightSchema, {
@@ -28,6 +28,7 @@ export const TextBaseRecipe = Recipe.make(TextParts)({
       semibold: { root: { fontWeight: Tokens.Weight.Semibold } }
     }),
     mono: Variant.makeFlag({ root: { fontFamily: Tokens.Font.Mono } }),
+    display: Variant.makeFlag({ root: { fontFamily: Tokens.Font.Display } }),
     truncate: Variant.makeFlag({
       root: {
         overflow: Style.Overflow.Hidden,

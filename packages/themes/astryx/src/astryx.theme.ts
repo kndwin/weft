@@ -179,7 +179,8 @@ export const astryx = Theme.make(Tokens, {
     }),
     Layer.succeed(Tokens.Font, {
       body: ["Figtree", "system-ui", "sans-serif"],
-      mono: ["SF Mono", "ui-monospace", "Menlo", "monospace"]
+      mono: ["SF Mono", "ui-monospace", "Menlo", "monospace"],
+      display: ["Figtree", "system-ui", "sans-serif"]
     }),
     Layer.succeed(Tokens.Weight, {
       regular: 400,

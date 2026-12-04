@@ -1,0 +1,60 @@
+{
+  "name": "@weft/theme-notion",
+  "version": "0.0.35",
+  "description": "A Weft theme in the style of Notion, light and dark. weft theme notion copies it into your app.",
+  "homepage": "https://weft.kndwin.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kndwin/weft.git",
+    "directory": "packages/themes/notion"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/notion.theme.ts",
+    "./button": "./src/platform/button/button.component.recipe.web.ts",
+    "./button-native": "./src/platform/button/button.component.recipe.native.ts",
+    "./button-tui": "./src/platform/button/button.component.recipe.tui.ts",
+    "./input": "./src/platform/input/input.component.recipe.web.ts",
+    "./input-native": "./src/platform/input/input.component.recipe.native.ts",
+    "./input-tui": "./src/platform/input/input.component.recipe.tui.ts",
+    "./checkbox": "./src/platform/checkbox/checkbox.component.recipe.web.ts",
+    "./checkbox-native": "./src/platform/checkbox/checkbox.component.recipe.native.ts",
+    "./checkbox-tui": "./src/platform/checkbox/checkbox.component.recipe.tui.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/notion.theme.js",
+      "./button": "./dist/platform/button/button.component.recipe.web.js",
+      "./button-native": "./dist/platform/button/button.component.recipe.native.js",
+      "./button-tui": "./dist/platform/button/button.component.recipe.tui.js",
+      "./input": "./dist/platform/input/input.component.recipe.web.js",
+      "./input-native": "./dist/platform/input/input.component.recipe.native.js",
+      "./input-tui": "./dist/platform/input/input.component.recipe.tui.js",
+      "./checkbox": "./dist/platform/checkbox/checkbox.component.recipe.web.js",
+      "./checkbox-native": "./dist/platform/checkbox/checkbox.component.recipe.native.js",
+      "./checkbox-tui": "./dist/platform/checkbox/checkbox.component.recipe.tui.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@weft/components": "workspace:*",
+    "@weft/design-system": "workspace:*",
+    "@weft/engine-html-css": "workspace:*",
+    "@weft/engine-native": "workspace:*",
+    "@weft/engine-tui": "workspace:*"
+  },
+  "devDependencies": {
+    "effect": "4.2.0"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.0"
+  }
+}

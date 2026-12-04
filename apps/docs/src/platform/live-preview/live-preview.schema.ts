@@ -23,6 +23,7 @@ export const LivePreviewPropsSchema = Schema.Struct({
   page: Schema.String,
   platform: PlatformSchema,
   vars: VarsSchema,
+  theme: Schema.optionalKey(Schema.String),
   layout: LayoutSchema,
   specimens: Schema.Array(SpecimenSchema)
 })

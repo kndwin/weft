@@ -27,4 +27,5 @@ export const themingSections: ReadonlyArray<ContentSection> = [
   }
 ]
 
-export const themesIntro = "shadcn and astryx ship with Weft. Custom is what you build in the Theme panel."
+export const themesIntro =
+  "shadcn and astryx ship with Weft, beside 14 themes in the style of Anthropic, Linear, Notion, PostHog, Whop, Clay, HQ, Stripe, Granola, Lovable, Mercury, Ramp, Grok Build and Wispr Flow. They aren't made by or affiliated with those companies, and list each brand's font first with a free one after it. Custom is what you build in the Theme panel."

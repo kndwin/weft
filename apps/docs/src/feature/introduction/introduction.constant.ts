@@ -157,3 +157,7 @@ export const App = () => {
     </HStack>
   )
 }`
+
+export const brandsTitle = "Any brand, every template"
+export const brandsLead =
+  "Pick a theme and the same recipes take its colours, type, radii and spacing. The demo above follows it: switch theme here, template and platform there."

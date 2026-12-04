@@ -47,6 +47,20 @@ jobs:
           ./packages/vite
           ./packages/themes/shadcn
           ./packages/themes/astryx
+          ./packages/themes/anthropic
+          ./packages/themes/linear
+          ./packages/themes/notion
+          ./packages/themes/posthog
+          ./packages/themes/whop
+          ./packages/themes/clay
+          ./packages/themes/hq
+          ./packages/themes/stripe
+          ./packages/themes/granola
+          ./packages/themes/lovable
+          ./packages/themes/mercury
+          ./packages/themes/ramp
+          ./packages/themes/grok
+          ./packages/themes/wispr-flow
 
   smoke:
     name: "smoke: install the release into a new app"

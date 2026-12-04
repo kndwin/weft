@@ -14,7 +14,7 @@ import { platformTabs } from "../platforms/platforms.constant.ts"
 import { Blocks } from "../ui/blocks.view.ts"
 import { NoticeBlockSchema } from "../content/block.schema.ts"
 import { referenceReactNotice, templateReactNotice } from "./renderer-notice.constant.ts"
-import { AstryxMark, EffectMark, PlatformMark, ReactMark, ShadcnMark } from "../ui/brand.view.ts"
+import { EffectMark, PlatformMark, ReactMark, ThemeMark } from "../ui/brand.view.ts"
 import { ComponentDocsPage } from "../../feature/component-docs/component-docs.view.ts"
 import { GetStartedPage } from "../../feature/get-started/get-started.view.ts"
 import { IntroductionPage } from "../../feature/introduction/introduction.view.ts"
@@ -184,10 +184,7 @@ const Header = AppDef.fragment((h, model: AppModel) =>
         trigger: Match.value(isCustomized({ choices: model.choices })).pipe(
           Match.when(true, () => "Theme: custom"),
           Match.orElse(() => [
-            Match.value(model.route.search.theme).pipe(
-              Match.when("astryx", () => AstryxMark(h)),
-              Match.orElse(() => ShadcnMark(h))
-            ),
+            ThemeMark(h, model.route.search.theme),
             WideLabel(h, `Theme: ${model.route.search.theme}`)
           ])
         ),
@@ -336,7 +333,9 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
           renderer: model.route.search.renderer,
           platform: model.route.search.platform,
           onPlatform: (platform) => AppMessageSchema.PickedPlatform({ platform }),
-          vars: getPageVars(model)
+          vars: getPageVars(model),
+          theme: model.route.search.theme,
+          onTheme: (theme) => AppMessageSchema.PickedTheme({ theme })
         }
       ),
     GetStarted: () => GetStartedPage(h, model.route.search.renderer),
@@ -362,6 +361,7 @@ const Body = AppDef.fragment((h, model: AppModel, page: Page) =>
               choices: model.choices
             })
           },
+          getPageVars(model),
           AppMessageSchema.ChangedPanel({ open: true })
         )
       ),

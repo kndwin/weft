@@ -24,6 +24,7 @@ const Live = <Msg>(
   options: {
     readonly platform: Platform
     readonly vars: Vars
+    readonly theme: string | undefined
     readonly page: string
     readonly key: string
     readonly layout: PlatformEntry["layout"]
@@ -36,6 +37,10 @@ const Live = <Msg>(
       page: options.page,
       platform: options.platform,
       vars: options.vars,
+      ...Match.value(options.theme).pipe(
+        Match.when(undefined, () => ({})),
+        Match.orElse((theme) => ({ theme }))
+      ),
       layout: options.layout,
       specimens: options.specimens
     }
@@ -52,6 +57,7 @@ export const PlatformPreview = <Msg>(
     readonly web: () => Input<Msg, never>
     readonly page?: string | undefined
     readonly key?: string | undefined
+    readonly theme?: string | undefined
   }
 ) => {
   const page = options.page ?? pageOf(options.entry)
@@ -69,6 +75,7 @@ export const PlatformPreview = <Msg>(
               Live(h, {
                 platform: options.platform,
                 vars: options.vars,
+                theme: options.theme,
                 page,
                 key,
                 layout: options.entry?.layout ?? "row",
@@ -93,6 +100,7 @@ export const PlatformPreview = <Msg>(
               Live(h, {
                 platform: options.platform,
                 vars: options.vars,
+                theme: options.theme,
                 page,
                 key,
                 layout: options.entry?.nativeLayout ?? "column",

@@ -14,6 +14,7 @@ export const Target = EngineTarget.make("tui", {
     "open",
     "success",
     "error",
+    "invalid",
     "focusVisible"
   ]
 })

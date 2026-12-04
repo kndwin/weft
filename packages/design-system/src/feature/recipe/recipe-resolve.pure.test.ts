@@ -3,7 +3,8 @@ import { Schema } from "effect"
 import * as Kit from "../../platform/kit/kit.make.ts"
 import * as Variant from "../../platform/variant/variant.make.ts"
 import * as Recipe from "./recipe.make.ts"
-import { getModeVars, getSlotDeclarations } from "./recipe-resolve.pure.ts"
+import * as EngineTarget from "../../platform/target/engine-target.make.ts"
+import { getModeVars, getSlotDeclarations, getThemeRecipe } from "./recipe-resolve.pure.ts"
 
 const BadgeParts = Kit.makeSingle("Badge", { active: "[data-active]" })
 
@@ -60,5 +61,19 @@ describe("getModeVars", () => {
     const vars = getModeVars({ theme, mode: "dark" })
     // Assert
     assert.deepStrictEqual(vars, { "--a": "1", "--b": "3" })
+  })
+
+  it("swaps in the theme's recipe for the same kit and target", () => {
+    // Arrange
+    const Phone = EngineTarget.make("phone", { extensions: Schema.Struct({}) })
+    const BadgePhone = Recipe.makeOverride(BadgeRecipe, Phone)({})
+    const Inked = Recipe.makeForTheme(BadgePhone, "ink", Phone)({ base: { root: { color: "var(--gray-1)" } } } as never)
+    const theme = { vars: { base: {}, modes: {} }, recipes: [Inked] }
+    // Act
+    const swapped = getThemeRecipe({ recipe: BadgePhone, theme })
+    const kept = getThemeRecipe({ recipe: BadgeRecipe, theme })
+    // Assert
+    assert.strictEqual(swapped, Inked)
+    assert.strictEqual(kept, BadgeRecipe)
   })
 })
