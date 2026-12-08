@@ -3,7 +3,7 @@ import type { ComposePatchInput, Control, GetControlsInput } from "./controls.sc
 
 const decodeArgs = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown)))
 
-const toControl = (name: string, value: unknown): Control =>
+const getControl = ({ name, value }: { readonly name: string; readonly value: unknown }): Control =>
   Match.value(value).pipe(
     Match.when(
       (text: unknown): text is string => Predicate.isString(text) && text.includes("\n"),
@@ -19,7 +19,7 @@ const toControl = (name: string, value: unknown): Control =>
 export const getControls = ({ args }: GetControlsInput): ReadonlyArray<Control> =>
   Option.match(decodeArgs(args), {
     onNone: () => [],
-    onSome: (record) => Record.toEntries(record).map(([name, value]) => toControl(name, value))
+    onSome: (record) => Record.toEntries(record).map(([name, value]) => getControl({ name, value }))
   })
 
 export const composePatch = ({ name, kind, value }: ComposePatchInput) =>

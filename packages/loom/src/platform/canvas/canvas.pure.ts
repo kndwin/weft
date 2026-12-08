@@ -2,7 +2,7 @@ import { Array, Option } from "effect"
 import type { Recording } from "../../feature/timeline/timeline.schema.ts"
 import type { ComposeReactRecordingInput, GetArgsAtInput } from "./canvas.schema.ts"
 
-const show = (value: unknown) => JSON.stringify(value, null, 2) ?? ""
+const getText = ({ value }: { readonly value: unknown }) => JSON.stringify(value, null, 2) ?? ""
 
 export const composeReactRecording = ({ updates, args, from }: ComposeReactRecordingInput): Recording => ({
   clips: updates.map((update) => ({
@@ -10,10 +10,10 @@ export const composeReactRecording = ({ updates, args, from }: ComposeReactRecor
     at: update.at,
     tag: "update",
     payload: JSON.stringify(update.patch) ?? "",
-    model: show(update.args),
-    args: show(update.args)
+    model: getText({ value: update.args }),
+    args: getText({ value: update.args })
   })),
-  args: show(args),
+  args: getText({ value: args }),
   from
 })
 

@@ -4,23 +4,23 @@ import type { MapMockNodeToTextInput, MapTuiBoxToCssInput, MapTuiTextToCssInput 
 const cell = { x: "ch", y: "em" } as const
 const rowHeight = 1.2
 
-const round = (n: number) => Math.round(n * 1000) / 1000
+const getRounded = ({ n }: { readonly n: number }) => Math.round(n * 1000) / 1000
 
-const sizeOf = (value: unknown, axis: "x" | "y") =>
+const getSize = ({ value, axis }: { readonly value: unknown; readonly axis: "x" | "y" }) =>
   Match.value(value).pipe(
     Match.when(
       Match.number,
       (n) =>
         `${Match.value(axis).pipe(
           Match.when("x", () => n),
-          Match.orElse(() => round(n * rowHeight))
+          Match.orElse(() => getRounded({ n: n * rowHeight }))
         )}${cell[axis]}`
     ),
     Match.when(Match.string, (s) => s),
     Match.orElse(() => undefined)
   )
 
-const numberOf = (value: unknown) =>
+const getNumber = ({ value }: { readonly value: unknown }) =>
   Match.value(value).pipe(
     Match.when(Match.number, (n) => n),
     Match.orElse(() => 0)
@@ -35,7 +35,11 @@ const sides = [
 
 const borderKeys = ["borderColor", "borderStyle", "focusedBorderColor", "customBorderChars"]
 
-const bordersOf = (style: Readonly<Record<string, unknown>>): ReadonlyArray<(typeof sides)[number][0]> =>
+const getBorders = ({
+  style
+}: {
+  readonly style: Readonly<Record<string, unknown>>
+}): ReadonlyArray<(typeof sides)[number][0]> =>
   Match.value(style["border"]).pipe(
     Match.when(Array.isArray, (list: ReadonlyArray<unknown>) =>
       sides.map(([side]) => side).filter((side) => list.includes(side.toLowerCase()))
@@ -47,28 +51,31 @@ const bordersOf = (style: Readonly<Record<string, unknown>>): ReadonlyArray<(typ
     Match.orElse(() => [])
   )
 
-const kebab = (key: string) => key.replaceAll(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)
+const getKebab = ({ key }: { readonly key: string }) => key.replaceAll(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)
 
-const basisOf = (value: unknown, direction: "row" | "column") =>
+const getBasis = ({ value, direction }: { readonly value: unknown; readonly direction: "row" | "column" }) =>
   Match.value(value).pipe(
     Match.when(0, () => "0"),
     Match.when(Match.number, () =>
-      sizeOf(
+      getSize({
         value,
-        Match.value(direction).pipe(
+        axis: Match.value(direction).pipe(
           Match.when("row", () => "x" as const),
           Match.orElse(() => "y" as const)
         )
-      )
+      })
     ),
     Match.when(Match.string, (s) => s),
     Match.orElse(() => undefined)
   )
 
-const mapTuiFlexToCss = (
-  style: Readonly<Record<string, unknown>>,
-  direction: "row" | "column"
-): ReadonlyArray<string | undefined> => [
+const mapTuiFlexToCss = ({
+  style,
+  direction
+}: {
+  readonly style: Readonly<Record<string, unknown>>
+  readonly direction: "row" | "column"
+}): ReadonlyArray<string | undefined> => [
   Match.value(style["flexGrow"]).pipe(
     Match.when(Match.number, (v) => `flex-grow:${v}`),
     Match.orElse(() => "flex-grow:0")
@@ -81,7 +88,7 @@ const mapTuiFlexToCss = (
     ),
     Match.orElse(() => 1)
   )}`,
-  Match.value(basisOf(style["flexBasis"], direction)).pipe(
+  Match.value(getBasis({ value: style["flexBasis"], direction })).pipe(
     Match.when(undefined, () => undefined),
     Match.orElse((v) => `flex-basis:${v}`)
   ),
@@ -95,22 +102,22 @@ const mapTuiFlexToCss = (
     ["minHeight", "y"],
     ["maxHeight", "y"]
   ].map(([key, axis]) =>
-    Match.value(sizeOf(style[key!], axis as "x" | "y")).pipe(
+    Match.value(getSize({ value: style[key!], axis: axis as "x" | "y" })).pipe(
       Match.when(undefined, () => undefined),
-      Match.orElse((v) => `${kebab(key!)}:${v}`)
+      Match.orElse((v) => `${getKebab({ key: key! })}:${v}`)
     )
   )
 ]
 
 export const mapTuiBoxToCss = ({ style, direction = "column" }: MapTuiBoxToCssInput): string => {
-  const edges = bordersOf(style)
+  const edges = getBorders({ style })
   const bordered = edges.length === 4
   const borderColor = Match.value(style["borderColor"]).pipe(
     Match.when(Match.string, (c) => c),
     Match.orElse(() => "currentColor")
   )
-  const columnGap = numberOf(style["columnGap"] ?? style["gap"])
-  const rowGap = numberOf(style["rowGap"] ?? style["gap"])
+  const columnGap = getNumber({ value: style["columnGap"] ?? style["gap"] })
+  const rowGap = getNumber({ value: style["rowGap"] ?? style["gap"] })
   const entries: ReadonlyArray<string | undefined> = [
     "display:flex",
     "box-sizing:border-box",
@@ -121,16 +128,17 @@ export const mapTuiBoxToCss = ({ style, direction = "column" }: MapTuiBoxToCssIn
     )}`,
     ...["alignItems", "alignSelf", "justifyContent", "flexWrap"].map((key) =>
       Match.value(style[key]).pipe(
-        Match.when(Match.string, (v) => `${kebab(key)}:${v}`),
+        Match.when(Match.string, (v) => `${getKebab({ key })}:${v}`),
         Match.orElse(() => undefined)
       )
     ),
-    ...mapTuiFlexToCss(style, direction),
+    ...mapTuiFlexToCss({ style, direction }),
     `column-gap:${columnGap}ch`,
-    `row-gap:${round(rowGap * rowHeight)}em`,
+    `row-gap:${getRounded({ n: rowGap * rowHeight })}em`,
     ...sides.map(([side, axis]) => {
-      const padding = numberOf(
-        style[`padding${side}`] ??
+      const padding = getNumber({
+        value:
+          style[`padding${side}`] ??
           style[
             Match.value(axis).pipe(
               Match.when("x", () => "paddingX"),
@@ -138,7 +146,7 @@ export const mapTuiBoxToCss = ({ style, direction = "column" }: MapTuiBoxToCssIn
             )
           ] ??
           style["padding"]
-      )
+      })
       const edged = edges.includes(side)
       const border = Match.value(edged).pipe(
         Match.when(true, () => 0.5),
@@ -148,7 +156,7 @@ export const mapTuiBoxToCss = ({ style, direction = "column" }: MapTuiBoxToCssIn
         Match.when("x", () => 1),
         Match.orElse(() => rowHeight)
       )
-      return `padding-${side.toLowerCase()}:calc(${round((padding + border) * unit)}${cell[axis]} - ${Match.value(
+      return `padding-${side.toLowerCase()}:calc(${getRounded({ n: (padding + border) * unit })}${cell[axis]} - ${Match.value(
         edged
       ).pipe(
         Match.when(true, () => "1px"),
@@ -156,10 +164,10 @@ export const mapTuiBoxToCss = ({ style, direction = "column" }: MapTuiBoxToCssIn
       )})`
     }),
     ...sides.map(([side, axis]) => {
-      const margin = sizeOf(style[`margin${side}`], axis)
+      const margin = getSize({ value: style[`margin${side}`], axis })
       const half = Match.value(axis).pipe(
         Match.when("x", () => "0.5ch"),
-        Match.orElse(() => `${round(0.5 * rowHeight)}em`)
+        Match.orElse(() => `${getRounded({ n: 0.5 * rowHeight })}em`)
       )
       return Match.value({ margin, edged: edges.includes(side) }).pipe(
         Match.when({ edged: true }, () => `margin-${side.toLowerCase()}:calc(${margin ?? "0px"} + ${half})`),
@@ -197,7 +205,8 @@ export const mapTuiBoxToCss = ({ style, direction = "column" }: MapTuiBoxToCssIn
   return entries.filter((entry) => entry !== undefined).join(";")
 }
 
-const has = (mask: unknown, bit: number) => (numberOf(mask) & bit) === bit
+const hasBit = ({ mask, bit }: { readonly mask: unknown; readonly bit: number }) =>
+  (getNumber({ value: mask }) & bit) === bit
 
 export const mapTuiTextToCss = ({ style, background, direction = "column" }: MapTuiTextToCssInput): string => {
   const ownFg = Match.value(style["fg"]).pipe(
@@ -208,7 +217,7 @@ export const mapTuiTextToCss = ({ style, background, direction = "column" }: Map
     Match.when(Match.string, (c) => c),
     Match.orElse(() => undefined)
   )
-  const inverse = has(style["attributes"], 32)
+  const inverse = hasBit({ mask: style["attributes"], bit: 32 })
   const fg = Match.value(inverse).pipe(
     Match.when(true, () => ownBg ?? background),
     Match.orElse(() => ownFg)
@@ -223,11 +232,11 @@ export const mapTuiTextToCss = ({ style, background, direction = "column" }: Map
       Match.when("char", () => ["white-space:pre-wrap", "word-break:break-all"]),
       Match.orElse(() => ["white-space:pre-wrap", "overflow-wrap:anywhere"])
     ),
-    ...mapTuiFlexToCss(style, direction).filter(
+    ...mapTuiFlexToCss({ style, direction }).filter(
       (entry): entry is string => entry !== undefined && entry !== "min-height:0"
     ),
     `min-height:${rowHeight}em`,
-    `color:${Match.value(has(style["attributes"], 2)).pipe(
+    `color:${Match.value(hasBit({ mask: style["attributes"], bit: 2 })).pipe(
       Match.when(true, () => `color-mix(in srgb, ${fg} 50%, ${bg ?? background})`),
       Match.orElse(() => fg)
     )}`,
@@ -235,15 +244,15 @@ export const mapTuiTextToCss = ({ style, background, direction = "column" }: Map
       Match.when(undefined, () => []),
       Match.orElse((c) => [`background:${c}`])
     ),
-    ...Match.value(has(style["attributes"], 1)).pipe(
+    ...Match.value(hasBit({ mask: style["attributes"], bit: 1 })).pipe(
       Match.when(true, () => ["font-weight:700"]),
       Match.orElse(() => [])
     ),
-    ...Match.value(has(style["attributes"], 4)).pipe(
+    ...Match.value(hasBit({ mask: style["attributes"], bit: 4 })).pipe(
       Match.when(true, () => ["font-style:italic"]),
       Match.orElse(() => [])
     ),
-    ...Match.value(has(style["attributes"], 8)).pipe(
+    ...Match.value(hasBit({ mask: style["attributes"], bit: 8 })).pipe(
       Match.when(true, () => ["text-decoration:underline"]),
       Match.orElse(() => [])
     )

@@ -43,13 +43,13 @@ export const getInstallation = ({ id, platform, target }: GetInstallationInput):
   })
 }
 
-const getComponentName = (id: string) =>
+const getComponentName = ({ id }: { readonly id: string }) =>
   id
     .split("-")
     .map((word) => `${word.slice(0, 1).toUpperCase()}${word.slice(1)}`)
     .join("")
 
-const getJsxProps = (specimen: Readonly<Record<string, unknown>>) =>
+const getJsxProps = ({ specimen }: { readonly specimen: Readonly<Record<string, unknown>> }) =>
   Array.map(Object.entries(specimen), ([key, value]) =>
     Match.value(value).pipe(
       Match.when(true, () => ` ${key}`),
@@ -59,7 +59,7 @@ const getJsxProps = (specimen: Readonly<Record<string, unknown>>) =>
   ).join("")
 
 export const getReactInstallation = ({ id, platform, specimen = {} }: GetReactInstallationInput): Installation => {
-  const component = getComponentName(id)
+  const component = getComponentName({ id })
   const importLine = `import { ${component} } from "${uiModule}/${id}"`
   const native = Match.value(platform).pipe(
     Match.when("web", () => undefined),
@@ -79,7 +79,7 @@ export const getReactInstallation = ({ id, platform, specimen = {} }: GetReactIn
       importLine,
       "",
       ...look.lines,
-      `const App = () => <${component}${look.prop}${getJsxProps(specimen)} />`,
+      `const App = () => <${component}${look.prop}${getJsxProps({ specimen })} />`,
       "",
       ...recipe.mount
     ].join("\n"),

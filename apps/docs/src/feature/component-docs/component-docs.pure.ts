@@ -15,7 +15,13 @@ import type { Page } from "../../platform/content/content.schema.ts"
 import type { Platform } from "../../platform/platforms/platforms.schema.ts"
 import type { GetInstallationInput } from "./installation.schema.ts"
 
-const getWebSection = (page: GetInstallationSectionInput["page"], recipes: boolean): ContentSection => ({
+const getWebSection = ({
+  page,
+  recipes
+}: {
+  readonly page: GetInstallationSectionInput["page"]
+  readonly recipes: boolean
+}): ContentSection => ({
   heading: "Installation",
   blocks: [
     TextBlockSchema.make({
@@ -63,7 +69,7 @@ const getWebSection = (page: GetInstallationSectionInput["page"], recipes: boole
   ]
 })
 
-const getPlatformSection = (input: GetInstallationInput): ContentSection => ({
+const getPlatformSection = ({ input }: { readonly input: GetInstallationInput }): ContentSection => ({
   heading: "Installation",
   blocks: Option.match(getInstallation(input), {
     onNone: () => [TextBlockSchema.make({ text: "Not available on this platform yet." })],
@@ -77,31 +83,42 @@ const getPlatformSection = (input: GetInstallationInput): ContentSection => ({
   })
 })
 
-const mapFileToPath = (file: string) => file.replace(/^packages\/components\//, "")
+const mapFileToPath = ({ file }: { readonly file: string }) => file.replace(/^packages\/components\//, "")
 
-const getCopiedFile = ({ file, source }: SourceFile, related: ReadonlyArray<SourceFile> = []) => {
-  const path = mapFileToPath(file)
-  const sources = Object.fromEntries([...related, { file, source }].map((f) => [mapFileToPath(f.file), f.source]))
+const getCopiedFile = ({
+  file,
+  source,
+  related = []
+}: SourceFile & { readonly related?: ReadonlyArray<SourceFile> }) => {
+  const path = mapFileToPath({ file })
+  const sources = Object.fromEntries(
+    [...related, { file, source }].map((f) => [mapFileToPath({ file: f.file }), f.source])
+  )
   return {
     title: `src/components/ui/${mapPathToRecipeFile({ path })}`,
     code: mapSourceToRecipeSource({ path, source, renames: mapSourcesToRenames({ sources }) })
   }
 }
 
-const getReactSource = (page: Page, platform: Platform) =>
+const getReactSource = ({ page, platform }: { readonly page: Page; readonly platform: Platform }) =>
   Match.value(platform).pipe(
     Match.when("web", () => page.react),
     Match.when("terminal", () => page.reactTui),
     Match.orElse(() => page.reactNative)
   )
 
-const getLoomTitle = (source: string, fallback: string) => /title:\s*"([^"]+)"/.exec(source)?.[1] ?? fallback
+const getLoomTitle = ({ source, fallback }: { readonly source: string; readonly fallback: string }) =>
+  /title:\s*"([^"]+)"/.exec(source)?.[1] ?? fallback
 
-const getReactLoomSection = (page: Page): ReadonlyArray<ContentSection> =>
+const getReactLoomSection = ({ page }: { readonly page: Page }): ReadonlyArray<ContentSection> =>
   Option.match(Option.fromNullishOr(page.reactLoom), {
     onNone: () => [],
     onSome: (loom) => {
-      const copied = getCopiedFile(loom, Option.toArray(Option.fromNullishOr(page.react)))
+      const copied = getCopiedFile({
+        file: loom.file,
+        source: loom.source,
+        related: Option.toArray(Option.fromNullishOr(page.react))
+      })
       return [
         {
           heading: "Loom",
@@ -120,7 +137,7 @@ export const getReactSections = ({
   recipes = [],
   usage
 }: GetReactSectionInput): ReadonlyArray<ContentSection> =>
-  Option.match(Option.fromNullishOr(getReactSource(page, platform)), {
+  Option.match(Option.fromNullishOr(getReactSource({ page, platform })), {
     onNone: () => [
       {
         heading: "Installation",
@@ -129,7 +146,7 @@ export const getReactSections = ({
     ],
     onSome: (react) => {
       const installation = getReactInstallation({ id: page.id, platform, specimen })
-      const copied = getCopiedFile(react)
+      const copied = getCopiedFile({ file: react.file, source: react.source })
       const usages = Match.value(platform).pipe(
         Match.when("web", () => Option.toArray(Option.fromNullishOr(usage))),
         Match.orElse(() => [])
@@ -161,7 +178,7 @@ export const getReactSections = ({
           ]
         },
         ...Match.value(platform).pipe(
-          Match.when("web", () => getReactLoomSection(page)),
+          Match.when("web", () => getReactLoomSection({ page })),
           Match.orElse(() => [
             {
               heading: "Usage",
@@ -173,8 +190,16 @@ export const getReactSections = ({
     }
   })
 
-const withReactHint = (page: Page, platform: Platform, section: ContentSection): ContentSection =>
-  Match.value(getReactSource(page, platform)).pipe(
+const getReactHintSection = ({
+  page,
+  platform,
+  section
+}: {
+  readonly page: Page
+  readonly platform: Platform
+  readonly section: ContentSection
+}): ContentSection =>
+  Match.value(getReactSource({ page, platform })).pipe(
     Match.when(undefined, () => section),
     Match.orElse(() => ({
       ...section,
@@ -191,14 +216,16 @@ export const getInstallationSection = ({
   target,
   recipes = true
 }: GetInstallationSectionInput): ContentSection =>
-  withReactHint(
+  getReactHintSection({
     page,
     platform,
-    Match.value(platform).pipe(
-      Match.when("web", () => getWebSection(page, recipes)),
-      Match.orElse((other) => getPlatformSection({ id: page.id, platform: other, ...(target && { target }) }))
+    section: Match.value(platform).pipe(
+      Match.when("web", () => getWebSection({ page, recipes })),
+      Match.orElse((other) =>
+        getPlatformSection({ input: { id: page.id, platform: other, ...(target && { target }) } })
+      )
     )
-  )
+  })
 
 export const getLoomSection = ({ page }: GetLoomSectionInput): ReadonlyArray<ContentSection> =>
   Match.value(page.loom).pipe(
@@ -217,7 +244,7 @@ export const getLoomSection = ({ page }: GetLoomSectionInput): ReadonlyArray<Con
     ])
   )
 
-const getScenarioNames = (source: string): ReadonlyArray<string> =>
+const getScenarioNames = ({ source }: { readonly source: string }): ReadonlyArray<string> =>
   [
     ...source.slice(Math.max(0, source.indexOf("\n  scenarios:"))).matchAll(/^ {4}(?:"([^"]+)"|([A-Za-z_$][\w$]*)):/gm)
   ].map((match) => match[1] ?? match[2] ?? "")
@@ -230,5 +257,5 @@ export const getLoomEmbed = ({ page, renderer }: GetLoomEmbedInput): Option.Opti
         Match.orElse(() => page.loom)
       )
     ),
-    (source) => ({ title: getLoomTitle(source, page.title), scenarios: getScenarioNames(source) })
+    (source) => ({ title: getLoomTitle({ source, fallback: page.title }), scenarios: getScenarioNames({ source }) })
   )

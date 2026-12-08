@@ -18,7 +18,7 @@ const variantLoom = /-react\.loom\.tsx$/
 const variantExport =
   /export\s+(?:const|type|interface|function|class)\s+(([A-Z]\w*?)(?:ReactTui|ReactNative|React|Tui|Native)(Options|Props|Loom)?)\b/g
 
-const mapSegmentsToPath = (segments: ReadonlyArray<string>) =>
+const mapSegmentsToPath = ({ segments }: { readonly segments: ReadonlyArray<string> }) =>
   Array.reduce(segments, [] as ReadonlyArray<string>, (resolved, segment) =>
     Match.value(segment).pipe(
       Match.when(".", () => resolved),
@@ -27,8 +27,8 @@ const mapSegmentsToPath = (segments: ReadonlyArray<string>) =>
     )
   ).join("/")
 
-const mapImportToPath = (path: string, specifier: string) =>
-  mapSegmentsToPath([...path.split("/").slice(0, -1), ...specifier.split("/")])
+const mapImportToPath = ({ path, specifier }: { readonly path: string; readonly specifier: string }) =>
+  mapSegmentsToPath({ segments: [...path.split("/").slice(0, -1), ...specifier.split("/")] })
 
 export const mapPathToRecipeFile = ({ path }: MapPathToRecipeFileInput): string => {
   const file = path.split("/").at(-1) ?? path
@@ -52,11 +52,11 @@ export const mapPathToRecipeFile = ({ path }: MapPathToRecipeFileInput): string 
 }
 
 export const mapSourceToImports = ({ path, source }: MapSourceToImportsInput): ReadonlyArray<string> =>
-  Array.map([...source.matchAll(relativeImport)], (match) => mapImportToPath(path, match[2] ?? ""))
+  Array.map([...source.matchAll(relativeImport)], (match) => mapImportToPath({ path, specifier: match[2] ?? "" }))
 
 const identifier = /\b[A-Z]\w*\b/g
 
-const mapSourceToRenamedSource = (source: string, renames: Renames) =>
+const mapSourceToRenamedSource = ({ source, renames }: { readonly source: string; readonly renames: Renames }) =>
   source.replaceAll(identifier, (name) => renames[name] ?? name)
 
 export const mapSourcesToRenames = ({ sources }: MapSourcesToRenamesInput): Renames =>
@@ -72,14 +72,14 @@ export const mapSourcesToRenames = ({ sources }: MapSourcesToRenamesInput): Rena
   )
 
 export const mapSourceToRecipeSource = ({ path, source, renames }: MapSourceToRecipeSourceInput): string =>
-  mapSourceToRenamedSource(
-    source.replaceAll(
+  mapSourceToRenamedSource({
+    source: source.replaceAll(
       relativeImport,
       (_match, keyword: string, specifier: string) =>
-        `${keyword}"./${mapPathToRecipeFile({ path: mapImportToPath(path, specifier) })}"`
+        `${keyword}"./${mapPathToRecipeFile({ path: mapImportToPath({ path, specifier }) })}"`
     ),
     renames
-  )
+  })
 
 export const mapPathToSourcePath = ({ path }: MapPathToRecipeFileInput): string =>
   path.replace(/^dist\/(.*)\.js$/, "src/$1.ts")

@@ -53,7 +53,7 @@ export const composeTokenKind =
     Object.defineProperty(group, "key", { value: `@weft/token/${prefix}` })
     for (const key of keys) {
       refs[String(key)] = `var(${mapTokenKeyToCssVarName({ prefix, key })})`
-      Object.defineProperty(group, getMemberName(key), { value: refs[String(key)], enumerable: true })
+      Object.defineProperty(group, getMemberName({ key }), { value: refs[String(key)], enumerable: true })
     }
     Object.defineProperty(group, GroupTypeId, { value: { prefix, kind, keys, value } })
     return group
@@ -61,7 +61,7 @@ export const composeTokenKind =
 
 type MemberName<X extends Key> = X extends number ? X : X extends `${number}` ? X : PascalCase<`${X}`>
 
-const getMemberName = (key: Key) =>
+const getMemberName = ({ key }: { readonly key: Key }) =>
   Match.value(String(key)).pipe(
     Match.when(
       (name: string) => /^[0-9]/.test(name),

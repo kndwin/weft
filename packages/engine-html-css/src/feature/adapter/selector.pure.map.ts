@@ -3,7 +3,13 @@ import { type Breakpoint, breakpoints, type Decl, pseudoSelectors } from "../../
 import type { MapSlotRuleToSelectorsInput } from "./adapter.schema.ts"
 import * as UnknownState from "./unknown-state.make.ts"
 
-const getSelector = (partStates: Readonly<Record<string, string>>, state: string): string => {
+const getSelector = ({
+  partStates,
+  state
+}: {
+  readonly partStates: Readonly<Record<string, string>>
+  readonly state: string
+}): string => {
   const selector = partStates[state] ?? (pseudoSelectors as Readonly<Record<string, string>>)[state]
   if (selector === undefined) {
     throw UnknownState.make(state)
@@ -25,7 +31,7 @@ export const mapSlotRuleToSelectors = ({
   }
   return {
     decl,
-    selectors: Record.mapKeys(states ?? {}, (state) => getSelector(partStates, state)),
+    selectors: Record.mapKeys(states ?? {}, (state) => getSelector({ partStates, state })),
     media: Record.mapKeys(media ?? {}, (name) => breakpoints[name as Breakpoint])
   }
 }

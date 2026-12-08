@@ -8,9 +8,16 @@ import type { ComposeOutputInput, GetThemeSelectorInput } from "./adapter.schema
 import { mapSlotRuleToSelectors } from "./selector.pure.map.ts"
 import { mapDeclToCss } from "./style-value.pure.map.ts"
 
-const isTheme = (u: unknown): u is Theme => Predicate.isObject(u) && (u as { "~weft"?: unknown })["~weft"] === "Theme"
+const isTheme = ({ value }: { readonly value: unknown }): boolean =>
+  Predicate.isObject(value) && (value as { "~weft"?: unknown })["~weft"] === "Theme"
 
-const toRule = (rule: unknown, partStates: Readonly<Record<string, string>>): StyleRule => {
+const getRule = ({
+  rule,
+  partStates
+}: {
+  readonly rule: unknown
+  readonly partStates: Readonly<Record<string, string>>
+}): StyleRule => {
   const { decl, selectors, media } = mapSlotRuleToSelectors({ rule: rule as never, partStates })
   const css = (decl: Readonly<Record<string, unknown>>) => mapDeclToCss({ decl }) as StyleRule
   return {
@@ -26,15 +33,26 @@ const toRule = (rule: unknown, partStates: Readonly<Record<string, string>>): St
   }
 }
 
-const recipeOf = (exportName: string, def: Recipe.Definition, slot: string): CssRecipe => {
+const getRecipe = ({
+  exportName,
+  def,
+  slot
+}: {
+  readonly exportName: string
+  readonly def: Recipe.Definition
+  readonly slot: string
+}): CssRecipe => {
   const states = def.kit.parts[slot]?.states ?? {}
   return {
     kind: "recipe",
     debugId: `${exportName.replace(/(Base|Web)?Recipe$/, "")}_${slot}`,
-    base: toRule(def.base[slot], states),
+    base: getRule({ rule: def.base[slot], partStates: states }),
     variants: Record.map(def.variants, (v) =>
       Record.fromEntries(
-        Array.map(v.values, (value) => [value, toRule((v.styles as Record<string, any>)[value]?.[slot], states)])
+        Array.map(v.values, (value) => [
+          value,
+          getRule({ rule: (v.styles as Record<string, any>)[value]?.[slot], partStates: states })
+        ])
       )
     ),
     defaultVariants: Record.filterMap(def.variants, (v) =>
@@ -46,14 +64,20 @@ const recipeOf = (exportName: string, def: Recipe.Definition, slot: string): Css
     compoundVariants: Array.flatMap(def.compound, (c) =>
       Match.value(c[slot]).pipe(
         Match.when(undefined, () => []),
-        Match.orElse((rule) => [{ variants: c.when, style: toRule(rule, states) }])
+        Match.orElse((rule) => [{ variants: c.when, style: getRule({ rule, partStates: states }) }])
       )
     )
   }
 }
 
-const recipeOutput = (exportName: string, def: Recipe.Definition): Output => ({
-  recipes: Record.fromEntries(Array.map(def.slots, (slot) => [slot, recipeOf(exportName, def, slot)])),
+const getRecipeOutput = ({
+  exportName,
+  def
+}: {
+  readonly exportName: string
+  readonly def: Recipe.Definition
+}): Output => ({
+  recipes: Record.fromEntries(Array.map(def.slots, (slot) => [slot, getRecipe({ exportName, def, slot })])),
   recipesAt: "slots",
   runtime: {
     kit: def.kit.name,
@@ -79,7 +103,7 @@ export const getThemeSelector = ({ name, isDefault, mode }: GetThemeSelectorInpu
   )
 }
 
-const getPortableRecipes = (recipes: ReadonlyArray<unknown>) =>
+const getPortableRecipes = ({ recipes }: { readonly recipes: ReadonlyArray<unknown> }) =>
   recipes
     .filter((recipe) => isRecipeDefinition({ value: recipe }) && (recipe as Recipe.Definition).target !== Web.name)
     .map((recipe) => {
@@ -87,8 +111,8 @@ const getPortableRecipes = (recipes: ReadonlyArray<unknown>) =>
       return rest
     })
 
-const themeOutput = ({ recipes, ...theme }: Theme): Output => ({
-  runtime: { ...theme, recipes: getPortableRecipes(recipes ?? []) },
+const getThemeOutput = ({ recipes, ...theme }: Theme): Output => ({
+  runtime: { ...theme, recipes: getPortableRecipes({ recipes: recipes ?? [] }) },
   globals: [
     {
       kind: "global",
@@ -111,10 +135,10 @@ export const composeOutput = ({ value, exportName }: ComposeOutputInput): Output
     if (def.target !== undefined && def.target !== Web.name) {
       return undefined
     }
-    return recipeOutput(exportName, def)
+    return getRecipeOutput({ exportName, def })
   }
-  if (isTheme(value)) {
-    return themeOutput(value)
+  if (isTheme({ value })) {
+    return getThemeOutput(value as Theme)
   }
   return undefined
 }

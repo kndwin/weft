@@ -18,10 +18,10 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
 
 const palette = RadixColors as unknown as Record<string, Record<string, string>>
 
-const getRadixValues = (name: string, suffix: string): ReadonlyArray<string> =>
+const getRadixValues = ({ name, suffix }: { readonly name: string; readonly suffix: string }): ReadonlyArray<string> =>
   steps.map((step) => palette[`${name}${suffix}`]?.[`${name}${step}`] ?? "#000000")
 
-const getSuffix = (appearance: Appearance, p3: boolean) =>
+const getSuffix = ({ appearance, p3 }: { readonly appearance: Appearance; readonly p3: boolean }) =>
   `${Match.value(appearance).pipe(
     Match.when("dark", () => "Dark"),
     Match.orElse(() => "")
@@ -30,15 +30,21 @@ const getSuffix = (appearance: Appearance, p3: boolean) =>
     Match.orElse(() => "")
   )}`
 
-const getReferenceScales = (names: ReadonlyArray<string>, appearance: Appearance): Record<string, Scale> =>
+const getReferenceScales = ({
+  names,
+  appearance
+}: {
+  readonly names: ReadonlyArray<string>
+  readonly appearance: Appearance
+}): Record<string, Scale> =>
   Object.fromEntries(
     names.map((name) => [
       name,
-      getRadixValues(name, getSuffix(appearance, true)).map((value) => new Color(value).to("oklch"))
+      getRadixValues({ name, suffix: getSuffix({ appearance, p3: true }) }).map((value) => new Color(value).to("oklch"))
     ])
   )
 
-const toHex = (color: Color) => {
+const getHex = ({ color }: { readonly color: Color }) => {
   const hex = color.to("srgb").toString({ format: "hex" })
   return Match.value(hex.length).pipe(
     Match.when(4, () => `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}`),
@@ -46,7 +52,7 @@ const toHex = (color: Color) => {
   )
 }
 
-const getTextColor = (background: Color) => {
+const getTextColor = ({ background }: { readonly background: Color }) => {
   const white = new Color("oklch", [1, 0, 0])
   if (Math.abs(white.contrastAPCA(background)) < 40) {
     const [, chroma, hue] = background.coords
@@ -55,14 +61,14 @@ const getTextColor = (background: Color) => {
   return white
 }
 
-const getStep9Colors = (scale: Scale, base: Color): readonly [Color, Color] => {
+const getStep9Colors = ({ scale, base }: { readonly scale: Scale; readonly base: Color }): readonly [Color, Color] => {
   if (base.deltaEOK(scale[0]!) * 100 < 25) {
-    return [scale[8]!, getTextColor(scale[8]!)]
+    return [scale[8]!, getTextColor({ background: scale[8]! })]
   }
-  return [base, getTextColor(base)]
+  return [base, getTextColor({ background: base })]
 }
 
-const getButtonHoverColor = (source: Color, scale: Scale) => {
+const getButtonHoverColor = ({ source, scale }: { readonly source: Color; readonly scale: Scale }) => {
   const [lightness, chroma, hue] = source.coords
   const hover = new Color("oklch", [
     Match.value(lightness > 0.4).pipe(
@@ -86,16 +92,24 @@ const getButtonHoverColor = (source: Color, scale: Scale) => {
   return hover
 }
 
-const transposeProgressionStart = (to: number, values: ReadonlyArray<number>, curve: Easing) => {
+const getTransposedProgression = ({
+  to,
+  values,
+  curve
+}: {
+  readonly to: number
+  readonly values: ReadonlyArray<number>
+  readonly curve: Easing
+}) => {
   const ease = BezierEasing(...curve)
   const last = values.length - 1
   const diff = values[0]! - to
   return values.map((value, index) => value - diff * ease(1 - index / last))
 }
 
-const isGray = (name: string) => (grayScaleNames as ReadonlyArray<string>).includes(name)
+const isGray = ({ name }: { readonly name: string }) => (grayScaleNames as ReadonlyArray<string>).includes(name)
 
-const getMixRatio = (a: number, b: number, c: number) => {
+const getMixRatio = ({ a, b, c }: { readonly a: number; readonly b: number; readonly c: number }) => {
   const cosA = (b ** 2 + c ** 2 - a ** 2) / (2 * b * c)
   const cosB = (a ** 2 + c ** 2 - b ** 2) / (2 * a * c)
   const tanC1 = cosA / Math.sin(Math.acos(cosA))
@@ -103,21 +117,33 @@ const getMixRatio = (a: number, b: number, c: number) => {
   return Math.max(0, tanC1 / tanC2) * 0.5
 }
 
-const getClosestScales = (source: Color, scales: Record<string, Scale>) => {
+const getClosestScales = ({ source, scales }: { readonly source: Color; readonly scales: Record<string, Scale> }) => {
   const ranked = Object.entries(scales)
     .flatMap(([name, scale]) => scale.map((color) => ({ name, color, distance: source.deltaEOK(color) })))
     .toSorted((a, b) => a.distance - b.distance)
   const unique = ranked.filter((entry, index) => index === ranked.findIndex((other) => other.name === entry.name))
-  const allGray = unique.every((entry) => isGray(entry.name))
-  if (allGray || !isGray(unique[0]!.name)) {
+  const allGray = unique.every((entry) => isGray({ name: entry.name }))
+  if (allGray || !isGray({ name: unique[0]!.name })) {
     return unique
   }
-  return [unique[0]!, ...unique.slice(1).filter((entry) => !isGray(entry.name))]
+  return [unique[0]!, ...unique.slice(1).filter((entry) => !isGray({ name: entry.name }))]
 }
 
-const getScaleFromColor = (source: Color, scales: Record<string, Scale>, background: Color): Array<Color> => {
-  const [first, second] = getClosestScales(source, scales)
-  const ratio = getMixRatio(second!.distance, first!.distance, first!.color.deltaEOK(second!.color))
+const getScaleFromColor = ({
+  source,
+  scales,
+  background
+}: {
+  readonly source: Color
+  readonly scales: Record<string, Scale>
+  readonly background: Color
+}): Array<Color> => {
+  const [first, second] = getClosestScales({ source, scales })
+  const ratio = getMixRatio({
+    a: second!.distance,
+    b: first!.distance,
+    c: first!.color.deltaEOK(second!.color)
+  })
   const scaleA = scales[first!.name]!
   const scaleB = scales[second!.name]!
   const scale = steps.map((_, index) => new Color(Color.mix(scaleA[index]!, scaleB[index]!, ratio)).to("oklch"))
@@ -129,11 +155,11 @@ const getScaleFromColor = (source: Color, scales: Record<string, Scale>, backgro
   })
   const backgroundL = Math.max(0, Math.min(1, background.coords[0]))
   if (scale[0]!.coords[0] > 0.5) {
-    const lightness = transposeProgressionStart(
-      backgroundL,
-      [1, ...scale.map((color) => color.coords[0])],
-      lightModeEasing
-    ).slice(1)
+    const lightness = getTransposedProgression({
+      to: backgroundL,
+      values: [1, ...scale.map((color) => color.coords[0])],
+      curve: lightModeEasing
+    }).slice(1)
     scale.forEach((color, index) => {
       color.coords[0] = lightness[index]!
     })
@@ -154,11 +180,11 @@ const getScaleFromColor = (source: Color, scales: Record<string, Scale>, backgro
       Match.orElse(() => value)
     )
   ) as unknown as Easing
-  const lightness = transposeProgressionStart(
-    background.coords[0],
-    scale.map((color) => color.coords[0]),
-    ease
-  )
+  const lightness = getTransposedProgression({
+    to: background.coords[0],
+    values: scale.map((color) => color.coords[0]),
+    curve: ease
+  })
   scale.forEach((color, index) => {
     color.coords[0] = lightness[index]!
   })
@@ -171,32 +197,36 @@ export const getGeneratedScales = ({
   gray,
   background
 }: GetGeneratedScalesInput): GeneratedScales => {
-  const allScales = getReferenceScales([...grayScaleNames, ...accentScaleNames], appearance)
-  const grayScales = getReferenceScales(grayScaleNames, appearance)
+  const allScales = getReferenceScales({ names: [...grayScaleNames, ...accentScaleNames], appearance })
+  const grayScales = getReferenceScales({ names: grayScaleNames, appearance })
   const backgroundColor = new Color(background).to("oklch")
-  const grayScale = getScaleFromColor(new Color(gray).to("oklch"), grayScales, backgroundColor)
+  const grayScale = getScaleFromColor({
+    source: new Color(gray).to("oklch"),
+    scales: grayScales,
+    background: backgroundColor
+  })
   const accentBase = new Color(accent).to("oklch")
-  const accentBaseHex = toHex(accentBase)
+  const accentBaseHex = getHex({ color: accentBase })
   const accentScale = Match.value(accentBaseHex === "#000000" || accentBaseHex === "#ffffff").pipe(
     Match.when(true, () => grayScale.map((color) => color.clone())),
-    Match.orElse(() => getScaleFromColor(accentBase, allScales, backgroundColor))
+    Match.orElse(() => getScaleFromColor({ source: accentBase, scales: allScales, background: backgroundColor }))
   )
-  const [step9, contrast] = getStep9Colors(accentScale, accentBase)
+  const [step9, contrast] = getStep9Colors({ scale: accentScale, base: accentBase })
   accentScale[8] = step9
-  accentScale[9] = getButtonHoverColor(step9, accentScale)
+  accentScale[9] = getButtonHoverColor({ source: step9, scale: accentScale })
   const textChroma = Math.max(accentScale[8]!.coords[1], accentScale[7]!.coords[1])
   accentScale[10]!.coords[1] = Math.min(textChroma, accentScale[10]!.coords[1])
   accentScale[11]!.coords[1] = Math.min(textChroma, accentScale[11]!.coords[1])
   return {
-    accent: accentScale.map(toHex),
-    accentContrast: toHex(contrast),
-    gray: grayScale.map(toHex),
-    background: toHex(backgroundColor)
+    accent: accentScale.map((color) => getHex({ color })),
+    accentContrast: getHex({ color: contrast }),
+    gray: grayScale.map((color) => getHex({ color })),
+    background: getHex({ color: backgroundColor })
   }
 }
 
 export const getRadixScale = ({ name, appearance }: GetRadixScaleInput): ReadonlyArray<string> =>
-  getRadixValues(name, getSuffix(appearance, false))
+  getRadixValues({ name, suffix: getSuffix({ appearance, p3: false }) })
 
 export const getContrastColor = ({ color }: GetContrastColorInput): string =>
-  toHex(getTextColor(new Color(color).to("oklch")))
+  getHex({ color: getTextColor({ background: new Color(color).to("oklch") }) })

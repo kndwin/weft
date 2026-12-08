@@ -5,10 +5,13 @@ import type { Declaration, GetSlotDeclarationsInput, GetThemeRecipeInput, Look, 
 type Decl = Readonly<Record<string, unknown>>
 type Rule = Decl & { readonly states?: Readonly<Record<string, Decl>>; readonly media?: unknown }
 
-const getRuleDeclarations = (
-  rule: Rule | undefined,
-  states: Readonly<Record<string, boolean>>
-): ReadonlyArray<Declaration> => {
+const getRuleDeclarations = ({
+  rule,
+  states
+}: {
+  readonly rule: Rule | undefined
+  readonly states: Readonly<Record<string, boolean>>
+}): ReadonlyArray<Declaration> => {
   if (rule === undefined) {
     return []
   }
@@ -17,11 +20,15 @@ const getRuleDeclarations = (
   return [...Record.toEntries(decl), ...active.flatMap(([, stateDecl]) => Record.toEntries(stateDecl))]
 }
 
-const getSlotRules = (
-  definition: Definition,
-  slot: string,
-  props: Readonly<Record<string, unknown>>
-): ReadonlyArray<Rule | undefined> => {
+const getSlotRules = ({
+  definition,
+  slot,
+  props
+}: {
+  readonly definition: Definition
+  readonly slot: string
+  readonly props: Readonly<Record<string, unknown>>
+}): ReadonlyArray<Rule | undefined> => {
   const variantRules = Record.toEntries(definition.variants).map(
     ([name, variant]) =>
       (variant.styles as Readonly<Record<string, Readonly<Record<string, Rule>> | undefined>>)[
@@ -52,7 +59,7 @@ export const getSlotDeclarations = <Slot extends string, P>({
   return Record.fromEntries(
     definition.slots.map((slot) => [
       slot,
-      getSlotRules(definition, slot, given).flatMap((rule) => getRuleDeclarations(rule, active))
+      getSlotRules({ definition, slot, props: given }).flatMap((rule) => getRuleDeclarations({ rule, states: active }))
     ])
   ) as unknown as { readonly [S in Slot]: ReadonlyArray<Declaration> }
 }
@@ -65,7 +72,7 @@ export const getModeVars = ({ theme, mode }: Look): Vars => ({
   )
 })
 
-const getRecipeKey = (value: unknown): string => {
+const getRecipeKey = ({ value }: { readonly value: unknown }): string => {
   if (!Predicate.isObject(value)) {
     return ""
   }
@@ -74,8 +81,8 @@ const getRecipeKey = (value: unknown): string => {
 }
 
 export const getThemeRecipe = <R>({ recipe, theme }: GetThemeRecipeInput & { readonly recipe: R }): R => {
-  const key = getRecipeKey(recipe)
-  const found = (theme.recipes ?? []).find((candidate) => getRecipeKey(candidate) === key)
+  const key = getRecipeKey({ value: recipe })
+  const found = (theme.recipes ?? []).find((candidate) => getRecipeKey({ value: candidate }) === key)
   return Match.value(found).pipe(
     Match.when(undefined, (): unknown => recipe),
     Match.orElse((replacement): unknown => replacement)

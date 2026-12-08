@@ -1,7 +1,7 @@
 import { Array, Match } from "effect"
 import type { GetGridRowsInput, GridCell } from "./grid.schema.ts"
 
-const total = (row: ReadonlyArray<GridCell>) => row.reduce((sum, cell) => sum + cell.span, 0)
+const getTotal = ({ row }: { readonly row: ReadonlyArray<GridCell> }) => row.reduce((sum, cell) => sum + cell.span, 0)
 
 export const getGridRows = ({ items, columns, auto }: GetGridRowsInput) => {
   const count = Match.value(columns ?? "1").pipe(
@@ -25,10 +25,13 @@ export const getGridRows = ({ items, columns, auto }: GetGridRowsInput) => {
   )
   const rows = Array.reduce(cells, [] as ReadonlyArray<ReadonlyArray<GridCell>>, (acc, cell) => {
     const last = acc.at(-1) ?? []
-    return Match.value(acc.length > 0 && total(last) + cell.span <= count).pipe(
+    return Match.value(acc.length > 0 && getTotal({ row: last }) + cell.span <= count).pipe(
       Match.when(true, () => [...acc.slice(0, -1), [...last, cell]]),
       Match.orElse(() => [...acc, [cell]])
     )
   })
-  return rows.map((row) => ({ cells: row, rest: Array.makeBy(count, (index) => index).slice(0, count - total(row)) }))
+  return rows.map((row) => ({
+    cells: row,
+    rest: Array.makeBy(count, (index) => index).slice(0, count - getTotal({ row }))
+  }))
 }

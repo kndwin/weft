@@ -13,7 +13,15 @@ const numericDate = /^(\d{1,4})\s*([/.-])\s*(\d{1,4})\s*\2\s*(\d{1,4})(\.)?$/
 
 const sizeOf: Record<DatePart, number> = { year: 4, month: 2, day: 2 }
 
-const dateOf = (year: number, month: number, day: number): ParsedDateText =>
+const mapPartsToParsedDate = ({
+  year,
+  month,
+  day
+}: {
+  readonly year: number
+  readonly month: number
+  readonly day: number
+}): ParsedDateText =>
   DateTime.make({ year, month, day }).pipe(
     Option.filter((date) => {
       const parts = DateTime.toPartsUtc(date)
@@ -59,7 +67,7 @@ export const mapDateTextToIsoDate = ({ text, format }: MapDateTextToIsoDateInput
     Match.when({ trimmed: "" }, (): ParsedDateText => ({ _tag: "Empty" })),
     Match.when(
       ({ iso }) => iso !== null,
-      () => dateOf(Number(iso?.[1]), Number(iso?.[2]), Number(iso?.[3]))
+      () => mapPartsToParsedDate({ year: Number(iso?.[1]), month: Number(iso?.[2]), day: Number(iso?.[3]) })
     ),
     Match.when(
       ({ numeric }) => numeric === null || (numeric[5] !== undefined && numeric[2] !== "."),
@@ -75,7 +83,9 @@ export const mapDateTextToIsoDate = ({ text, format }: MapDateTextToIsoDateInput
       return Match.value(
         by.year.length === sizeOf.year && by.month.length <= sizeOf.month && by.day.length <= sizeOf.day
       ).pipe(
-        Match.when(true, () => dateOf(Number(by.year), Number(by.month), Number(by.day))),
+        Match.when(true, () =>
+          mapPartsToParsedDate({ year: Number(by.year), month: Number(by.month), day: Number(by.day) })
+        ),
         Match.orElse((): ParsedDateText => ({ _tag: "Invalid" }))
       )
     })

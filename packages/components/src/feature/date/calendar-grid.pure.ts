@@ -27,13 +27,21 @@ const steps: Record<Exclude<CalendarMove, "startOfWeek" | "endOfWeek">, Partial<
   nextYear: { years: 1 }
 }
 
-const weekStartOf = (locale: string | undefined) =>
+const getWeekStart = ({ locale }: { readonly locale: string | undefined }) =>
   Match.value(locale === undefined || locale === "en-US").pipe(
     Match.when(true, () => 0 as const),
     Match.orElse(() => 1 as const)
   )
 
-const clamp = (date: string, min: string | undefined, max: string | undefined) => {
+const getClampedDate = ({
+  date,
+  min,
+  max
+}: {
+  readonly date: string
+  readonly min: string | undefined
+  readonly max: string | undefined
+}) => {
   const lower = Match.value(min !== undefined && date < min).pipe(
     Match.when(true, () => min ?? date),
     Match.orElse(() => date)
@@ -51,7 +59,7 @@ export const getShiftedMonth = ({ month, months }: GetShiftedMonthInput) =>
 
 export const getCalendarMoveTarget = ({ date, move, locale, min, max }: GetCalendarMoveTargetInput) => {
   const day = DateTime.makeUnsafe(date)
-  const weekStartsOn = weekStartOf(locale)
+  const weekStartsOn = getWeekStart({ locale })
   const raw = DateTime.formatIsoDateUtc(
     Match.value(move).pipe(
       Match.when("startOfWeek", () => DateTime.startOf(day, "week", { weekStartsOn })),
@@ -59,7 +67,7 @@ export const getCalendarMoveTarget = ({ date, move, locale, min, max }: GetCalen
       Match.orElse((step) => DateTime.add(day, steps[step]))
     )
   )
-  const clamped = clamp(raw, min, max)
+  const clamped = getClampedDate({ date: raw, min, max })
   return Match.value(isDateOutOfRange({ date: clamped, min, max })).pipe(
     Match.when(true, () => date),
     Match.orElse(() => clamped)
@@ -72,7 +80,7 @@ export const getCalendarTabStop = ({ month, candidates, min, max }: GetCalendarT
     (candidate): candidate is string =>
       candidate !== null && isSameMonth({ date: candidate, month }) && !isDateOutOfRange({ date: candidate, min, max })
   )
-  const fallback = clamp(getMonthStart({ date: month }), min, max)
+  const fallback = getClampedDate({ date: getMonthStart({ date: month }), min, max })
   return Option.getOrElse(inMonth, () => fallback)
 }
 

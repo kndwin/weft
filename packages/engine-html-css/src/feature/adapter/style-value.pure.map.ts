@@ -3,18 +3,21 @@ import type { MapDeclToCssInput, MapStyleValueToCssInput } from "./adapter.schem
 
 type Tagged = { readonly _tag: string } & Readonly<Record<string, any>>
 
-const isTagged = (value: unknown): value is Tagged =>
+const isTagged = ({ value }: { readonly value: unknown }): boolean =>
   Predicate.isObject(value) && Predicate.isString((value as { readonly _tag?: unknown })._tag)
 
-const print = (value: unknown): string =>
+const getCss = ({ value }: { readonly value: unknown }): string =>
   Match.value(value).pipe(
     Match.when(Predicate.isString, (s) => s),
     Match.when(Predicate.isNumber, (n) => String(n)),
-    Match.when(isTagged, printTagged),
+    Match.when(
+      (candidate: unknown): candidate is Tagged => isTagged({ value: candidate }),
+      (tagged) => getTaggedCss({ value: tagged })
+    ),
     Match.orElse(() => String(value))
   )
 
-const printTagged = (value: Tagged): string =>
+const getTaggedCss = ({ value }: { readonly value: Tagged }): string =>
   Match.value(value._tag).pipe(
     Match.when("Px", () =>
       Match.value(value.value).pipe(
@@ -30,19 +33,22 @@ const printTagged = (value: Tagged): string =>
     Match.when("Var", () =>
       Match.value(value.fallback).pipe(
         Match.when(undefined, () => `var(--${value.name})`),
-        Match.orElse((fallback) => `var(--${value.name}, ${print(fallback)})`)
+        Match.orElse((fallback) => `var(--${value.name}, ${getCss({ value: fallback })})`)
       )
     ),
-    Match.when("Calc", () => `calc(${Array.map(value.value as ReadonlyArray<unknown>, print).join(" ")})`),
+    Match.when(
+      "Calc",
+      () => `calc(${Array.map(value.value as ReadonlyArray<unknown>, (part) => getCss({ value: part })).join(" ")})`
+    ),
     Match.when("Scale", () => `scale(${value.value})`),
-    Match.when("Translate", () => `translate(${print(value.x)}, ${print(value.y)})`),
-    Match.when("TranslateX", () => `translateX(${print(value.value)})`),
-    Match.when("TranslateY", () => `translateY(${print(value.value)})`),
-    Match.when("ClipInset", () => `inset(${print(value.value)})`),
-    Match.orElse(() => printGrid(value))
+    Match.when("Translate", () => `translate(${getCss({ value: value.x })}, ${getCss({ value: value.y })})`),
+    Match.when("TranslateX", () => `translateX(${getCss({ value: value.value })})`),
+    Match.when("TranslateY", () => `translateY(${getCss({ value: value.value })})`),
+    Match.when("ClipInset", () => `inset(${getCss({ value: value.value })})`),
+    Match.orElse(() => getGridCss({ value }))
   )
 
-const printGrid = (value: Tagged): string =>
+const getGridCss = ({ value }: { readonly value: Tagged }): string =>
   Match.value(value._tag).pipe(
     Match.when("TransitionProperty", () => (value.value as ReadonlyArray<string>).join(", ")),
     Match.when("GridAreas", () =>
@@ -50,24 +56,29 @@ const printGrid = (value: Tagged): string =>
     ),
     Match.when("GridSpan", () => `span ${value.value}`),
     Match.when("GridLine", () => `${value.start} / ${value.end}`),
-    Match.when("GridTemplate", () => Array.map(value.value as ReadonlyArray<unknown>, print).join(" ")),
-    Match.when("MinMax", () => `minmax(${print(value.min)}, ${print(value.max)})`),
-    Match.when("Min", () => `min(${Array.map(value.value as ReadonlyArray<unknown>, print).join(", ")})`),
-    Match.when("Repeat", () => `repeat(${value.count}, ${print(value.value)})`),
+    Match.when("GridTemplate", () =>
+      Array.map(value.value as ReadonlyArray<unknown>, (part) => getCss({ value: part })).join(" ")
+    ),
+    Match.when("MinMax", () => `minmax(${getCss({ value: value.min })}, ${getCss({ value: value.max })})`),
+    Match.when(
+      "Min",
+      () => `min(${Array.map(value.value as ReadonlyArray<unknown>, (part) => getCss({ value: part })).join(", ")})`
+    ),
+    Match.when("Repeat", () => `repeat(${value.count}, ${getCss({ value: value.value })})`),
     Match.when("ScrollbarColor", () => `${value.thumb} ${value.track}`),
     Match.when(
       "LinearGradient",
       () => `linear-gradient(${[value.direction, ...(value.stops as ReadonlyArray<string>)].join(", ")})`
     ),
-    Match.orElse(() => print(value.value))
+    Match.orElse(() => getCss({ value: value.value }))
   )
 
-export const mapStyleValueToCss = ({ value }: MapStyleValueToCssInput): string => print(value)
+export const mapStyleValueToCss = ({ value }: MapStyleValueToCssInput): string => getCss({ value })
 
 export const mapDeclToCss = ({ decl }: MapDeclToCssInput): Readonly<Record<string, unknown>> =>
   Record.map(decl, (value) =>
-    Match.value(isTagged(value)).pipe(
-      Match.when(true, () => print(value)),
+    Match.value(isTagged({ value })).pipe(
+      Match.when(true, () => getCss({ value })),
       Match.orElse(() => value)
     )
   )

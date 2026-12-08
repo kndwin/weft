@@ -3,19 +3,19 @@ import type { MapGlobToRegExpInput } from "./vite.schema.ts"
 
 const anyFolders = "@@ANY@@"
 
-const escape = (text: string) => text.replace(/[.+^${}()|[\]\\]/g, "\\$&")
+const mapTextToEscaped = ({ text }: { readonly text: string }) => text.replace(/[.+^${}()|[\]\\]/g, "\\$&")
 
-const mapSegment = (segment: string) =>
+const mapSegmentToPattern = ({ segment }: { readonly segment: string }) =>
   Match.value(segment).pipe(
     Match.when("**", () => anyFolders),
-    Match.orElse((plain) => escape(plain).replace(/\*/g, "[^/]*").replace(/\?/g, "[^/]"))
+    Match.orElse((plain) => mapTextToEscaped({ text: plain }).replace(/\*/g, "[^/]*").replace(/\?/g, "[^/]"))
   )
 
 export const mapGlobToRegExp = ({ glob }: MapGlobToRegExpInput) =>
   new RegExp(
     `^${glob
       .split("/")
-      .map(mapSegment)
+      .map((segment) => mapSegmentToPattern({ segment }))
       .join("/")
       .replaceAll(`${anyFolders}/`, "(?:.*/)?")
       .replace(new RegExp(`/${anyFolders}$`), "(?:/.*)?")}$`

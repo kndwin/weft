@@ -20,7 +20,7 @@ import {
 } from "../content/system.schema.ts"
 import type { GetPageAreaInput, GetPageInput, GetPageRouteInput } from "./app.schema.ts"
 
-const getLegacySystemId = (slug: LegacySystemSlug) =>
+const getLegacySystemId = ({ slug }: { readonly slug: LegacySystemSlug }) =>
   Match.value(slug).pipe(
     Match.when("values", () => "tokens"),
     Match.when("composition", () => "system"),
@@ -29,7 +29,7 @@ const getLegacySystemId = (slug: LegacySystemSlug) =>
     Match.orElse(() => "platforms")
   )
 
-const getEngineId = (slug: EngineSlug) =>
+const getEngineId = ({ slug }: { readonly slug: EngineSlug }) =>
   Match.value(slug).pipe(
     Match.when("html-css", () => "platforms-web"),
     Match.when("html-css-adapters", () => "platforms-web-adapters"),
@@ -58,11 +58,11 @@ export const getPageId = ({ route }: GetPageInput): string =>
     System: () => "system",
     SystemPage: ({ params }) =>
       Match.value(params.id).pipe(
-        Match.when(Schema.is(LegacySystemSlugSchema), (slug) => getLegacySystemId(slug)),
+        Match.when(Schema.is(LegacySystemSlugSchema), (slug) => getLegacySystemId({ slug })),
         Match.orElse((id) => `system-${id}`)
       ),
     Engines: () => "platforms",
-    EnginePage: ({ params }) => getEngineId(params.id),
+    EnginePage: ({ params }) => getEngineId({ slug: params.id }),
     Loom: () => "loom",
     LoomPage: ({ params }) => `loom-${params.id}`,
     NotFound: () => ""

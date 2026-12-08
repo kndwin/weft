@@ -21,14 +21,15 @@ const skipped = [
   "shadowRadius"
 ]
 
-const toKebab = (name: string) => name.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
+const getKebab = ({ name }: { readonly name: string }) =>
+  name.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
 
-const toRgba = (hex: string, opacity: number) => {
+const getRgba = ({ hex, opacity }: { readonly hex: string; readonly opacity: number }) => {
   const [r = 0, g = 0, b = 0] = [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16))
   return `rgba(${r}, ${g}, ${b}, ${opacity})`
 }
 
-const toValue = (name: string, value: unknown) =>
+const getCssValue = ({ name, value }: { readonly name: string; readonly value: unknown }) =>
   Match.value(value).pipe(
     Match.when(Predicate.isNumber, (n) =>
       Match.value(unitless.includes(name)).pipe(
@@ -55,14 +56,11 @@ export const mapNativeStyleToCss = ({ style }: MapNativeStyleToCssInput): string
   const declarations = Object.entries(style)
     .flatMap(([name, value]) => (axes[name] ?? [name]).map((side) => [side, value] as const))
     .filter(([name, value]) => value !== undefined && !skipped.includes(name))
-    .map(([name, value]) => `${toKebab(name)}:${toValue(name, value)}`)
+    .map(([name, value]) => `${getKebab({ name })}:${getCssValue({ name, value })}`)
   const offset = style["shadowOffset"] as { readonly width: number; readonly height: number } | undefined
   const shadow = Match.value(Predicate.isString(style["shadowColor"]) && offset !== undefined).pipe(
     Match.when(true, () => [
-      `box-shadow:${offset?.width ?? 0}px ${offset?.height ?? 0}px ${String(style["shadowRadius"] ?? 0)}px ${toRgba(
-        String(style["shadowColor"]),
-        Number(style["shadowOpacity"] ?? 1)
-      )}`
+      `box-shadow:${offset?.width ?? 0}px ${offset?.height ?? 0}px ${String(style["shadowRadius"] ?? 0)}px ${getRgba({ hex: String(style["shadowColor"]), opacity: Number(style["shadowOpacity"] ?? 1) })}`
     ]),
     Match.orElse(() => [])
   )
@@ -71,30 +69,43 @@ export const mapNativeStyleToCss = ({ style }: MapNativeStyleToCssInput): string
 
 const isChildSpecimen = Schema.is(ChildSpecimenSchema)
 
-const isNamedChild = (value: unknown, renderers: Readonly<Record<string, RendererName>>): value is ChildSpecimen =>
-  isChildSpecimen(value) && renderers[value.component] !== undefined
+const isNamedChild = ({
+  value,
+  renderers
+}: {
+  readonly value: unknown
+  readonly renderers: Readonly<Record<string, RendererName>>
+}): boolean => isChildSpecimen(value) && renderers[value.component] !== undefined
 
-const hasNamedChild = (value: unknown, renderers: Readonly<Record<string, RendererName>>): boolean =>
-  Array.isArray(value) && value.some((item) => isNamedChild(item, renderers))
+const hasNamedChild = ({
+  value,
+  renderers
+}: {
+  readonly value: unknown
+  readonly renderers: Readonly<Record<string, RendererName>>
+}): boolean => Array.isArray(value) && value.some((item) => isNamedChild({ value: item, renderers }))
 
-const getChildRenderers = (
-  value: unknown,
-  renderers: Readonly<Record<string, RendererName>>
-): ReadonlyArray<RendererName> =>
+const getChildRenderers = ({
+  value,
+  renderers
+}: {
+  readonly value: unknown
+  readonly renderers: Readonly<Record<string, RendererName>>
+}): ReadonlyArray<RendererName> =>
   Match.value(value).pipe(
     Match.when(
-      (v: unknown) => isNamedChild(v, renderers),
+      (v: unknown) => isNamedChild({ value: v, renderers }),
       (child) => [
         renderers[(child as ChildSpecimen).component] as RendererName,
-        ...getChildRenderers((child as ChildSpecimen).props, renderers)
+        ...getChildRenderers({ value: (child as ChildSpecimen).props, renderers })
       ]
     ),
     Match.when(
       (v: unknown) => Array.isArray(v),
-      (items) => (items as ReadonlyArray<unknown>).flatMap((item) => getChildRenderers(item, renderers))
+      (items) => (items as ReadonlyArray<unknown>).flatMap((item) => getChildRenderers({ value: item, renderers }))
     ),
     Match.when(Predicate.isObject, (object) =>
-      Object.values(object).flatMap((item) => getChildRenderers(item, renderers))
+      Object.values(object).flatMap((item) => getChildRenderers({ value: item, renderers }))
     ),
     Match.orElse(() => [])
   )
@@ -103,7 +114,7 @@ export const mapValueToSource = ({ value, renderers = {}, indent = "" }: MapValu
   Match.value(value).pipe(
     Match.when(Match.string, (text) => JSON.stringify(text)),
     Match.when(
-      (v: unknown) => isNamedChild(v, renderers),
+      (v: unknown) => isNamedChild({ value: v, renderers }),
       (child) =>
         `${renderers[(child as ChildSpecimen).component]?.component ?? ""}(h, look, ${mapValueToSource({
           value: (child as ChildSpecimen).props,
@@ -112,7 +123,7 @@ export const mapValueToSource = ({ value, renderers = {}, indent = "" }: MapValu
         })})`
     ),
     Match.when(
-      (v: unknown) => hasNamedChild(v, renderers),
+      (v: unknown) => hasNamedChild({ value: v, renderers }),
       (items) =>
         `[\n${(items as ReadonlyArray<unknown>)
           .map((item) => `${indent}  ${mapValueToSource({ value: item, renderers, indent: `${indent}  ` })}`)
@@ -124,7 +135,7 @@ export const mapValueToSource = ({ value, renderers = {}, indent = "" }: MapValu
         `[${(items as ReadonlyArray<unknown>).map((item) => mapValueToSource({ value: item, renderers, indent })).join(", ")}]`
     ),
     Match.when(Predicate.isObject, (object) =>
-      Match.value(Object.values(object).some((entry) => hasNamedChild(entry, renderers))).pipe(
+      Match.value(Object.values(object).some((entry) => hasNamedChild({ value: entry, renderers }))).pipe(
         Match.when(
           true,
           () =>
@@ -168,24 +179,29 @@ export const mapScreenSourceToCode = ({ source }: MapScreenSourceToCodeInput): s
     )
     .replaceAll(/"@weft\/components\/(?:layout\/)?([a-z-]+?)(?:-tui|-native)?"/g, '"@/components/ui/$1"')
 
-const getEntries = (value: unknown): ReadonlyArray<readonly [string, unknown]> =>
+const getEntries = ({ value }: { readonly value: unknown }): ReadonlyArray<readonly [string, unknown]> =>
   Match.value(value).pipe(
     Match.when(Predicate.isObject, (object) => Object.entries(object)),
     Match.orElse(() => [])
   )
 
-const mapCallToSource = (
-  call: string,
-  value: unknown,
-  renderers: Readonly<Record<string, RendererName>>,
-  indent: string
-) => {
+const mapCallToSource = ({
+  call,
+  value,
+  renderers,
+  indent
+}: {
+  readonly call: string
+  readonly value: unknown
+  readonly renderers: Readonly<Record<string, RendererName>>
+  readonly indent: string
+}) => {
   const line = `${indent}${call}(h, look, ${mapValueToSource({ value, renderers, indent })}),`
   return Match.value(line.length > 80 && typeof value === "object" && value !== null && !Array.isArray(value)).pipe(
     Match.when(true, () =>
       [
         `${indent}${call}(h, look, {`,
-        ...getEntries(value)
+        ...getEntries({ value })
           .filter(([, entry]) => entry !== undefined)
           .map(
             ([key, entry]) =>
@@ -226,7 +242,7 @@ export const mapSpecimensToSource = ({
   )
   return [
     host.import,
-    ...[{ component, module }, ...getChildRenderers(specimens, renderers)]
+    ...[{ component, module }, ...getChildRenderers({ value: specimens, renderers })]
       .filter((renderer, index, all) => all.findIndex((other) => other.component === renderer.component) === index)
       .map((renderer) => `import { ${renderer.component} } from "@/components/ui/${renderer.module}"`),
     'import { LookSchema } from "@weft/design-system/resolve-schema"',
@@ -243,7 +259,7 @@ export const mapSpecimensToSource = ({
     "    const { look } = h.props",
     `    return ${host.root}.children(`,
     ...specimens
-      .map((specimen) => mapCallToSource(component, specimen, renderers, "      "))
+      .map((specimen) => mapCallToSource({ call: component, value: specimen, renderers, indent: "      " }))
       .map((line, index, all) =>
         Match.value(index === all.length - 1).pipe(
           Match.when(true, () => line.replace(/,$/, "")),

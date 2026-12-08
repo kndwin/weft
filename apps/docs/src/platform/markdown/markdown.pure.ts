@@ -36,10 +36,10 @@ import type {
   MarkdownFile
 } from "./markdown.schema.ts"
 
-const getSectionMarkdown = (section: ContentSection, level = "##") =>
+const getSectionMarkdown = ({ section, level = "##" }: { readonly section: ContentSection; readonly level?: string }) =>
   [`${level} ${section.heading}`, ...Array.map(section.blocks, (block) => mapBlockToMarkdown({ block }))].join("\n\n")
 
-const getExamplesMarkdown = (page: Page) =>
+const getExamplesMarkdown = ({ page }: { readonly page: Page }) =>
   Array.map(
     Array.filter(examples, (example) => example.page === page.id),
     (example) =>
@@ -48,12 +48,12 @@ const getExamplesMarkdown = (page: Page) =>
       })}`
   )
 
-const getTokensMarkdown = () => {
-  const vars = getThemeVars({ theme: themes[0]!, mode: "light" })
+const getTokensMarkdown = ({ theme }: { readonly theme: (typeof themes)[number] }) => {
+  const vars = getThemeVars({ theme, mode: "light" })
   return Record.toEntries(manifest.tokens).map(([group, tokens]) =>
     [
       `## ${group}`,
-      `Kind: ${tokens.kind}. Values are ${themes[0]!.name}'s, in light mode.`,
+      `Kind: ${tokens.kind}. Values are ${theme.name}'s, in light mode.`,
       "| Token | CSS variable | Value |\n| :-- | :-- | :-- |",
       ...tokens.keys.map((key) => {
         const name = `--${tokens.prefix}-${key.replaceAll(".", "_")}`
@@ -63,18 +63,18 @@ const getTokensMarkdown = () => {
   )
 }
 
-const getSystemMarkdown = (page: Page): ReadonlyArray<string> => {
+const getSystemMarkdown = ({ page }: { readonly page: Page }): ReadonlyArray<string> => {
   const { notice, sections } = systemPages[page.system ?? "overview"]
   return [
     ...Match.value(notice).pipe(
       Match.when(undefined, () => []),
       Match.orElse((block) => [mapBlockToMarkdown({ block })])
     ),
-    ...sections.map((section) => getSectionMarkdown(section))
+    ...sections.map((section) => getSectionMarkdown({ section }))
   ]
 }
 
-const getBodyMarkdown = (page: Page): ReadonlyArray<string> =>
+const getBodyMarkdown = ({ page }: { readonly page: Page }): ReadonlyArray<string> =>
   Match.value(page.id).pipe(
     Match.when("introduction", () => [
       `**${heroTagline}**`,
@@ -83,11 +83,11 @@ const getBodyMarkdown = (page: Page): ReadonlyArray<string> =>
     Match.when("get-started", () => [
       mapBlockToMarkdown({ block: getStartedNotice }),
       ...getStartedSteps.map((step, index) =>
-        getSectionMarkdown({ heading: `${index + 1}. ${step.heading}`, blocks: step.blocks })
+        getSectionMarkdown({ section: { heading: `${index + 1}. ${step.heading}`, blocks: step.blocks } })
       )
     ]),
     Match.when("theming", () => [
-      ...themingSections.map((section) => getSectionMarkdown(section)),
+      ...themingSections.map((section) => getSectionMarkdown({ section })),
       [
         "## Themes",
         themesIntro,
@@ -101,33 +101,35 @@ const getBodyMarkdown = (page: Page): ReadonlyArray<string> =>
         )
       ].join("\n\n")
     ]),
-    Match.when("llms", () => llmsSections.map((section) => getSectionMarkdown(section))),
-    Match.when("tokens", getTokensMarkdown),
+    Match.when("llms", () => llmsSections.map((section) => getSectionMarkdown({ section }))),
+    Match.when("tokens", () => getTokensMarkdown({ theme: themes[0]! })),
     Match.orElse(() =>
       Match.value(page.area).pipe(
-        Match.when("System", () => getSystemMarkdown(page)),
-        Match.when("Platforms", () => getSystemMarkdown(page)),
+        Match.when("System", () => getSystemMarkdown({ page })),
+        Match.when("Platforms", () => getSystemMarkdown({ page })),
         Match.when("Components", () => [
-          ["## Examples", ...getExamplesMarkdown(page)].join("\n\n"),
-          getSectionMarkdown(getInstallationSection({ page })),
-          ...getLoomSection({ page }).map((section) => getSectionMarkdown(section)),
+          ["## Examples", ...getExamplesMarkdown({ page })].join("\n\n"),
+          getSectionMarkdown({ section: getInstallationSection({ page }) }),
+          ...getLoomSection({ page }).map((section) => getSectionMarkdown({ section })),
           getSectionMarkdown({
-            heading: "React",
-            blocks: getReactSections({ page }).flatMap((section) => section.blocks)
+            section: {
+              heading: "React",
+              blocks: getReactSections({ page }).flatMap((section) => section.blocks)
+            }
           })
         ]),
-        Match.orElse(() => [["## Examples", ...getExamplesMarkdown(page)].join("\n\n")])
+        Match.orElse(() => [["## Examples", ...getExamplesMarkdown({ page })].join("\n\n")])
       )
     )
   )
 
-const getSystemPath = (page: Page) =>
+const getSystemPath = ({ page }: { readonly page: Page }) =>
   Match.value(page.system ?? "overview").pipe(
     Match.when("overview", () => "/system"),
     Match.orElse((slug) => `/system/${slug}`)
   )
 
-const getPlatformPath = (page: Page) =>
+const getPlatformPath = ({ page }: { readonly page: Page }) =>
   Match.value(page.system ?? "platforms").pipe(
     Match.when("platforms", () => "/platforms"),
     Match.orElse((slug) => `/platforms/${slug}`)
@@ -137,8 +139,8 @@ export const getPagePath = ({ page }: GetPageMarkdownInput): string =>
   Match.value(page.area).pipe(
     Match.when("Components", () => `/components/${page.id}`),
     Match.when("Templates", () => `/templates/${page.id}`),
-    Match.when("System", () => getSystemPath(page)),
-    Match.when("Platforms", () => getPlatformPath(page)),
+    Match.when("System", () => getSystemPath({ page })),
+    Match.when("Platforms", () => getPlatformPath({ page })),
     Match.orElse(() =>
       Match.value(page.id).pipe(
         Match.when("introduction", () => "/"),
@@ -160,7 +162,7 @@ export const getPageMarkdown = ({ page }: GetPageMarkdownInput): string =>
       Match.orElse(() => page.title)
     )}`,
     page.lead,
-    ...getBodyMarkdown(page)
+    ...getBodyMarkdown({ page })
   ].join("\n\n") + "\n"
 
 export const getLlmsIndex = ({ pages }: GetMarkdownFilesInput): string =>
@@ -189,10 +191,10 @@ export const getSitemap = ({ pages }: GetMarkdownFilesInput): string =>
     "</urlset>"
   ].join("\n") + "\n"
 
-const escapeAttribute = (text: string) =>
+const getEscapedAttribute = ({ text }: { readonly text: string }) =>
   text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
 
-const getShellPath = (path: string) =>
+const getShellPath = ({ path }: { readonly path: string }) =>
   Match.value(path).pipe(
     Match.when("/", () => "/index.html"),
     Match.orElse((route) => `${route}.html`)
@@ -205,9 +207,9 @@ export const getPageTitle = ({ page }: GetPageMarkdownInput): string =>
   )
 
 export const getPageShell = ({ page, shell }: GetPageShellInput): string => {
-  const title = escapeAttribute(getPageTitle({ page }))
-  const description = escapeAttribute(page.lead)
-  const site = escapeAttribute(siteDescription)
+  const title = getEscapedAttribute({ text: getPageTitle({ page }) })
+  const description = getEscapedAttribute({ text: page.lead })
+  const site = getEscapedAttribute({ text: siteDescription })
   return shell
     .replace(
       `<title>${siteTitle}</title>`,
@@ -223,7 +225,10 @@ export const getNotFoundShell = ({ shell }: GetNotFoundShellInput): string =>
       `<title>${siteTitle}</title>`,
       `<title>${notFoundTitle}</title>\n    <meta name="robots" content="noindex" />`
     )
-    .replaceAll(`content="${escapeAttribute(siteDescription)}"`, `content="${escapeAttribute(notFoundDescription)}"`)
+    .replaceAll(
+      `content="${getEscapedAttribute({ text: siteDescription })}"`,
+      `content="${getEscapedAttribute({ text: notFoundDescription })}"`
+    )
     .replace(
       `<meta property="og:title" content="${siteTitle}" />`,
       `<meta property="og:title" content="${notFoundTitle}" />`
@@ -236,7 +241,10 @@ export const getShellFiles = ({ pages, shell }: GetShellFilesInput): ReadonlyArr
   { path: "/sitemap.xml", content: getSitemap({ pages }) },
   { path: "/404.html", content: getNotFoundShell({ shell }) },
   { path: "/_redirects", content: getRedirectsFile({ redirects }) },
-  ...pages.map((page) => ({ path: getShellPath(getPagePath({ page })), content: getPageShell({ page, shell }) }))
+  ...pages.map((page) => ({
+    path: getShellPath({ path: getPagePath({ page }) }),
+    content: getPageShell({ page, shell })
+  }))
 ]
 
 export const getMarkdownFiles = ({ pages }: GetMarkdownFilesInput): ReadonlyArray<MarkdownFile> => [

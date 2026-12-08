@@ -2,10 +2,19 @@ import { Match } from "effect"
 import { siteUrl } from "../content/site.constant.ts"
 import type { MapBlockToMarkdownInput } from "./markdown.schema.ts"
 
-const getFence = (code: string) => "`".repeat(Math.max(3, ...[...code.matchAll(/`+/g)].map((m) => m[0].length + 1)))
+const getFence = ({ code }: { readonly code: string }) =>
+  "`".repeat(Math.max(3, ...[...code.matchAll(/`+/g)].map((m) => m[0].length + 1)))
 
-const getCodeMarkdown = (code: string, title: string | undefined, language: string | undefined) => {
-  const fence = getFence(code)
+const getCodeMarkdown = ({
+  code,
+  title,
+  language
+}: {
+  readonly code: string
+  readonly title: string | undefined
+  readonly language: string | undefined
+}) => {
+  const fence = getFence({ code })
   const info = [
     Match.value(language).pipe(
       Match.when("shell", () => "bash"),
@@ -24,7 +33,7 @@ export const mapBlockToMarkdown = ({ block }: MapBlockToMarkdownInput): string =
   Match.value(block).pipe(
     Match.tag("Text", ({ text }) => text),
     Match.tag("Notice", ({ text }) => `> ${text}`),
-    Match.tag("Code", ({ code, title, language }) => getCodeMarkdown(code, title, language)),
+    Match.tag("Code", ({ code, title, language }) => getCodeMarkdown({ code, title, language })),
     Match.tag("Entries", ({ entries }) =>
       entries
         .map((entry) =>
@@ -33,7 +42,7 @@ export const mapBlockToMarkdown = ({ block }: MapBlockToMarkdownInput): string =
             entry.text,
             ...Match.value(entry.code).pipe(
               Match.when(undefined, () => []),
-              Match.orElse((code) => [getCodeMarkdown(code, undefined, entry.language)])
+              Match.orElse((code) => [getCodeMarkdown({ code, title: undefined, language: entry.language })])
             )
           ].join("\n\n")
         )

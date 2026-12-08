@@ -26,7 +26,7 @@ export const getIsSketch = ({ path }: IsSketchInput): boolean => /\.sketch\.loom
 
 export const getIsLoomFile = ({ path }: IsLoomFileInput): boolean => /\.loom\.tsx?$/.test(path)
 
-const configImport = (config: string | null) =>
+const getConfigImport = ({ config }: { readonly config: string | null }) =>
   Match.value(config).pipe(
     Match.when(null, () => "const config = { themes: [], loom: {} }"),
     Match.orElse((path) => `import config from ${JSON.stringify(`/@fs${path}`)}`)
@@ -40,7 +40,7 @@ export const getEntrySource = ({ config, files }: GetEntrySourceInput) =>
     `import { App } from "@weft/loom/app"`,
     `import { LoomRoute } from "@weft/loom/route"`,
     `import { LoomRegistry } from "@weft/loom/canvas"`,
-    configImport(config),
+    getConfigImport({ config }),
     ...files.map((file, index) => `import * as loom${index} from ${JSON.stringify(`/@fs${file.path}`)}`),
     `const sources = [`,
     ...files.map(

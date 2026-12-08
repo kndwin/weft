@@ -31,40 +31,57 @@ export interface ControlOption {
   readonly getVars: (mode: Mode) => Vars
 }
 
-const getVarName = (ref: string) => ref.slice(4, -1)
+const getVarName = ({ ref }: { readonly ref: string }) => ref.slice(4, -1)
 
-const getRefs = (group: object): ReadonlyArray<string> => Array.filter(Record.values(group), Predicate.isString)
+const getRefs = ({ group }: { readonly group: object }): ReadonlyArray<string> =>
+  Array.filter(Record.values(group), Predicate.isString)
 
-const getLightVars = (theme: ThemeData) => getThemeVars({ theme, mode: "light" })
+const getLightVars = ({ theme }: { readonly theme: ThemeData }) => getThemeVars({ theme, mode: "light" })
 
-const getGroupVars = (vars: Vars, group: object): Vars =>
-  Record.fromEntries(Array.map(getRefs(group), (ref) => [getVarName(ref), vars[getVarName(ref)] ?? ""]))
+const getGroupVars = ({ vars, group }: { readonly vars: Vars; readonly group: object }): Vars =>
+  Record.fromEntries(Array.map(getRefs({ group }), (ref) => [getVarName({ ref }), vars[getVarName({ ref })] ?? ""]))
 
-const getFontLabel = (theme: ThemeData, ref: string) =>
-  (getLightVars(theme)[getVarName(ref)] ?? "").split(",")[0]!.replaceAll('"', "")
+const getFontLabel = ({ theme, ref }: { readonly theme: ThemeData; readonly ref: string }) =>
+  (getLightVars({ theme })[getVarName({ ref })] ?? "").split(",")[0]!.replaceAll('"', "")
 
-const accentStep = (step: number) => getVarName(Accent({ value: step as 1 }))
-const grayStep = (step: number) => getVarName(Gray({ value: step as 1 }))
+const getAccentStep = ({ step }: { readonly step: number }) => getVarName({ ref: Accent({ value: step as 1 }) })
+const getGrayStep = ({ step }: { readonly step: number }) => getVarName({ ref: Gray({ value: step as 1 }) })
 
-const composeScaleVars = (
-  getStepVar: (step: number) => string,
-  values: ReadonlyArray<string>,
-  contrast?: string
-): Vars =>
+const composeScaleVars = ({
+  getStepVar,
+  values,
+  contrast
+}: {
+  readonly getStepVar: (step: number) => string
+  readonly values: ReadonlyArray<string>
+  readonly contrast?: string
+}): Vars =>
   Record.fromEntries([
     ...values.map((value, index) => [getStepVar(index + 1), value] as const),
     ...Match.value(contrast).pipe(
       Match.when(undefined, () => []),
-      Match.orElse((color) => [[getVarName(Accent({ value: "contrast" })), color] as const])
+      Match.orElse((color) => [[getVarName({ ref: Accent({ value: "contrast" }) }), color] as const])
     )
   ])
 
-const composeRadixAccentVars = (name: string, mode: Mode): Vars => {
+const composeRadixAccentVars = ({ name, mode }: { readonly name: string; readonly mode: Mode }): Vars => {
   const values = getRadixScale({ name, appearance: mode })
-  return composeScaleVars(accentStep, values, getContrastColor({ color: values[8]! }))
+  return composeScaleVars({
+    getStepVar: (step) => getAccentStep({ step }),
+    values,
+    contrast: getContrastColor({ color: values[8]! })
+  })
 }
 
-const getGrayBase = (choices: Choices, vars: Vars, mode: Mode) =>
+const getGrayBase = ({
+  choices,
+  vars,
+  mode
+}: {
+  readonly choices: Choices
+  readonly vars: Vars
+  readonly mode: Mode
+}) =>
   Match.value(choices.gray).pipe(
     Match.when(
       (gray: string | null) => isHexColor({ value: gray }),
@@ -74,10 +91,18 @@ const getGrayBase = (choices: Choices, vars: Vars, mode: Mode) =>
       (gray: string | null) => (grayScaleNames as ReadonlyArray<string | null>).includes(gray),
       (gray) => getRadixScale({ name: gray!, appearance: mode })[8]!
     ),
-    Match.orElse(() => vars[getVarName(Gray({ value: 9 }))] ?? "#8b8d98")
+    Match.orElse(() => vars[getVarName({ ref: Gray({ value: 9 }) })] ?? "#8b8d98")
   )
 
-const composeGeneratedVars = (choices: Choices, vars: Vars, mode: Mode): Vars => {
+const composeGeneratedVars = ({
+  choices,
+  vars,
+  mode
+}: {
+  readonly choices: Choices
+  readonly vars: Vars
+  readonly mode: Mode
+}): Vars => {
   if (!isHexColor({ value: choices.accent }) && !isHexColor({ value: choices.gray })) {
     return {}
   }
@@ -88,16 +113,22 @@ const composeGeneratedVars = (choices: Choices, vars: Vars, mode: Mode): Vars =>
   const scales = getGeneratedScales({
     appearance: mode,
     accent: accentHex,
-    gray: getGrayBase(choices, vars, mode),
+    gray: getGrayBase({ choices, vars, mode }),
     background: defaultBackgrounds[mode]
   })
   return {
     ...Match.value(isHexColor({ value: choices.accent })).pipe(
-      Match.when(true, () => composeScaleVars(accentStep, scales.accent, scales.accentContrast)),
+      Match.when(true, () =>
+        composeScaleVars({
+          getStepVar: (step) => getAccentStep({ step }),
+          values: scales.accent,
+          contrast: scales.accentContrast
+        })
+      ),
       Match.orElse(() => ({}))
     ),
     ...Match.value(isHexColor({ value: choices.gray })).pipe(
-      Match.when(true, () => composeScaleVars(grayStep, scales.gray)),
+      Match.when(true, () => composeScaleVars({ getStepVar: (step) => getGrayStep({ step }), values: scales.gray })),
       Match.orElse(() => ({}))
     )
   }
@@ -106,19 +137,22 @@ const composeGeneratedVars = (choices: Choices, vars: Vars, mode: Mode): Vars =>
 const sizeNames = ["Small", "Medium", "Large"]
 const densityNames = ["Compact", "Regular", "Spacious"]
 
-const getPixels = (value: string) => Number.parseFloat(value) || 0
+const getPixels = ({ value }: { readonly value: string }) => Number.parseFloat(value) || 0
 
-const getByLength = (themes: ReadonlyArray<ThemeData>, ref: string) =>
+const getByLength = ({ themes, ref }: { readonly themes: ReadonlyArray<ThemeData>; readonly ref: string }) =>
   Array.dedupeWith(
     Array.sort(
       themes,
-      Order.mapInput(Order.Number, (theme: ThemeData) => getPixels(getLightVars(theme)[getVarName(ref)] ?? ""))
+      Order.mapInput(Order.Number, (theme: ThemeData) =>
+        getPixels({ value: getLightVars({ theme })[getVarName({ ref })] ?? "" })
+      )
     ),
-    (a: ThemeData, b: ThemeData) => getLightVars(a)[getVarName(ref)] === getLightVars(b)[getVarName(ref)]
+    (a: ThemeData, b: ThemeData) =>
+      getLightVars({ theme: a })[getVarName({ ref })] === getLightVars({ theme: b })[getVarName({ ref })]
   )
 
 export const getControls = ({ themes, theme }: GetControlsInput) => {
-  const fullRadius = getLightVars(theme)[getVarName(Radius.Full)] ?? "9999px"
+  const fullRadius = getLightVars({ theme })[getVarName({ ref: Radius.Full })] ?? "9999px"
   return [
     {
       id: "accent" as const,
@@ -128,7 +162,7 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
         label: name,
         source: `Radix ${name}`,
         getSwatch: (mode) => getRadixScale({ name, appearance: mode })[8]!,
-        getVars: (mode) => composeRadixAccentVars(name, mode)
+        getVars: (mode) => composeRadixAccentVars({ name, mode })
       }))
     },
     {
@@ -139,7 +173,11 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
         label: name,
         source: `Radix ${name}`,
         getSwatch: (mode) => getRadixScale({ name, appearance: mode })[8]!,
-        getVars: (mode) => composeScaleVars(grayStep, getRadixScale({ name, appearance: mode }))
+        getVars: (mode) =>
+          composeScaleVars({
+            getStepVar: (step) => getGrayStep({ step }),
+            values: getRadixScale({ name, appearance: mode })
+          })
       }))
     },
     {
@@ -154,17 +192,17 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
           getVars: () =>
             Record.fromEntries(
               Array.map(
-                Array.filter(getRefs(Radius), (ref) => ref !== Radius.Full),
-                (ref) => [getVarName(ref), "0px"]
+                Array.filter(getRefs({ group: Radius }), (ref) => ref !== Radius.Full),
+                (ref) => [getVarName({ ref }), "0px"]
               )
             )
         },
-        ...Array.map(getByLength(themes, Radius.Control), (source, index): ControlOption => ({
-          id: `radius-${getLightVars(source)[getVarName(Radius.Control)]}`,
+        ...Array.map(getByLength({ themes, ref: Radius.Control }), (source, index): ControlOption => ({
+          id: `radius-${getLightVars({ theme: source })[getVarName({ ref: Radius.Control })]}`,
           label: sizeNames[index] ?? `Size ${index + 1}`,
           source: "Radius.*",
-          sample: getLightVars(source)[getVarName(Radius.Control)] ?? "",
-          getVars: () => getGroupVars(getLightVars(source), Radius)
+          sample: getLightVars({ theme: source })[getVarName({ ref: Radius.Control })] ?? "",
+          getVars: () => getGroupVars({ vars: getLightVars({ theme: source }), group: Radius })
         })),
         {
           id: "full",
@@ -172,9 +210,9 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
           source: "Radius.full",
           sample: fullRadius,
           getVars: () => ({
-            [getVarName(Radius.Control)]: fullRadius,
-            [getVarName(Radius.AvatarSquare)]: fullRadius,
-            [getVarName(Radius.Container)]: "24px"
+            [getVarName({ ref: Radius.Control })]: fullRadius,
+            [getVarName({ ref: Radius.AvatarSquare })]: fullRadius,
+            [getVarName({ ref: Radius.Container })]: "24px"
           })
         }
       ] satisfies ReadonlyArray<ControlOption>
@@ -182,14 +220,18 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
     {
       id: "sizing" as const,
       title: "Density",
-      options: Array.map(getByLength(themes, Size.Control2), (source, index): ControlOption => ({
-        id: `sizing-${getLightVars(source)[getVarName(Size.Control2)]}`,
+      options: Array.map(getByLength({ themes, ref: Size.Control2 }), (source, index): ControlOption => ({
+        id: `sizing-${getLightVars({ theme: source })[getVarName({ ref: Size.Control2 })]}`,
         label: densityNames[index] ?? `Density ${index + 1}`,
         source: "Spacing + Size + Text",
-        sample: `${getLightVars(source)[getVarName(Size.Control2)]} controls`,
+        sample: `${getLightVars({ theme: source })[getVarName({ ref: Size.Control2 })]} controls`,
         getVars: (mode) => {
           const vars = getThemeVars({ theme: source, mode })
-          return { ...getGroupVars(vars, Spacing), ...getGroupVars(vars, Size), ...getGroupVars(vars, Text) }
+          return {
+            ...getGroupVars({ vars, group: Spacing }),
+            ...getGroupVars({ vars, group: Size }),
+            ...getGroupVars({ vars, group: Text })
+          }
         }
       }))
     },
@@ -197,28 +239,32 @@ export const getControls = ({ themes, theme }: GetControlsInput) => {
       id: "font" as const,
       title: "Body font",
       options: Array.map(themes, (source): ControlOption => ({
-        id: `font-${getFontLabel(source, Font.Body)}`,
-        label: getFontLabel(source, Font.Body),
+        id: `font-${getFontLabel({ theme: source, ref: Font.Body })}`,
+        label: getFontLabel({ theme: source, ref: Font.Body }),
         source: "Font.body",
-        sample: getLightVars(source)[getVarName(Font.Body)] ?? "",
-        getVars: () => ({ [getVarName(Font.Body)]: getLightVars(source)[getVarName(Font.Body)]! })
+        sample: getLightVars({ theme: source })[getVarName({ ref: Font.Body })] ?? "",
+        getVars: () => ({
+          [getVarName({ ref: Font.Body })]: getLightVars({ theme: source })[getVarName({ ref: Font.Body })]!
+        })
       }))
     },
     {
       id: "mono" as const,
       title: "Code font",
       options: Array.map(themes, (source): ControlOption => ({
-        id: `mono-${getFontLabel(source, Font.Mono)}`,
-        label: getFontLabel(source, Font.Mono),
+        id: `mono-${getFontLabel({ theme: source, ref: Font.Mono })}`,
+        label: getFontLabel({ theme: source, ref: Font.Mono }),
         source: "Font.mono",
-        sample: getLightVars(source)[getVarName(Font.Mono)] ?? "",
-        getVars: () => ({ [getVarName(Font.Mono)]: getLightVars(source)[getVarName(Font.Mono)]! })
+        sample: getLightVars({ theme: source })[getVarName({ ref: Font.Mono })] ?? "",
+        getVars: () => ({
+          [getVarName({ ref: Font.Mono })]: getLightVars({ theme: source })[getVarName({ ref: Font.Mono })]!
+        })
       }))
     }
   ]
 }
 
-const getScaledLength = (value: string, factor: number) =>
+const getScaledLength = ({ value, factor }: { readonly value: string; readonly factor: number }) =>
   Match.value(value.match(/^(-?[\d.]+)(px|rem)$/)).pipe(
     Match.when(null, () => value),
     Match.orElse(([, amount, unit]) => `${Math.round(Number(amount) * factor * 1000) / 1000}${unit}`)
@@ -234,7 +280,7 @@ export const getOverrides = ({ choices, themes, theme, mode }: GetOverridesInput
       Match.orElse((option) => ({ ...vars, ...option.getVars(mode) }))
     )
   )
-  const chosen = { ...picked, ...composeGeneratedVars(choices, getThemeVars({ theme, mode }), mode) }
+  const chosen = { ...picked, ...composeGeneratedVars({ choices, vars: getThemeVars({ theme, mode }), mode }) }
   if (choices.scale === 100) {
     return chosen
   }
@@ -242,9 +288,9 @@ export const getOverrides = ({ choices, themes, theme, mode }: GetOverridesInput
   return {
     ...chosen,
     ...Record.fromEntries(
-      Array.map([...getRefs(Spacing), ...getRefs(Size), ...getRefs(Text)], (ref) => [
-        getVarName(ref),
-        getScaledLength(current[getVarName(ref)] ?? "", choices.scale / 100)
+      Array.map([...getRefs({ group: Spacing }), ...getRefs({ group: Size }), ...getRefs({ group: Text })], (ref) => [
+        getVarName({ ref }),
+        getScaledLength({ value: current[getVarName({ ref })] ?? "", factor: choices.scale / 100 })
       ])
     )
   }

@@ -10,7 +10,15 @@ const quadrants: Readonly<Record<string, string>> = {
 }
 const blockPattern = /([▄▀▐▌▗▖▝▘])/u
 
-const mapGlyphToCss = (glyph: string, fg: string, bg: string): string | undefined =>
+const mapGlyphToCss = ({
+  glyph,
+  fg,
+  bg
+}: {
+  readonly glyph: string
+  readonly fg: string
+  readonly bg: string
+}): string | undefined =>
   Match.value(glyph).pipe(
     Match.when(
       (g) => g in halves,
@@ -29,7 +37,7 @@ export const mapTerminalTextToRuns = ({ text, fg, bg }: MapTerminalTextToRunsInp
     .split(blockPattern)
     .filter((part) => part !== "")
     .flatMap((part) =>
-      Match.value(mapGlyphToCss(part, fg, bg)).pipe(
+      Match.value(mapGlyphToCss({ glyph: part, fg, bg })).pipe(
         Match.when(undefined, () => [{ text: part }]),
         Match.orElse((block) => [{ text: " ", block }])
       )

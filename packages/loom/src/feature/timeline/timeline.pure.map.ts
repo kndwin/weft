@@ -1,16 +1,16 @@
 import { Match, Predicate, Record } from "effect"
 import type { Label, MapMessageToLabelInput, MapTimeToLabelInput } from "./timeline.schema.ts"
 
-const show = (value: unknown) => JSON.stringify(value) ?? "undefined"
+const mapValueToText = ({ value }: { readonly value: unknown }) => JSON.stringify(value) ?? "undefined"
 
-const toRecord = (message: unknown): Readonly<Record<string, unknown>> =>
+const mapMessageToRecord = ({ message }: { readonly message: unknown }): Readonly<Record<string, unknown>> =>
   Match.value(message).pipe(
     Match.when(Predicate.isObject, (value): Readonly<Record<string, unknown>> => value),
-    Match.orElse(() => ({ _tag: show(message) }))
+    Match.orElse(() => ({ _tag: mapValueToText({ value: message }) }))
   )
 
 export const mapMessageToLabel = ({ message }: MapMessageToLabelInput): Label => {
-  const { _tag, ...fields } = toRecord(message)
+  const { _tag, ...fields } = mapMessageToRecord({ message })
   const values = Record.values(fields)
   return {
     tag: Match.value(_tag).pipe(
@@ -19,8 +19,8 @@ export const mapMessageToLabel = ({ message }: MapMessageToLabelInput): Label =>
     ),
     payload: Match.value(values.length).pipe(
       Match.when(0, () => ""),
-      Match.when(1, () => show(values[0])),
-      Match.orElse(() => show(fields))
+      Match.when(1, () => mapValueToText({ value: values[0] })),
+      Match.orElse(() => mapValueToText({ value: fields }))
     )
   }
 }

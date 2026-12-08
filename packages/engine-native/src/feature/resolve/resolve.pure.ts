@@ -13,10 +13,10 @@ const alphaPattern = /(?:\/\s*([\d.]+%?)|^rgba?\(\s*[^,()]+,[^,()]+,[^,()]+,\s*(
 const lengthPattern = /^(-?\d*\.?\d+)(px|rem)?$/
 const shadowPattern = /^(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?(?:\s+(-?[\d.]+)(?:px)?)?(?:\s+(-?[\d.]+)(?:px)?)?\s+(.+)$/
 
-const isTagged = (value: unknown, tag: string): value is { readonly _tag: string; readonly value?: unknown } =>
+const isTagged = ({ value, tag }: { readonly value: unknown; readonly tag: string }): boolean =>
   Predicate.isObject(value) && (value as { readonly _tag?: unknown })._tag === tag
 
-const textOf = (value: unknown, vars: Vars): string | undefined =>
+const getText = ({ value, vars }: { readonly value: unknown; readonly vars: Vars }): string | undefined =>
   Match.value(value).pipe(
     Match.when(Predicate.isString, (s) => mapVarRefsToValues({ value: s, vars }).trim()),
     Match.when(Predicate.isNumber, (n) => String(n)),
@@ -27,7 +27,7 @@ const textOf = (value: unknown, vars: Vars): string | undefined =>
     Match.orElse(() => undefined)
   )
 
-const pixelsOf = (css: string): Option.Option<number> =>
+const getPixels = ({ css }: { readonly css: string }): Option.Option<number> =>
   Match.value(css.match(lengthPattern)).pipe(
     Match.when(null, () => Option.none()),
     Match.orElse(([, amount, unit]) =>
@@ -41,41 +41,45 @@ const pixelsOf = (css: string): Option.Option<number> =>
     )
   )
 
-const dimensionOf = (value: unknown, vars: Vars): Option.Option<Dimension> => {
-  if (isTagged(value, "Px")) {
+const getDimension = ({ value, vars }: { readonly value: unknown; readonly vars: Vars }): Option.Option<Dimension> => {
+  if (isTagged({ value, tag: "Px" })) {
     return Option.some((value as { readonly value: number }).value)
   }
-  if (isTagged(value, "Percent")) {
+  if (isTagged({ value, tag: "Percent" })) {
     return Option.some(`${(value as { readonly value: number }).value}%` as const)
   }
-  if (isTagged(value, "Auto")) {
+  if (isTagged({ value, tag: "Auto" })) {
     return Option.some("auto" as const)
   }
-  if (isTagged(value, "NoLimit")) {
+  if (isTagged({ value, tag: "NoLimit" })) {
     return Option.none()
   }
-  const css = textOf(value, vars) ?? ""
+  const css = getText({ value, vars }) ?? ""
   return Match.value(css).pipe(
     Match.when("auto", () => Option.some<Dimension>("auto")),
     Match.when(
       (s) => /^-?\d*\.?\d+%$/.test(s),
       (s) => Option.some<Dimension>(`${Number.parseFloat(s)}%`)
     ),
-    Match.orElse((s) => pixelsOf(s))
+    Match.orElse((s) => getPixels({ css: s }))
   )
 }
 
-const pointsOf = (value: unknown, vars: Vars): Option.Option<number> =>
-  Option.filter(dimensionOf(value, vars), Predicate.isNumber)
+const getPoints = ({ value, vars }: { readonly value: unknown; readonly vars: Vars }): Option.Option<number> =>
+  Option.filter(getDimension({ value, vars }), Predicate.isNumber)
 
-const numberOf = (value: unknown, vars: Vars): Option.Option<number> => {
-  if (isTagged(value, "Opacity") || isTagged(value, "LineHeight") || isTagged(value, "FlexFactor")) {
+const getNumber = ({ value, vars }: { readonly value: unknown; readonly vars: Vars }): Option.Option<number> => {
+  if (
+    isTagged({ value, tag: "Opacity" }) ||
+    isTagged({ value, tag: "LineHeight" }) ||
+    isTagged({ value, tag: "FlexFactor" })
+  ) {
     return Option.some((value as { readonly value: number }).value)
   }
-  return Option.filter(Option.some(Number.parseFloat(textOf(value, vars) ?? "")), (n) => !Number.isNaN(n))
+  return Option.filter(Option.some(Number.parseFloat(getText({ value, vars }) ?? "")), (n) => !Number.isNaN(n))
 }
 
-const alphaOf = (css: string): number =>
+const getAlpha = ({ css }: { readonly css: string }): number =>
   Match.value(css.match(alphaPattern)).pipe(
     Match.when(null, () => 1),
     Match.orElse(([, slashed, commaed]) => {
@@ -87,7 +91,7 @@ const alphaOf = (css: string): number =>
     })
   )
 
-const withAlpha = (hex: string, alpha: number): string =>
+const getHexWithAlpha = ({ hex, alpha }: { readonly hex: string; readonly alpha: number }): string =>
   Match.value(alpha >= 1).pipe(
     Match.when(true, () => hex),
     Match.orElse(
@@ -98,23 +102,24 @@ const withAlpha = (hex: string, alpha: number): string =>
     )
   )
 
-const colorOfCss = (css: string): Option.Option<string> => {
+const getCssColor = ({ css }: { readonly css: string }): Option.Option<string> => {
   if (css === "transparent") {
     return Option.some("transparent")
   }
   const mix = css.match(mixPattern)
   if (mix !== null) {
     return Option.map(mapCssColorToHex({ color: mix[1] ?? "" }), (hex) =>
-      withAlpha(hex, Number.parseFloat(mix[2] ?? "100") / 100)
+      getHexWithAlpha({ hex, alpha: Number.parseFloat(mix[2] ?? "100") / 100 })
     )
   }
-  return Option.map(mapCssColorToHex({ color: css }), (hex) => withAlpha(hex, alphaOf(css)))
+  return Option.map(mapCssColorToHex({ color: css }), (hex) => getHexWithAlpha({ hex, alpha: getAlpha({ css }) }))
 }
 
-const colorOf = (value: unknown, vars: Vars): Option.Option<string> => colorOfCss(textOf(value, vars) ?? "")
+const getColor = ({ value, vars }: { readonly value: unknown; readonly vars: Vars }): Option.Option<string> =>
+  getCssColor({ css: getText({ value, vars }) ?? "" })
 
-const shadowOf = (value: unknown, vars: Vars): Option.Option<Shadow> => {
-  const css = (textOf(value, vars) ?? "").split(/,(?![^(]*\))/)[0]?.trim() ?? ""
+const getShadow = ({ value, vars }: { readonly value: unknown; readonly vars: Vars }): Option.Option<Shadow> => {
+  const css = (getText({ value, vars }) ?? "").split(/,(?![^(]*\))/)[0]?.trim() ?? ""
   const match = css.match(shadowPattern)
   if (match === null) {
     return Option.none()
@@ -123,16 +128,16 @@ const shadowOf = (value: unknown, vars: Vars): Option.Option<Shadow> => {
   return Option.map(mapCssColorToHex({ color }), (hex) => ({
     shadowColor: hex,
     shadowOffset: { width: Number.parseFloat(x), height: Number.parseFloat(y) },
-    shadowOpacity: alphaOf(color),
+    shadowOpacity: getAlpha({ css: color }),
     shadowRadius: Number.parseFloat(blur),
     elevation: Math.max(1, Math.round((Number.parseFloat(y) + Number.parseFloat(blur)) / 2))
   }))
 }
 
-const fontFamilyOf = (value: unknown, vars: Vars): Option.Option<string> =>
+const getFontFamily = ({ value, vars }: { readonly value: unknown; readonly vars: Vars }): Option.Option<string> =>
   Option.filter(
     Option.some(
-      (textOf(value, vars) ?? "")
+      (getText({ value, vars }) ?? "")
         .split(",")[0]
         ?.trim()
         .replaceAll(/^["']|["']$/g, "") ?? ""
@@ -199,112 +204,212 @@ const textPassThrough = ["includeFontPadding"]
 
 const empty: FlatStyle = { view: {}, text: {}, lineHeightScale: undefined, dropped: [] }
 
-const withView = (flat: FlatStyle, view: FlatStyle["view"]): FlatStyle => ({ ...flat, view: { ...flat.view, ...view } })
+const getWithView = ({ flat, view }: { readonly flat: FlatStyle; readonly view: FlatStyle["view"] }): FlatStyle => ({
+  ...flat,
+  view: { ...flat.view, ...view }
+})
 
-const withText = (flat: FlatStyle, text: FlatStyle["text"]): FlatStyle => ({ ...flat, text: { ...flat.text, ...text } })
+const getWithText = ({ flat, text }: { readonly flat: FlatStyle; readonly text: FlatStyle["text"] }): FlatStyle => ({
+  ...flat,
+  text: { ...flat.text, ...text }
+})
 
-const drop = (flat: FlatStyle, prop: string): FlatStyle => ({ ...flat, dropped: Array.dedupe([...flat.dropped, prop]) })
+const getDropped = ({ flat, prop }: { readonly flat: FlatStyle; readonly prop: string }): FlatStyle => ({
+  ...flat,
+  dropped: Array.dedupe([...flat.dropped, prop])
+})
 
-const set = <A>(
-  flat: FlatStyle,
-  prop: string,
-  option: Option.Option<A>,
-  place: (flat: FlatStyle, value: A) => FlatStyle
-): FlatStyle =>
+const getPlaced = <A>({
+  flat,
+  prop,
+  option,
+  place
+}: {
+  readonly flat: FlatStyle
+  readonly prop: string
+  readonly option: Option.Option<A>
+  readonly place: (flat: FlatStyle, value: A) => FlatStyle
+}): FlatStyle =>
   Option.match(option, {
-    onNone: () => drop(flat, prop),
+    onNone: () => getDropped({ flat, prop }),
     onSome: (value) => place(flat, value)
   })
 
-const applyProp = (flat: FlatStyle, prop: string, value: unknown, vars: Vars): FlatStyle => {
+const getApplied = ({
+  flat,
+  prop,
+  value,
+  vars
+}: {
+  readonly flat: FlatStyle
+  readonly prop: string
+  readonly value: unknown
+  readonly vars: Vars
+}): FlatStyle => {
   if (viewDimensions.includes(prop)) {
-    return set(flat, prop, dimensionOf(value, vars), (f, v) => withView(f, { [prop]: v }))
+    return getPlaced({
+      flat,
+      prop,
+      option: getDimension({ value, vars }),
+      place: (f, v) => getWithView({ flat: f, view: { [prop]: v } })
+    })
   }
   if (viewPoints.includes(prop)) {
-    return set(flat, prop, pointsOf(value, vars), (f, v) => withView(f, { [prop]: v }))
+    return getPlaced({
+      flat,
+      prop,
+      option: getPoints({ value, vars }),
+      place: (f, v) => getWithView({ flat: f, view: { [prop]: v } })
+    })
   }
   if (viewKeywords.includes(prop)) {
-    return withView(flat, { [prop]: textOf(value, vars) })
+    return getWithView({ flat, view: { [prop]: getText({ value, vars }) } })
   }
   if (viewNumbers.includes(prop)) {
-    return set(flat, prop, numberOf(value, vars), (f, v) => withView(f, { [prop]: v }))
+    return getPlaced({
+      flat,
+      prop,
+      option: getNumber({ value, vars }),
+      place: (f, v) => getWithView({ flat: f, view: { [prop]: v } })
+    })
   }
   if (viewColors.includes(prop)) {
-    return set(flat, prop, colorOf(value, vars), (f, v) => withView(f, { [prop]: v }))
+    return getPlaced({
+      flat,
+      prop,
+      option: getColor({ value, vars }),
+      place: (f, v) => getWithView({ flat: f, view: { [prop]: v } })
+    })
   }
   if (passThrough.includes(prop)) {
-    return withView(flat, { [prop]: value })
+    return getWithView({ flat, view: { [prop]: value } })
   }
   if (textPassThrough.includes(prop)) {
-    return withText(flat, { [prop]: value })
+    return getWithText({ flat, text: { [prop]: value } })
   }
   return Match.value(prop).pipe(
     Match.when("display", () =>
-      withView(flat, {
-        display: Match.value(textOf(value, vars)).pipe(
-          Match.when("none", () => "none"),
-          Match.orElse(() => "flex")
-        )
+      getWithView({
+        flat,
+        view: {
+          display: Match.value(getText({ value, vars })).pipe(
+            Match.when("none", () => "none"),
+            Match.orElse(() => "flex")
+          )
+        }
       })
     ),
-    Match.when("flexWrap", () => withView(flat, { flexWrap: textOf(value, vars) })),
+    Match.when("flexWrap", () => getWithView({ flat, view: { flexWrap: getText({ value, vars }) } })),
     Match.when("overflow", () =>
-      withView(flat, {
-        overflow: Match.value(textOf(value, vars)).pipe(
-          Match.when("auto", () => "scroll"),
-          Match.orElse((keyword) => keyword)
-        )
+      getWithView({
+        flat,
+        view: {
+          overflow: Match.value(getText({ value, vars })).pipe(
+            Match.when("auto", () => "scroll"),
+            Match.orElse((keyword) => keyword)
+          )
+        }
       })
     ),
     Match.whenOr("background", "backgroundColor", () =>
-      set(flat, prop, colorOf(value, vars), (f, v) => withView(f, { backgroundColor: v }))
+      getPlaced({
+        flat,
+        prop,
+        option: getColor({ value, vars }),
+        place: (f, v) => getWithView({ flat: f, view: { backgroundColor: v } })
+      })
     ),
     Match.when("borderStyle", () =>
-      Match.value(textOf(value, vars)).pipe(
-        Match.when("none", () => withView(flat, { borderWidth: 0 })),
-        Match.orElse((style) => withView(flat, { borderStyle: style }))
+      Match.value(getText({ value, vars })).pipe(
+        Match.when("none", () => getWithView({ flat, view: { borderWidth: 0 } })),
+        Match.orElse((style) => getWithView({ flat, view: { borderStyle: style } }))
       )
     ),
     Match.when("outlineStyle", () =>
-      Match.value(textOf(value, vars)).pipe(
-        Match.when("none", () => withView(flat, { outlineWidth: 0 })),
-        Match.orElse((style) => withView(flat, { outlineStyle: style }))
+      Match.value(getText({ value, vars })).pipe(
+        Match.when("none", () => getWithView({ flat, view: { outlineWidth: 0 } })),
+        Match.orElse((style) => getWithView({ flat, view: { outlineStyle: style } }))
       )
     ),
-    Match.when("outlineColor", () => set(flat, prop, colorOf(value, vars), (f, v) => withView(f, { outlineColor: v }))),
+    Match.when("outlineColor", () =>
+      getPlaced({
+        flat,
+        prop,
+        option: getColor({ value, vars }),
+        place: (f, v) => getWithView({ flat: f, view: { outlineColor: v } })
+      })
+    ),
     Match.when("boxShadow", () =>
-      Match.value(textOf(value, vars)).pipe(
-        Match.when("none", () => withView(flat, { shadowOpacity: 0, elevation: 0 })),
-        Match.orElse(() => set(flat, prop, shadowOf(value, vars), (f, v) => withView(f, v)))
+      Match.value(getText({ value, vars })).pipe(
+        Match.when("none", () => getWithView({ flat, view: { shadowOpacity: 0, elevation: 0 } })),
+        Match.orElse(() =>
+          getPlaced({
+            flat,
+            prop,
+            option: getShadow({ value, vars }),
+            place: (f, v) => getWithView({ flat: f, view: v })
+          })
+        )
       )
     ),
-    Match.when("color", () => set(flat, prop, colorOf(value, vars), (f, v) => withText(f, { color: v }))),
-    Match.when("fontSize", () => set(flat, prop, pointsOf(value, vars), (f, v) => withText(f, { fontSize: v }))),
-    Match.when("fontWeight", () => withText(flat, { fontWeight: textOf(value, vars) })),
-    Match.when("fontFamily", () =>
-      set(flat, prop, fontFamilyOf(value, vars), (f, v) => withText(f, { fontFamily: v }))
+    Match.when("color", () =>
+      getPlaced({
+        flat,
+        prop,
+        option: getColor({ value, vars }),
+        place: (f, v) => getWithText({ flat: f, text: { color: v } })
+      })
     ),
-    Match.when("fontStyle", () => withText(flat, { fontStyle: textOf(value, vars) })),
+    Match.when("fontSize", () =>
+      getPlaced({
+        flat,
+        prop,
+        option: getPoints({ value, vars }),
+        place: (f, v) => getWithText({ flat: f, text: { fontSize: v } })
+      })
+    ),
+    Match.when("fontWeight", () => getWithText({ flat, text: { fontWeight: getText({ value, vars }) } })),
+    Match.when("fontFamily", () =>
+      getPlaced({
+        flat,
+        prop,
+        option: getFontFamily({ value, vars }),
+        place: (f, v) => getWithText({ flat: f, text: { fontFamily: v } })
+      })
+    ),
+    Match.when("fontStyle", () => getWithText({ flat, text: { fontStyle: getText({ value, vars }) } })),
     Match.when("lineHeight", () =>
-      Match.value(isTagged(value, "LineHeight")).pipe(
+      Match.value(isTagged({ value, tag: "LineHeight" })).pipe(
         Match.when(true, () => ({ ...flat, lineHeightScale: (value as { readonly value: number }).value })),
-        Match.orElse(() => set(flat, prop, pointsOf(value, vars), (f, v) => withText(f, { lineHeight: v })))
+        Match.orElse(() =>
+          getPlaced({
+            flat,
+            prop,
+            option: getPoints({ value, vars }),
+            place: (f, v) => getWithText({ flat: f, text: { lineHeight: v } })
+          })
+        )
       )
     ),
     Match.when("letterSpacing", () =>
-      set(flat, prop, pointsOf(value, vars), (f, v) => withText(f, { letterSpacing: v }))
+      getPlaced({
+        flat,
+        prop,
+        option: getPoints({ value, vars }),
+        place: (f, v) => getWithText({ flat: f, text: { letterSpacing: v } })
+      })
     ),
-    Match.when("textAlign", () => withText(flat, { textAlign: textOf(value, vars) })),
-    Match.when("textTransform", () => withText(flat, { textTransform: textOf(value, vars) })),
+    Match.when("textAlign", () => getWithText({ flat, text: { textAlign: getText({ value, vars }) } })),
+    Match.when("textTransform", () => getWithText({ flat, text: { textTransform: getText({ value, vars }) } })),
     Match.whenOr("textDecoration", "textDecorationLine", () =>
-      withText(flat, { textDecorationLine: textOf(value, vars) })
+      getWithText({ flat, text: { textDecorationLine: getText({ value, vars }) } })
     ),
-    Match.when("fontVariantNumeric", () => withText(flat, { fontVariant: [textOf(value, vars)] })),
-    Match.orElse(() => drop(flat, prop))
+    Match.when("fontVariantNumeric", () => getWithText({ flat, text: { fontVariant: [getText({ value, vars })] } })),
+    Match.orElse(() => getDropped({ flat, prop }))
   )
 }
 
-const toSlotStyle = (flat: FlatStyle): SlotStyle => ({
+const getSlotStyle = ({ flat }: { readonly flat: FlatStyle }): SlotStyle => ({
   view: Record.filter(flat.view, (v) => v !== undefined),
   text: Record.filter(
     {
@@ -345,7 +450,9 @@ export const getNativeStyles = <Slot extends string, P>({
   return Record.fromEntries(
     Record.toEntries(declarations).map(([slot, entries]) => [
       slot,
-      toSlotStyle(Array.reduce(entries, empty, (flat, [prop, value]) => applyProp(flat, prop, value, vars)))
+      getSlotStyle({
+        flat: Array.reduce(entries, empty, (flat, [prop, value]) => getApplied({ flat, prop, value, vars }))
+      })
     ])
   ) as unknown as { readonly [S in Slot]: SlotStyle }
 }

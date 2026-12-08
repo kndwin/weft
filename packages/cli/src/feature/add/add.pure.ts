@@ -12,11 +12,11 @@ import type {
 
 const exportedComponent = /export const ([A-Z]\w*)/g
 
-const isComponent = ([, path]: readonly [string, string]) => /\.component\.tsx?$/.test(path)
+const isComponent = ({ path }: { readonly path: string }) => /\.component\.tsx?$/.test(path)
 
-const mapKeyToName = (key: string) => key.split("/").at(-1) ?? key
+const mapKeyToName = ({ key }: { readonly key: string }) => key.split("/").at(-1) ?? key
 
-const mapNameToVariant = (name: string) =>
+const mapNameToVariant = ({ name }: { readonly name: string }) =>
   Option.getOrElse(
     Option.map(
       Array.findFirst(variants, (variant) => name.endsWith(variant.suffix)),
@@ -31,11 +31,14 @@ const mapNameToVariant = (name: string) =>
 
 const getVariantEntries = ({ exports, platform, renderer }: GetComponentNamesInput) =>
   Array.filter(
-    Array.map(Array.filter(Object.entries(exports), isComponent), ([key, path]) => ({
-      key,
-      path,
-      ...mapNameToVariant(mapKeyToName(key))
-    })),
+    Array.map(
+      Array.filter(Object.entries(exports), ([, path]) => isComponent({ path })),
+      ([key, path]) => ({
+        key,
+        path,
+        ...mapNameToVariant({ name: mapKeyToName({ key }) })
+      })
+    ),
     (entry) => entry.renderer === renderer && entry.platform === platform
   )
 
@@ -49,7 +52,7 @@ export const getComponentPath = ({ exports, name, platform, renderer }: GetCompo
   Option.map(
     Array.findFirst(
       getVariantEntries({ exports, platform, renderer }),
-      (entry) => entry.base === mapKeyToName(name) || entry.key === `./${name}`
+      (entry) => entry.base === mapKeyToName({ key: name }) || entry.key === `./${name}`
     ),
     (entry) => entry.path.replace(/^\.\//, "")
   )
