@@ -4,6 +4,7 @@ The Weft GPUI engine. It resolves the same recipes the web uses to GPUI style pr
 
 ```bash
 pnpm add effect-gpui https://pkg.pr.new/kndwin/weft/@weft/engine-gpui@<commit>
+pnpm weft add button text stack --platform gpui
 ```
 
 ```ts

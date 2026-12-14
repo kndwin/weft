@@ -60,12 +60,12 @@
     "@weft/design-system": "workspace:*"
   },
   "devDependencies": {
-    "@effect/ui-devtools": "4.2.0",
-    "@effect/vitest": "4.2.0",
+    "@effect/ui-devtools": "4.2.1",
+    "@effect/vitest": "4.2.1",
     "@types/node": "^22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "effect": "4.2.0",
+    "effect": "4.2.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vite": "8.4.0",

@@ -5,6 +5,9 @@ import { ComponentRecipeFileKind } from "./component-recipe.rule-file-kind.ts"
 import { ComponentRecipeWebFileKind } from "./component-recipe-web.rule-file-kind.ts"
 import { ComponentRecipeTuiFileKind } from "./component-recipe-tui.rule-file-kind.ts"
 import { ComponentRecipeNativeFileKind } from "./component-recipe-native.rule-file-kind.ts"
+import { ComponentRecipeRuneFileKind } from "./component-recipe-rune.rule-file-kind.ts"
+import { ComponentRecipeGpuiFileKind } from "./component-recipe-gpui.rule-file-kind.ts"
+import { ComponentRecipeSwiftUIFileKind } from "./component-recipe-swiftui.rule-file-kind.ts"
 import { TokensOnlyLint } from "./tokens-only.rule-lint.ts"
 import { NoRawLengthLint } from "./no-raw-length.rule-lint.ts"
 import { ExportsLint } from "./exports.rule-lint.ts"
@@ -14,7 +17,10 @@ const kinds = [
   ComponentRecipeFileKind,
   ComponentRecipeWebFileKind,
   ComponentRecipeTuiFileKind,
-  ComponentRecipeNativeFileKind
+  ComponentRecipeNativeFileKind,
+  ComponentRecipeRuneFileKind,
+  ComponentRecipeGpuiFileKind,
+  ComponentRecipeSwiftUIFileKind
 ]
 
 export const ComponentRecipeFilesRule = Rule.make({
@@ -22,7 +28,8 @@ export const ComponentRecipeFilesRule = Rule.make({
   description: RuleDescription.make({
     title: "Component recipe files",
     category: "Weft components",
-    summary: "A recipe declares how a component looks, as data, in four kinds of file next to the component.",
+    summary:
+      "A recipe declares how a component looks, as data, in a portable file and one override per target, next to the component.",
     table: {
       head: ["file", "holds"],
       rows: [
@@ -41,11 +48,15 @@ export const ComponentRecipeFilesRule = Rule.make({
         [
           "`x.component.recipe.native.ts`",
           "`Recipe.makeOverride(XBaseRecipe, Native.Target)({ … })`: what only a native view can do"
+        ],
+        [
+          "`x.component.recipe.rune.ts`, `.gpui.ts`, `.swiftui.ts`",
+          "`Recipe.makeOverride(XBaseRecipe, Rune.Target)({ … })` and the like: what only that desktop renderer can do"
         ]
       ]
     },
     points: [
-      "A recipe never names an engine; an override does. `@weft/engine-html-css` compiles recipes and web overrides to static CSS at build time, `@weft/engine-tui` resolves terminal overrides at runtime, and `@weft/engine-native` resolves native overrides at runtime.",
+      "A recipe never names an engine; an override does. `@weft/engine-html-css` compiles recipes and web overrides to static CSS at build time, `@weft/engine-tui` resolves terminal overrides at runtime, `@weft/engine-native` resolves native overrides at runtime, and `@weft/engine-rune`, `@weft/engine-gpui` and `@weft/engine-swiftui` resolve desktop overrides at runtime.",
       "They are data files, so `pure-files` applies too.",
       "The compiler checks the rest: slot names and `states` come from the kit, and every value of a variant's Schema must be styled."
     ],

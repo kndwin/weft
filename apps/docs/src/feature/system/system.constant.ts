@@ -61,7 +61,10 @@ export const modulesList = `@weft/design-system/token-color       Color tokens, 
 @weft/engine-rune/styles             getRuneStyles: a recipe resolved to Rune style props
 
 @weft/engine-gpui/gpui               the GPUI desktop target: GPUI's style flags
-@weft/engine-gpui/styles             getGpuiStyles: a recipe resolved to GPUI style props`
+@weft/engine-gpui/styles             getGpuiStyles: a recipe resolved to GPUI style props
+
+@weft/engine-swiftui/swiftui         the SwiftUI target: text styles and font designs
+@weft/engine-swiftui/styles          getSwiftUIStyles: a recipe resolved to SwiftUI style props, light and dark at once`
 
 export const tokensFile = `import * as TokenColor from "@weft/design-system/token-color"
 import * as TokenDuration from "@weft/design-system/token-duration"
@@ -800,6 +803,9 @@ export const packageRune = `getRuneStyles({ recipe: ButtonRuneRecipe, theme: sha
 export const packageGpui = `getGpuiStyles({ recipe: ButtonGpuiRecipe, theme: shadcn, mode: "dark", props: { tone: "primary" } })
 // root: { style: { px: 12, h: 32, bg: "#6e56cf", rounded: 6, items_center: true, … }, container: "row", dropped: [] }`
 
+export const packageSwiftUI = `getSwiftUIStyles({ recipe: ButtonSwiftUIRecipe, theme: shadcn, props: { tone: "primary" } })
+// root.box: { padding: { top: 6, leading: 12, … }, fill: { light: "#3e63dd", dark: "#6e56cf" }, cornerRadius: 6 }`
+
 export const packageTui = `getTuiStyles({ recipe: ButtonTuiRecipe, theme: shadcnTui, mode: "dark", props: { tone: "primary" } })`
 
 export const kindColor = `Layer.succeed(Tokens.Accent, { 9: "#6e56cf", 10: "oklch(0.52 0.2 288)", contrast: "#ffffff" /* …every step */ })`
@@ -1289,6 +1295,12 @@ const sourcePages = {
                 text: "The GPUI desktop engine: resolves recipes at runtime into GPUI style props for effect-gpui, and names the container to draw (row, column or div).",
                 mono: true,
                 code: packageGpui
+              },
+              {
+                title: "@weft/engine-swiftui",
+                text: "The SwiftUI engine: resolves recipes at runtime into SwiftUI style props for effect-swiftui on macOS and iOS, with each colour as a light and dark pair so the system appearance switches it.",
+                mono: true,
+                code: packageSwiftUI
               }
             ]
           }),
@@ -1507,7 +1519,7 @@ const sourcePages = {
               },
               {
                 title: "Desktop",
-                text: "@weft/engine-rune and @weft/engine-gpui resolve recipes at runtime into style props for native desktop windows, drawn by Rune (@just-be/effect-rune) or GPUI (effect-gpui), from your web theme.",
+                text: "@weft/engine-rune, @weft/engine-gpui and @weft/engine-swiftui resolve recipes at runtime into style props for native desktop windows, drawn by Rune (@just-be/effect-rune), GPUI (effect-gpui) or SwiftUI (effect-swiftui), from your web theme. Button, Text and Stack have a version for each.",
                 mono: false,
                 code: packageGpui
               }

@@ -37,6 +37,22 @@ describe("mapPathToRecipeFile", () => {
   })
 })
 
+describe("mapPathToRecipeFile for desktop", () => {
+  it("names Rune, GPUI and SwiftUI components like their web version", () => {
+    // Arrange
+    const paths = [
+      "src/platform/button/button-rune.component.ts",
+      "src/platform/button/button-gpui.component.ts",
+      "src/feature/layout/stack-swiftui.component.ts",
+      "src/platform/button/button.component.recipe.swiftui.ts"
+    ]
+    // Act
+    const files = paths.map((path) => mapPathToRecipeFile({ path }))
+    // Assert
+    assert.deepStrictEqual(files, ["button.ts", "button.ts", "stack.ts", "button.component.recipe.swiftui.ts"])
+  })
+})
+
 describe("mapPathToRecipeFile for React", () => {
   it("names React components and looms like the Effect UI web ones, as .tsx", () => {
     // Arrange
@@ -73,6 +89,21 @@ describe("mapSourcesToRenames", () => {
       ButtonTui: "Button",
       MenuPopupNative: "MenuPopup"
     })
+  })
+})
+
+describe("mapSourcesToRenames for desktop", () => {
+  it("drops the Rune, GPUI and SwiftUI suffixes from components and options", () => {
+    // Arrange
+    const sources = {
+      "src/platform/button/button-rune.component.ts": "export const ButtonRune = () => null",
+      "src/feature/layout/stack-gpui.component.ts": "export const HStackGpui = () => null",
+      "src/platform/text/text-swiftui.component.ts": "export type TextSwiftUIOptions = {}"
+    }
+    // Act
+    const renames = mapSourcesToRenames({ sources })
+    // Assert
+    assert.deepStrictEqual(renames, { ButtonRune: "Button", HStackGpui: "HStack", TextSwiftUIOptions: "TextOptions" })
   })
 })
 

@@ -16,6 +16,9 @@ const exports = {
   "./button-react": "./src/platform/button/button-react.component.tsx",
   "./button-react-tui": "./src/platform/button/button-react-tui.component.tsx",
   "./button-react-native": "./src/platform/button/button-react-native.component.tsx",
+  "./button-rune": "./src/platform/button/button-rune.component.ts",
+  "./button-gpui": "./src/platform/button/button-gpui.component.ts",
+  "./button-swiftui": "./src/platform/button/button-swiftui.component.ts",
   "./stack-react": "./src/feature/layout/stack-react.component.tsx",
   "./layout/stack": "./src/feature/layout/stack.component.ts",
   "./stack-tui": "./src/feature/layout/stack-tui.component.ts",
@@ -77,6 +80,21 @@ describe("getComponentPath", () => {
     assert.deepStrictEqual(paths, [
       Option.some("src/platform/button/button-tui.component.ts"),
       Option.some("src/platform/button/button-native.component.ts")
+    ])
+  })
+
+  it("finds a component's desktop versions", () => {
+    // Arrange
+    const platforms = ["rune", "gpui", "swiftui"] as const
+    // Act
+    const paths = platforms.map((platform) =>
+      getComponentPath({ exports, name: "button", platform, renderer: "effect-ui" })
+    )
+    // Assert
+    assert.deepStrictEqual(paths, [
+      Option.some("src/platform/button/button-rune.component.ts"),
+      Option.some("src/platform/button/button-gpui.component.ts"),
+      Option.some("src/platform/button/button-swiftui.component.ts")
     ])
   })
 

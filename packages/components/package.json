@@ -140,6 +140,24 @@
     "./section-native": "./src/feature/layout/section-native.component.ts",
     "./stack-tui": "./src/feature/layout/stack-tui.component.ts",
     "./stack-native": "./src/feature/layout/stack-native.component.ts",
+    "./button-rune": "./src/platform/button/button-rune.component.ts",
+    "./button-rune-recipe": "./src/platform/button/button.component.recipe.rune.ts",
+    "./text-rune": "./src/platform/text/text-rune.component.ts",
+    "./text-rune-recipe": "./src/platform/text/text.component.recipe.rune.ts",
+    "./stack-rune": "./src/feature/layout/stack-rune.component.ts",
+    "./stack-rune-recipe": "./src/feature/layout/stack.component.recipe.rune.ts",
+    "./button-gpui": "./src/platform/button/button-gpui.component.ts",
+    "./button-gpui-recipe": "./src/platform/button/button.component.recipe.gpui.ts",
+    "./text-gpui": "./src/platform/text/text-gpui.component.ts",
+    "./text-gpui-recipe": "./src/platform/text/text.component.recipe.gpui.ts",
+    "./stack-gpui": "./src/feature/layout/stack-gpui.component.ts",
+    "./stack-gpui-recipe": "./src/feature/layout/stack.component.recipe.gpui.ts",
+    "./button-swiftui": "./src/platform/button/button-swiftui.component.ts",
+    "./button-swiftui-recipe": "./src/platform/button/button.component.recipe.swiftui.ts",
+    "./text-swiftui": "./src/platform/text/text-swiftui.component.ts",
+    "./text-swiftui-recipe": "./src/platform/text/text.component.recipe.swiftui.ts",
+    "./stack-swiftui": "./src/feature/layout/stack-swiftui.component.ts",
+    "./stack-swiftui-recipe": "./src/feature/layout/stack.component.recipe.swiftui.ts",
     "./dialog-tui": "./src/feature/dialog/dialog-tui.component.ts",
     "./dialog-native": "./src/feature/dialog/dialog-native.component.ts",
     "./alert-dialog-tui": "./src/feature/dialog/alert-dialog-tui.component.ts",
@@ -470,6 +488,24 @@
       "./section-native": "./dist/feature/layout/section-native.component.js",
       "./stack-tui": "./dist/feature/layout/stack-tui.component.js",
       "./stack-native": "./dist/feature/layout/stack-native.component.js",
+      "./button-rune": "./dist/platform/button/button-rune.component.js",
+      "./button-rune-recipe": "./dist/platform/button/button.component.recipe.rune.js",
+      "./text-rune": "./dist/platform/text/text-rune.component.js",
+      "./text-rune-recipe": "./dist/platform/text/text.component.recipe.rune.js",
+      "./stack-rune": "./dist/feature/layout/stack-rune.component.js",
+      "./stack-rune-recipe": "./dist/feature/layout/stack.component.recipe.rune.js",
+      "./button-gpui": "./dist/platform/button/button-gpui.component.js",
+      "./button-gpui-recipe": "./dist/platform/button/button.component.recipe.gpui.js",
+      "./text-gpui": "./dist/platform/text/text-gpui.component.js",
+      "./text-gpui-recipe": "./dist/platform/text/text.component.recipe.gpui.js",
+      "./stack-gpui": "./dist/feature/layout/stack-gpui.component.js",
+      "./stack-gpui-recipe": "./dist/feature/layout/stack.component.recipe.gpui.js",
+      "./button-swiftui": "./dist/platform/button/button-swiftui.component.js",
+      "./button-swiftui-recipe": "./dist/platform/button/button.component.recipe.swiftui.js",
+      "./text-swiftui": "./dist/platform/text/text-swiftui.component.js",
+      "./text-swiftui-recipe": "./dist/platform/text/text.component.recipe.swiftui.js",
+      "./stack-swiftui": "./dist/feature/layout/stack-swiftui.component.js",
+      "./stack-swiftui-recipe": "./dist/feature/layout/stack.component.recipe.swiftui.js",
       "./dialog-tui": "./dist/feature/dialog/dialog-tui.component.js",
       "./dialog-native": "./dist/feature/dialog/dialog-native.component.js",
       "./alert-dialog-tui": "./dist/feature/dialog/alert-dialog-tui.component.js",
@@ -678,7 +714,7 @@
   },
   "scripts": {
     "test": "bun --bun x vitest run",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.build.desktop.json"
   },
   "dependencies": {
     "@radix-ui/colors": "3.0.0",
@@ -689,17 +725,23 @@
   },
   "devDependencies": {
     "@base-ui/react": "1.9.0",
-    "@effect/ui-native": "4.2.0",
-    "@effect/ui-opentui": "4.2.0",
-    "@effect/vitest": "4.2.0",
+    "@effect/ui-native": "4.2.1",
+    "@effect/ui-opentui": "4.2.1",
+    "@effect/vitest": "4.2.1",
+    "@just-be/effect-rune": "0.3.0",
     "@opentui/core": "0.9.9",
     "@opentui/react": "0.9.9",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@weft/engine-gpui": "workspace:*",
     "@weft/engine-native": "workspace:*",
+    "@weft/engine-rune": "workspace:*",
+    "@weft/engine-swiftui": "workspace:*",
     "@weft/engine-tui": "workspace:*",
     "@weft/loom": "workspace:*",
-    "effect": "4.2.0",
+    "effect": "4.2.1",
+    "effect-gpui": "0.3.0",
+    "effect-swiftui": "0.8.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-native": "0.88.1",
@@ -708,14 +750,26 @@
   },
   "peerDependencies": {
     "@effect/ui-opentui": "^4.2.0",
+    "@just-be/effect-rune": "^0.3.0",
     "@opentui/core": "^0.9.9",
-    "effect": "^4.2.0"
+    "effect": "^4.2.1",
+    "effect-gpui": "^0.3.0",
+    "effect-swiftui": "^0.8.5"
   },
   "peerDependenciesMeta": {
     "@opentui/core": {
       "optional": true
     },
     "@effect/ui-opentui": {
+      "optional": true
+    },
+    "@just-be/effect-rune": {
+      "optional": true
+    },
+    "effect-gpui": {
+      "optional": true
+    },
+    "effect-swiftui": {
       "optional": true
     }
   }

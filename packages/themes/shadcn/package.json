@@ -33,7 +33,7 @@
     "@weft/design-system": "workspace:*"
   },
   "devDependencies": {
-    "effect": "4.2.0"
+    "effect": "4.2.1"
   },
   "peerDependencies": {
     "effect": "^4.2.0"

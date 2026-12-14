@@ -45,7 +45,7 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@effect/platform-node": "4.2.0",
+    "@effect/platform-node": "4.2.1",
     "@weft/components": "workspace:*",
     "@weft/design-system": "workspace:*",
     "@weft/theme-anthropic": "workspace:*",
@@ -64,10 +64,10 @@
     "@weft/theme-stripe": "workspace:*",
     "@weft/theme-whop": "workspace:*",
     "@weft/theme-wispr-flow": "workspace:*",
-    "effect": "4.2.0"
+    "effect": "4.2.1"
   },
   "devDependencies": {
-    "@effect/vitest": "4.2.0",
+    "@effect/vitest": "4.2.1",
     "@types/node": "^22.20.7",
     "vitest": "5.1.2"
   }
