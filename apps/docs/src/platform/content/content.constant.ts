@@ -505,7 +505,7 @@ export const pages: ReadonlyArray<Page> = [
     area: "Platforms",
     section: "Platforms",
     title: "Overview",
-    lead: "One recipe, four platforms. Each engine adds a small override for what only it can do."
+    lead: "One recipe, every platform. Each engine adds a small override for what only it can do."
   },
   {
     id: "platforms-web",
@@ -530,6 +530,14 @@ export const pages: ReadonlyArray<Page> = [
     section: "Platforms",
     title: "iOS & Android",
     lead: "The same recipes on iOS and Android, through @effect/ui-native. Use the -native components. Your web theme works as it is."
+  },
+  {
+    id: "platforms-desktop",
+    system: "desktop",
+    area: "Platforms",
+    section: "Platforms",
+    title: "Desktop",
+    lead: "The same recipes in native desktop windows, through Rune, GPUI or SwiftUI. Use the -rune, -gpui or -swiftui components."
   },
   {
     id: "platforms-web-build",

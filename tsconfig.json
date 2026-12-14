@@ -23,6 +23,7 @@
   ],
   "exclude": [
     "apps/docs/src/platform/platforms/screens/*-react-*.component.tsx",
+    "apps/docs/src/platform/platforms/screens/*-rune.component.ts",
     "packages/components/src/**/*-rune.component.ts",
     "packages/components/src/**/*-swiftui.component.ts",
     "packages/components/test/desktop.test.ts"

@@ -1,5 +1,7 @@
 import buttonNativeRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.native.ts?raw"
 import buttonNativeComponent from "../../../../../packages/components/src/platform/button/button-native.component.ts?raw"
+import buttonRuneComponent from "../../../../../packages/components/src/platform/button/button-rune.component.ts?raw"
+import loginRuneScreen from "../../platform/platforms/screens/login-rune.component.ts?raw"
 import nativeAppFixture from "../../../test/native-app.fixture.ts?raw"
 import buttonRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.ts?raw"
 import buttonTuiRecipe from "../../../../../packages/components/src/platform/button/button.component.recipe.tui.ts?raw"
@@ -794,6 +796,48 @@ import * as Recipe from "@weft/design-system/recipe"
 import * as Style from "@weft/design-system/style"
 import * as Theme from "@weft/design-system/theme"
 import * as TokenColor from "@weft/design-system/token-color"`
+
+export const desktopInstall = `pnpm add @just-be/effect-rune     # or effect-gpui, or effect-swiftui
+${install(["design-system", "engine-rune"])}
+pnpm weft add button text stack --platform rune`
+
+export const desktopRuneMain = `import { RuneApp } from "@just-be/effect-rune"
+import { shadcn } from "./themes/shadcn.theme.ts"
+import LoginScreen from "./login.ts"
+
+RuneApp.run(LoginScreen, { look: { theme: shadcn, mode: "dark" } })
+// npx effect-rune run main.ts --theme dark`
+
+export const desktopGpuiView = `import { Button } from "./components/ui/button.ts"
+import { VStack } from "./components/ui/stack.ts"
+import { Text } from "./components/ui/text.ts"
+
+view: (h) =>
+  VStack(h, look, {
+    gap: "4",
+    children: [
+      Text(h, look, { size: "6", weight: "semibold", children: "Sign in to Weft" }),
+      Button(h, look, { tone: "primary", label: "Sign in", onPress: "Submitted" })
+    ]
+  })`
+
+export const desktopSwiftUIView = `import "effect-swiftui/runtime"
+import { Button } from "./components/ui/button.ts"
+import { VStack } from "./components/ui/stack.ts"
+import { Text } from "./components/ui/text.ts"
+
+view: (h) =>
+  VStack(h, look, {
+    gap: "4",
+    children: [
+      Text(h, look, { size: "6", weight: "semibold", children: "Sign in to Weft" }),
+      Button(h, look, { tone: "primary", label: "Sign in", onPress: Msg.Submitted() })
+    ]
+  })`
+
+export const desktopTargets = `Rune     getRuneStyles     style, container: row | col | box
+GPUI     getGpuiStyles     style, container: row | column | div
+SwiftUI  getSwiftUIStyles  box, stack, label, container: stack | row | zStack`
 
 export const packageNative = `getNativeStyles({ recipe: ButtonNativeRecipe, theme: shadcn, mode: "dark", props: { tone: "primary" } })`
 
@@ -2329,5 +2373,84 @@ export const systemPages: { readonly [Id in SystemPageId]: SystemPageContent } =
   },
   "web-adapters": sourcePages["html-css-adapters"],
   terminal: { sections: [...sourcePages.tui.sections, ...sourcePages["tui-output"].sections] },
-  native: { sections: [...sourcePages.native.sections, ...sourcePages["native-output"].sections] }
+  native: { sections: [...sourcePages.native.sections, ...sourcePages["native-output"].sections] },
+  desktop: {
+    notice: NoticeBlockSchema.make({
+      text: "Three engines draw the same recipes in native desktop windows: @weft/engine-rune for Rune, @weft/engine-gpui for GPUI and @weft/engine-swiftui for SwiftUI on macOS. Like the native engine, each resolves a recipe at runtime and reads your web theme as it is."
+    }),
+    sections: [
+      {
+        heading: "A login screen in Rune",
+        blocks: [
+          text(
+            "This is the login screen from the introduction, drawn by Rune on Linux. The heading, the copy, the stacks and the buttons are Weft's Rune components, styled from the shadcn theme. The fields and the checkbox are Rune's own Kit controls, since Weft has no desktop version of them yet."
+          ),
+          ImageBlockSchema.make({
+            src: "/desktop-login-rune.webp",
+            alt: "Two Rune windows side by side, titled Sign in to Weft: email and password fields, an email error, a Remember me checkbox, a Sign in button, an or divider and two provider buttons. The left one is light, the right one dark.",
+            width: 2272,
+            height: 1488,
+            caption: "Rune on Linux, light and dark: the same screen with mode set to dark."
+          }),
+          CodeBlockSchema.make({ code: loginRuneScreen, title: "login.ts", lineNumbers: true, collapsible: true }),
+          CodeBlockSchema.make({ code: desktopRuneMain, title: "main.ts" })
+        ]
+      },
+      {
+        heading: "1. Install",
+        blocks: [
+          text(
+            "Add the renderer from npm, then the design system and the engine for it from Weft's pkg.pr.new release. weft add with --platform copies the desktop Button, Text and Stack next to your other components, with their recipes."
+          ),
+          CodeBlockSchema.make({ code: desktopInstall, language: "shell" })
+        ]
+      },
+      {
+        heading: "2. Three engines",
+        blocks: [
+          text(
+            "Each engine turns a recipe into its renderer's style props and names the container to draw. What a renderer can't show is listed in dropped, as in the terminal."
+          ),
+          CodeBlockSchema.make({ code: desktopTargets, language: "plain" }),
+          EntriesBlockSchema.make({
+            entries: [
+              {
+                title: "Rune",
+                text: "Rune draws with its own Kit, so ButtonRune is Kit's button: the tone picks its variant (primary is submit) and the recipe sets its size. Text and stacks take the recipe's colours. Runs on macOS, Linux and Windows with npx effect-rune run.",
+                mono: false,
+                code: packageRune
+              },
+              {
+                title: "GPUI",
+                text: "GPUI styles are snake_case and colours are hex. ButtonGpui is a styled button that sends click. Runs through GPUI Shell.",
+                mono: false,
+                code: packageGpui
+              },
+              {
+                title: "SwiftUI",
+                text: "SwiftUI follows the system appearance, so each colour resolves to a light and dark pair and there's no mode to pass. Text props such as weight and line limit go on the label. macOS only.",
+                mono: false,
+                code: packageSwiftUI
+              }
+            ]
+          })
+        ]
+      },
+      {
+        heading: "3. The components",
+        blocks: [
+          text(
+            "The desktop components take the renderer's h, a look and the same props as the web ones. ButtonRune is the whole story for one of them:"
+          ),
+          CodeBlockSchema.make({ code: buttonRuneComponent, title: "button-rune.component.ts", collapsible: true }),
+          text("GPUI and SwiftUI read the same way:"),
+          CodeBlockSchema.make({ code: desktopGpuiView, title: "GPUI" }),
+          CodeBlockSchema.make({ code: desktopSwiftUIView, title: "SwiftUI" }),
+          text(
+            "Button, Text and Stack are the first components with desktop versions. Fields, checkboxes and the rest come next; until then, use the renderer's own controls, as the login screen does."
+          )
+        ]
+      }
+    ]
+  }
 }

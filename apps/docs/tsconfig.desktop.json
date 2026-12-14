@@ -1,0 +1,4 @@
+{
+  "extends": "../../packages/components/tsconfig.desktop.json",
+  "include": ["src/platform/platforms/screens/*-rune.component.ts"]
+}
