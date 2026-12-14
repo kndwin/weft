@@ -32,7 +32,7 @@ const add = Command.make(
       Argument.variadic()
     ),
     ui,
-    platform: Flag.Literals("platform", ["web", "terminal", "native"]).pipe(
+    platform: Flag.Literals("platform", ["web", "terminal", "native", "rune", "gpui", "swiftui"]).pipe(
       Flag.withDescription("The platform to add for. Defaults to platforms in weft.config.ts, then web."),
       Flag.optional
     ),

@@ -1,0 +1,56 @@
+{
+  "name": "@weft/engine-swiftui",
+  "version": "0.0.35",
+  "description": "The Weft SwiftUI engine: resolves recipes to SwiftUI style props at runtime, with light and dark colours paired, for macOS and iOS apps on effect-swiftui.",
+  "homepage": "https://weft.kndwin.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kndwin/weft.git",
+    "directory": "packages/engine-swiftui"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    "./swiftui": "./src/platform/target/swiftui.constant.ts",
+    "./swiftui-schema": "./src/platform/target/swiftui.schema.ts",
+    "./styles": "./src/feature/resolve/resolve.pure.ts",
+    "./styles-schema": "./src/feature/resolve/resolve.schema.ts",
+    "./SwiftUI": "./src/platform/target/swiftui.constant.ts",
+    "./SwiftUISchema": "./src/platform/target/swiftui.schema.ts",
+    "./Styles": "./src/feature/resolve/resolve.pure.ts",
+    "./StylesSchema": "./src/feature/resolve/resolve.schema.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./swiftui": "./dist/platform/target/swiftui.constant.js",
+      "./swiftui-schema": "./dist/platform/target/swiftui.schema.js",
+      "./styles": "./dist/feature/resolve/resolve.pure.js",
+      "./styles-schema": "./dist/feature/resolve/resolve.schema.js",
+      "./SwiftUI": "./dist/platform/target/swiftui.constant.js",
+      "./SwiftUISchema": "./dist/platform/target/swiftui.schema.js",
+      "./Styles": "./dist/feature/resolve/resolve.pure.js",
+      "./StylesSchema": "./dist/feature/resolve/resolve.schema.js"
+    }
+  },
+  "scripts": {
+    "test": "bun --bun x vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@weft/design-system": "workspace:*"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.1",
+    "@types/node": "22",
+    "effect": "4.2.1",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.0"
+  }
+}

@@ -3,7 +3,7 @@ import { Schema } from "effect"
 export const PackageManagerSchema = Schema.Literals(["pnpm", "npm", "yarn", "bun"])
 export type PackageManager = typeof PackageManagerSchema.Type
 
-export const PlatformSchema = Schema.Literals(["web", "terminal", "native"])
+export const PlatformSchema = Schema.Literals(["web", "terminal", "native", "rune", "gpui", "swiftui"])
 export type Platform = typeof PlatformSchema.Type
 
 export const RendererSchema = Schema.Literals(["effect-ui", "react"])

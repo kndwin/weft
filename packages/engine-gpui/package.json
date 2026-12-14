@@ -1,0 +1,56 @@
+{
+  "name": "@weft/engine-gpui",
+  "version": "0.0.35",
+  "description": "The Weft GPUI engine: resolves recipes to GPUI style props at runtime, for desktop apps on effect-gpui.",
+  "homepage": "https://weft.kndwin.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kndwin/weft.git",
+    "directory": "packages/engine-gpui"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    "./gpui": "./src/platform/target/gpui.constant.ts",
+    "./gpui-schema": "./src/platform/target/gpui.schema.ts",
+    "./styles": "./src/feature/resolve/resolve.pure.ts",
+    "./styles-schema": "./src/feature/resolve/resolve.schema.ts",
+    "./Gpui": "./src/platform/target/gpui.constant.ts",
+    "./GpuiSchema": "./src/platform/target/gpui.schema.ts",
+    "./Styles": "./src/feature/resolve/resolve.pure.ts",
+    "./StylesSchema": "./src/feature/resolve/resolve.schema.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./gpui": "./dist/platform/target/gpui.constant.js",
+      "./gpui-schema": "./dist/platform/target/gpui.schema.js",
+      "./styles": "./dist/feature/resolve/resolve.pure.js",
+      "./styles-schema": "./dist/feature/resolve/resolve.schema.js",
+      "./Gpui": "./dist/platform/target/gpui.constant.js",
+      "./GpuiSchema": "./dist/platform/target/gpui.schema.js",
+      "./Styles": "./dist/feature/resolve/resolve.pure.js",
+      "./StylesSchema": "./dist/feature/resolve/resolve.schema.js"
+    }
+  },
+  "scripts": {
+    "test": "bun --bun x vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@weft/design-system": "workspace:*"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.1",
+    "@types/node": "22",
+    "effect": "4.2.1",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.0"
+  }
+}

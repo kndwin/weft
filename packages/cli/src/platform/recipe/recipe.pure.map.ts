@@ -9,14 +9,14 @@ import type {
 
 const relativeImport = /(from\s+)"(\.{1,2}\/[^"]+)"/g
 
-const variantFile = /-(?:react-tui|react-native|react|tui|native)\.(?:component|loom)\.tsx?$/
+const variantFile = /-(?:react-tui|react-native|react|tui|native|rune|gpui|swiftui)\.(?:component|loom)\.tsx?$/
 
-const variantComponent = /-(?:react-tui|react-native|react|tui|native)\.component\.(tsx?)$/
+const variantComponent = /-(?:react-tui|react-native|react|tui|native|rune|gpui|swiftui)\.component\.(tsx?)$/
 
 const variantLoom = /-react\.loom\.tsx$/
 
 const variantExport =
-  /export\s+(?:const|type|interface|function|class)\s+(([A-Z]\w*?)(?:ReactTui|ReactNative|React|Tui|Native)(Options|Props|Loom)?)\b/g
+  /export\s+(?:const|type|interface|function|class)\s+(([A-Z]\w*?)(?:ReactTui|ReactNative|React|Tui|Native|Rune|Gpui|SwiftUI)(Options|Props|Loom)?)\b/g
 
 const mapSegmentsToPath = (segments: ReadonlyArray<string>) =>
   Array.reduce(segments, [] as ReadonlyArray<string>, (resolved, segment) =>

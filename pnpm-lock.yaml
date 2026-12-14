@@ -5,34 +5,34 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
-  effect@4.2.0: e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d
+  effect@4.2.1: 75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844
 
 importers:
 
   .:
     dependencies:
       '@effect/ui-devtools':
-        specifier: 4.2.0
-        version: 4.2.0(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
+        specifier: 4.2.1
+        version: 4.2.1(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       '@effect/ui-native':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-native@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-native@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
       '@effect/ui-opentui':
-        specifier: 4.2.0
-        version: 4.2.0(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
+        specifier: 4.2.1
+        version: 4.2.1(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       '@opentui/core':
         specifier: 0.9.9
         version: 0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10)
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
     devDependencies:
       '@effect/platform-bun':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       '@effect/vitest':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
       '@kndwin/reed':
         specifier: github:kndwin/reed#4646adb0b53db9a073b8e1363a3cb5f7bbf7e131&path:/packages/reed
         version: https://codeload.github.com/kndwin/reed/tar.gz/4646adb0b53db9a073b8e1363a3cb5f7bbf7e131#path:/packages/reed(@types/node@22.20.7)(esbuild@0.28.2)(oxlint@1.96.0)(redis@6.4.0)(terser@5.51.4)(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))(yaml@2.9.1)
@@ -67,8 +67,8 @@ importers:
   apps/docs:
     dependencies:
       '@effect/ui-native':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-native@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-native@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
       '@weft/cli':
         specifier: workspace:*
         version: link:../../packages/cli
@@ -130,24 +130,27 @@ importers:
         specifier: workspace:*
         version: link:../../packages/themes/wispr-flow
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: 2.0.0-beta.87
-        version: 2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/node@22.20.7)(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+        version: 2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/node@22.20.7)(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
       '@base-ui/react':
         specifier: 1.9.0
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@effect/platform-node':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0)
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0)
       '@effect/ui-opentui':
-        specifier: 4.2.0
-        version: 4.2.0(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
+        specifier: 4.2.1
+        version: 4.2.1(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       '@effect/vitest':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+      '@just-be/effect-rune':
+        specifier: 0.3.0
+        version: 0.3.0(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       '@opentui/core':
         specifier: 0.9.9
         version: 0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10)
@@ -174,7 +177,13 @@ importers:
         version: link:../../packages/loom
       alchemy:
         specifier: 2.0.0-beta.87
-        version: 2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1)
+        version: 2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1)
+      effect-gpui:
+        specifier: 0.3.0
+        version: 0.3.0(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      effect-swiftui:
+        specifier: 0.8.5
+        version: 0.8.5(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       playwright:
         specifier: 1.63.0
         version: 1.63.0
@@ -197,8 +206,8 @@ importers:
   packages/cli:
     dependencies:
       '@effect/platform-node':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0)
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0)
       '@weft/components':
         specifier: workspace:*
         version: link:../components
@@ -254,12 +263,12 @@ importers:
         specifier: workspace:*
         version: link:../themes/wispr-flow
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
     devDependencies:
       '@effect/vitest':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
       '@types/node':
         specifier: ^22.20.7
         version: 22.20.7
@@ -289,14 +298,17 @@ importers:
         specifier: 1.9.0
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@effect/ui-native':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-native@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-native@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
       '@effect/ui-opentui':
-        specifier: 4.2.0
-        version: 4.2.0(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
+        specifier: 4.2.1
+        version: 4.2.1(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       '@effect/vitest':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+      '@just-be/effect-rune':
+        specifier: 0.3.0
+        version: 0.3.0(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       '@opentui/core':
         specifier: 0.9.9
         version: 0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10)
@@ -309,9 +321,18 @@ importers:
       '@types/react-dom':
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.3)
+      '@weft/engine-gpui':
+        specifier: workspace:*
+        version: link:../engine-gpui
       '@weft/engine-native':
         specifier: workspace:*
         version: link:../engine-native
+      '@weft/engine-rune':
+        specifier: workspace:*
+        version: link:../engine-rune
+      '@weft/engine-swiftui':
+        specifier: workspace:*
+        version: link:../engine-swiftui
       '@weft/engine-tui':
         specifier: workspace:*
         version: link:../engine-tui
@@ -319,8 +340,14 @@ importers:
         specifier: workspace:*
         version: link:../loom
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
+      effect-gpui:
+        specifier: 0.3.0
+        version: 0.3.0(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      effect-swiftui:
+        specifier: 0.8.5
+        version: 0.8.5(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -340,11 +367,30 @@ importers:
   packages/design-system:
     devDependencies:
       '@effect/vitest':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+
+  packages/engine-gpui:
+    dependencies:
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../design-system
+    devDependencies:
+      '@effect/vitest':
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+      '@types/node':
+        specifier: '22'
+        version: 22.20.7
+      effect:
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
@@ -359,8 +405,8 @@ importers:
         version: 3.2.4
     devDependencies:
       '@effect/vitest':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
       '@types/node':
         specifier: '22'
         version: 22.20.7
@@ -368,8 +414,8 @@ importers:
         specifier: 19.3.3
         version: 19.3.3
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -387,14 +433,52 @@ importers:
         version: link:../design-system
     devDependencies:
       '@effect/vitest':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
       '@types/node':
         specifier: '22'
         version: 22.20.7
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+
+  packages/engine-rune:
+    dependencies:
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../design-system
+    devDependencies:
+      '@effect/vitest':
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+      '@types/node':
+        specifier: '22'
+        version: 22.20.7
+      effect:
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+
+  packages/engine-swiftui:
+    dependencies:
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../design-system
+    devDependencies:
+      '@effect/vitest':
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+      '@types/node':
+        specifier: '22'
+        version: 22.20.7
+      effect:
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
@@ -406,11 +490,11 @@ importers:
         version: link:../design-system
     devDependencies:
       '@effect/ui-opentui':
-        specifier: 4.2.0
-        version: 4.2.0(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
+        specifier: 4.2.1
+        version: 4.2.1(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       '@effect/vitest':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
       '@opentui/core':
         specifier: 0.9.9
         version: 0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10)
@@ -418,8 +502,8 @@ importers:
         specifier: '22'
         version: 22.20.7
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
@@ -434,11 +518,11 @@ importers:
         version: link:../design-system
     devDependencies:
       '@effect/ui-devtools':
-        specifier: 4.2.0
-        version: 4.2.0(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
+        specifier: 4.2.1
+        version: 4.2.1(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       '@effect/vitest':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
       '@types/node':
         specifier: ^22.20.7
         version: 22.20.7
@@ -449,8 +533,8 @@ importers:
         specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.3)
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -483,8 +567,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/astryx:
     dependencies:
@@ -496,8 +580,8 @@ importers:
         version: link:../../design-system
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/clay:
     dependencies:
@@ -518,8 +602,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/granola:
     dependencies:
@@ -540,8 +624,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/grok:
     dependencies:
@@ -562,8 +646,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/hq:
     dependencies:
@@ -584,8 +668,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/linear:
     dependencies:
@@ -606,8 +690,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/lovable:
     dependencies:
@@ -628,8 +712,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/mercury:
     dependencies:
@@ -650,8 +734,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/notion:
     dependencies:
@@ -672,8 +756,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/posthog:
     dependencies:
@@ -694,8 +778,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/ramp:
     dependencies:
@@ -716,8 +800,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/shadcn:
     dependencies:
@@ -729,8 +813,8 @@ importers:
         version: link:../../design-system
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/stripe:
     dependencies:
@@ -751,8 +835,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/whop:
     dependencies:
@@ -773,8 +857,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/themes/wispr-flow:
     dependencies:
@@ -795,8 +879,8 @@ importers:
         version: link:../../engine-tui
     devDependencies:
       effect:
-        specifier: 4.2.0
-        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+        specifier: 4.2.1
+        version: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   packages/vite:
     dependencies:
@@ -1147,10 +1231,10 @@ packages:
     peerDependencies:
       effect: ^4.1.2
 
-  '@effect/platform-bun@4.2.0':
-    resolution: {integrity: sha512-cfkZD1TAMFbLqujyMjTrMKiawBS3I6Yaf8piaGXdZvGSyMXYjnGoQaqxi0RB8BG53MWnGnEgprWgQUm/8Rzd9w==}
+  '@effect/platform-bun@4.2.1':
+    resolution: {integrity: sha512-Qlb5gRX487De7gpTTcBkpBhkLqbX2LLF9PXkXDXu1Ayz6FQ7pmWc6396aa/6tGbf1rcOl5ETlprzsGQXMOflMw==}
     peerDependencies:
-      effect: ^4.2.0
+      effect: ^4.2.1
 
   '@effect/platform-node-shared@4.1.7':
     resolution: {integrity: sha512-EDnlB5zL6EW0ahVAeQAUtpuMHc/0yruMLKBsX3nC4Zn3PuG4McWv2A6Rvdk2OUSFM/OFTCclt3sKWNCvk3pEUw==}
@@ -1158,11 +1242,11 @@ packages:
     peerDependencies:
       effect: ^4.1.7
 
-  '@effect/platform-node-shared@4.2.0':
-    resolution: {integrity: sha512-jDUwIMXXv+K0cGVg/3P/rFeDNbmPZw1gMwLBXIl8YWo4tExNtE2BI6fSpiFG2ivF8vQ80ee9IZZ0D2YMoTXIEg==}
+  '@effect/platform-node-shared@4.2.1':
+    resolution: {integrity: sha512-c2dtjIuXQZ9O5NfizsFnV5ecIDGx/AekcS8dMXT1WVAf+hreBypVyYnpWYjkKqCxaJUqBfFkByJWsm8yruzsMQ==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.2.0
+      effect: ^4.2.1
 
   '@effect/platform-node@4.1.7':
     resolution: {integrity: sha512-+hWmfkd5QtfeDKdCnyf+Vs/XK6lnNCfwXWMXWb6YOAyhAQC6qBvHNR5Tx6Lkk8l33eL8xAalHexXF64jL8ABiQ==}
@@ -1171,11 +1255,11 @@ packages:
       effect: ^4.1.7
       redis: '>=5.1.0 <7.0.0'
 
-  '@effect/platform-node@4.2.0':
-    resolution: {integrity: sha512-WkG7WrPHMqwt4qEZJ7areQD3jrCqErPsfcwpi/qqgC2aw5ylkIf5iabNxKxzVyyqkkrM6Dmp5BKwZZ+9SXQKHw==}
+  '@effect/platform-node@4.2.1':
+    resolution: {integrity: sha512-CnhbuIoM8oxEzgsRznv7cCyaQtN8XBMoDuUtd7z/V759GlJOBZccu6L84Su5LQb+i1ywoZQ+K2laF8ZX9v7rHQ==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.2.0
+      effect: ^4.2.1
       redis: '>=5.1.0 <7.0.0'
 
   '@effect/sql-d1@4.1.6':
@@ -1183,20 +1267,20 @@ packages:
     peerDependencies:
       effect: ^4.1.6
 
-  '@effect/ui-devtools@4.2.0':
-    resolution: {integrity: sha512-E830ux0P0YtfYFI/GgDSc3jY4J+QECp1WRvcCPzGYjxnLCIkxTJlgwuNM9V72WQOsn1L8TCLjuxEpI+c/l1BLw==}
+  '@effect/ui-devtools@4.2.1':
+    resolution: {integrity: sha512-xiVobha7xTKz8WDRn3BK6tNOBsJynsbGFlo1VCbhpxxQ1vLa6ToBoWELySnMHvlNji1k6KRfg0BZkCJ/v0WuYA==}
     hasBin: true
     peerDependencies:
-      '@effect/platform-node': ^4.2.0
-      effect: ^4.2.0
+      '@effect/platform-node': ^4.2.1
+      effect: ^4.2.1
     peerDependenciesMeta:
       '@effect/platform-node':
         optional: true
 
-  '@effect/ui-native@4.2.0':
-    resolution: {integrity: sha512-wiOAtf3bZD/07VHk4cXv2t1CHg89urIlHypHp301iWYcOAQEcNOtp2iQK5pH1gNlQcYGI8StzMg/bvgWDPK8mw==}
+  '@effect/ui-native@4.2.1':
+    resolution: {integrity: sha512-OHSdYXEf2GU9WR8HJCCMU3twyC3GmD5eONSV/K62ik4GCfPKamoho0xheXtBMdpPKTvcf2RNDSLFAij9G9nwkw==}
     peerDependencies:
-      effect: ^4.2.0
+      effect: ^4.2.1
       flow-remove-types: ^2.343.0
       react-native: '>=0.83.0'
       react-native-macos: '>=0.83.0'
@@ -1212,16 +1296,16 @@ packages:
       vite:
         optional: true
 
-  '@effect/ui-opentui@4.2.0':
-    resolution: {integrity: sha512-Am3tCnuil+8ecP/7aYa3FXtO2vhFVfxpuQdpM3yYbBaQesQWpAUrTqjIkTysRf2TX8XSH6mmPESboAIICzS8Vw==}
+  '@effect/ui-opentui@4.2.1':
+    resolution: {integrity: sha512-prCXi9uo31nhtmv1+5KQ3iCVs2e0sVfYLH0zrZjuVGdwj6UaEropGGoU3SAr7SsoFMuiIvuAg3kC7iLWBsLxeA==}
     peerDependencies:
       '@opentui/core': ^0.9.9
-      effect: ^4.2.0
+      effect: ^4.2.1
 
-  '@effect/vitest@4.2.0':
-    resolution: {integrity: sha512-Aifs7PrGY+6tSYrUjHsnWsdA/DY3RmPiwom0kIbF4U7pf3KwVPe5OllrBhUTQabdFiS4+trc76rPbPEwQBWIfA==}
+  '@effect/vitest@4.2.1':
+    resolution: {integrity: sha512-7F/u/v1xbegPssiyTjGUzpFe2U0V/+jJ4I0KgPPjdc4HNHb35fDPJBWd57Ok8GdT2EDF9n8DIa6EHMcFCCFQfg==}
     peerDependencies:
-      effect: ^4.2.0
+      effect: ^4.2.1
       vitest: '>=5.0.0 <6.0.0'
 
   '@emnapi/runtime@1.11.3':
@@ -1590,6 +1674,39 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@just-be/effect-rune-darwin-arm64@0.3.0':
+    resolution: {integrity: sha512-++CxHwBSkPlbd36KKCL2Blxw2WO/hm02KMAJG502c8BqsB77YYmeK462i7aoxqJSCcnmwz3R2KWbeUdtGWmecA==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@just-be/effect-rune-darwin-x64@0.3.0':
+    resolution: {integrity: sha512-5ZejaBGUOFtAL08FDXvDPN2/yyH4yEmVZmgz8q6ZEral2CKNZ6a4oj1sNKbyNMerxbY0IXgDIHP2NpcAM+i1VQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@just-be/effect-rune-linux-arm64-gnu@0.3.0':
+    resolution: {integrity: sha512-XLsQQTP46kjPL8yxdVAvva9qz6kGdjBqmuxqa1D43VMhBrFw3EOAbkj6KwN4RgIxBEjh164CHsyJhDgoTcbQAA==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@just-be/effect-rune-linux-x64-gnu@0.3.0':
+    resolution: {integrity: sha512-2ZYlQhs0ZHz96/Get5kvJ6jCiaknJEfQfbWnYd1MIQ6kbP3lbvOx5V4KLJExpbXkCX9wllkRsq653i8e8m+dcg==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@just-be/effect-rune-win32-x64-msvc@0.3.0':
+    resolution: {integrity: sha512-9ZHEOejG8VobctG1WeWKAZCC4U0vXA9VTW8MV8psJ28JuHZbFwi4ioOS8eCQn+mSXXJBTI3nltRm5X5qZdGPIQ==}
+    cpu: [x64]
+    os: [win32]
+
+  '@just-be/effect-rune@0.3.0':
+    resolution: {integrity: sha512-8BSCR/zgtoAowyRJjndpQiGZAX1qKignDy5q72fCv9QM5//6vFLjNOuIEjlDPVnVVi09qIGO+bfgyXAJFbFfbw==}
+    hasBin: true
+    peerDependencies:
+      effect: ^4.2.0
 
   '@kndwin/reed@https://codeload.github.com/kndwin/reed/tar.gz/4646adb0b53db9a073b8e1363a3cb5f7bbf7e131#path:/packages/reed':
     resolution: {gitHosted: true, integrity: sha512-eKRbfediRk4ZidKvkLGEZhbh5ZpgJdu0iQqknELVHykguVsHHLWIf4sDPUrDJvHWhVbXdHNkHsnLqKYpX98DhQ==, path: /packages/reed, tarball: https://codeload.github.com/kndwin/reed/tar.gz/4646adb0b53db9a073b8e1363a3cb5f7bbf7e131}
@@ -2800,11 +2917,22 @@ packages:
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
+  effect-gpui@0.3.0:
+    resolution: {integrity: sha512-hJQtVLSD7p74Pa6/rVBPLKiTRDDnft66Abph5zSbzpLol22T3T1d/GjRLtgx7x5yR8XdsYlm0USmx9fmWlUYLw==}
+    peerDependencies:
+      effect: ~4.2.1
+
+  effect-swiftui@0.8.5:
+    resolution: {integrity: sha512-yH2dS1mpUoRCg9zef/5uaRULGclK4e2+ICPoYAybK0oPGyHODX1csafPUQMD29y65A0lT0U0Jr4H3cDcjGjGOg==}
+    hasBin: true
+    peerDependencies:
+      effect: ^4.2.0
+
   effect@4.1.7:
     resolution: {integrity: sha512-8QUe2XO3auHF5r7+bfIDWxyXlLA0sso4Sia1QYP+vrYA7qb3sq1u2eJmhyXGmKc8yZ+TY2SNxPozeMdyKmWing==}
 
-  effect@4.2.0:
-    resolution: {integrity: sha512-F5lnrhVrAME4UWzeguo4Wi7PEKzWB9hLWa23FU1ZN5j3mY0EgJkLw0Oi+7Xu06IS+ek6Lyhop1lT3mN0+f6yvQ==}
+  effect@4.2.1:
+    resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
 
   electron-to-chromium@1.5.495:
     resolution: {integrity: sha512-dZcmtNbDI5oeT9uP9Z+D7h/H5C1mvBewDTLgZgo9WgyPmqOXSt2cmoCK99evPygUOn9lyXZ4w0Eb8APrkBjqBA==}
@@ -3539,6 +3667,9 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
+  text-encoding-utf-8@1.0.2:
+    resolution: {integrity: sha512-8bw4MY9WjdsD2aMtO0OzOCY3pXGYNx2d2FfHRVUKkiCPDWjKuOlhLVASS+pD7VkLTVjW268LYJHwsnPFlBpbAg==}
+
   throat@5.0.0:
     resolution: {integrity: sha512-fcwX4mndzpLQKBS1DVYhGAcYaYt7vsHNIvQV+WXMvnow5cgjPphq5CaayLaGsjRdSCKZFNGt7/GYAuXaNOiYCA==}
 
@@ -3811,20 +3942,20 @@ packages:
 
 snapshots:
 
-  '@alchemy.run/acme@2.0.0-beta.87(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@alchemy.run/acme@2.0.0-beta.87(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      '@distilled.cloud/acme': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      alchemy: 2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      '@distilled.cloud/acme': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      alchemy: 2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
-  '@alchemy.run/cloudflare-runtime@2.0.0-beta.87(@distilled.cloud/cloudflare@1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/node@22.20.7)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(rolldown@1.2.16)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))':
+  '@alchemy.run/cloudflare-runtime@2.0.0-beta.87(@distilled.cloud/cloudflare@1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/node@22.20.7)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(rolldown@1.2.16)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@alchemy.run/node-utils': 2.0.0-beta.87
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.25)(workerd@1.20261026.1)
-      '@distilled.cloud/cloudflare': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
+      '@distilled.cloud/cloudflare': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
       '@puppeteer/browsers': 3.3.0(yauzl@3.4.0)
       capnp-es: 0.0.16(typescript@7.0.2)
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       magic-string: 0.30.21
       mime: 4.1.2
       sharp: 0.35.5(@types/node@22.20.7)
@@ -3832,8 +3963,8 @@ snapshots:
       workerd: 1.20261026.1
       yauzl: 3.4.0
     optionalDependencies:
-      '@effect/platform-bun': 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@effect/platform-node': 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0)
+      '@effect/platform-bun': 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@effect/platform-node': 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0)
       rolldown: 1.2.16
       vite: 8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)
     transitivePeerDependencies:
@@ -3841,27 +3972,27 @@ snapshots:
       - proxy-agent
       - typescript
 
-  '@alchemy.run/cloudflare@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/node@22.20.7)(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))':
+  '@alchemy.run/cloudflare@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/node@22.20.7)(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
-      '@alchemy.run/acme': 2.0.0-beta.87(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@alchemy.run/cloudflare-runtime': 2.0.0-beta.87(@distilled.cloud/cloudflare@1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/node@22.20.7)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(rolldown@1.2.16)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
-      '@alchemy.run/docker': 2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@alchemy.run/sql': 2.0.0-beta.87(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@distilled.cloud/aws': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@distilled.cloud/aws4signer': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@distilled.cloud/cloudflare': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@distilled.cloud/iceberg': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@effect/sql-d1': 4.1.6(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      alchemy: 2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      '@alchemy.run/acme': 2.0.0-beta.87(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@alchemy.run/cloudflare-runtime': 2.0.0-beta.87(@distilled.cloud/cloudflare@1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/node@22.20.7)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(rolldown@1.2.16)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+      '@alchemy.run/docker': 2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@alchemy.run/sql': 2.0.0-beta.87(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@distilled.cloud/aws': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@distilled.cloud/aws4signer': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@distilled.cloud/cloudflare': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@distilled.cloud/iceberg': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@effect/sql-d1': 4.1.6(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      alchemy: 2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       pathe: 2.0.3
       picomatch: 4.0.7
       rolldown: 1.2.16
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@effect/platform-bun': 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@effect/platform-node': 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0)
+      '@effect/platform-bun': 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@effect/platform-node': 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0)
       vite: 8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@effect/sql-libsql'
@@ -3873,13 +4004,13 @@ snapshots:
       - proxy-agent
       - typescript
 
-  '@alchemy.run/docker@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@alchemy.run/docker@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      alchemy: 2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      alchemy: 2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       rolldown: 1.2.16
     optionalDependencies:
-      '@effect/platform-bun': 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
+      '@effect/platform-bun': 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
 
   '@alchemy.run/node-utils@2.0.0-beta.87':
     dependencies:
@@ -3891,10 +4022,10 @@ snapshots:
       '@types/react': 19.3.3
       react-devtools-core: 7.0.1
 
-  '@alchemy.run/sql@2.0.0-beta.87(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@alchemy.run/sql@2.0.0-beta.87(alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      alchemy: 2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1)
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      alchemy: 2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
   '@ast-grep/napi-darwin-arm64@0.51.3':
     optional: true
@@ -4085,47 +4216,47 @@ snapshots:
 
   '@cloudflare/workers-types@5.20261125.1': {}
 
-  '@distilled.cloud/acme@1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@distilled.cloud/acme@1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
-  '@distilled.cloud/aws4signer@1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@distilled.cloud/aws4signer@1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
-  '@distilled.cloud/aws@1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@distilled.cloud/aws@1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@distilled.cloud/s3': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@distilled.cloud/s3': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
-  '@distilled.cloud/cloudflare@1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@distilled.cloud/cloudflare@1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@distilled.cloud/s3': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@distilled.cloud/s3': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
-  '@distilled.cloud/core@1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@distilled.cloud/core@1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
-  '@distilled.cloud/iceberg@1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@distilled.cloud/iceberg@1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
-  '@distilled.cloud/s3@1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@distilled.cloud/s3@1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      '@distilled.cloud/aws4signer': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      '@distilled.cloud/aws4signer': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@distilled.cloud/core': 1.0.0-rc.20(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
-  '@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      '@effect/platform-node-shared': 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      '@effect/platform-node-shared': 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -4139,10 +4270,10 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node-shared@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@effect/platform-node-shared@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
       '@types/ws': 8.18.2
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
@@ -4158,42 +4289,42 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0)':
+  '@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0)':
     dependencies:
-      '@effect/platform-node-shared': 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      '@effect/platform-node-shared': 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       redis: 6.4.0
       undici: 8.14.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/sql-d1@4.1.6(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@effect/sql-d1@4.1.6(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
       '@cloudflare/workers-types': 5.20261125.1
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
-  '@effect/ui-devtools@4.2.0(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@effect/ui-devtools@4.2.1(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
     optionalDependencies:
-      '@effect/platform-node': 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0)
+      '@effect/platform-node': 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0)
 
-  '@effect/ui-native@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-native@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))':
+  '@effect/ui-native@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-native@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1))(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       react-native: 0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.1)(supports-color@8.1.1)
     optionalDependencies:
       vite: 8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)
 
-  '@effect/ui-opentui@4.2.0(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))':
+  '@effect/ui-opentui@4.2.1(@opentui/core@0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10))(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
     dependencies:
       '@opentui/core': 0.9.9(typescript@7.0.2)(web-tree-sitter@0.25.10)
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
 
-  '@effect/vitest@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))':
+  '@effect/vitest@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))':
     dependencies:
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       vitest: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
 
   '@emnapi/runtime@1.11.3':
@@ -4440,6 +4571,32 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  '@just-be/effect-rune-darwin-arm64@0.3.0':
+    optional: true
+
+  '@just-be/effect-rune-darwin-x64@0.3.0':
+    optional: true
+
+  '@just-be/effect-rune-linux-arm64-gnu@0.3.0':
+    optional: true
+
+  '@just-be/effect-rune-linux-x64-gnu@0.3.0':
+    optional: true
+
+  '@just-be/effect-rune-win32-x64-msvc@0.3.0':
+    optional: true
+
+  '@just-be/effect-rune@0.3.0(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))':
+    dependencies:
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
+      esbuild: 0.28.2
+    optionalDependencies:
+      '@just-be/effect-rune-darwin-arm64': 0.3.0
+      '@just-be/effect-rune-darwin-x64': 0.3.0
+      '@just-be/effect-rune-linux-arm64-gnu': 0.3.0
+      '@just-be/effect-rune-linux-x64-gnu': 0.3.0
+      '@just-be/effect-rune-win32-x64-msvc': 0.3.0
 
   '@kndwin/reed@https://codeload.github.com/kndwin/reed/tar.gz/4646adb0b53db9a073b8e1363a3cb5f7bbf7e131#path:/packages/reed(@types/node@22.20.7)(esbuild@0.28.2)(oxlint@1.96.0)(redis@6.4.0)(terser@5.51.4)(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))(yaml@2.9.1)':
     dependencies:
@@ -5051,12 +5208,12 @@ snapshots:
 
   agent-base@7.1.4: {}
 
-  alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)))(@effect/platform-node@4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1):
+  alchemy@2.0.0-beta.87(@effect/platform-bun@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0))(@types/react@19.3.3)(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(react-devtools-core@7.0.1)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))(ws@8.23.1):
     dependencies:
       '@alchemy.run/node-utils': 2.0.0-beta.87
       '@alchemy.run/sigil': 0.1.0-alpha.4(@types/react@19.3.3)(react-devtools-core@7.0.1)
       capnweb: 0.12.0
-      effect: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
       fflate: 0.8.3
       pathe: 2.0.3
       picomatch: 4.0.7
@@ -5064,8 +5221,8 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
     optionalDependencies:
-      '@effect/platform-bun': 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))
-      '@effect/platform-node': 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(redis@6.4.0)
+      '@effect/platform-bun': 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))
+      '@effect/platform-node': 4.2.1(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844))(redis@6.4.0)
       vite: 8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)
       ws: 8.23.1
     transitivePeerDependencies:
@@ -5231,9 +5388,18 @@ snapshots:
 
   ee-first@1.1.1: {}
 
+  effect-gpui@0.3.0(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)):
+    dependencies:
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
+
+  effect-swiftui@0.8.5(effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)):
+    dependencies:
+      effect: 4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844)
+      text-encoding-utf-8: 1.0.2
+
   effect@4.1.7: {}
 
-  effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d): {}
+  effect@4.2.1(patch_hash=75c6be622ffeec530dbb7461d45b90b2adcb641797e05781101178edff13b844): {}
 
   electron-to-chromium@1.5.495: {}
 
@@ -5279,7 +5445,6 @@ snapshots:
       '@esbuild/win32-arm64': 0.28.2
       '@esbuild/win32-ia32': 0.28.2
       '@esbuild/win32-x64': 0.28.2
-    optional: true
 
   escalade@3.2.0: {}
 
@@ -6149,6 +6314,8 @@ snapshots:
       acorn: 8.19.0
       commander: 2.20.3
       source-map-support: 0.5.21
+
+  text-encoding-utf-8@1.0.2: {}
 
   throat@5.0.0: {}
 

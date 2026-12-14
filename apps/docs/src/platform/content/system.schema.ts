@@ -9,7 +9,7 @@ export type LegacySystemSlug = typeof LegacySystemSlugSchema.Type
 export const SystemRouteSlugSchema = Schema.Union([SystemSlugSchema, LegacySystemSlugSchema])
 export type SystemRouteSlug = typeof SystemRouteSlugSchema.Type
 
-export const PlatformSlugSchema = Schema.Literals(["web", "web-build", "web-adapters", "terminal", "native"])
+export const PlatformSlugSchema = Schema.Literals(["web", "web-build", "web-adapters", "terminal", "native", "desktop"])
 export type PlatformSlug = typeof PlatformSlugSchema.Type
 
 export const EngineSlugSchema = Schema.Literals([

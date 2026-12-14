@@ -1,4 +1,4 @@
-export const effectVersion = "4.2.0"
+export const effectVersion = "4.2.1"
 
 export const weftBase = "https://pkg.pr.new/kndwin/weft/@weft"
 

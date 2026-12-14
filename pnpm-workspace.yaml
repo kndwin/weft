@@ -9,15 +9,15 @@ allowBuilds:
   workerd: false
 
 minimumReleaseAgeExclude:
-  - "@effect/platform-browser@4.2.0"
-  - "@effect/platform-bun@4.2.0"
-  - "@effect/platform-node@4.2.0"
-  - "@effect/platform-node-shared@4.2.0"
-  - "@effect/ui-devtools@4.2.0"
-  - "@effect/ui-native@4.2.0"
-  - "@effect/ui-opentui@4.2.0"
-  - "@effect/vitest@4.2.0"
-  - effect@4.2.0
+  - "@effect/platform-browser@4.2.1"
+  - "@effect/platform-bun@4.2.1"
+  - "@effect/platform-node@4.2.1"
+  - "@effect/platform-node-shared@4.2.1"
+  - "@effect/ui-devtools@4.2.1"
+  - "@effect/ui-native@4.2.1"
+  - "@effect/ui-opentui@4.2.1"
+  - "@effect/vitest@4.2.1"
+  - effect@4.2.1
   - "@oxc-parser/binding-android-arm-eabi@0.161.0"
   - "@oxc-parser/binding-android-arm64@0.161.0"
   - "@oxc-parser/binding-darwin-arm64@0.161.0"
@@ -59,6 +59,7 @@ minimumReleaseAgeExclude:
   - "@oxlint/binding-win32-ia32-msvc@1.96.0"
   - "@oxlint/binding-win32-x64-msvc@1.96.0"
   - oxlint@1.96.0
+  - effect-gpui@0.3.0
 
 patchedDependencies:
-  effect@4.2.0: patches/effect@4.2.0.patch
+  effect@4.2.1: patches/effect@4.2.1.patch

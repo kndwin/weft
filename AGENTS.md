@@ -5,7 +5,7 @@ Weft is a themeable design system for Effect UI, styled at build time. It sits b
 ## Layout
 
 - `packages/*`: the published `@weft/*` packages: `design-system`, `engine-html-css`, `engine-tui`,
-  `engine-native`, `vite`, `loom`, `cli`, `components` and `themes/*`.
+  `engine-native`, `engine-rune`, `engine-gpui`, `engine-swiftui`, `vite`, `loom`, `cli`, `components` and `themes/*`.
 - `apps/docs`: the docs at https://weft.kndwin.dev, with Loom at `/__weft/loom` in dev.
 - `+reed/`: the rules this repo is checked with.
 

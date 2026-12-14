@@ -1,7 +1,7 @@
 diff --git a/dist/ui/Component.d.ts b/dist/ui/Component.d.ts
 --- a/dist/ui/Component.d.ts
 +++ b/dist/ui/Component.d.ts
-@@ -956,7 +956,7 @@
+@@ -945,7 +945,7 @@
   * @since 4.2.0
   */
  export type Update<Model, Msg, Events, Props, L = {}, Cur = Msg, SR = {}, Rp = never> = UpdateBase<Model, Msg, Events, Props, L, Cur, SR, Rp> & CollectedHelpers<Rp>;
