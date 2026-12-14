@@ -55,7 +55,13 @@ export const modulesList = `@weft/design-system/token-color       Color tokens, 
 @weft/engine-html-css/vite           makePlugin, the compiler's own Vite plugin
 
 @weft/engine-tui/tui                 the terminal target, borders and attributes
-@weft/engine-tui/styles              getTuiStyles: a recipe resolved to OpenTUI styles`
+@weft/engine-tui/styles              getTuiStyles: a recipe resolved to OpenTUI styles
+
+@weft/engine-rune/rune               the Rune desktop target: Kit fonts, elevations and radii
+@weft/engine-rune/styles             getRuneStyles: a recipe resolved to Rune style props
+
+@weft/engine-gpui/gpui               the GPUI desktop target: GPUI's style flags
+@weft/engine-gpui/styles             getGpuiStyles: a recipe resolved to GPUI style props`
 
 export const tokensFile = `import * as TokenColor from "@weft/design-system/token-color"
 import * as TokenDuration from "@weft/design-system/token-duration"
@@ -788,6 +794,12 @@ import * as TokenColor from "@weft/design-system/token-color"`
 
 export const packageNative = `getNativeStyles({ recipe: ButtonNativeRecipe, theme: shadcn, mode: "dark", props: { tone: "primary" } })`
 
+export const packageRune = `getRuneStyles({ recipe: ButtonRuneRecipe, theme: shadcn, mode: "dark", props: { tone: "primary" } })
+// root: { style: { px: 12, h: 32, fill: "#6e56cf", radius: 6, … }, container: "row", dropped: [] }`
+
+export const packageGpui = `getGpuiStyles({ recipe: ButtonGpuiRecipe, theme: shadcn, mode: "dark", props: { tone: "primary" } })
+// root: { style: { px: 12, h: 32, bg: "#6e56cf", rounded: 6, items_center: true, … }, container: "row", dropped: [] }`
+
 export const packageTui = `getTuiStyles({ recipe: ButtonTuiRecipe, theme: shadcnTui, mode: "dark", props: { tone: "primary" } })`
 
 export const kindColor = `Layer.succeed(Tokens.Accent, { 9: "#6e56cf", 10: "oklch(0.52 0.2 288)", contrast: "#ffffff" /* …every step */ })`
@@ -1265,6 +1277,18 @@ const sourcePages = {
                 text: "The native engine: resolves recipes at runtime into React Native view and text styles for @effect/ui-native, from your web theme.",
                 mono: true,
                 code: packageNative
+              },
+              {
+                title: "@weft/engine-rune",
+                text: "The Rune desktop engine: resolves recipes at runtime into Rune style props for @just-be/effect-rune, and names the container to draw (row, col or box).",
+                mono: true,
+                code: packageRune
+              },
+              {
+                title: "@weft/engine-gpui",
+                text: "The GPUI desktop engine: resolves recipes at runtime into GPUI style props for effect-gpui, and names the container to draw (row, column or div).",
+                mono: true,
+                code: packageGpui
               }
             ]
           }),
@@ -1480,10 +1504,16 @@ const sourcePages = {
                 text: "@weft/engine-native resolves recipes at runtime into React Native view and text styles for @effect/ui-native, reading your web theme as it is.",
                 mono: false,
                 code: packageNative
+              },
+              {
+                title: "Desktop",
+                text: "@weft/engine-rune and @weft/engine-gpui resolve recipes at runtime into style props for native desktop windows, drawn by Rune (@just-be/effect-rune) or GPUI (effect-gpui), from your web theme.",
+                mono: false,
+                code: packageGpui
               }
             ]
           }),
-          text("All three read the same recipes and the same token contract.")
+          text("All of them read the same recipes and the same token contract.")
         ]
       },
       {

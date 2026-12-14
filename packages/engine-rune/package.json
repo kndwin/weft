@@ -1,0 +1,56 @@
+{
+  "name": "@weft/engine-rune",
+  "version": "0.0.35",
+  "description": "The Weft Rune engine: resolves recipes to Rune style props at runtime, for desktop apps on @just-be/effect-rune.",
+  "homepage": "https://weft.kndwin.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kndwin/weft.git",
+    "directory": "packages/engine-rune"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "type": "module",
+  "exports": {
+    "./rune": "./src/platform/target/rune.constant.ts",
+    "./rune-schema": "./src/platform/target/rune.schema.ts",
+    "./styles": "./src/feature/resolve/resolve.pure.ts",
+    "./styles-schema": "./src/feature/resolve/resolve.schema.ts",
+    "./Rune": "./src/platform/target/rune.constant.ts",
+    "./RuneSchema": "./src/platform/target/rune.schema.ts",
+    "./Styles": "./src/feature/resolve/resolve.pure.ts",
+    "./StylesSchema": "./src/feature/resolve/resolve.schema.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./rune": "./dist/platform/target/rune.constant.js",
+      "./rune-schema": "./dist/platform/target/rune.schema.js",
+      "./styles": "./dist/feature/resolve/resolve.pure.js",
+      "./styles-schema": "./dist/feature/resolve/resolve.schema.js",
+      "./Rune": "./dist/platform/target/rune.constant.js",
+      "./RuneSchema": "./dist/platform/target/rune.schema.js",
+      "./Styles": "./dist/feature/resolve/resolve.pure.js",
+      "./StylesSchema": "./dist/feature/resolve/resolve.schema.js"
+    }
+  },
+  "scripts": {
+    "test": "bun --bun x vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@weft/design-system": "workspace:*"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.0",
+    "@types/node": "22",
+    "effect": "4.2.0",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.0"
+  }
+}

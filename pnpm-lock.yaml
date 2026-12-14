@@ -349,6 +349,25 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
 
+  packages/engine-gpui:
+    dependencies:
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../design-system
+    devDependencies:
+      '@effect/vitest':
+        specifier: 4.2.0
+        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+      '@types/node':
+        specifier: '22'
+        version: 22.20.7
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+
   packages/engine-html-css:
     dependencies:
       '@weft/design-system':
@@ -381,6 +400,25 @@ importers:
         version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
 
   packages/engine-native:
+    dependencies:
+      '@weft/design-system':
+        specifier: workspace:*
+        version: link:../design-system
+    devDependencies:
+      '@effect/vitest':
+        specifier: 4.2.0
+        version: 4.2.0(effect@4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d))(vitest@5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1)))
+      '@types/node':
+        specifier: '22'
+        version: 22.20.7
+      effect:
+        specifier: 4.2.0
+        version: 4.2.0(patch_hash=e5371af59cdc12202d5ebe5621e72fb168f538f431aafa0330a7e33c56c9877d)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(terser@5.51.4)(yaml@2.9.1))
+
+  packages/engine-rune:
     dependencies:
       '@weft/design-system':
         specifier: workspace:*
