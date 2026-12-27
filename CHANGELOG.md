@@ -4,6 +4,7 @@ Each `v*` tag deploys the docs to [weft.kndwin.dev](https://weft.kndwin.dev) and
 
 ## Unreleased
 
+- docs: every site in the family is listed under Related, and the introduction says how Weft is used with [Plan](https://plan.kndwin.dev).
 - Checkbox on the web centres its check mark. It sat low and to the left because the indicator grew to the line height instead of the box.
 - Brand themes ship Input and Checkbox recipes for web, iOS/Android and the terminal too: Wispr Flow's underline fields, Ramp's tall filled fields, PostHog's 1.5px olive borders with an ink check on amber, Mercury's pill email field, HQ's square fields, and ink checkboxes for the ink-led brands. The phone and terminal engines now accept an `invalid` state in recipes, so a theme can keep the red error border.
 - Brand themes now ship Button recipes for web, iOS/Android and the terminal, matched to each company's live site (Anthropic's ink buttons, Linear's pills, HQ's square uppercase buttons, Stripe's 4px corners, Wispr Flow's 2px ink outline, and so on). The phone and terminal engines pick up a theme's recipe for the same component, and the landing demo's previews follow the theme.

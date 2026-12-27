@@ -17,8 +17,9 @@ you copy the components into your app and own them. A component's look is a reci
 portable values that knows no engine: the web engine compiles it to static CSS at build time, and a
 terminal engine renders the same recipe with OpenTUI.
 
-Weft sits beside [Warp](https://github.com/kndwin/warp), an Effect-native sync engine, and
-[Reed](https://github.com/kndwin/reed), conventions as code.
+Weft sits beside [Warp](https://github.com/kndwin/warp), an Effect-native sync engine;
+[Will](https://github.com/kndwin/will), commands, events and reactions; [Reed](https://github.com/kndwin/reed),
+conventions as code; and [Plan](https://plan.kndwin.dev), a language for specifying an app on them before it is built.
 
 ## Install
 

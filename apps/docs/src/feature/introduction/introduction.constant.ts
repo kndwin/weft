@@ -161,3 +161,10 @@ export const App = () => {
 export const brandsTitle = "Any brand, every template"
 export const brandsLead =
   "Pick a theme and the same recipes take its colours, type, radii and spacing. The demo above follows it: switch theme here, template and platform there."
+
+export const planTitle = "Used with Plan"
+
+export const planText =
+  "Plan is a language for specifying an app before it is built. A plan says what each screen syncs and takes, never how it looks: plan generate starts each screen's view once, and you build it from Weft components."
+
+export const planUrl = "https://plan.kndwin.dev"

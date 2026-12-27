@@ -7,7 +7,9 @@ export const siteTitle = "weft · a themeable design system"
 
 export const relatedSites = [
   { name: "warp", href: "https://warp.kndwin.dev" },
-  { name: "reed", href: "https://reed.kndwin.dev" }
+  { name: "will", href: "https://will.kndwin.dev" },
+  { name: "reed", href: "https://reed.kndwin.dev" },
+  { name: "plan", href: "https://plan.kndwin.dev" }
 ]
 
 export const notFoundTitle = "Not found · weft"

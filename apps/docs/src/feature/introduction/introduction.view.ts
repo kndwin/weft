@@ -3,7 +3,16 @@ import { HStack, VStack } from "@weft/components/layout/stack"
 import { Text } from "@weft/components/text"
 import type { Html } from "effect/ui/html"
 import { Logo } from "../../platform/ui/ui.view.ts"
-import { brandsLead, brandsTitle, heroReactTagline, heroTagline, heroTitle } from "./introduction.constant.ts"
+import {
+  brandsLead,
+  brandsTitle,
+  heroReactTagline,
+  heroTagline,
+  heroTitle,
+  planText,
+  planTitle,
+  planUrl
+} from "./introduction.constant.ts"
 import { Button } from "@weft/components/button"
 import { themes } from "../../platform/theme/themes.constant.ts"
 import { ThemeMark } from "../../platform/ui/brand.view.ts"
@@ -59,6 +68,15 @@ const Brands = <Msg>(h: Html.H<Msg>, theme: string, vars: Vars, onTheme: (theme:
       ThemeSheet(h, theme, vars)
     )
 
+const Plan = <Msg>(h: Html.H<Msg>) =>
+  VStack(h.section, { gap: "2", align: "center" })
+    .attr("style", "padding-top:48px;text-align:center")
+    .children(
+      Text(h.h2, { size: "5", weight: "semibold" }).children(planTitle),
+      Text(h.p, { size: "3", tone: "muted" }).attr("style", "max-width:620px").children(planText),
+      ButtonLink(h.a.attr("href", planUrl), { tone: "neutral" }).children("See Plan")
+    )
+
 export const IntroductionPage = <Msg>(
   h: Html.H<Msg>,
   links: IntroductionLinks,
@@ -77,5 +95,6 @@ export const IntroductionPage = <Msg>(
     props: { renderer: options.renderer, platform: options.platform, vars: options.vars, theme: options.theme },
     onEmit: { PickedPlatform: ({ platform }) => options.onPlatform(platform) }
   }) as Child<Msg>,
-  Brands(h, options.theme, options.vars, options.onTheme)
+  Brands(h, options.theme, options.vars, options.onTheme),
+  Plan(h)
 ]

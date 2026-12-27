@@ -7,7 +7,14 @@ import {
 } from "../../feature/component-docs/component-docs.pure.ts"
 import { getStartedNotice, getStartedSteps } from "../../feature/get-started/get-started.constant.ts"
 import { systemPages } from "../../feature/system/system.constant.ts"
-import { heroCode, heroTagline, heroTitle } from "../../feature/introduction/introduction.constant.ts"
+import {
+  heroCode,
+  heroTagline,
+  heroTitle,
+  planText,
+  planTitle,
+  planUrl
+} from "../../feature/introduction/introduction.constant.ts"
 import { llmsSections } from "../../feature/llms/llms.constant.ts"
 import { themesIntro, themingSections } from "../../feature/theming/theming.constant.ts"
 import { CodeBlockSchema, type ContentSection } from "../content/block.schema.ts"
@@ -78,7 +85,8 @@ const getBodyMarkdown = (page: Page): ReadonlyArray<string> =>
   Match.value(page.id).pipe(
     Match.when("introduction", () => [
       `**${heroTagline}**`,
-      mapBlockToMarkdown({ block: CodeBlockSchema.make({ code: heroCode, language: "ts" }) })
+      mapBlockToMarkdown({ block: CodeBlockSchema.make({ code: heroCode, language: "ts" }) }),
+      `## ${planTitle}\n\n${planText} ${planUrl}`
     ]),
     Match.when("get-started", () => [
       mapBlockToMarkdown({ block: getStartedNotice }),
